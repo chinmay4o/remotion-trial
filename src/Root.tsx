@@ -4,6 +4,7 @@ import { PremiumLaunch } from "./PremiumLaunch";
 import { OutrankLaunch } from "./OutrankLaunch";
 import { OutrankMotion } from "./OutrankMotion";
 import { SuperlinksLaunch } from "./SuperlinksLaunch";
+import { OutrankStyleVideo } from "./OutrankStyle";
 
 // Setup for Google Fonts
 import { loadFont as loadOutfit } from "@remotion/google-fonts/Outfit";
@@ -20,6 +21,15 @@ loadInter("normal", {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* Outrank Style - Full 98.6 second video matching reference */}
+      <Composition
+        id="OutrankStyle"
+        component={OutrankStyleVideo}
+        durationInFrames={2958} // 98.6 seconds at 30fps
+        fps={30}
+        width={1920}
+        height={1080}
+      />
       <Composition
         id="SuperlinksLaunch"
         component={SuperlinksLaunch}
