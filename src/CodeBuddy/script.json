@@ -1,0 +1,646 @@
+{
+  "brandName": "CodeBuddy",
+  "totalFrames": 2890,
+  "totalDuration": 96.33333333333333,
+  "fps": 30,
+  "frames": [
+    {
+      "frameStart": 0,
+      "frameEnd": 3,
+      "durationFrames": 3,
+      "durationSeconds": 0.1,
+      "sceneName": "Black Intro",
+      "sceneType": "hook",
+      "background": "#000000",
+      "textContent": "",
+      "textStyle": {
+        "fontSize": 0,
+        "fontWeight": 400,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 3,
+      "frameEnd": 49,
+      "durationFrames": 46,
+      "durationSeconds": 1.53,
+      "sceneName": "Code Bug Pain Point",
+      "sceneType": "hook",
+      "background": "#000000",
+      "textContent": "Finding bugs in production",
+      "textStyle": {
+        "fontSize": 80,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "wordReveal",
+        "errorCodeDrop"
+      ],
+      "continuousAnimations": [
+        "redGlowPulse"
+      ]
+    },
+    {
+      "frameStart": 49,
+      "frameEnd": 50,
+      "durationFrames": 1,
+      "durationSeconds": 0.03,
+      "sceneName": "Black Transition",
+      "sceneType": "hook",
+      "background": "#000000",
+      "textContent": "",
+      "textStyle": {
+        "fontSize": 0,
+        "fontWeight": 400,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 50,
+      "frameEnd": 74,
+      "durationFrames": 24,
+      "durationSeconds": 0.8,
+      "sceneName": "Amplify Pain",
+      "sceneType": "hook",
+      "background": "#000000",
+      "textContent": "IS HAAARD!",
+      "textStyle": {
+        "fontSize": 120,
+        "fontWeight": 900,
+        "color": "#FF4444",
+        "position": "center"
+      },
+      "animations": [
+        "textShake",
+        "scaleUp"
+      ],
+      "continuousAnimations": [
+        "redFlash"
+      ]
+    },
+    {
+      "frameStart": 74,
+      "frameEnd": 106,
+      "durationFrames": 32,
+      "durationSeconds": 1.07,
+      "sceneName": "Problem Restatement",
+      "sceneType": "hook",
+      "background": "#000000",
+      "textContent": "Code reviews take forever",
+      "textStyle": {
+        "fontSize": 90,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "3dZoomExit"
+      ],
+      "continuousAnimations": [
+        "textBreathing"
+      ]
+    },
+    {
+      "frameStart": 106,
+      "frameEnd": 136,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Brand Transition",
+      "sceneType": "transition",
+      "background": "#1a1a1a",
+      "textContent": "",
+      "textStyle": {
+        "fontSize": 0,
+        "fontWeight": 400,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "particleExplosion"
+      ],
+      "continuousAnimations": [
+        "particleFloat"
+      ]
+    },
+    {
+      "frameStart": 136,
+      "frameEnd": 176,
+      "durationFrames": 40,
+      "durationSeconds": 1.33,
+      "sceneName": "What If Hook",
+      "sceneType": "transition",
+      "background": "#1a1a1a",
+      "textContent": "What if you could...",
+      "textStyle": {
+        "fontSize": 85,
+        "fontWeight": 600,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "fadeIn"
+      ],
+      "continuousAnimations": [
+        "gentleGlow"
+      ]
+    },
+    {
+      "frameStart": 176,
+      "frameEnd": 209,
+      "durationFrames": 33,
+      "durationSeconds": 1.1,
+      "sceneName": "Catch Word",
+      "sceneType": "transition",
+      "background": "#1a1a1a",
+      "textContent": "catch",
+      "textStyle": {
+        "fontSize": 150,
+        "fontWeight": 900,
+        "color": "#9B5DE5",
+        "position": "center"
+      },
+      "animations": [
+        "arrowsPointIn",
+        "textPop"
+      ],
+      "continuousAnimations": [
+        "purpleGlow"
+      ]
+    },
+    {
+      "frameStart": 209,
+      "frameEnd": 259,
+      "durationFrames": 50,
+      "durationSeconds": 1.67,
+      "sceneName": "Value Prop 1",
+      "sceneType": "transition",
+      "background": "#1a1a1a",
+      "textContent": "every bug before\nit hits production?",
+      "textStyle": {
+        "fontSize": 70,
+        "fontWeight": 600,
+        "color": "#FFFFFF",
+        "position": "left"
+      },
+      "animations": [
+        "slideInLeft"
+      ],
+      "continuousAnimations": [
+        "textFloat"
+      ]
+    },
+    {
+      "frameStart": 259,
+      "frameEnd": 289,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Value Prop 2",
+      "sceneType": "transition",
+      "background": "#1a1a1a",
+      "textContent": "With AI-powered precision",
+      "textStyle": {
+        "fontSize": 65,
+        "fontWeight": 600,
+        "color": "#9B5DE5",
+        "position": "center"
+      },
+      "animations": [
+        "fadeIn"
+      ],
+      "continuousAnimations": [
+        "shimmer"
+      ]
+    },
+    {
+      "frameStart": 289,
+      "frameEnd": 359,
+      "durationFrames": 70,
+      "durationSeconds": 2.33,
+      "sceneName": "Search Bar Demo",
+      "sceneType": "transition",
+      "background": "#1a1a1a",
+      "textContent": "AI analyzing code...",
+      "textStyle": {
+        "fontSize": 45,
+        "fontWeight": 500,
+        "color": "#888888",
+        "position": "center"
+      },
+      "animations": [
+        "typewriterEffect",
+        "searchBarExpand"
+      ],
+      "continuousAnimations": [
+        "cursorBlink"
+      ]
+    },
+    {
+      "frameStart": 359,
+      "frameEnd": 374,
+      "durationFrames": 15,
+      "durationSeconds": 0.5,
+      "sceneName": "Exclamation Pop",
+      "sceneType": "brandReveal",
+      "background": "#1a1a1a",
+      "textContent": "!",
+      "textStyle": {
+        "fontSize": 200,
+        "fontWeight": 900,
+        "color": "#9B5DE5",
+        "position": "center"
+      },
+      "animations": [
+        "explosivePop"
+      ],
+      "continuousAnimations": [
+        "sparkles"
+      ]
+    },
+    {
+      "frameStart": 374,
+      "frameEnd": 409,
+      "durationFrames": 35,
+      "durationSeconds": 1.17,
+      "sceneName": "Meet Reveal",
+      "sceneType": "brandReveal",
+      "background": "#1a1a1a",
+      "textContent": "Meet",
+      "textStyle": {
+        "fontSize": 120,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "slideDown"
+      ],
+      "continuousAnimations": [
+        "textGlow"
+      ]
+    },
+    {
+      "frameStart": 409,
+      "frameEnd": 479,
+      "durationFrames": 70,
+      "durationSeconds": 2.33,
+      "sceneName": "CodeBuddy Brand",
+      "sceneType": "brandReveal",
+      "background": "#1a1a1a",
+      "textContent": "CodeBuddy",
+      "textStyle": {
+        "fontSize": 140,
+        "fontWeight": 900,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "pillGlowSweep",
+        "brandReveal"
+      ],
+      "continuousAnimations": [
+        "purpleGlow"
+      ]
+    },
+    {
+      "frameStart": 479,
+      "frameEnd": 539,
+      "durationFrames": 60,
+      "durationSeconds": 2,
+      "sceneName": "Tagline Reveal",
+      "sceneType": "brandReveal",
+      "background": "#1a1a1a",
+      "textContent": "Scale your business with CodeBuddy",
+      "textStyle": {
+        "fontSize": 55,
+        "fontWeight": 600,
+        "color": "#9B5DE5",
+        "position": "center"
+      },
+      "animations": [
+        "fadeInUp"
+      ],
+      "continuousAnimations": [
+        "gentleFloat"
+      ]
+    },
+    {
+      "frameStart": 539,
+      "frameEnd": 639,
+      "durationFrames": 100,
+      "durationSeconds": 3.3333333333333335,
+      "sceneName": "GitHub Integration Demo",
+      "sceneType": "productShowcase",
+      "background": "#0D1117",
+      "textContent": "Seamless GitHub integration",
+      "textStyle": {
+        "fontSize": 50,
+        "fontWeight": 600,
+        "color": "#FFFFFF",
+        "position": "topLeft"
+      },
+      "animations": [
+        "cursorMove",
+        "githubUIReveal"
+      ],
+      "continuousAnimations": [
+        "codeHighlight"
+      ]
+    },
+    {
+      "frameStart": 789,
+      "frameEnd": 889,
+      "durationFrames": 100,
+      "durationSeconds": 3.3333333333333335,
+      "sceneName": "Real-time Analysis",
+      "sceneType": "productShowcase",
+      "background": "#1a1a1a",
+      "textContent": "Real-time code analysis",
+      "textStyle": {
+        "fontSize": 50,
+        "fontWeight": 600,
+        "color": "#9B5DE5",
+        "position": "topCenter"
+      },
+      "animations": [
+        "cursorMove",
+        "analysisWave"
+      ],
+      "continuousAnimations": [
+        "errorHighlight"
+      ]
+    },
+    {
+      "frameStart": 1039,
+      "frameEnd": 1139,
+      "durationFrames": 100,
+      "durationSeconds": 3.3333333333333335,
+      "sceneName": "Security Detection",
+      "sceneType": "productShowcase",
+      "background": "#1a1a1a",
+      "textContent": "Security vulnerability detection",
+      "textStyle": {
+        "fontSize": 48,
+        "fontWeight": 600,
+        "color": "#FF6B6B",
+        "position": "topLeft"
+      },
+      "animations": [
+        "cursorMove",
+        "securityScan"
+      ],
+      "continuousAnimations": [
+        "warningPulse"
+      ]
+    },
+    {
+      "frameStart": 1289,
+      "frameEnd": 1389,
+      "durationFrames": 100,
+      "durationSeconds": 3.3333333333333335,
+      "sceneName": "Team Collaboration",
+      "sceneType": "productShowcase",
+      "background": "#1a1a1a",
+      "textContent": "Team collaboration made simple",
+      "textStyle": {
+        "fontSize": 48,
+        "fontWeight": 600,
+        "color": "#4ECDC4",
+        "position": "topCenter"
+      },
+      "animations": [
+        "cursorMove",
+        "teamUIShow"
+      ],
+      "continuousAnimations": [
+        "collaborationGlow"
+      ]
+    },
+    {
+      "frameStart": 1539,
+      "frameEnd": 1639,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Feature Highlights",
+      "sceneType": "productShowcase",
+      "background": "#1a1a1a",
+      "textContent": "Fast • Easy • Powerful",
+      "textStyle": {
+        "fontSize": 80,
+        "fontWeight": 700,
+        "color": "#9B5DE5",
+        "position": "center"
+      },
+      "animations": [
+        "featuresPop"
+      ],
+      "continuousAnimations": [
+        "purpleGlow"
+      ]
+    },
+    {
+      "frameStart": 1639,
+      "frameEnd": 1739,
+      "durationFrames": 100,
+      "durationSeconds": 3.3333333333333335,
+      "sceneName": "Stats Counter",
+      "sceneType": "socialProof",
+      "background": "#1a1a1a",
+      "textContent": "50,000+ developers trust CodeBuddy",
+      "textStyle": {
+        "fontSize": 65,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "counterUp",
+        "progressArc"
+      ],
+      "continuousAnimations": [
+        "numberGlow"
+      ]
+    },
+    {
+      "frameStart": 1789,
+      "frameEnd": 1889,
+      "durationFrames": 100,
+      "durationSeconds": 3.3333333333333335,
+      "sceneName": "Testimonial 1",
+      "sceneType": "socialProof",
+      "background": "#1a1a1a",
+      "textContent": "\"Cut our review time by 70%\"\n- Senior Developer, Tech Corp",
+      "textStyle": {
+        "fontSize": 50,
+        "fontWeight": 500,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "testimonialSlide"
+      ],
+      "continuousAnimations": [
+        "quoteGlow"
+      ]
+    },
+    {
+      "frameStart": 1939,
+      "frameEnd": 2039,
+      "durationFrames": 100,
+      "durationSeconds": 3.3333333333333335,
+      "sceneName": "Testimonial 2",
+      "sceneType": "socialProof",
+      "background": "#1a1a1a",
+      "textContent": "\"Catches bugs we never would have found\"\n- CTO, StartupXYZ",
+      "textStyle": {
+        "fontSize": 50,
+        "fontWeight": 500,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "testimonialSlide"
+      ],
+      "continuousAnimations": [
+        "quoteGlow"
+      ]
+    },
+    {
+      "frameStart": 2089,
+      "frameEnd": 2189,
+      "durationFrames": 100,
+      "durationSeconds": 3.3333333333333335,
+      "sceneName": "Benefits Summary",
+      "sceneType": "socialProof",
+      "background": "#1a1a1a",
+      "textContent": "✓ Reduce bugs by 85%\n✓ 3x faster reviews\n✓ Improve code quality",
+      "textStyle": {
+        "fontSize": 55,
+        "fontWeight": 600,
+        "color": "#4ECDC4",
+        "position": "center"
+      },
+      "animations": [
+        "checkmarksPop"
+      ],
+      "continuousAnimations": [
+        "successGlow"
+      ]
+    },
+    {
+      "frameStart": 2239,
+      "frameEnd": 2339,
+      "durationFrames": 100,
+      "durationSeconds": 3.3333333333333335,
+      "sceneName": "Free Trial CTA",
+      "sceneType": "cta",
+      "background": "#1a1a1a",
+      "textContent": "Start your FREE 14-day trial",
+      "textStyle": {
+        "fontSize": 75,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "ctaBounce"
+      ],
+      "continuousAnimations": [
+        "purpleHighlight"
+      ]
+    },
+    {
+      "frameStart": 2389,
+      "frameEnd": 2489,
+      "durationFrames": 100,
+      "durationSeconds": 3.3333333333333335,
+      "sceneName": "Get Started Button",
+      "sceneType": "cta",
+      "background": "#1a1a1a",
+      "textContent": "Get Started",
+      "textStyle": {
+        "fontSize": 90,
+        "fontWeight": 800,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "buttonPulse"
+      ],
+      "continuousAnimations": [
+        "ctaGlow"
+      ]
+    },
+    {
+      "frameStart": 2539,
+      "frameEnd": 2639,
+      "durationFrames": 100,
+      "durationSeconds": 3.3333333333333335,
+      "sceneName": "Brand + CTA Combo",
+      "sceneType": "cta",
+      "background": "#1a1a1a",
+      "textContent": "CodeBuddy\nGet Started Today",
+      "textStyle": {
+        "fontSize": 70,
+        "fontWeight": 700,
+        "color": "#9B5DE5",
+        "position": "center"
+      },
+      "animations": [
+        "finalBrandPulse"
+      ],
+      "continuousAnimations": [
+        "brandGlow"
+      ]
+    },
+    {
+      "frameStart": 2689,
+      "frameEnd": 2789,
+      "durationFrames": 100,
+      "durationSeconds": 3.3333333333333335,
+      "sceneName": "URL Display",
+      "sceneType": "cta",
+      "background": "#1a1a1a",
+      "textContent": "codebuddy.ai",
+      "textStyle": {
+        "fontSize": 80,
+        "fontWeight": 600,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "urlTypewriter"
+      ],
+      "continuousAnimations": [
+        "urlGlow"
+      ]
+    },
+    {
+      "frameStart": 2834,
+      "frameEnd": 2890,
+      "durationFrames": 56,
+      "durationSeconds": 1.87,
+      "sceneName": "Final URL Hold",
+      "sceneType": "cta",
+      "background": "#1a1a1a",
+      "textContent": "codebuddy.ai",
+      "textStyle": {
+        "fontSize": 80,
+        "fontWeight": 600,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [],
+      "continuousAnimations": [
+        "finalGlow"
+      ]
+    }
+  ]
+}

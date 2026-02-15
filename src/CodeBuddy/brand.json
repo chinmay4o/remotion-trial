@@ -1,0 +1,24 @@
+{
+  "url": "",
+  "name": "CodeBuddy",
+  "tagline": "",
+  "headline": "",
+  "subheadline": "",
+  "ctaText": "Get Started",
+  "colors": {
+    "primary": "#9B5DE5",
+    "secondary": "#EC4899",
+    "accent": "#14B8A6",
+    "background": "#000000",
+    "text": "#FFFFFF"
+  },
+  "features": [],
+  "benefits": [],
+  "screenshots": {
+    "hero": "",
+    "fullPage": "",
+    "additional": []
+  },
+  "videos": [],
+  "rawContent": "Create a promotional video for CodeBuddy - an AI-powered code review assistant that helps developers write cleaner, more secure code. It integrates with GitHub and GitLab, catches bugs before they reach production. Features: real-time code analysis, security vulnerability detection, team collaboration."
+}

@@ -5,10 +5,16 @@ import { OutrankLaunch } from "./OutrankLaunch";
 import { OutrankMotion } from "./OutrankMotion";
 import { SuperlinksLaunch } from "./SuperlinksLaunch";
 import { OutrankStyleVideo } from "./OutrankStyle";
+import Superlinksai from "./Superlinksai";
 
 // Setup for Google Fonts
 import { loadFont as loadOutfit } from "@remotion/google-fonts/Outfit";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
+import Superlinks2 from "./Superlinks3";
+import Validatemysaas from "./Validatemysaas";
+import Superlinks3 from "./Superlinks3";
+import instantyai from "./Instatlyai";
+import { CodeBuddy, CODEBUDDY_DURATION } from "./CodeBuddy";
 
 loadOutfit("normal", {
   weights: ["400", "700", "900"],
@@ -58,6 +64,54 @@ export const RemotionRoot: React.FC = () => {
         id="PremiumLaunch"
         component={PremiumLaunch}
         durationInFrames={900} // 30 seconds at 30fps
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Superlinksai"
+        component={Superlinksai}
+        durationInFrames={900} // 30 seconds at 30fps
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Superlinks2"
+        component={Superlinks2}
+        durationInFrames={900} // 30 seconds at 30fps
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Validatemysaas"
+        component={Validatemysaas}
+        durationInFrames={900} // 30 seconds at 30fps
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Superlinks3"
+        component={Superlinks3}
+        durationInFrames={900} // 30 seconds at 30fps
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="instantyai"
+        component={instantyai}
+        durationInFrames={900} // 30 seconds at 30fps
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="CodeBuddy"
+        component={CodeBuddy}
+        durationInFrames={CODEBUDDY_DURATION} // 90 seconds at 30fps
         fps={30}
         width={1920}
         height={1080}

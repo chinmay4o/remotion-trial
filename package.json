@@ -6,6 +6,8 @@
   "license": "UNLICENSED",
   "private": true,
   "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.2.42",
+    "@anthropic-ai/sdk": "^0.74.0",
     "@google/genai": "^1.41.0",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.5.0",
@@ -46,7 +48,11 @@
     "@remotion/webcodecs": "4.0.414",
     "@remotion/whisper-web": "4.0.414",
     "@remotion/zod-types": "4.0.414",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
     "@types/three": "^0.182.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
     "lucide-react": "^0.563.0",
     "mediabunny": "1.29.0",
     "puppeteer": "^24.37.2",
@@ -69,7 +75,9 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "server": "bun run server/index.ts",
+    "server:watch": "bun --watch server/index.ts"
   },
   "sideEffects": [
     "*.css"
