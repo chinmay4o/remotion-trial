@@ -9,11 +9,48 @@ metadata:
 
 Use this skills whenever you are dealing with Remotion code to obtain the domain-specific knowledge.
 
+## SaaS Video Generation (StoryMotion System)
+
+When creating SaaS product launch videos, demo videos, or promotional videos, use the **StoryMotion system** in `src/StoryMotion/`. This is a storytelling-driven approach that creates unique, premium videos.
+
+### Key Principles
+1. **Think like a storyteller** - Not a template filler
+2. **Emotional arc** - Build tension, create release
+3. **Visual variety** - Different compositions, animations per moment
+4. **Premium motion graphics** - Kinetic typography, reveals, 3D effects
+
+### Essential Reading for Video Generation
+- [rules/storytelling-principles.md](rules/storytelling-principles.md) - Core philosophy and emotional arcs
+- [rules/animation-inspiration.md](rules/animation-inspiration.md) - Animation styles by emotional intent
+- [rules/composition-principles.md](rules/composition-principles.md) - Layout variety and visual balance
+- [rules/visual-metaphors-guide.md](rules/visual-metaphors-guide.md) - Abstract concepts to visuals
+
+### StoryMotion Components
+```tsx
+import {
+  // Primitives
+  KineticText, ClipPathReveal, SVGPathAnimator, Transform3D, ColorAnimator,
+  // Layouts
+  SplitScreen, AsymmetricLayout, GridLayout, OverlappingLayers,
+  // Story framework
+  MomentType, NARRATIVE_ARCS, VISUAL_METAPHORS,
+  // Composition
+  Choreographer, Moment, ComposedScene,
+} from './StoryMotion';
+```
+
+### Video Generation Workflow
+1. Scrape website with `scripts/scrapeWebsite.ts` to get brand data
+2. Choose narrative arc based on product and duration
+3. Define moments by emotional intent (not sections by content)
+4. Apply varied visual treatments per moment
+5. Use StoryMotion primitives for premium animations
+
 ## Captions
 
 When dealing with captions or subtitles, load the [./rules/subtitles.md](./rules/subtitles.md) file for more information.
 
-## How to use
+## Technical Reference
 
 Read individual rule files for detailed explanations and code examples:
 
