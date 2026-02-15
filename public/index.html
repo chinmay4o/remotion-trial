@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,12 +20,21 @@
         }
 
         @keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
         }
 
         /* Floating Button */
@@ -159,7 +169,9 @@
             font-size: 12px;
         }
 
-        .select, .input, .textarea {
+        .select,
+        .input,
+        .textarea {
             width: 100%;
             padding: 12px 16px;
             font-size: 14px;
@@ -171,7 +183,9 @@
             font-family: inherit;
         }
 
-        .select:focus, .input:focus, .textarea:focus {
+        .select:focus,
+        .input:focus,
+        .textarea:focus {
             border-color: #9B5DE5;
         }
 
@@ -200,6 +214,33 @@
         }
 
         .submit-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .secondary-button {
+            width: 100%;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            background-color: transparent;
+            color: #9B5DE5;
+            border: 1px solid #9B5DE5;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .secondary-button:hover {
+            background-color: rgba(155, 93, 229, 0.1);
+        }
+
+        .secondary-button:disabled {
             opacity: 0.5;
             cursor: not-allowed;
         }
@@ -437,6 +478,7 @@
         }
     </style>
 </head>
+
 <body>
     <!-- Instructions -->
     <div class="instructions">
@@ -502,7 +544,11 @@
             <!-- Prompt -->
             <div class="section">
                 <label class="label" id="promptLabel">Describe your video</label>
-                <textarea class="textarea" id="prompt" placeholder="e.g., Create a promotional video for a SaaS product that helps developers manage their links. Show the pain of messy link management, reveal the solution, highlight key features like analytics and custom domains, and end with a strong CTA."></textarea>
+                <textarea class="textarea" id="prompt"
+                    placeholder="e.g., Create a promotional video for a SaaS product that helps developers manage their links. Show the pain of messy link management, reveal the solution, highlight key features like analytics and custom domains, and end with a strong CTA."></textarea>
+                <button class="secondary-button" id="refineButton">
+                    <span>✨</span> Refine Prompt with AI
+                </button>
             </div>
 
             <!-- Submit Button -->
@@ -585,6 +631,7 @@
         const scriptContent = document.getElementById('scriptContent');
         const progressLog = document.getElementById('progressLog');
         const logContent = document.getElementById('logContent');
+        const refineButton = document.getElementById('refineButton');
 
         let currentMode = 'pipeline';
         let currentEventSource = null;
@@ -946,8 +993,67 @@
             }
         });
 
+        // Refine Prompt
+        refineButton.addEventListener('click', async () => {
+            const promptValue = prompt.value.trim();
+            if (!promptValue) {
+                showStatus('error', 'Please enter a basic prompt first');
+                return;
+            }
+
+            refineButton.disabled = true;
+            const originalText = refineButton.innerHTML;
+            refineButton.innerHTML = '<span>⏳</span> Refining...';
+
+            try {
+                let brandData = null;
+
+                // 1. Scrape if URL is provided
+                const url = websiteUrl.value.trim();
+                const name = brandName.value.trim();
+
+                if (url) {
+                    showStatus('loading', 'Scraping website for brand context...');
+                    const scrapeRes = await fetch('/api/scrape', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ url })
+                    });
+                    const scrapeData = await scrapeRes.json();
+                    if (scrapeData.success) {
+                        brandData = scrapeData.brandData;
+                    }
+                } else if (name) {
+                    brandData = { name, headline: '', tagline: '', features: [], colors: { primary: '' } };
+                }
+
+                // 2. Synthesize
+                showStatus('loading', 'Synthesizing Detailed Prompt...');
+                const synthRes = await fetch('/api/synthesize-prompt', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ brandData, prompt: promptValue })
+                });
+
+                const synthData = await synthRes.json();
+
+                if (synthData.success) {
+                    prompt.value = synthData.refinedPrompt;
+                    showStatus('success', 'Prompt refined! Review it above before generating.');
+                } else {
+                    showStatus('error', synthData.error || 'Failed to refine prompt');
+                }
+            } catch (error) {
+                showStatus('error', 'Failed to connect to server');
+            } finally {
+                refineButton.disabled = false;
+                refineButton.innerHTML = originalText;
+            }
+        });
+
         // Initialize
         setMode('pipeline');
     </script>
 </body>
+
 </html>

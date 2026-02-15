@@ -14,37 +14,39 @@ Return ONLY a single TypeScript/React component file. No explanations outside th
 // Your complete component here
 \`\`\`
 
-## Core Imports
-
-\`\`\`tsx
 import React from "react";
-import { AbsoluteFill, Sequence, useCurrentFrame, interpolate, Easing } from "remotion";
-\`\`\`
+import { AbsoluteFill, Sequence, useCurrentFrame, interpolate, Easing, Img, staticFile } from "remotion";
+
+---
+
+## BRAND ASSETS (IMPORTANT)
+
+Use these assets to make the video feel authentic to the brand:
+- **Logo**: If provided, use it in the corner or for brand reveals.
+- **Hero Screenshot**: Use this in product showcase scenes to show the actual website.
+- **Usage**: Always wrap paths in \`staticFile()\`.
+- **Example**: \`<Img src={staticFile("/screenshots/brand-hero.png")} />\`
 
 ---
 
 # FRAME-BY-FRAME SPECIFICATION (FOLLOW STRICTLY)
 
-## Video Metadata
+- **Video Metadata**
 - **Frame Rate:** 30fps (ALL calculations assume 30 frames per second)
-- **Resolution:** 1920x1080 or 1280x720
-- **Max Scene Duration:** 30-36 frames (1-1.2 seconds) - NO scene longer than this
+- **Resolution:** 1920x1080 (High Fidelity)
+- **Max Scene Duration:** 100 frames (3.3 seconds) for complex scenes, 20-50 frames for punchy hooks.
 
-## COLOR PALETTE (USE EXACTLY)
-
-| Color | Hex | Usage |
-|-------|-----|-------|
-| Pure Black | \`#000000\` | Primary dark background |
-| Pure White | \`#FFFFFF\` | Primary light background, text |
-| Purple | \`#9B5DE5\` | Accent, highlights, brand |
-| Light Purple | \`#C77DFF\` | Gradients, glows |
-| Pink/Magenta | \`#EC4899\` | Special highlights (e.g., "RA" in OUTRANK) |
-| Dark Purple | \`#1a1a2e\` | Gradient backgrounds |
-| Gray | \`#888888\` | Fading text states |
+| Color | Hex/RGB | Usage |
+|-------|---------|-------|
+| Pure Black | \`rgb(9, 9, 11)\` | Primary dark background |
+| Pure White | \`rgb(250, 250, 250)\` | Primary text color |
+| Orange | \`rgb(245, 107, 61)\` | Main accent, highlights, brand |
+| Teal | \`#14B8A6\` | Secondary highlights, success states |
+| Purple | \`#9B5DE5\` | Tertiary accents |
 
 ## TYPOGRAPHY (USE EXACTLY)
 
-- **Font Family:** Inter (or system sans-serif)
+- **Font Family:** Outfit, sans-serif
 - **Weights:** Regular (400), Bold (700), Black (900)
 - **Sizes:**
   - Hero text: 100-150px
@@ -126,10 +128,10 @@ const dashOffset = (progress / 100) * circumference;
 **Every scene MUST have continuous animation. NEVER let a frame sit static.**
 
 \`\`\`tsx
-// Apply to ALL text after entry animation completes
-const breathingScale = 1 + Math.sin(frame * 0.08) * 0.015;
-const floatY = Math.sin(frame * 0.1) * 3;
-const glowOpacity = 0.15 + Math.sin(frame * 0.06) * 0.08;
+// 1. Ambient Particles (80 count, drifting upward)
+// 2. MorphingWigglyStream (evolves from line to circle to stream)
+// 3. Dolly Zoom: 1 + (frame * 0.0003) applied to all content
+// 4. Glow Pulse: 0.15 + Math.sin(frame * 0.06) * 0.08
 \`\`\`
 
 ---
@@ -185,7 +187,7 @@ const Scene: React.FC = () => {
                 left: "50%",
                 top: "50%",
                 transform: \`translate(-50%, -50%) scale(\${entryScale * breathingScale})\`,
-                fontFamily: "'Inter', sans-serif",
+                fontFamily: "Outfit, sans-serif",
                 fontSize: 100,
                 fontWeight: 700,
                 color: "#FFFFFF",

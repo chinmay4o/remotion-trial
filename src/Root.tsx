@@ -15,6 +15,7 @@ import Validatemysaas from "./Validatemysaas";
 import Superlinks3 from "./Superlinks3";
 import instantyai from "./Instatlyai";
 import { CodeBuddy, CODEBUDDY_DURATION } from "./CodeBuddy";
+import { SuperlinksTurnYourKnowledgeIntoIncome } from "./SuperlinksTurnYourKnowledgeIntoIncome";
 
 loadOutfit("normal", {
   weights: ["400", "700", "900"],
@@ -112,6 +113,14 @@ export const RemotionRoot: React.FC = () => {
         id="CodeBuddy"
         component={CodeBuddy}
         durationInFrames={CODEBUDDY_DURATION} // 90 seconds at 30fps
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="SuperlinksTurnYourKnowledgeIntoIncome"
+        component={SuperlinksTurnYourKnowledgeIntoIncome}
+        durationInFrames={3000} // 100 seconds at 30fps (30 scenes * 100 frames)
         fps={30}
         width={1920}
         height={1080}

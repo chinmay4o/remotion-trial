@@ -11,10 +11,17 @@
  * 7. Iterate → Refine until ALL frames match spec
  */
 
-import Anthropic from "@anthropic-ai/sdk";
-import puppeteer, { Browser, Page } from "puppeteer";
+import { GoogleGenAI } from "@google/genai";
+import puppeteer from "puppeteer";
 import * as fs from "fs";
 import * as path from "path";
+import {
+    generateMusicForVideo,
+    VideoScene,
+} from "./elevenLabsMusic";
+
+// Initialize Gemini AI
+const ai = new GoogleGenAI({ apiKey: process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY || "" });
 
 // Types
 export interface BrandData {
@@ -38,6 +45,7 @@ export interface BrandData {
         fullPage: string;
         additional: string[];
     };
+    logo: string;
     videos: string[];
     rawContent: string;
 }
@@ -86,19 +94,20 @@ export interface PipelineResult {
     frameAnalysis?: FrameAnalysis[];
     iterations: number;
     finalVideoPath?: string;
+    musicPath?: string;
     error?: string;
 }
 
 // Read the frame-by-frame spec
 function getFrameByFrameSpec(): string {
-    const specPath = path.join(process.cwd(), "analysis", "comparison", "reference", "FRAME_BY_FRAME_SPEC.md");
+    const specPath = path.join(process.cwd(), "analysis", "comparison", "reference", "SUPERLINKS_DETAILED_SPEC.md");
     if (fs.existsSync(specPath)) {
         return fs.readFileSync(specPath, "utf-8");
     }
-    // Fallback to master spec
-    const masterPath = path.join(process.cwd(), "analysis", "OUTRANK_VIDEO_MASTER_SPEC.md");
-    if (fs.existsSync(masterPath)) {
-        return fs.readFileSync(masterPath, "utf-8");
+    // Fallback to legacy spec
+    const legacyPath = path.join(process.cwd(), "analysis", "comparison", "reference", "FRAME_BY_FRAME_SPEC.md");
+    if (fs.existsSync(legacyPath)) {
+        return fs.readFileSync(legacyPath, "utf-8");
     }
     return "";
 }
@@ -273,16 +282,25 @@ export async function scrapeWebsite(url: string): Promise<BrandData> {
 
     // Screenshot 1: Hero section (above the fold)
     console.log("   📸 Capturing hero section...");
-    const heroPath = path.join(screenshotsDir, `${domain}-hero-${timestamp}.png`);
+    const heroFilename = `${domain}-hero-${timestamp}.png`;
+    const heroPath = path.join(screenshotsDir, heroFilename);
+    const publicHeroPath = path.join(process.cwd(), "public", "screenshots", `${domain}-hero.png`);
+    
     await page.screenshot({
         path: heroPath,
         clip: { x: 0, y: 0, width: 1920, height: 1080 }
     });
+    
+    // Copy to public for Remotion access
+    fs.copyFileSync(heroPath, publicHeroPath);
 
     // Screenshot 2: Full page
     console.log("   📸 Capturing full page...");
-    const fullPath = path.join(screenshotsDir, `${domain}-full-${timestamp}.png`);
+    const fullFilename = `${domain}-full-${timestamp}.png`;
+    const fullPath = path.join(screenshotsDir, fullFilename);
+    const publicFullPath = path.join(process.cwd(), "public", "screenshots", `${domain}-full.png`);
     await page.screenshot({ path: fullPath, fullPage: true });
+    fs.copyFileSync(fullPath, publicFullPath);
 
     // Screenshot 3: Scroll and capture more sections
     const additionalScreenshots: string[] = [];
@@ -336,10 +354,6 @@ export async function scrapeWebsite(url: string): Promise<BrandData> {
         const getColor = (el: Element | null, prop: string): string => {
             if (!el) return "";
             return window.getComputedStyle(el).getPropertyValue(prop);
-        };
-
-        const getText = (sel: string): string => {
-            return document.querySelector(sel)?.textContent?.trim() || "";
         };
 
         // Brand name from multiple sources
@@ -425,6 +439,25 @@ export async function scrapeWebsite(url: string): Promise<BrandData> {
             }
         });
 
+        // Find Logo
+        let logo = "";
+        const logoSelectors = [
+            "img[src*='logo']",
+            "img[class*='logo']",
+            "img[id*='logo']",
+            "header img",
+            "nav img",
+            "footer img"
+        ];
+        
+        for (const sel of logoSelectors) {
+            const el = document.querySelector(sel) as HTMLImageElement;
+            if (el && el.src) {
+                logo = el.src;
+                break;
+            }
+        }
+
         // Get page content
         const rawContent = document.body.innerText.slice(0, 8000);
 
@@ -439,11 +472,29 @@ export async function scrapeWebsite(url: string): Promise<BrandData> {
             textColor: getColor(document.body, "color") || "#000000",
             features: features.slice(0, 8),
             benefits: benefits.slice(0, 12),
+            logo,
             rawContent,
         };
     });
 
     await browser.close();
+
+    // Handle logo download
+    let localLogoPath = "";
+    if (data.logo && data.logo.startsWith("http")) {
+        try {
+            console.log(`   📸 Downloading logo: ${data.logo}`);
+            const response = await fetch(data.logo);
+            const buffer = await response.arrayBuffer();
+            const ext = data.logo.split('.').pop()?.split('?')[0] || 'png';
+            const logoFilename = `${domain}-logo.${ext}`;
+            const logoPath = path.join(process.cwd(), "public", "screenshots", logoFilename);
+            fs.writeFileSync(logoPath, Buffer.from(buffer));
+            localLogoPath = `/screenshots/${logoFilename}`;
+        } catch (e) {
+            console.warn("   ⚠️ Failed to download logo:", e);
+        }
+    }
 
     const brandData: BrandData = {
         url,
@@ -462,10 +513,11 @@ export async function scrapeWebsite(url: string): Promise<BrandData> {
         features: data.features,
         benefits: data.benefits,
         screenshots: {
-            hero: heroPath,
-            fullPage: fullPath,
-            additional: additionalScreenshots,
+            hero: `/screenshots/${domain}-hero.png`,
+            fullPage: `/screenshots/${domain}-full.png`,
+            additional: additionalScreenshots.map((_, i) => `/screenshots/${domain}-section${i+1}.png`),
         },
+        logo: localLogoPath,
         videos: videoUrls,
         rawContent: data.rawContent,
     };
@@ -486,18 +538,59 @@ export async function scrapeWebsite(url: string): Promise<BrandData> {
 }
 
 // ============================================
+// STEP 1.5: SYNTHESIZE DETAILED PROMPT
+// ============================================
+export async function synthesizePrompt(
+    brandData: BrandData,
+    originalPrompt: string
+): Promise<string> {
+    console.log(`\n${"=".repeat(60)}`);
+    console.log(`🧠 STEP 1.5: SYNTHESIZING DETAILED PROMPT`);
+    console.log(`${"=".repeat(60)}\n`);
+
+    const synthesisPrompt = `You are an expert Marketing Strategist and Video Director. 
+Your goal is to take a basic user request and turn it into a high-fidelity, detailed prompt for a video generation pipeline for a SaaS product.
+
+## BRAND DATA
+- Name: ${brandData.name}
+- Headline: ${brandData.headline}
+- Tagline: ${brandData.tagline}
+- Features: ${brandData.features.map(f => f.title).join(", ")}
+- Primary Color: ${brandData.colors.primary}
+- URL: ${brandData.url}
+
+## USER ORIGINAL REQUEST
+"${originalPrompt}"
+
+## YOUR TASK
+Create a "Mega Prompt" (2-3 paragraphs) that describes the ideal flow, energy, and key benefits to highlight. 
+It should be highly descriptive and focus on:
+1. The energy and mood (sleek, fast-paced, high-income aesthetic).
+2. The specific value proposition for ${brandData.name} based on the brand data.
+3. Key visual themes (e.g., AI automation, growth graphs, seamless Link-in-Bio).
+
+Return ONLY the detailed prompt text.`;
+
+    const response = await ai.models.generateContent({
+        model: "gemini-1.5-flash",
+        contents: [synthesisPrompt],
+    });
+
+    const refinedPrompt = response?.candidates?.[0]?.content?.parts?.[0]?.text || originalPrompt;
+    
+    console.log("✅ Detailed prompt synthesized\n");
+    
+    return refinedPrompt;
+}
+
+// ============================================
 // STEP 2: GENERATE FRAME-BY-FRAME SCRIPT
 // ============================================
 export async function generateScript(
-    anthropic: Anthropic,
     brandData: BrandData,
     userPrompt: string
 ): Promise<VideoScript> {
-    console.log(`\n${"=".repeat(60)}`);
-    console.log(`📝 STEP 2: GENERATING FRAME-BY-FRAME SCRIPT`);
     console.log(`${"=".repeat(60)}\n`);
-
-    const frameSpec = getFrameByFrameSpec();
 
     const scriptPrompt = `You are creating a DETAILED frame-by-frame video script for "${brandData.name}".
 
@@ -601,22 +694,25 @@ ${userPrompt}
 Generate ALL 20-30 scenes following the act structure. The frames array must total to 2700-3200 frames.
 Return ONLY the JSON, nothing else.`;
 
-    console.log("   Calling Claude API...");
+    console.log("   Calling Gemini 3 Flash API...");
 
-    const response = await anthropic.messages.create({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 16000,
-        messages: [{ role: "user", content: scriptPrompt }],
+    const response = await ai.models.generateContent({
+        model: "gemini-3-flash-preview",
+        contents: [scriptPrompt],
+        config: {
+            temperature: 0.7,
+            maxOutputTokens: 16000,
+        },
     });
 
-    const textContent = response.content.find((block) => block.type === "text");
-    if (!textContent || textContent.type !== "text") {
-        throw new Error("No response from Claude");
+    const responseText = response?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    if (!responseText) {
+        throw new Error("No response from Gemini");
     }
 
     // Parse JSON from response
-    const jsonMatch = textContent.text.match(/```json\n([\s\S]*?)```/) ||
-                      textContent.text.match(/\{[\s\S]*"frames"[\s\S]*\}/);
+    const jsonMatch = responseText.match(/```json\n([\s\S]*?)```/) ||
+                      responseText.match(/\{[\s\S]*"frames"[\s\S]*\}/);
 
     let script: VideoScript;
     if (jsonMatch) {
@@ -673,7 +769,6 @@ Return ONLY the JSON, nothing else.`;
 // STEP 3: GENERATE VIDEO CODE (with validation loop)
 // ============================================
 export async function generateVideoCode(
-    anthropic: Anthropic,
     brandData: BrandData,
     script: VideoScript
 ): Promise<string> {
@@ -713,6 +808,10 @@ ${frameSpec.slice(0, 12000)}
 - Component Name: ${componentName}
 - Primary Color: ${brandData.colors.primary || "#9B5DE5"}
 - URL: ${brandData.url}
+- Hero Screenshot: ${brandData.screenshots.hero}
+- Full Page Screenshot: ${brandData.screenshots.fullPage}
+- Logo: ${brandData.logo}
+- Features: ${brandData.features.map(f => f.title).join(", ")}
 
 ## SCRIPT - IMPLEMENT ALL ${script.frames.length} SCENES:
 ${JSON.stringify(script.frames, null, 2)}
@@ -764,25 +863,28 @@ export default ${componentName};
 
 Return ONLY the complete code. No explanations before or after.`;
 
-        console.log("   Calling Claude API...");
+        console.log("   Calling Gemini 3 Flash API...");
 
-        const response = await anthropic.messages.create({
-            model: "claude-sonnet-4-20250514",
-            max_tokens: 64000,
-            messages: [{ role: "user", content: codePrompt }],
+        const response = await ai.models.generateContent({
+            model: "gemini-3-flash-preview",
+            contents: [codePrompt],
+            config: {
+                temperature: 0.4,
+                maxOutputTokens: 65536,
+            },
         });
 
-        const textContent = response.content.find((block) => block.type === "text");
-        if (!textContent || textContent.type !== "text") {
-            throw new Error("No response from Claude");
+        const responseText = response?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        if (!responseText) {
+            throw new Error("No response from Gemini");
         }
 
         // Extract code
-        const extractedCode = extractCode(textContent.text);
+        const extractedCode = extractCode(responseText);
 
         if (!extractedCode) {
             console.error("❌ Claude did not return valid code!");
-            console.error("Response preview:", textContent.text.slice(0, 500));
+            console.error("Response preview:", responseText.slice(0, 500));
             if (attempt < maxAttempts) {
                 console.log("   Retrying...");
                 continue;
@@ -936,7 +1038,6 @@ export async function captureFrames(
 // STEP 6: ANALYZE FRAMES
 // ============================================
 export async function analyzeFrames(
-    anthropic: Anthropic,
     framePaths: string[],
     script: VideoScript
 ): Promise<FrameAnalysis[]> {
@@ -945,7 +1046,6 @@ export async function analyzeFrames(
     console.log(`   Frames to analyze: ${framePaths.length}`);
     console.log(`${"=".repeat(60)}\n`);
 
-    const frameSpec = getFrameByFrameSpec();
     const analyses: FrameAnalysis[] = [];
 
     // Analyze every 10th frame to save API calls (still thorough)
@@ -976,24 +1076,7 @@ export async function analyzeFrames(
         process.stdout.write(`   [${percent}%] Analyzing frame ${frameNumber}...`);
 
         try {
-            const response = await anthropic.messages.create({
-                model: "claude-sonnet-4-20250514",
-                max_tokens: 500,
-                messages: [
-                    {
-                        role: "user",
-                        content: [
-                            {
-                                type: "image",
-                                source: {
-                                    type: "base64",
-                                    media_type: "image/png",
-                                    data: frameBase64,
-                                },
-                            },
-                            {
-                                type: "text",
-                                text: `Analyze this video frame. Expected:
+            const analysisPrompt = `Analyze this video frame. Expected:
 - Scene: ${scene.sceneName}
 - Text: "${scene.textContent}"
 - Background: ${scene.background}
@@ -1004,17 +1087,37 @@ Check:
 2. Is background color correct?
 3. Does it look dynamic (not static)?
 4. Are colors matching spec?
+5. Are elements centered/properly aligned (not at top/bottom edges)?
+6. Do colors look premium (no cheap neon colors on black)?
 
 If frame matches expectations, respond with just: MATCHES
-If issues found, list them briefly (max 50 words).`,
+If issues found, list them briefly (max 50 words).`;
+
+            const response = await ai.models.generateContent({
+                model: "gemini-3-flash-preview",
+                contents: [
+                    {
+                        role: "user",
+                        parts: [
+                            {
+                                inlineData: {
+                                    mimeType: "image/png",
+                                    data: frameBase64,
+                                },
+                            },
+                            {
+                                text: analysisPrompt,
                             },
                         ],
                     },
                 ],
+                config: {
+                    temperature: 0.3,
+                    maxOutputTokens: 500,
+                },
             });
 
-            const textContent = response.content.find((b) => b.type === "text");
-            const analysisText = textContent?.type === "text" ? textContent.text : "";
+            const analysisText = response?.candidates?.[0]?.content?.parts?.[0]?.text || "";
             const matches = analysisText.toUpperCase().includes("MATCHES");
 
             analyses.push({
@@ -1055,7 +1158,6 @@ If issues found, list them briefly (max 50 words).`,
 // STEP 7: REFINE VIDEO
 // ============================================
 export async function refineVideo(
-    anthropic: Anthropic,
     brandData: BrandData,
     script: VideoScript,
     currentCode: string,
@@ -1124,18 +1226,21 @@ If video is too short, ADD these scene types:
 // Complete fixed code here - must have ${TARGET_SPECS.minScenes}+ scenes totaling ${TARGET_SPECS.minDuration}+ frames
 \`\`\``;
 
-    const response = await anthropic.messages.create({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 64000,
-        messages: [{ role: "user", content: refinePrompt }],
+    const response = await ai.models.generateContent({
+        model: "gemini-3-flash-preview",
+        contents: [refinePrompt],
+        config: {
+            temperature: 0.4,
+            maxOutputTokens: 65536,
+        },
     });
 
-    const textContent = response.content.find((block) => block.type === "text");
-    if (!textContent || textContent.type !== "text") {
-        throw new Error("No response from Claude");
+    const responseText = response?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    if (!responseText) {
+        throw new Error("No response from Gemini");
     }
 
-    const refinedCode = extractCode(textContent.text);
+    const refinedCode = extractCode(responseText);
 
     if (!refinedCode) {
         console.warn("⚠️ Could not extract refined code, keeping original");
@@ -1158,7 +1263,6 @@ If video is too short, ADD these scene types:
 // EDIT VIDEO PIPELINE (for editing existing videos)
 // ============================================
 export async function editVideoPipeline(
-    anthropic: Anthropic,
     compositionId: string,
     existingCode: string,
     editPrompt: string,
@@ -1195,6 +1299,7 @@ export async function editVideoPipeline(
             features: [],
             benefits: [],
             screenshots: { hero: "", fullPage: "", additional: [] },
+            logo: "",
             videos: [],
             rawContent: editPrompt,
         };
@@ -1263,22 +1368,22 @@ ${editPrompt}
                 ? `\n\n## PREVIOUS ATTEMPT FAILED - FIX THESE ISSUES:\n${validation.issues.join("\n")}\n`
                 : "";
 
-            const response = await anthropic.messages.create({
-                model: "claude-sonnet-4-20250514",
-                max_tokens: 64000,
-                messages: [{
-                    role: "user",
-                    content: editAttempts === 1 ? editCodePrompt : `${editCodePrompt}${previousIssues}`
-                }],
+            const response = await ai.models.generateContent({
+                model: "gemini-3-flash-preview",
+                contents: [editAttempts === 1 ? editCodePrompt : `${editCodePrompt}${previousIssues}`],
+                config: {
+                    temperature: 0.4,
+                    maxOutputTokens: 65536,
+                },
             });
 
-            const textContent = response.content.find((block) => block.type === "text");
-            if (!textContent || textContent.type !== "text") {
-                throw new Error("No response from Claude");
+            const responseText = response?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+            if (!responseText) {
+                throw new Error("No response from Gemini");
             }
 
             // Extract code
-            const extractedCode = extractCode(textContent.text);
+            const extractedCode = extractCode(responseText);
             if (!extractedCode) {
                 console.log("   ❌ No valid code in response");
                 if (editAttempts >= maxEditAttempts) {
@@ -1328,6 +1433,46 @@ ${editPrompt}
         };
         result.script = script;
 
+        // ========== STEP 2.5: GENERATE MUSIC WITH LYRIA ==========
+        console.log(`\n${"=".repeat(60)}`);
+        console.log(`🎵 STEP 2.5: GENERATING MUSIC WITH LYRIA REALTIME`);
+        console.log(`${"=".repeat(60)}\n`);
+
+        try {
+            // Create basic scenes from validation info
+            const musicScenes: VideoScene[] = [];
+            const sceneDuration = 100;
+            const numScenes = Math.ceil(validation.totalFrames / sceneDuration);
+
+            for (let i = 0; i < numScenes; i++) {
+                musicScenes.push({
+                    index: i,
+                    name: `Scene ${i + 1}`,
+                    startFrame: i * sceneDuration,
+                    durationInFrames: Math.min(sceneDuration, validation.totalFrames - i * sceneDuration),
+                });
+            }
+
+            console.log(`   Scenes: ${musicScenes.length}`);
+            console.log(`   Duration: ${Math.ceil(validation.totalFrames / 30)}s`);
+
+            const musicPath = await generateMusicForVideo(
+                compositionId,
+                compositionId,
+                editPrompt,
+                musicScenes,
+                validation.totalFrames,
+                30
+            );
+
+            result.musicPath = musicPath;
+            console.log(`\n✅ Music generated: ${musicPath}\n`);
+
+        } catch (musicError: any) {
+            console.warn(`\n⚠️ Music generation failed: ${musicError.message}`);
+            console.warn(`   Continuing without music...\n`);
+        }
+
         // ========== STEP 3: FRAME CAPTURE & ANALYSIS LOOP ==========
         console.log("\n" + "─".repeat(60));
         console.log("STARTING FRAME CAPTURE & ANALYSIS");
@@ -1347,7 +1492,7 @@ ${editPrompt}
                 const framePaths = await captureFrames(compositionId, validation.totalFrames);
 
                 // Analyze frames
-                const analysis = await analyzeFrames(anthropic, framePaths, script);
+                const analysis = await analyzeFrames(framePaths, script);
                 result.frameAnalysis = analysis;
 
                 // Check results
@@ -1367,7 +1512,7 @@ ${editPrompt}
                 if (iteration < maxIterations) {
                     console.log(`\n⚠️ Need refinement: Structure ${validation.valid ? 'OK' : 'FAIL'}, ${matchPercent.toFixed(0)}% frames match`);
 
-                    videoCode = await refineVideo(anthropic, brandData, script, videoCode, analysis);
+                    videoCode = await refineVideo(brandData, script, videoCode, analysis);
                     result.videoCode = videoCode;
 
                     // Save refined code
@@ -1400,6 +1545,9 @@ ${editPrompt}
         console.log(`   Iterations: ${result.iterations}`);
         console.log(`   Structure valid: ${validation.valid}`);
         console.log(`   File: ${filePath}`);
+        if (result.musicPath) {
+            console.log(`   Music: ${result.musicPath}`);
+        }
         console.log("█".repeat(60) + "\n");
 
         return result;
@@ -1457,7 +1605,6 @@ export async function validateCode(code: string, componentName: string): Promise
 }
 
 export async function autoFixCode(
-    anthropic: Anthropic,
     code: string,
     validation: ValidationResult,
     componentName: string
@@ -1485,18 +1632,21 @@ ${code}
 - Ensure proper Remotion imports
 - Return ONLY code in a tsx code block`;
 
-    const response = await anthropic.messages.create({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 32000,
-        messages: [{ role: "user", content: fixPrompt }],
+    const response = await ai.models.generateContent({
+        model: "gemini-3-flash-preview",
+        contents: [fixPrompt],
+        config: {
+            temperature: 0.3,
+            maxOutputTokens: 32000,
+        },
     });
 
-    const textContent = response.content.find((block) => block.type === "text");
-    if (!textContent || textContent.type !== "text") {
+    const responseText = response?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    if (!responseText) {
         return code;
     }
 
-    const fixedCode = extractCode(textContent.text);
+    const fixedCode = extractCode(responseText);
     return fixedCode || code;
 }
 
@@ -1504,7 +1654,6 @@ ${code}
 // MAIN PIPELINE
 // ============================================
 export async function runPipeline(
-    anthropic: Anthropic,
     input: { url?: string; brandName?: string; prompt: string },
     maxIterations: number = 3
 ): Promise<PipelineResult> {
@@ -1541,6 +1690,7 @@ export async function runPipeline(
                 features: [],
                 benefits: [],
                 screenshots: { hero: "", fullPage: "", additional: [] },
+                logo: "",
                 videos: [],
                 rawContent: input.prompt,
             };
@@ -1550,12 +1700,15 @@ export async function runPipeline(
 
         result.brandData = brandData;
 
+        // ========== STEP 1.5: IMPROVISE PROMPT ==========
+        const improvisedPrompt = await synthesizePrompt(brandData, input.prompt);
+
         // ========== STEP 2: GENERATE SCRIPT ==========
-        const script = await generateScript(anthropic, brandData, input.prompt);
+        const script = await generateScript(brandData, improvisedPrompt);
         result.script = script;
 
         // ========== STEP 3: GENERATE CODE ==========
-        let videoCode = await generateVideoCode(anthropic, brandData, script);
+        let videoCode = await generateVideoCode(brandData, script);
         result.videoCode = videoCode;
 
         // ========== STEP 3.5: STRUCTURAL VALIDATION LOOP ==========
@@ -1578,7 +1731,7 @@ export async function runPipeline(
 
             // Refine to fix structure
             console.log("   Refining video structure...");
-            videoCode = await refineVideo(anthropic, brandData, script, videoCode, []);
+            videoCode = await refineVideo(brandData, script, videoCode, []);
             result.videoCode = videoCode;
 
             structureValidation = validateVideoStructure(videoCode);
@@ -1594,6 +1747,43 @@ export async function runPipeline(
         // ========== STEP 4: SAVE ==========
         let videoPath = await saveVideo(brandData, videoCode, script);
         result.finalVideoPath = videoPath;
+
+        // ========== STEP 4.5: GENERATE MUSIC WITH LYRIA ==========
+        console.log(`\n${"=".repeat(60)}`);
+        console.log(`🎵 STEP 4.5: GENERATING MUSIC WITH LYRIA REALTIME`);
+        console.log(`${"=".repeat(60)}\n`);
+
+        try {
+            // Parse script for music generation
+            const musicScenes: VideoScene[] = script.frames.map((frame, index) => ({
+                index,
+                name: frame.sceneName,
+                description: frame.textContent,
+                startFrame: frame.frameStart,
+                durationInFrames: frame.durationFrames,
+                type: frame.sceneType,
+            }));
+
+            console.log(`   Scenes: ${musicScenes.length}`);
+            console.log(`   Duration: ${Math.ceil(script.totalFrames / 30)}s`);
+
+            const musicPath = await generateMusicForVideo(
+                componentName,
+                brandData.name,
+                brandData.rawContent || input.prompt,
+                musicScenes,
+                script.totalFrames,
+                30
+            );
+
+            result.musicPath = musicPath;
+            console.log(`\n✅ Music generated: ${musicPath}\n`);
+
+        } catch (musicError: any) {
+            console.warn(`\n⚠️ Music generation failed: ${musicError.message}`);
+            console.warn(`   Continuing without music...\n`);
+            // Don't fail the pipeline for music errors
+        }
 
         // ========== STEPS 5-7: CAPTURE, ANALYZE, REFINE LOOP ==========
         console.log("\n" + "─".repeat(60));
@@ -1614,7 +1804,7 @@ export async function runPipeline(
                 const framePaths = await captureFrames(componentName, structureValidation.totalFrames);
 
                 // Step 6: Analyze frames
-                const analysis = await analyzeFrames(anthropic, framePaths, script);
+                const analysis = await analyzeFrames(framePaths, script);
                 result.frameAnalysis = analysis;
 
                 // Check structural validation again
@@ -1640,7 +1830,7 @@ export async function runPipeline(
                         console.log(`\n⚠️ Structure issues: ${structureValidation.issues.join("; ")}`);
                     }
                     console.log(`\n⚠️ ${matchPercent.toFixed(0)}% frames match - refining...\n`);
-                    videoCode = await refineVideo(anthropic, brandData, script, videoCode, analysis);
+                    videoCode = await refineVideo(brandData, script, videoCode, analysis);
                     result.videoCode = videoCode;
 
                     // Save refined code
@@ -1669,6 +1859,9 @@ export async function runPipeline(
         console.log(`   Duration: ${script.totalDuration.toFixed(1)}s (${script.totalFrames} frames)`);
         console.log(`   Iterations: ${result.iterations}`);
         console.log(`   Video: ${videoPath}`);
+        if (result.musicPath) {
+            console.log(`   Music: ${result.musicPath}`);
+        }
         if (result.frameAnalysis) {
             const matchCount = result.frameAnalysis.filter((a) => a.matchesSpec).length;
             console.log(`   Frame match: ${matchCount}/${result.frameAnalysis.length}`);

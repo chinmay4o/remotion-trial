@@ -7,7 +7,6 @@
 
 import * as fs from "fs";
 import * as path from "path";
-import Anthropic from "@anthropic-ai/sdk";
 import {
     BrandData,
     VideoScript,
@@ -89,10 +88,8 @@ export class PipelineManager {
     private maxConcurrent: number = 1;
     private checkpointDir: string;
     private listeners: Map<string, ((event: ProgressEvent) => void)[]> = new Map();
-    private anthropic: Anthropic;
 
-    constructor(anthropic: Anthropic) {
-        this.anthropic = anthropic;
+    constructor() {
         this.checkpointDir = path.join(process.cwd(), "temp", "checkpoints");
 
         // Ensure checkpoint directory exists
@@ -446,14 +443,14 @@ export class PipelineManager {
 
             case "script": {
                 if (!state.brandData) throw new Error("Brand data not available");
-                state.script = await generateScript(this.anthropic, state.brandData, input.prompt);
+                state.script = await generateScript(state.brandData, input.prompt);
                 step.result = { scenes: state.script.frames.length, duration: state.script.totalDuration };
                 break;
             }
 
             case "code": {
                 if (!state.brandData || !state.script) throw new Error("Dependencies not available");
-                state.videoCode = await generateVideoCode(this.anthropic, state.brandData, state.script);
+                state.videoCode = await generateVideoCode(state.brandData, state.script);
                 step.result = { length: state.videoCode.length };
                 break;
             }
@@ -477,7 +474,7 @@ export class PipelineManager {
                     }
 
                     if (attempts < maxAttempts) {
-                        code = await autoFixCode(this.anthropic, code, validation, componentName);
+                        code = await autoFixCode(code, validation, componentName);
                     } else {
                         // Use best effort code
                         state.videoCode = code;
@@ -512,9 +509,9 @@ export class PipelineManager {
 // Singleton instance
 let managerInstance: PipelineManager | null = null;
 
-export function getPipelineManager(anthropic: Anthropic): PipelineManager {
+export function getPipelineManager(): PipelineManager {
     if (!managerInstance) {
-        managerInstance = new PipelineManager(anthropic);
+        managerInstance = new PipelineManager();
     }
     return managerInstance;
 }

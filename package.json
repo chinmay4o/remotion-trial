@@ -52,6 +52,7 @@
     "@types/express": "^5.0.6",
     "@types/three": "^0.182.0",
     "cors": "^2.8.6",
+    "elevenlabs": "^1.59.0",
     "express": "^5.2.1",
     "lucide-react": "^0.563.0",
     "mediabunny": "1.29.0",

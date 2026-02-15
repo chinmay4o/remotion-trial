@@ -24,7 +24,7 @@
 
 ## TYPOGRAPHY
 
-- **Font Family:** Inter (or similar sans-serif)
+- **Font Family:** Outfit, sans-serif
 - **Weights:** Regular (400), Bold (700), Black (900)
 - **Sizes:**
   - Hero text: 100-150px

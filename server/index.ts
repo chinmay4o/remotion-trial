@@ -6,7 +6,6 @@
  * Usage: bun run server
  */
 
-import Anthropic from "@anthropic-ai/sdk";
 import { REMOTION_SYSTEM_PROMPT, REMOTION_EDIT_PROMPT } from "./systemPrompt";
 import { runPipeline, scrapeWebsite, validateCode, autoFixCode, editVideoPipeline } from "./pipeline";
 import { getPipelineManager, ProgressEvent } from "./pipelineManager";
@@ -15,14 +14,8 @@ import * as path from "path";
 
 const PORT = process.env.PORT || 3001;
 
-// Initialize Anthropic client with extended timeout
-const anthropic = new Anthropic({
-    apiKey: process.env.ANTHROPIC_API_KEY,
-    timeout: 20 * 60 * 1000, // 20 minutes
-});
-
-// Initialize Pipeline Manager
-const pipelineManager = getPipelineManager(anthropic);
+// Initialize Pipeline Manager (no longer needs Anthropic - uses Gemini internally)
+const pipelineManager = getPipelineManager();
 
 // Active SSE connections for pipeline progress
 const sseConnections: Map<string, Set<ReadableStreamDefaultController>> = new Map();
@@ -138,7 +131,6 @@ const server = Bun.serve({
                 // - Frame capture & analysis
                 // - Iterative refinement
                 const result = await editVideoPipeline(
-                    anthropic,
                     compositionId,
                     existingCode,
                     prompt,
@@ -155,6 +147,7 @@ const server = Bun.serve({
                         iterations: result.iterations,
                         totalFrames: result.script?.totalFrames,
                         duration: result.script?.totalDuration,
+                        musicPath: result.musicPath,
                         frameAnalysis: result.frameAnalysis ? {
                             total: result.frameAnalysis.length,
                             matching: result.frameAnalysis.filter(a => a.matchesSpec).length,
@@ -207,7 +200,7 @@ const server = Bun.serve({
                 console.log(`   6. Refine until video matches spec\n`);
 
                 // Run the FULL pipeline
-                const result = await runPipeline(anthropic, {
+                const result = await runPipeline({
                     url: url || undefined,
                     brandName: sanitizedName,
                     prompt,
@@ -229,6 +222,7 @@ const server = Bun.serve({
                         success: true,
                         message: `Created ${sanitizedName} via full pipeline. Add to Root.tsx to preview.`,
                         filePath: result.finalVideoPath,
+                        musicPath: result.musicPath,
                         script: {
                             scenes: result.script?.frames.length,
                             totalFrames: result.script?.totalFrames,
@@ -270,7 +264,7 @@ const server = Bun.serve({
                 console.log(`   Brand: ${brandName || "from scrape"}`);
                 console.log(`   Prompt: "${prompt.substring(0, 50)}..."\n`);
 
-                const result = await runPipeline(anthropic, {
+                const result = await runPipeline({
                     url,
                     brandName,
                     prompt,
@@ -296,6 +290,7 @@ const server = Bun.serve({
                     brandData: result.brandData,
                     script: result.script,
                     filePath: result.finalVideoPath,
+                    musicPath: result.musicPath,
                     iterations: result.iterations,
                     error: result.error,
                 });
@@ -327,6 +322,98 @@ const server = Bun.serve({
             } catch (error: any) {
                 console.error("❌ Scraping failed:", error.message);
                 return jsonResponse({ success: false, error: error.message || "Scraping failed" }, 500);
+            }
+        }
+
+        // Synthesize prompt only
+        if (pathname === "/api/synthesize-prompt" && req.method === "POST") {
+            try {
+                const body = await req.json();
+                const { brandData, prompt } = body;
+
+                if (!prompt) {
+                    return jsonResponse({ success: false, error: "Prompt is required" }, 400);
+                }
+
+                console.log(`\n🧠 Synthesizing prompt for ${brandData?.name || "unknown brand"}...`);
+                
+                // If brandData is provided, use the synthesizePrompt function from pipeline.ts
+                // If not, we'll need a way to handle it. For now, let's assume brandData is sent.
+                const { synthesizePrompt } = await import("./pipeline");
+                const refinedPrompt = await synthesizePrompt(brandData || { name: "Product", headline: "", tagline: "", features: [], colors: { primary: "" } }, prompt);
+
+                return jsonResponse({
+                    success: true,
+                    refinedPrompt,
+                });
+
+            } catch (error: any) {
+                console.error("❌ Synthesis failed:", error.message);
+                return jsonResponse({ success: false, error: error.message || "Synthesis failed" }, 500);
+            }
+        }
+
+        // Generate music only (standalone) - ElevenLabs Eleven Music
+        if (pathname === "/api/generate-music" && req.method === "POST") {
+            const startTime = Date.now();
+
+            try {
+                const body = await req.json();
+                const { compositionId, durationSeconds, description } = body;
+
+                if (!compositionId || !durationSeconds) {
+                    return jsonResponse({
+                        success: false,
+                        error: "compositionId and durationSeconds are required"
+                    }, 400);
+                }
+
+                console.log(`\n🎵 Generating music with ElevenLabs for ${compositionId}...`);
+                console.log(`   Duration: ${durationSeconds}s`);
+                console.log(`   Description: ${description || "default"}`);
+
+                const { generateMusicForVideo, VideoScene } = await import("./elevenLabsMusic");
+
+                // Create basic scene structure
+                const scenes: typeof VideoScene[] = [];
+                const sceneDuration = 100; // ~3.3 seconds per scene
+                const totalFrames = durationSeconds * 30;
+                const numScenes = Math.ceil(totalFrames / sceneDuration);
+
+                for (let i = 0; i < numScenes; i++) {
+                    scenes.push({
+                        index: i,
+                        name: `Scene ${i + 1}`,
+                        startFrame: i * sceneDuration,
+                        durationInFrames: Math.min(sceneDuration, totalFrames - i * sceneDuration),
+                    });
+                }
+
+                const musicPath = await generateMusicForVideo(
+                    compositionId,
+                    compositionId,
+                    description || "Modern SaaS product video with energetic and professional feel",
+                    scenes,
+                    totalFrames,
+                    30
+                );
+
+                const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
+                console.log(`\n✅ Music generated in ${elapsed}s: ${musicPath}`);
+
+                return jsonResponse({
+                    success: true,
+                    musicPath,
+                    duration: durationSeconds,
+                    message: `Music saved to ${musicPath}. Add <BackgroundMusic audioFile="${compositionId}.mp3" /> to your video.`,
+                });
+
+            } catch (error: any) {
+                console.error("❌ Music generation failed:", error.message);
+                return jsonResponse({
+                    success: false,
+                    error: error.message || "Music generation failed"
+                }, 500);
             }
         }
 
@@ -489,6 +576,7 @@ console.log(`\n🚀 Video Generation Server running on http://localhost:${server
 console.log(`\n   Endpoints:`);
 console.log(`   GET  /                        - Video Generator UI`);
 console.log(`   GET  /api/compositions        - List available compositions`);
+console.log(`   POST /api/generate-music      - Generate music with Lyria`);
 console.log(`   POST /api/edit-video          - Edit existing video`);
 console.log(`   POST /api/create-video        - Create new video (simple)`);
 console.log(`   POST /api/pipeline            - Full pipeline (sync, blocking)`);
