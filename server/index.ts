@@ -6,8 +6,7 @@
  * Usage: bun run server
  */
 
-import { REMOTION_SYSTEM_PROMPT, REMOTION_EDIT_PROMPT } from "./systemPrompt";
-import { runPipeline, scrapeWebsite, validateCode, autoFixCode, editVideoPipeline } from "./pipeline";
+import { runPipeline, scrapeWebsite, editVideoPipeline, synthesizePrompt } from "./pipeline";
 import { getPipelineManager, ProgressEvent } from "./pipelineManager";
 import * as fs from "fs";
 import * as path from "path";
@@ -62,6 +61,7 @@ function jsonResponse(data: any, status = 200) {
 // Start Bun server
 const server = Bun.serve({
     port: PORT,
+    idleTimeout: 255, // Max allowed in older Bun versions (like 1.3.5) - ~4.25 minutes
     async fetch(req) {
         const url = new URL(req.url);
         const pathname = url.pathname;
@@ -337,9 +337,6 @@ const server = Bun.serve({
 
                 console.log(`\n🧠 Synthesizing prompt for ${brandData?.name || "unknown brand"}...`);
                 
-                // If brandData is provided, use the synthesizePrompt function from pipeline.ts
-                // If not, we'll need a way to handle it. For now, let's assume brandData is sent.
-                const { synthesizePrompt } = await import("./pipeline");
                 const refinedPrompt = await synthesizePrompt(brandData || { name: "Product", headline: "", tagline: "", features: [], colors: { primary: "" } }, prompt);
 
                 return jsonResponse({

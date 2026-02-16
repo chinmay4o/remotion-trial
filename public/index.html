@@ -1044,7 +1044,8 @@
                     showStatus('error', synthData.error || 'Failed to refine prompt');
                 }
             } catch (error) {
-                showStatus('error', 'Failed to connect to server');
+                console.error("Refine error:", error);
+                showStatus('error', `Refine failed: ${error.message || 'Check server logs'}`);
             } finally {
                 refineButton.disabled = false;
                 refineButton.innerHTML = originalText;

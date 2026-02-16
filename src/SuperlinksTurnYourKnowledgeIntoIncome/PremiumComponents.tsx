@@ -189,10 +189,15 @@ export const PremiumText: React.FC<{
             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", ...style }}>
                 {characters.map((char, i) => {
                     const charDelay = startFrame + delay + (i * charStagger);
-                    const progress = frame > charDelay ? 1 : 0;
+                    const progress = spring({
+                        frame: frame - charDelay,
+                        fps,
+                        config: { stiffness: 100, damping: 12 }
+                    });
                     return (
                         <span key={i} style={{
                             opacity: progress,
+                            transform: `translateY(${interpolate(progress, [0, 1], [10, 0])}px) scale(${interpolate(progress, [0, 1], [0.8, 1])})`,
                             whiteSpace: char === " " ? "pre" : "normal",
                             display: "inline-block"
                         }}>
@@ -321,6 +326,7 @@ export const PhoneFrame: React.FC<{ children: React.ReactNode; style?: React.CSS
             position: "relative",
             overflow: "hidden",
             boxShadow: "0 50px 100px rgba(0,0,0,0.5)",
+            fontFamily: "Outfit, sans-serif",
             ...style
         }}>
             <div style={{ position: "absolute", top: 0, left: "50%", transform: "translateX(-50%)", width: "120px", height: "25px", backgroundColor: "#1a1a1a", borderRadius: "0 0 16px 16px", zIndex: 10 }} />
@@ -340,6 +346,7 @@ export const BrowserFrame: React.FC<{ children: React.ReactNode; style?: React.C
             overflow: "hidden",
             width: "1000px",
             height: "600px",
+            fontFamily: "Outfit, sans-serif",
             ...style
         }}>
             <div style={{
@@ -356,7 +363,7 @@ export const BrowserFrame: React.FC<{ children: React.ReactNode; style?: React.C
                     <div style={{ width: "10px", height: "10px", borderRadius: "50%", backgroundColor: "#ffbd2e" }} />
                     <div style={{ width: "10px", height: "10px", borderRadius: "50%", backgroundColor: "#27c93f" }} />
                 </div>
-                <div style={{ flex: 1, textAlign: "center", fontSize: "12px", color: "rgba(255,255,255,0.3)", fontFamily: "Inter", letterSpacing: "1px" }}>{title}</div>
+                <div style={{ flex: 1, textAlign: "center", fontSize: "14px", color: "rgba(255,255,255,0.3)", fontFamily: "Outfit, sans-serif", letterSpacing: "1px", fontWeight: 500 }}>{title}</div>
             </div>
             <div style={{ height: "calc(100% - 40px)", padding: "40px" }}>
                 {children}

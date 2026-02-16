@@ -23,6 +23,13 @@ import {
 // Initialize Gemini AI
 const ai = new GoogleGenAI({ apiKey: process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY || "" });
 
+// ============================================
+// PIPELINE CONFIGURATION
+// ============================================
+export const PIPELINE_CONFIG = {
+    ENABLE_MUSIC_GENERATION: false,  // Set to true to enable ElevenLabs music generation
+};
+
 // Types
 export interface BrandData {
     url: string;
@@ -548,31 +555,33 @@ export async function synthesizePrompt(
     console.log(`🧠 STEP 1.5: SYNTHESIZING DETAILED PROMPT`);
     console.log(`${"=".repeat(60)}\n`);
 
-    const synthesisPrompt = `You are an expert Marketing Strategist and Video Director. 
-Your goal is to take a basic user request and turn it into a high-fidelity, detailed prompt for a video generation pipeline for a SaaS product.
+    const synthesisPrompt = `You are a Product Analyst. Analyze the brand data and create a comprehensive product brief.
 
-## BRAND DATA
+## SCRAPED BRAND DATA
 - Name: ${brandData.name}
 - Headline: ${brandData.headline}
 - Tagline: ${brandData.tagline}
-- Features: ${brandData.features.map(f => f.title).join(", ")}
+- Features: ${brandData.features.map(f => `${f.title}: ${f.description || ''}`).join("\n  ")}
 - Primary Color: ${brandData.colors.primary}
 - URL: ${brandData.url}
+${brandData.rawContent ? `- Page Content: ${brandData.rawContent.substring(0, 2000)}` : ''}
 
-## USER ORIGINAL REQUEST
+## USER'S ADDITIONAL CONTEXT
 "${originalPrompt}"
 
 ## YOUR TASK
-Create a "Mega Prompt" (2-3 paragraphs) that describes the ideal flow, energy, and key benefits to highlight. 
-It should be highly descriptive and focus on:
-1. The energy and mood (sleek, fast-paced, high-income aesthetic).
-2. The specific value proposition for ${brandData.name} based on the brand data.
-3. Key visual themes (e.g., AI automation, growth graphs, seamless Link-in-Bio).
+Create a single, highly dense and professional paragraph (the "Mega Prompt") that will be used to generate a video script. 
+The paragraph MUST weave together the following elements into a cohesive narrative:
+1. **Identity**: The Product Name (${brandData.name}) and its official tagline (${brandData.tagline}).
+2. **Definition**: A clear, factual explanation of exactly what the product is and how it works.
+3. **Capability**: Integrate all key features (${brandData.features.map(f => f.title).join(", ")}) and briefly explain the value they provide.
+4. **Purpose**: Define the core problem being solved and the specific solution ${brandData.name} offers.
+5. **Audience**: Identify the typical customers and target market who benefit most from this.
 
-Return ONLY the detailed prompt text.`;
+Output ONLY the single paragraph. Do not use bullet points, headers, or multiple paragraphs. Ensure the tone is sleek, energetic, and marketing-focused.`;
 
     const response = await ai.models.generateContent({
-        model: "gemini-1.5-flash",
+        model: "gemini-3-flash-preview",
         contents: [synthesisPrompt],
     });
 
@@ -1433,44 +1442,45 @@ ${editPrompt}
         };
         result.script = script;
 
-        // ========== STEP 2.5: GENERATE MUSIC WITH LYRIA ==========
-        console.log(`\n${"=".repeat(60)}`);
-        console.log(`🎵 STEP 2.5: GENERATING MUSIC WITH LYRIA REALTIME`);
-        console.log(`${"=".repeat(60)}\n`);
+        // ========== STEP 2.5: GENERATE MUSIC (if enabled) ==========
+        if (PIPELINE_CONFIG.ENABLE_MUSIC_GENERATION) {
+            console.log(`\n${"=".repeat(60)}`);
+            console.log(`🎵 STEP 2.5: GENERATING MUSIC WITH ELEVENLABS`);
+            console.log(`${"=".repeat(60)}\n`);
 
-        try {
-            // Create basic scenes from validation info
-            const musicScenes: VideoScene[] = [];
-            const sceneDuration = 100;
-            const numScenes = Math.ceil(validation.totalFrames / sceneDuration);
+            try {
+                const musicScenes: VideoScene[] = [];
+                const sceneDuration = 100;
+                const numScenes = Math.ceil(validation.totalFrames / sceneDuration);
 
-            for (let i = 0; i < numScenes; i++) {
-                musicScenes.push({
-                    index: i,
-                    name: `Scene ${i + 1}`,
-                    startFrame: i * sceneDuration,
-                    durationInFrames: Math.min(sceneDuration, validation.totalFrames - i * sceneDuration),
-                });
+                for (let i = 0; i < numScenes; i++) {
+                    musicScenes.push({
+                        index: i,
+                        name: `Scene ${i + 1}`,
+                        startFrame: i * sceneDuration,
+                        durationInFrames: Math.min(sceneDuration, validation.totalFrames - i * sceneDuration),
+                    });
+                }
+
+                console.log(`   Scenes: ${musicScenes.length}`);
+                console.log(`   Duration: ${Math.ceil(validation.totalFrames / 30)}s`);
+
+                const musicPath = await generateMusicForVideo(
+                    compositionId,
+                    compositionId,
+                    editPrompt,
+                    musicScenes,
+                    validation.totalFrames,
+                    30
+                );
+
+                result.musicPath = musicPath;
+                console.log(`\n✅ Music generated: ${musicPath}\n`);
+
+            } catch (musicError: any) {
+                console.warn(`\n⚠️ Music generation failed: ${musicError.message}`);
+                console.warn(`   Continuing without music...\n`);
             }
-
-            console.log(`   Scenes: ${musicScenes.length}`);
-            console.log(`   Duration: ${Math.ceil(validation.totalFrames / 30)}s`);
-
-            const musicPath = await generateMusicForVideo(
-                compositionId,
-                compositionId,
-                editPrompt,
-                musicScenes,
-                validation.totalFrames,
-                30
-            );
-
-            result.musicPath = musicPath;
-            console.log(`\n✅ Music generated: ${musicPath}\n`);
-
-        } catch (musicError: any) {
-            console.warn(`\n⚠️ Music generation failed: ${musicError.message}`);
-            console.warn(`   Continuing without music...\n`);
         }
 
         // ========== STEP 3: FRAME CAPTURE & ANALYSIS LOOP ==========
@@ -1748,41 +1758,42 @@ export async function runPipeline(
         let videoPath = await saveVideo(brandData, videoCode, script);
         result.finalVideoPath = videoPath;
 
-        // ========== STEP 4.5: GENERATE MUSIC WITH LYRIA ==========
-        console.log(`\n${"=".repeat(60)}`);
-        console.log(`🎵 STEP 4.5: GENERATING MUSIC WITH LYRIA REALTIME`);
-        console.log(`${"=".repeat(60)}\n`);
+        // ========== STEP 4.5: GENERATE MUSIC (if enabled) ==========
+        if (PIPELINE_CONFIG.ENABLE_MUSIC_GENERATION) {
+            console.log(`\n${"=".repeat(60)}`);
+            console.log(`🎵 STEP 4.5: GENERATING MUSIC WITH ELEVENLABS`);
+            console.log(`${"=".repeat(60)}\n`);
 
-        try {
-            // Parse script for music generation
-            const musicScenes: VideoScene[] = script.frames.map((frame, index) => ({
-                index,
-                name: frame.sceneName,
-                description: frame.textContent,
-                startFrame: frame.frameStart,
-                durationInFrames: frame.durationFrames,
-                type: frame.sceneType,
-            }));
+            try {
+                // Parse script for music generation
+                const musicScenes: VideoScene[] = script.frames.map((frame, index) => ({
+                    index,
+                    name: frame.sceneName,
+                    description: frame.textContent,
+                    startFrame: frame.frameStart,
+                    durationInFrames: frame.durationFrames,
+                    type: frame.sceneType,
+                }));
 
-            console.log(`   Scenes: ${musicScenes.length}`);
-            console.log(`   Duration: ${Math.ceil(script.totalFrames / 30)}s`);
+                console.log(`   Scenes: ${musicScenes.length}`);
+                console.log(`   Duration: ${Math.ceil(script.totalFrames / 30)}s`);
 
-            const musicPath = await generateMusicForVideo(
-                componentName,
-                brandData.name,
-                brandData.rawContent || input.prompt,
-                musicScenes,
-                script.totalFrames,
-                30
-            );
+                const musicPath = await generateMusicForVideo(
+                    componentName,
+                    brandData.name,
+                    brandData.rawContent || input.prompt,
+                    musicScenes,
+                    script.totalFrames,
+                    30
+                );
 
-            result.musicPath = musicPath;
-            console.log(`\n✅ Music generated: ${musicPath}\n`);
+                result.musicPath = musicPath;
+                console.log(`\n✅ Music generated: ${musicPath}\n`);
 
-        } catch (musicError: any) {
-            console.warn(`\n⚠️ Music generation failed: ${musicError.message}`);
-            console.warn(`   Continuing without music...\n`);
-            // Don't fail the pipeline for music errors
+            } catch (musicError: any) {
+                console.warn(`\n⚠️ Music generation failed: ${musicError.message}`);
+                console.warn(`   Continuing without music...\n`);
+            }
         }
 
         // ========== STEPS 5-7: CAPTURE, ANALYZE, REFINE LOOP ==========

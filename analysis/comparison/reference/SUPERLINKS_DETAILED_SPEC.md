@@ -1,104 +1,99 @@
-# SUPERLINKS MASTER BLUEPRINT: HIGH-FIDELITY VIDEO SPECIFICATION (30FPS)
+# PREMIUM VIDEO MASTER BLUEPRINT: HIGH-FIDELITY DYNAMIC SYSTEM (30FPS)
 
-## 1. CORE BRAND IDENTITY
-This specification defines the "Superlinks Style" - a premium, high-energy motion graphics system driven by ambient particle systems, morphing SVG paths, and spring-based typography.
+## 1. DYNAMIC BRAND INTEGRATION
+*This system iterates on "Superlinks Style" but adapts COMPLETELY to the provided Brand Data.*
 
-### 🎨 Color Palette (Mandatory Constants)
-| Layer | Hex / RGB | Variable | Usage |
-|:---|:---|:---|:---|
-| Branding | `rgb(245, 107, 61)` | `COLORS.primary` | Hero text, logos, primary buttons, highlights |
-| Success | `#14B8A6` | `COLORS.accent` | Secondary glows, success badges, "Teal" highlights |
-| Dark | `rgb(9, 9, 11)` | `COLORS.secondary` | Deep backgrounds, primary text contrast |
-| Text | `rgb(250, 250, 250)` | `COLORS.text` | Secondary text, high-contrast readable elements |
-| UI Glass | `rgba(255, 255, 255, 0.03)`| `COLORS.glass` | Background for Browser/Phone frames |
-| UI Border | `rgba(245, 107, 61, 0.2)` | `COLORS.border` | Subtle glows around cards and inputs |
+### 🎨 Color & Aesthetic Logic
+Do NOT hardcode colors. Use the provided `brandData.colors` and `brandData.name` context.
+- **Primary Background:** Absolute Black (`rgb(9, 9, 11)`) for core contrast.
+- **Brand Highlights:** Use `brandData.colors.primary` for hero text and high-energy accents.
+- **Success/Secondary:** Use secondary brand colors or Teal (`#14B8A6`) for trust/success metrics.
+- **Dynamic Background Frames:** Occasionally use the **Full Brand Color** as a background (`backgroundColor: brandData.colors.primary`) with high-contrast text (Black/White) for variety.
+- **Unique Scenes ONLY:** Every scene MUST be unique. DO NOT loop or duplicate scenes (e.g. `Feature1` followed by `Feature1` again) just to fill duration.
+- **Storyline Driven:** The video must follow a logical narrative (Problem -> Agitate -> Solution -> Proof -> CTA). Each step must have fresh visual layouts.
 
-### 🖋️ Typography Rules
-- **Font Family:** `Outfit, sans-serif` (Universal standard)
-- **Weights:** Light (300), Regular (400), Bold (700), Black (900)
-- **Sizing Hierarchy:**
-  - **Mega Hero:** 150px - 200px (Used for Brand reveal/Logo end)
-  - **H1 / Hook:** 100px - 140px (Bold/Black weight)
-  - **Subheadline:** 60px - 80px
-  - **UI / Captions:** 36px - 50px
+### 🖋️ Typography (Outfit Sans-Serif)
+- **Global Setting:** The font family `Outfit, sans-serif` is **MANDATORY** for all text in the video.
+- **Inheritance:** Every frame (`BrowserFrame`, `PhoneFrame`) and custom UI mockup MUST explicitly set or inherit `fontFamily: "Outfit, sans-serif"`.
+- **Scale:**
+  - **Mega Hero:** 150px - 200px (Brand reveal)
+  - **Hook Headlines:** 100px - 140px (Bold/Black weight)
+  - **Subheadline:** 60px - 70px
+  - **Captions:** 40px
 
 ---
 
 ## 2. THE GLOBAL MOTION ENGINE (Continuous Systems)
-*Every single frame must execute these three systems to maintain fluidity.*
+*Every single frame must execute these systems to maintain a premium "alive" feel.*
 
-### A. Ambient Particle System (`AmbientParticles`)
-- **Quantity:** 80 Particles
-- **Logic:** Drifts upward with sine-wave X-jitter.
-- **Physics:** `y = (baseY - frame * speed) % 110`.
-- **Visuals:** Mix of White and Primary Orange, sizes 1-4px, opacity 0.05-0.15.
+### A. Subtle Ambient Physics
+- **Ambient Particles (`AmbientParticles`):** 80 particles drifting upwards.
+  - Mix with `backgroundColor` and `brandData.colors.primary` glow.
+  - Opacity should be subtle (0.03 - 0.1).
+- **Infinite Background Grid:** A subtle, moving grid line overlay (`opacity: 0.05`).
+  - Animates slowly: `transform: translate(frame * 0.5px, frame * 0.5px)`.
 
 ### B. Morphing Wiggly Stream (`MorphingWigglyStream`)
-A dynamic SVG path (`M ... L ...`) that evolves through 4 developmental stages:
-1. **HOOK PHASE (0-350):** A central horizontal wavy line.
-2. **LOGO MORPH (350-550):** Smooth interpolation into a circular path (Radius: 400px).
-3. **UTILITY STREAM (550-2500):** Becomes a sleek horizontal indicator at the bottom (Y: 900px).
-4. **OUTRO MORPH (2500+):** Returns to the central wavy line.
-- **Rendering:** Two paths (Core 2px 40% opacity + Glow 8px 30px blur 10% opacity).
+- **Placement:** Must NEVER overlap text content. 
+- **Role:** Design element. Use as a border, a divider, or a background texture.
+- **Evolution:** Smoothly morphs from hook line -> circle -> footer stream.
 
 ### C. The Dolly Zoom (`useMotionTiming`)
-- **Action:** A constant, slow forward camera move.
 - **Formula:** `driftScale = 1 + (frame * 0.0003)`.
-- **Application:** Applied to the `transform: scale()` of every `SceneWrapper`.
+- **Global Application:** Every `SceneWrapper` must apply this scale.
 
 ---
 
-## 3. COMPONENT BLUEPRINTS
+## 3. PROACTIVE ASSET UTILIZATION
+*Authenticity requires using the scraped visual assets.*
 
-### 📦 SceneWrapper (The Entry Logic)
-- **Entry Physics:** `spring({ stiffness: 60, damping: 15 })`.
-- **Motion:** `Opacity: 0 -> 1`, `Scale: 0.95 -> 1.0`, `TranslateY: 20px -> 0px`.
-
-### 📦 PremiumText (The Typography Engine)
-- **Logic:** Word-by-word reveal.
-- **Rhythm:** 6-frame stagger between words.
-- **Physics:** `spring({ stiffness: 100, damping: 15 })` per word.
-
-### 📦 GlassCard & Frames
-- **GlassCard:** `backdrop-filter: blur(20px)`, `border: 1px solid rgba(255,255,255,0.1)`.
-- **BrowserFrame:** Rounded title bar (40px) with Mac-style (Red/Yellow/Green) window controls.
-- **PhoneFrame:** 320x640 dimensions, 48px border-radius, 12px dark bezel.
+- **Hero Reveal (Transition):** Use the `brand-hero.png` (Hero Screenshot) inside a `BrowserFrame` when first introducing the product name.
+- **Feature Mockups:** Use additional screenshots in `staticFile("/screenshots/...")` for feature demos.
+- **Logo Presence:** The brand logo should appear in the corner or center for the final "Logo Sequence".
 
 ---
 
-## 4. SCENE-BY-SCENE IMPLEMENTATION (Master Timeline)
+## 4. MASTER TIMELINE (3000 FRAMES / 100 SECONDS)
+*Every 100-second video MUST contain 30-45 unique scenes.*
 
-| Scene | Frame Range | Duration | Type | Cinematic Logic |
-|:--- |:--- |:--- |:--- |:--- |
-| **0** | 0 - 3 | 3 | INTRO | Pure black intro. |
-| **1** | 3 - 50 | 47 | HOOK | "Struggling to monetize..." Hero text reveal. |
-| **2** | 50 - 130 | 80 | PAIN | "IT'S EXHAUSTING!" 140px Black weight, Orange text with `Math.sin(frame * 0.8) * 8` shake. |
-| **3** | 130 - 190 | 60 | PROBLEM | 3-Step logic: Typewriter "Too many tools" -> Pop "Zero growth" -> 3D Zoom Out (RotateY 50deg). |
-| **4** | 190 - 250 | 60 | SOLVE | Teal background transition: "What if you could automate it all?". |
-| **5** | 250 - 350 | 100 | SEARCH | Search Bar UI reveal. Typewriter: "Best way to sell my knowledge". |
-| **6** | 350 - 450 | 100 | REVEAL | Morph Stream -> Circle. Big GlassCard reveal: "Meet Superlinks." |
-| **7** | 450 - 550 | 100 | VALUE | Orange Pill reveal: "Turn Knowledge Into Income." |
-| **8** | 550 - 650 | 100 | UI (Dashboard) | Browser reveal showing the AI Content Engine. Grid layout. |
-| **9** | 650 - 750 | 100 | UI (Course) | Animated list building: "Building Curriculum..." etc (Stiffness 100). |
-| **10** | 750 - 850 | 100 | UI (Phone) | Phone reveal: Link-in-Bio builder demonstration. |
-| **11** | 850 - 950 | 100 | STATS | GrowthGraph drawing (`strokeDashoffset`) + Large Teal "+482%" text. |
-| **12-15** | 950 - 1350 | 400 | FEATURES | Rapid sequence: Emails, List Ownership, Payments, Workflows. |
-| **16-17** | 1350 - 1550 | 200 | SOCIAL | Vertical GlassCards rotating (2deg / -2deg) for Coaches/Designers. |
-| **18-20** | 1550 - 1850 | 300 | HUB | Icon grid (📚 📈 💰) + Progress Arc SVG (filling to 85%). |
-| **21** | 1850 - 1950 | 100 | PROOF | Rapid counter roll: 6,500 -> 10,000+ (Exponential Easing). |
-| **22-23** | 1950 - 2150 | 200 | QUOTES | GlassCard testimonials with 5-star ratings (Primary Orange icons). |
-| **24-26** | 2150 - 2350 | 200 | SUMMARY | "Create. Link. Sell. Automate." Sequential text sequence. |
-| **27** | 2350 - 2550 | 200 | CTA | Massive button pulse with `glowPulse` shadow radius (up to 80px). |
-| **28** | 2550 - 2750 | 200 | URL | Branding sequence showing "superlinks.ai". |
-| **29** | 2750 - 2850 | 100 | LOGO | Final Brand Name reveal: 200px Black weight, Orange text. |
-| **30** | 2850 - 2950 | 100 | OUTRO | Tagline finale. |
-| **31** | 2950 - 2957 | 7 | END | Fade to black at frame 2950. |
+| Scene Type | Target Duration | Logic |
+|:--- |:--- |:--- |
+| **Hook** | 60 - 75 frames | Rapid, punchy problem statements. |
+| **Solve** | 60 - 75 frames | Quick transitions to the solution. |
+| **Intro** | 75 - 90 frames | High-fidelity product reveal. |
+| **Features** | 60 - 90 frames | Dense, rapid-fire feature showcases. |
+| **Proof** | 75 - 90 frames | Metric reveals and social proof. |
+| **CTA** | 75 - 90 frames | Clear call to action. |
+| **Outro** | 60 - 75 frames | Final brand hold. |
+
+### ⚡ Fast-Pace Continuity (SRICT RULE)
+1. **Scene Limit:** NO scene shall exceed **90 frames (3 seconds)**. 
+2. **Mean Duration:** The target average duration is **75 frames (2.5 seconds)**. 
+3. **Dynamic Variation:** Use varied durations (e.g., 60, 75, 80) to keep the rhythm unpredictable and engaging.
+4. **Transition Count:** For a 3000-frame video, you must generate at least **35-40 unique layouts/scenes**.
+
+## 5. UI SAFETY & POLISH (CRITICAL)
+1. **Safe Zones:** Text element must NEVER touch the edges of the video. 
+   - **Horizontal Padding:** Minimum 150px (e.g., `padding: "0 150px"`).
+   - **Vertical Padding:** Minimum 100px.
+2. **Standard Asset Naming:** The scraper saves screenshots as `{domain}-hero.png` and `{domain}-full.png`. 
+   - Always verify the file exist or use the `domain` variable dynamically: `staticFile("/screenshots/${domain}-hero.png")`.
+3. **Typography Clipping:** Ensure `lineHeight` and `overflow` are managed so descenders (y, g, q) aren't cut off.
+
+## 6. ZERO SHORTCUT POLICY (STRICT ENFORCEMENT)
+1. **No Looping:** Never repeat a scene (e.g., `Feature1` then `Feature1` again).
+2. **Storyline Fidelity:** You MUST generate a unique visual layout for every single text content entry in the `script.json`. If the script has 40 lines of text, the video must have 40 unique scenes.
+3. **No Duration Buffing:** Do not artificially extend scene durations to fill time. If the video needs to be longer, increase the scene count/density from the script.
+4. **Layout Variety:** Alternate between `BrowserFrame`, `GlassCard`, `PhoneFrame`, and `FullColor` backgrounds to prevent visual fatigue.
+5. **Asset Integrity:** Every screenshot and logo mentioned in the brand data MUST be featured at least once.
 
 ---
 
-## 5. REPRODUCTION RULES
-1. **NO FADES:** All transitions between scenes are 1-frame hard cuts.
-2. **BOUNCE PHYSICS:** Use `spring` instead of `interpolate` for all character/word entries.
-3. **HI-RES:** Output must be strictly 1920x1080.
-4. **MUSIC:** Must include `BackgroundMusic` component linked to a `.mp3` file named after the project.
-5. **MICRO-MOVEMENTS:** If a frame is static, it is a FAILURE. Ensure `driftScale` or `glowPulse` is always active.
+## 7. CODE REPRODUCTION RULES
+1. **NO FADES:** 1-frame hard cuts only.
+2. **NO STATIC FRAMES:** If it doesn't move, it's a bug.
+3. **BRAND OVERRIDE:** Use `brandData` props. NEVER hardcode "Superlinks" colors or strings for other brands.
+4. **GRID LINES:** Mandatory subtle background grid.
+5. **ASSET WRAPPING:** Always use `staticFile()` for images.
+6. **TEXT SAFETY:** Enforce the 150px horizontal padding for all `PremiumText` instances.
+7. **FIDELITY:** Every unique scene from `script.json` must be represented.
