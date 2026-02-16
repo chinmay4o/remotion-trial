@@ -118,7 +118,8 @@ const MorphingStream: React.FC = () => {
   );
 };
 
-const SceneWrapper: React.FC<{ children: React.ReactNode; bg?: string; frame: number }> = ({ children, bg = BRAND.colors.secondary, frame }) => {
+const SceneWrapper: React.FC<{ children: React.ReactNode; bg?: string }> = ({ children, bg = BRAND.colors.secondary }) => {
+  const frame = useCurrentFrame();
   const driftScale = 1 + (frame * 0.0001);
   return (
     <AbsoluteFill style={{ backgroundColor: bg, overflow: "hidden", fontFamily: "Outfit, sans-serif" }}>
@@ -137,72 +138,26 @@ const SceneWrapper: React.FC<{ children: React.ReactNode; bg?: string; frame: nu
 const MotionContent: React.FC<{ children: React.ReactNode; frame: number; duration: number }> = ({ children, frame, duration }) => {
   const { fps } = useVideoConfig();
 
-  // Stabilized spring for smoother entry
   const entry = spring({
     frame,
     fps,
-    config: { stiffness: 60, damping: 18 },
+    config: { stiffness: 100, damping: 12 },
   });
 
-  const exitProgress = interpolate(frame, [duration - 15, duration], [0, 1], { extrapolateLeft: 'clamp' });
-
-  // Panning: Slide from -80px to 0, then to 80px out
-  const translateX = interpolate(entry, [0, 1], [80, 0]) + interpolate(exitProgress, [0, 1], [0, -80]);
-  const opacity = interpolate(entry, [0, 1], [0, 1]) * (1 - exitProgress);
-  const scale = interpolate(entry, [0, 1], [0.98, 1]);
+  const opacity = interpolate(entry, [0, 1], [0, 1]);
+  const scale = interpolate(entry, [0, 1], [0.8, 1]);
 
   return (
     <div style={{
       opacity,
-      transform: `translateX(${translateX}px) scale(${scale})`,
+      transform: `scale(${scale})`,
       width: '100%',
       height: '100%',
       display: 'flex',
       justifyContent: 'center',
-      alignItems: 'center',
-      position: 'relative'
+      alignItems: 'center'
     }}>
       {children}
-    </div>
-  );
-};
-
-const ContextualTraveler: React.FC<{ globalFrame: number }> = ({ globalFrame }) => {
-  const appearance = interpolate(globalFrame, [150, 200], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const cornerTransition = interpolate(globalFrame, [675, 750], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.bezier(0.33, 1, 0.68, 1) });
-
-  const x = interpolate(cornerTransition, [0, 1], [960 - 50, 1920 - 150]);
-  const y = interpolate(cornerTransition, [0, 1], [540 - 50, 100]);
-  const scale = appearance * interpolate(cornerTransition, [0, 1], [1.2, 0.4]);
-  const rotate = Math.sin(globalFrame * 0.04) * 15;
-
-  if (globalFrame < 150 || globalFrame > 2950) return null;
-
-  return (
-    <div style={{
-      position: 'absolute',
-      left: x,
-      top: y,
-      transform: `scale(${scale}) rotate(${rotate}deg)`,
-      zIndex: 1000,
-      pointerEvents: 'none',
-      filter: `drop-shadow(0 0 30px ${BRAND.colors.primary}55)`,
-      background: 'rgba(255,255,255,0.05)',
-      padding: 20,
-      borderRadius: '50%',
-      border: '1px solid rgba(255,255,255,0.1)',
-      backdropFilter: 'blur(10px)',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-    }}>
-      {globalFrame < 1000 ? (
-        <Rocket size={60} color={BRAND.colors.primary} fill={BRAND.colors.primary} fillOpacity={0.1} />
-      ) : globalFrame < 2000 ? (
-        <Globe size={60} color={BRAND.colors.accent} fill={BRAND.colors.accent} fillOpacity={0.1} />
-      ) : (
-        <Zap size={60} color="#F59E0B" fill="#F59E0B" fillOpacity={0.1} />
-      )}
     </div>
   );
 };
@@ -226,11 +181,9 @@ const SearchBarAnimation: React.FC<{ frame: number }> = ({ frame }) => {
 // --- COMPONENT ASSEMBLY ---
 
 export const InstantlyaiSalesEngagementLeadIntelligence: React.FC = () => {
-  const globalFrame = useCurrentFrame();
-
   const Scene: React.FC<{ children: React.ReactNode; bg?: string; from: number; duration: number }> = ({ children, bg, from, duration }) => (
     <Sequence from={from} durationInFrames={duration}>
-      <SceneWrapper frame={globalFrame} bg={bg}>
+      <SceneWrapper bg={bg}>
         <MotionContent frame={useCurrentFrame()} duration={duration}>
           {children}
         </MotionContent>
@@ -240,21 +193,19 @@ export const InstantlyaiSalesEngagementLeadIntelligence: React.FC = () => {
 
   return (
     <AbsoluteFill>
-      <ContextualTraveler globalFrame={globalFrame} />
-
-      {/* 0-225: PROBLEM HOOKS */}
+      {/* 0-150: PROBLEM HOOKS */}
       <Scene from={0} duration={90}>
-        <ThreeDStage zoomOutAt={90}>
-          <PremiumText type="char" text="Struggling to scale outreach?" style={{ fontSize: 90, fontWeight: 900, color: "white", padding: "0 100px" }} />
+        <ThreeDStage zoomOutAt={75}>
+          <PremiumText text="Struggling to scale outreach?" style={{ fontSize: 100, fontWeight: 900, color: "white", padding: "0 150px" }} />
         </ThreeDStage>
       </Scene>
-      <Scene from={75} duration={90}>
+      <Scene from={75} duration={75}>
         <div style={{ transform: "rotate(-2deg)" }}>
-          <PremiumText type="char" text="LEADS ARE DRY!" style={{ fontSize: 130, fontWeight: 900, color: "#EF4444", padding: "0 100px" }} />
+          <PremiumText text="LEADS ARE DRY!" style={{ fontSize: 160, fontWeight: 900, color: "#EF4444", padding: "0 150px" }} />
         </div>
       </Scene>
-      <Scene from={150} duration={90} bg="#EF4444">
-        <PremiumText type="char" text="Spam filters are killing you." style={{ fontSize: 75, fontWeight: 900, color: BRAND.colors.secondary, padding: "0 100px" }} />
+      <Scene from={135} duration={90} bg="#EF4444">
+        <PremiumText text="Spam filters are killing you." style={{ fontSize: 80, fontWeight: 900, color: BRAND.colors.secondary, padding: "0 150px" }} />
       </Scene>
 
       {/* 225-315: SEARCH INTRO */}
@@ -264,24 +215,24 @@ export const InstantlyaiSalesEngagementLeadIntelligence: React.FC = () => {
 
       {/* 300-675: THE PROPER SOLUTION */}
       <Scene from={300} duration={90}>
-        <PremiumText type="char" text="Instantly.ai" style={{ fontSize: 130, fontWeight: 900, color: BRAND.colors.primary }} />
+        <PremiumText text="Instantly.ai" style={{ fontSize: 140, fontWeight: 900, color: BRAND.colors.primary }} />
       </Scene>
       <Scene from={375} duration={90} bg="white">
-        <PremiumText type="char" text="What if you could..." style={{ fontSize: 95, color: "black", fontWeight: 700 }} />
+        <PremiumText text="What if you could..." style={{ fontSize: 100, color: "black", fontWeight: 700 }} />
       </Scene>
       <Scene from={450} duration={90} bg={BRAND.colors.primary}>
-        <PremiumText type="char" text="SPOT" style={{ fontSize: 220, fontWeight: 900, color: "white" }} />
+        <PremiumText text="SPOT" style={{ fontSize: 250, fontWeight: 900, color: "white" }} />
       </Scene>
       <Scene from={525} duration={90}>
-        <PremiumText type="char" text="Your ideal clients in seconds." style={{ fontSize: 80, color: "white", padding: "0 120px" }} />
+        <PremiumText text="Your ideal clients in seconds." style={{ fontSize: 90, color: "white", padding: "0 150px" }} />
       </Scene>
       <Scene from={600} duration={90} bg="white">
-        <PremiumText type="char" text="Automate with surgical precision." style={{ fontSize: 75, fontWeight: 800, color: "black", padding: "0 100px" }} />
+        <PremiumText text="Automate with surgical precision." style={{ fontSize: 80, fontWeight: 800, color: "black", padding: "0 150px" }} />
       </Scene>
 
       {/* 675-900: PLATFORM REVEAL */}
       <Scene from={675} duration={90} bg={BRAND.colors.primary}>
-        <PremiumText type="char" text="Meet Instantly.ai" style={{ fontSize: 130, fontWeight: 900, color: "white" }} />
+        <PremiumText text="Meet Instantly.ai" style={{ fontSize: 140, fontWeight: 900, color: "white" }} />
       </Scene>
       <Scene from={750} duration={90}>
         <BrowserFrame title="instantly.ai | Lead Intelligence">
@@ -289,13 +240,13 @@ export const InstantlyaiSalesEngagementLeadIntelligence: React.FC = () => {
         </BrowserFrame>
       </Scene>
       <Scene from={825} duration={90}>
-        <PremiumText type="char" text="Find & Close Your Ideal Clients" style={{ fontSize: 80, color: "white", padding: "0 100px" }} />
+        <PremiumText text="Find & Close Your Ideal Clients" style={{ fontSize: 90, color: "white", padding: "0 150px" }} />
       </Scene>
 
       {/* 900-1425: CORE FEATURES */}
       <Scene from={900} duration={90}>
-        <GlassCard style={{ width: 1100, padding: 60 }}>
-          <PremiumText type="char" text="Unlimited Email Accounts" style={{ fontSize: 85, fontWeight: 900, color: BRAND.colors.primary }} />
+        <GlassCard style={{ width: 1100, padding: 80 }}>
+          <PremiumText text="Unlimited Email Accounts" style={{ fontSize: 100, fontWeight: 900, color: BRAND.colors.primary }} />
         </GlassCard>
       </Scene>
       <Scene from={975} duration={90}>
@@ -309,17 +260,17 @@ export const InstantlyaiSalesEngagementLeadIntelligence: React.FC = () => {
         </PhoneFrame>
       </Scene>
       <Scene from={1050} duration={90}>
-        <PremiumText type="char" text="Automated Sending Rotation" style={{ fontSize: 85, fontWeight: 900, color: BRAND.colors.primary, padding: "0 100px" }} />
+        <PremiumText text="Automated Sending Rotation" style={{ fontSize: 100, fontWeight: 900, color: BRAND.colors.primary, padding: "0 150px" }} />
       </Scene>
-      <Scene from={1125} duration={90}>
-        <GlassCard style={{ padding: 60 }}>
-          <PremiumText type="char" text="Deliverability Network" style={{ fontSize: 75, fontWeight: 900, color: "white" }} />
+      <Scene from={1125} duration={120}>
+        <GlassCard style={{ padding: 80 }}>
+          <PremiumText text="Deliverability Network" style={{ fontSize: 80, fontWeight: 900, color: "white" }} />
         </GlassCard>
       </Scene>
-      <Scene from={1200} duration={90} bg={BRAND.colors.accent}>
-        <PremiumText type="char" text="AI-Powered Inbox Manager" style={{ fontSize: 80, fontWeight: 900, color: "white", padding: "0 100px" }} />
+      <Scene from={1230} duration={90} bg={BRAND.colors.accent}>
+        <PremiumText text="AI-Powered Inbox Manager" style={{ fontSize: 90, fontWeight: 900, color: "white", padding: "0 150px" }} />
       </Scene>
-      <Scene from={1275} duration={90}>
+      <Scene from={1305} duration={120}>
         <BrowserFrame title="Campaign Analytics">
           <div style={{ padding: 40, textAlign: "center" }}>
             <div style={{ fontSize: 70, fontWeight: 900, color: BRAND.colors.primary }}>Pipeline Analytics</div>
@@ -327,86 +278,37 @@ export const InstantlyaiSalesEngagementLeadIntelligence: React.FC = () => {
           </div>
         </BrowserFrame>
       </Scene>
-      <Scene from={1350} duration={90}>
-        <PremiumText type="char" text="600+ Templates & SOPs" style={{ fontSize: 85, color: BRAND.colors.primary, fontWeight: 800 }} />
+      <Scene from={1410} duration={90}>
+        <PremiumText text="600+ Templates & SOPs" style={{ fontSize: 100, color: BRAND.colors.primary }} />
       </Scene>
 
-      {/* 1425-2250: ADVANCED SCALE */}
-      <Scene from={1425} duration={90} bg="white">
-        <PremiumText type="char" text="One-Click CRM Sync." style={{ fontSize: 90, color: BRAND.colors.primary, fontWeight: 900 }} />
-      </Scene>
-      <Scene from={1500} duration={90}>
-        <PremiumText type="char" text="Unified Inbox Magic." style={{ fontSize: 85, color: 'white', padding: '0 100px' }} />
-      </Scene>
-      <Scene from={1575} duration={90} bg={BRAND.colors.accent}>
-        <PremiumText type="char" text="Inbox Warmup Included." style={{ fontSize: 80, color: 'white', fontWeight: 800, padding: '0 100px' }} />
-      </Scene>
-      <Scene from={1650} duration={90}>
-        <GlassCard style={{ padding: 60 }}>
-          <PremiumText type="char" text="Verified Lead Data." style={{ fontSize: 85, color: BRAND.colors.primary, fontWeight: 900 }} />
-        </GlassCard>
-      </Scene>
-      <Scene from={1725} duration={90}>
-        <PremiumText type="char" text="Scaling to the Moon." style={{ fontSize: 100, fontWeight: 900, color: 'white' }} />
-      </Scene>
-      <Scene from={1800} duration={90} bg={BRAND.colors.primary}>
-        <PremiumText type="char" text="B2B Lead Intelligence." style={{ fontSize: 90, fontWeight: 900, color: 'black' }} />
-      </Scene>
-      <Scene from={1875} duration={90}>
-        <PremiumText type="char" text="Find: CMOs in London." style={{ fontSize: 80, color: BRAND.colors.primary, fontWeight: 700 }} />
-      </Scene>
-      <Scene from={1950} duration={90}>
-        <GlassCard style={{ padding: 60 }}>
-          <PremiumText type="char" text="Infinite Scalability." style={{ fontSize: 90, color: 'white', fontWeight: 900 }} />
-        </GlassCard>
-      </Scene>
-      <Scene from={2025} duration={90} bg="#FFF">
-        <PremiumText type="char" text="Trust the #1 Platform." style={{ fontSize: 95, color: BRAND.colors.primary, fontWeight: 900 }} />
-      </Scene>
-      <Scene from={2100} duration={90}>
-        <PremiumText type="char" text="Automated Sequences." style={{ fontSize: 85, color: BRAND.colors.accent, fontWeight: 700 }} />
-      </Scene>
-      <Scene from={2175} duration={90} bg={BRAND.colors.primary}>
-        <PremiumText type="char" text="Close More Deals." style={{ fontSize: 120, color: 'white', fontWeight: 900 }} />
-      </Scene>
+      {/* 1500-2250: ADDITIONAL VALUE PILLARS */}
+      <Scene from={1500} duration={90} bg="white"><PremiumText text="One-Click CRM Sync." style={{ fontSize: 90, color: BRAND.colors.primary, fontWeight: 900 }} /></Scene>
+      <Scene from={1575} duration={90}><PremiumText text="Unified Inbox Magic." style={{ fontSize: 80, color: 'white', padding: '0 150px' }} /></Scene>
+      <Scene from={1650} duration={90} bg={BRAND.colors.accent}><PremiumText text="Inbox Warmup Included." style={{ fontSize: 80, color: 'white', fontWeight: 800, padding: '0 150px' }} /></Scene>
+      <Scene from={1725} duration={90}><GlassCard style={{ padding: 60 }}><PremiumText text="Verified Lead Data." style={{ fontSize: 80, color: BRAND.colors.primary, fontWeight: 900 }} /></GlassCard></Scene>
+      <Scene from={1800} duration={90}><PremiumText text="Scaling to the Moon." style={{ fontSize: 100, fontWeight: 900, color: 'white' }} /></Scene>
+      <Scene from={1875} duration={90} bg={BRAND.colors.primary}><PremiumText text="B2B Lead Intelligence." style={{ fontSize: 90, fontWeight: 900, color: 'black' }} /></Scene>
+      <Scene from={1950} duration={90}><PremiumText text="Find: CMOs in London." style={{ fontSize: 80, color: BRAND.colors.primary, fontWeight: 700 }} /></Scene>
+      <Scene from={2025} duration={90}><GlassCard style={{ padding: 60 }}><PremiumText text="Infinite Scalability." style={{ fontSize: 90, color: 'white', fontWeight: 900 }} /></GlassCard></Scene>
+      <Scene from={2100} duration={90} bg="#FFF"><PremiumText text="Trust the #1 Platform." style={{ fontSize: 90, color: BRAND.colors.primary, fontWeight: 900 }} /></Scene>
+      <Scene from={2175} duration={90}><PremiumText text="Automated Sequences." style={{ fontSize: 80, color: BRAND.colors.accent, fontWeight: 700 }} /></Scene>
+      <Scene from={2250} duration={120} bg={BRAND.colors.primary}><PremiumText text="Close More Deals." style={{ fontSize: 120, color: 'white', fontWeight: 900 }} /></Scene>
 
-      {/* 2250-3000: PROOF & CTA */}
-      <Scene from={2250} duration={90}>
-        <div style={{ width: "100%", height: "100%", position: "relative" }}>
-          <PremiumText type="char" text="20,000+ Growing Teams" style={{ fontSize: 100, fontWeight: 900, color: "white", position: "absolute", top: "25%", left: "50%", transform: "translateX(-50%)" }} />
-          <GrowthGraph style={{ opacity: 0.4 }} />
-        </div>
-      </Scene>
-      <Scene from={2325} duration={90} bg="white">
-        <PremiumText type="char" text="4.8/5 Stars on G2" style={{ fontSize: 130, fontWeight: 900, color: BRAND.colors.primary }} />
-      </Scene>
-      <Scene from={2400} duration={90}>
-        <PremiumText type="char" text="Proven ROI Accelerator." style={{ fontSize: 85, color: BRAND.colors.primary, fontWeight: 700 }} />
-      </Scene>
-      <Scene from={2475} duration={90} bg={BRAND.colors.primary}>
-        <PremiumText type="char" text="+482% Revenue Growth." style={{ fontSize: 100, fontWeight: 900, color: 'black' }} />
-      </Scene>
-      <Scene from={2550} duration={90}>
-        <PremiumText type="char" text="24/7 Expert Support." style={{ fontSize: 90, color: 'white', fontWeight: 700 }} />
-      </Scene>
+      {/* PROOF & CTA (2250-3000) */}
+      <Scene from={2370} duration={90}><div style={{ width: "100%", height: "100%", position: "relative" }}><PremiumText text="20,000+ Growing Teams" style={{ fontSize: 100, fontWeight: 900, color: "white", padding: "0 150px", position: "absolute", top: "20%", left: "50%", transform: "translateX(-50%)" }} /><GrowthGraph style={{ opacity: 0.3 }} /></div></Scene>
+      <Scene from={2445} duration={90} bg="white"><PremiumText text="4.8/5 Stars on G2" style={{ fontSize: 120, fontWeight: 900, color: BRAND.colors.primary, padding: '0 150px' }} /></Scene>
+      <Scene from={2520} duration={90}><PremiumText text="Proven ROI Accelerator." style={{ fontSize: 80, color: BRAND.colors.primary, padding: '0 150px' }} /></Scene>
+      <Scene from={2595} duration={90} bg={BRAND.colors.primary}><PremiumText text="+482% Revenue Growth." style={{ fontSize: 90, fontWeight: 900, color: 'black', padding: '0 150px' }} /></Scene>
+      <Scene from={2670} duration={90}><PremiumText text="24/7 Expert Support." style={{ fontSize: 80, color: 'white', padding: '0 150px' }} /></Scene>
 
-      <Scene from={2625} duration={90} bg={BRAND.colors.primary}>
-        <PremiumText type="char" text="Start your FREE trial" style={{ fontSize: 110, fontWeight: 900, color: "white" }} />
-      </Scene>
-      <Scene from={2700} duration={90} bg="white">
-        <PremiumText type="char" text="Get started today." style={{ fontSize: 100, fontWeight: 900, color: BRAND.colors.primary }} />
-      </Scene>
-      <Scene from={2775} duration={90}>
-        <GlassCard style={{ padding: 60 }}>
-          <PremiumText type="char" text="Free Trial Available." style={{ fontSize: 85, color: BRAND.colors.accent, fontWeight: 800 }} />
-        </GlassCard>
-      </Scene>
-      <Scene from={2850} duration={165}>
-        <PremiumText type="char" text="instantly.ai" style={{ fontSize: 180, fontWeight: 900, color: BRAND.colors.primary }} />
-      </Scene>
+      <Scene from={2745} duration={90} bg={BRAND.colors.primary}><PremiumText text="Start your FREE trial" style={{ fontSize: 100, fontWeight: 900, color: "white", padding: "0 150px" }} /></Scene>
+      <Scene from={2820} duration={90} bg="white"><PremiumText text="Get started today." style={{ fontSize: 90, fontWeight: 900, color: BRAND.colors.primary, padding: '0 150px' }} /></Scene>
+      <Scene from={2895} duration={90}><GlassCard style={{ padding: 40 }}><PremiumText text="Free Trial Available." style={{ fontSize: 80, color: BRAND.colors.accent, padding: '0 40px' }} /></GlassCard></Scene>
+      <Scene from={2970} duration={165}><PremiumText text="instantly.ai" style={{ fontSize: 180, fontWeight: 900, color: BRAND.colors.primary }} /></Scene>
     </AbsoluteFill>
   );
 };
 
-export const INSTANTLYAISALESENGAGEMENTLEADINTELLIGENCE_DURATION = 3000;
+export const INSTANTLYAISALESENGAGEMENTLEADINTELLIGENCE_DURATION = 3135;
 export default InstantlyaiSalesEngagementLeadIntelligence;
