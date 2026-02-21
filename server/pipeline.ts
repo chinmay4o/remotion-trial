@@ -102,16 +102,23 @@ export interface PipelineResult {
     iterations: number;
     finalVideoPath?: string;
     musicPath?: string;
+    projectName?: string;  // Unique project/component name (for composition registration)
     error?: string;
 }
 
-// Read the frame-by-frame spec
+// Read the motion graphics spec (PRIMARY reference for video generation)
 function getFrameByFrameSpec(): string {
-    const specPath = path.join(process.cwd(), "analysis", "comparison", "reference", "SUPERLINKS_DETAILED_SPEC.md");
-    if (fs.existsSync(specPath)) {
-        return fs.readFileSync(specPath, "utf-8");
+    // Primary: Motion Graphics Spec (After Effects-style animations)
+    const motionSpecPath = path.join(process.cwd(), "analysis", "comparison", "reference", "MOTION_GRAPHICS_SPEC.md");
+    if (fs.existsSync(motionSpecPath)) {
+        return fs.readFileSync(motionSpecPath, "utf-8");
     }
-    // Fallback to legacy spec
+    // Fallback: Superlinks detailed spec
+    const superlinksPath = path.join(process.cwd(), "analysis", "comparison", "reference", "SUPERLINKS_DETAILED_SPEC.md");
+    if (fs.existsSync(superlinksPath)) {
+        return fs.readFileSync(superlinksPath, "utf-8");
+    }
+    // Legacy fallback
     const legacyPath = path.join(process.cwd(), "analysis", "comparison", "reference", "FRAME_BY_FRAME_SPEC.md");
     if (fs.existsSync(legacyPath)) {
         return fs.readFileSync(legacyPath, "utf-8");
@@ -119,16 +126,220 @@ function getFrameByFrameSpec(): string {
     return "";
 }
 
-// TARGET VIDEO SPECS (from FRAME_BY_FRAME_SPEC.md)
-const TARGET_SPECS = {
-    minDuration: 2700, // ~90 seconds at 30fps
-    maxDuration: 3200, // ~107 seconds at 30fps
-    targetDuration: 2957, // 98.57 seconds - the reference video
-    minScenes: 20,
-    maxScenes: 30,
-    maxSceneDuration: 100, // No single scene longer than ~3.3 seconds
-    fps: 30,
+// ============================================
+// DYNAMIC DURATION SYSTEM
+// ============================================
+export type ContentTier = "MINIMAL" | "STANDARD" | "RICH";
+
+export interface DurationConfig {
+    tier: ContentTier;
+    minDuration: number;      // frames
+    maxDuration: number;      // frames
+    targetDuration: number;   // frames
+    minScenes: number;
+    maxScenes: number;
+    maxSceneDuration: number; // frames per scene
+    fps: number;
+    description: string;
+}
+
+// Tier configurations - auto-detected based on scraped content
+const DURATION_TIERS: Record<ContentTier, DurationConfig> = {
+    MINIMAL: {
+        tier: "MINIMAL",
+        minDuration: 900,      // 30 seconds
+        maxDuration: 1350,     // 45 seconds
+        targetDuration: 1125,  // 37.5 seconds
+        minScenes: 8,
+        maxScenes: 15,
+        maxSceneDuration: 90,  // 3 seconds max per scene
+        fps: 30,
+        description: "Short, punchy video for brands with minimal content (0-2 features)"
+    },
+    STANDARD: {
+        tier: "STANDARD",
+        minDuration: 1500,     // 50 seconds
+        maxDuration: 2250,     // 75 seconds
+        targetDuration: 1875,  // 62.5 seconds
+        minScenes: 15,
+        maxScenes: 25,
+        maxSceneDuration: 90,
+        fps: 30,
+        description: "Balanced video for brands with moderate content (3-5 features)"
+    },
+    RICH: {
+        tier: "RICH",
+        minDuration: 2400,     // 80 seconds
+        maxDuration: 3000,     // 100 seconds
+        targetDuration: 2700,  // 90 seconds
+        minScenes: 25,
+        maxScenes: 35,
+        maxSceneDuration: 100,
+        fps: 30,
+        description: "Full-length video for content-rich brands (6+ features)"
+    }
 };
+
+/**
+ * Calculate the appropriate video duration tier based on scraped content
+ * Returns a DurationConfig that should be used for script/video generation
+ */
+export function calculateVideoDuration(brandData: BrandData): DurationConfig {
+    const featureCount = brandData.features?.length || 0;
+    const benefitCount = brandData.benefits?.length || 0;
+    const contentLength = brandData.rawContent?.length || 0;
+    const hasHeroScreenshot = !!brandData.screenshots?.hero;
+    const hasFullPageScreenshot = !!brandData.screenshots?.fullPage;
+    const hasLogo = !!brandData.logo;
+    const hasTagline = !!brandData.tagline && brandData.tagline.length > 10;
+    const hasHeadline = !!brandData.headline && brandData.headline.length > 10;
+
+    // Calculate content score (0-120 points)
+    let score = 0;
+
+    // Features are the strongest signal (max 60 pts)
+    score += Math.min(featureCount * 10, 60);
+
+    // Benefits add secondary value (max 30 pts)
+    score += Math.min(benefitCount * 5, 30);
+
+    // Raw content length indicates depth (max 20 pts)
+    score += Math.min(contentLength / 100, 20);
+
+    // Visual assets bonus (max 10 pts)
+    if (hasHeroScreenshot) score += 3;
+    if (hasFullPageScreenshot) score += 3;
+    if (hasLogo) score += 2;
+    if (hasTagline) score += 1;
+    if (hasHeadline) score += 1;
+
+    // Determine tier based on score
+    let tier: ContentTier;
+    if (score < 30) {
+        tier = "MINIMAL";
+    } else if (score < 70) {
+        tier = "STANDARD";
+    } else {
+        tier = "RICH";
+    }
+
+    const config = DURATION_TIERS[tier];
+
+    console.log(`\n📊 Content Analysis:`);
+    console.log(`   Features: ${featureCount}, Benefits: ${benefitCount}`);
+    console.log(`   Content length: ${contentLength} chars`);
+    console.log(`   Visual assets: hero=${hasHeroScreenshot}, full=${hasFullPageScreenshot}, logo=${hasLogo}`);
+    console.log(`   Content score: ${score.toFixed(0)}/120`);
+    console.log(`   → Content tier: ${tier}`);
+    console.log(`   → Target duration: ${(config.targetDuration / 30).toFixed(0)}-${(config.maxDuration / 30).toFixed(0)}s`);
+    console.log(`   → Scene count: ${config.minScenes}-${config.maxScenes}\n`);
+
+    return config;
+}
+
+// Legacy TARGET_SPECS for backward compatibility (will be replaced by dynamic calculation)
+// This is kept as a fallback and will use STANDARD tier by default
+const TARGET_SPECS = DURATION_TIERS.STANDARD;
+
+/**
+ * Build tier-specific scene structure guidance for the AI
+ */
+function buildSceneStructure(config: DurationConfig, brandData: BrandData): string {
+    const featureCount = brandData.features?.length || 0;
+
+    if (config.tier === "MINIMAL") {
+        return `
+## MINIMAL TIER STRUCTURE (8-15 scenes, 30-45 seconds)
+Focus on IMPACT over INFORMATION. Use high motion density.
+
+ACT 1: HOOK (frames 0-200, ~7 seconds) - 3-4 scenes
+- Scene 1: Grid + gradient background intro (15 frames)
+- Scene 2: Bold problem statement with SplitText chars animation (50 frames)
+- Scene 3: Amplify with WaveText or BlurText (45 frames)
+
+ACT 2: SOLUTION REVEAL (frames 200-600, ~13 seconds) - 3-5 scenes
+- Scene 4: "Meet ${brandData.name}" with BlurText reveal (60 frames)
+- Scene 5: Brand tagline with ShinyText shimmer (50 frames)
+- Scene 6-7: Key value props with TypewriterText (50 frames each)
+
+ACT 3: CTA (frames 600-900+, ~10 seconds) - 2-4 scenes
+- Scene 8: Call to action with SplitText + pulsing glow (60 frames)
+- Scene 9: URL/brand hold with RotatingText corner badge (45 frames)
+
+**MOTION REQUIREMENTS FOR MINIMAL TIER:**
+- EVERY scene must use at least 1-2 ReactBits components (BlurText, SplitText, WaveText, TypewriterText, ShinyText, RotatingText)
+- Continuous animations: grid drift, corner RotatingText badge, ReactBits text effects
+- Use SplitText for hook scenes, BlurText for reveals, ShinyText for accents
+- Background: grid+gradient OR pure gradient (NO solid colors)`;
+
+    } else if (config.tier === "STANDARD") {
+        return `
+## STANDARD TIER STRUCTURE (15-25 scenes, 50-75 seconds)
+Balance information with visual engagement.
+
+ACT 1: HOOK (frames 0-300, ~10 seconds) - 4-5 scenes
+- Scenes 1-2: Problem statement with SplitText/WaveText (100 frames)
+- Scenes 3-4: Amplify pain point with BlurText (100 frames)
+- Scene 5: Transition to solution (100 frames)
+
+ACT 2: BRAND REVEAL (frames 300-600, ~10 seconds) - 3-4 scenes
+- Scene 6: "Meet ${brandData.name}" with BlurText (75 frames)
+- Scene 7: Tagline with ShinyText sweep (60 frames)
+- Scene 8-9: Core value proposition with SplitText (75 frames each)
+
+ACT 3: FEATURES (frames 600-1500, ~30 seconds) - 5-10 scenes
+${featureCount > 0 ? `- Feature scenes: ${brandData.features.slice(0, 5).map((f, i) => `\n  * Scene ${10+i}: "${f.title}" with SplitText + TypewriterText description (60-80 frames)`).join('')}` : '- Use generic benefit statements with SplitText, BlurText, TypewriterText'}
+
+ACT 4: CTA (frames 1500-2000+, ~15 seconds) - 3-5 scenes
+- Social proof with SplitText or BlurText (90 frames)
+- Call to action with ShinyText + pulsing glow (75 frames)
+- URL hold with RotatingText corner badge (60 frames)
+
+**MOTION REQUIREMENTS FOR STANDARD TIER:**
+- Use 1-2 ReactBits components per scene (BlurText, SplitText, WaveText, TypewriterText, ShinyText)
+- Background: alternating grid+gradient and pure gradient
+- Include BrowserFrame for product mockup with hero screenshot
+- Corner RotatingText badge throughout`;
+
+    } else {
+        return `
+## RICH TIER STRUCTURE (25-35 scenes, 80-100 seconds)
+Full narrative with comprehensive feature showcase.
+
+ACT 1: HOOK (frames 0-400, ~13 seconds) - 5-6 scenes
+- Grid+gradient intro (20 frames)
+- Problem statement with SplitText chars (120 frames)
+- Pain amplification with WaveText + BlurText (100 frames)
+- Transition with scale animation (80 frames)
+
+ACT 2: BRAND INTRO (frames 400-800, ~13 seconds) - 4-5 scenes
+- "Meet ${brandData.name}" reveal with BlurText (100 frames)
+- Tagline with ShinyText shimmer (80 frames)
+- Value proposition with SplitText words (120 frames)
+
+ACT 3: PRODUCT SHOWCASE (frames 800-2000, ~40 seconds) - 12-18 scenes
+${brandData.features.map((f, i) => `- Feature ${i+1}: "${f.title}" with SplitText + TypewriterText (60-90 frames)`).join('\n')}
+- Use BrowserFrame with hero screenshot for product reveal
+- Use TypewriterText for feature descriptions
+- Alternate layouts with different ReactBits components
+
+ACT 4: SOCIAL PROOF (frames 2000-2500, ~17 seconds) - 4-5 scenes
+- Stats/metrics with SplitText bold numbers (120 frames)
+- Testimonials with TypewriterText (100 frames)
+- Results with BlurText reveal (80 frames)
+
+ACT 5: CTA (frames 2500-3000, ~17 seconds) - 3-4 scenes
+- Final CTA with ShinyText + SplitText (100 frames)
+- Urgency with WaveText effect (60 frames)
+- URL/brand hold with RotatingText badge (60 frames)
+
+**MOTION REQUIREMENTS FOR RICH TIER:**
+- Full motion: grid drift, corner RotatingText badge, background decorative text
+- BrowserFrame for hero screenshot mockup
+- Every scene uses ReactBits components - NO plain text
+- Background decorative text using WaveText at low opacity`;
+    }
+}
 
 // Check if response contains actual code (not just text)
 function isValidCode(text: string): boolean {
@@ -160,7 +371,9 @@ interface VideoCodeValidation {
     longestScene: number;
 }
 
-function validateVideoStructure(code: string): VideoCodeValidation {
+function validateVideoStructure(code: string, config?: DurationConfig): VideoCodeValidation {
+    // Use provided config or default to STANDARD tier
+    const specs = config || TARGET_SPECS;
     const issues: string[] = [];
 
     // Extract all Sequence components
@@ -185,21 +398,21 @@ function validateVideoStructure(code: string): VideoCodeValidation {
     const sceneCount = sequences.length;
     const longestScene = Math.max(...sequences.map(s => s.duration));
 
-    // Check against target specs
-    if (totalFrames < TARGET_SPECS.minDuration) {
-        issues.push(`Video too short: ${totalFrames} frames (${(totalFrames/30).toFixed(1)}s). Need at least ${TARGET_SPECS.minDuration} frames (${(TARGET_SPECS.minDuration/30).toFixed(1)}s)`);
+    // Check against dynamic specs (based on content tier)
+    if (totalFrames < specs.minDuration) {
+        issues.push(`Video too short: ${totalFrames} frames (${(totalFrames/30).toFixed(1)}s). Need at least ${specs.minDuration} frames (${(specs.minDuration/30).toFixed(1)}s) for ${specs.tier} tier`);
     }
 
-    if (totalFrames > TARGET_SPECS.maxDuration) {
-        issues.push(`Video too long: ${totalFrames} frames. Max is ${TARGET_SPECS.maxDuration} frames`);
+    if (totalFrames > specs.maxDuration) {
+        issues.push(`Video too long: ${totalFrames} frames. Max is ${specs.maxDuration} frames for ${specs.tier} tier`);
     }
 
-    if (sceneCount < TARGET_SPECS.minScenes) {
-        issues.push(`Not enough scenes: ${sceneCount}. Need at least ${TARGET_SPECS.minScenes} scenes`);
+    if (sceneCount < specs.minScenes) {
+        issues.push(`Not enough scenes: ${sceneCount}. Need at least ${specs.minScenes} scenes for ${specs.tier} tier`);
     }
 
-    if (longestScene > TARGET_SPECS.maxSceneDuration) {
-        issues.push(`Scene too long: ${longestScene} frames (${(longestScene/30).toFixed(1)}s). Max is ${TARGET_SPECS.maxSceneDuration} frames`);
+    if (longestScene > specs.maxSceneDuration) {
+        issues.push(`Scene too long: ${longestScene} frames (${(longestScene/30).toFixed(1)}s). Max is ${specs.maxSceneDuration} frames`);
     }
 
     // Check for repeated scenes (same duration back-to-back)
@@ -597,77 +810,64 @@ Output ONLY the single paragraph. Do not use bullet points, headers, or multiple
 // ============================================
 export async function generateScript(
     brandData: BrandData,
-    userPrompt: string
+    userPrompt: string,
+    durationConfig?: DurationConfig
 ): Promise<VideoScript> {
+    // Calculate duration if not provided
+    const config = durationConfig || calculateVideoDuration(brandData);
+
+    console.log(`\n${"=".repeat(60)}`);
+    console.log(`📝 STEP 2: GENERATING FRAME-BY-FRAME SCRIPT`);
+    console.log(`   Tier: ${config.tier} | Target: ${(config.targetDuration/30).toFixed(0)}-${(config.maxDuration/30).toFixed(0)}s`);
     console.log(`${"=".repeat(60)}\n`);
+
+    // Build tier-specific scene structure
+    const sceneStructure = buildSceneStructure(config, brandData);
 
     const scriptPrompt = `You are creating a DETAILED frame-by-frame video script for "${brandData.name}".
 
-## REFERENCE VIDEO STRUCTURE (FOLLOW THIS EXACTLY)
-The reference video is 98.57 seconds (2957 frames at 30fps) with 26 scenes.
-Your video MUST be similar length: between 2700-3200 frames (90-107 seconds).
+## VIDEO TIER: ${config.tier}
+${config.description}
 
-## SCENE STRUCTURE TO FOLLOW (adapt content for ${brandData.name}):
+## TARGET SPECIFICATIONS
+- **Total Duration:** ${(config.minDuration/30).toFixed(0)}-${(config.maxDuration/30).toFixed(0)} seconds
+- **Total Frames:** ${config.minDuration}-${config.maxDuration} frames at 30fps
+- **Target Frames:** ${config.targetDuration} frames (${(config.targetDuration/30).toFixed(1)} seconds)
+- **Scene Count:** ${config.minScenes}-${config.maxScenes} scenes
+- **Max Scene Duration:** ${config.maxSceneDuration} frames (${(config.maxSceneDuration/30).toFixed(1)} seconds)
 
-ACT 1: HOOK (frames 0-150, ~5 seconds)
-- Scene 1: Black intro (3 frames)
-- Scene 2: Pain point + animated element (46 frames) - e.g., "Getting traffic" with line graph
-- Scene 3: Black transition (1 frame)
-- Scene 4: Amplify pain "IS HAAARD!" style (24 frames)
-- Scene 5: Restate problem with 3D zoom exit (32 frames)
-
-ACT 2: TRANSITION TO SOLUTION (frames 150-400, ~8 seconds)
-- Scene 6: Logo/brand transition with particles (30 frames)
-- Scene 7: "What if you could..." (40 frames)
-- Scene 8: Single word with animated arrows - "spot" (33 frames)
-- Scene 9: Continue value prop, left-aligned text (50 frames)
-- Scene 10: More value prop (30 frames)
-- Scene 11: Search bar UI with typewriter (70 frames)
-
-ACT 3: BRAND REVEAL (frames 400-550, ~5 seconds)
-- Scene 12: "!" exclamation pop (15 frames)
-- Scene 13: "Meet!" (35 frames)
-- Scene 14: Brand name in pill with glow sweep (70 frames)
-- Scene 15: Tagline reveal (60 frames)
-
-ACT 4: PRODUCT SHOWCASE (frames 550-1800, ~42 seconds)
-- Scenes 16-20: Product UI screenshots with cursor (varies, 250 frames each approx)
-- Multiple feature demonstrations
-- Keyword highlights in purple
-
-ACT 5: SOCIAL PROOF & CTA (frames 1800-2957, ~39 seconds)
-- Counter animation with progress arc (150 frames)
-- Testimonials or stats
-- "Start your FREE trial" with purple highlight
-- Final URL hold (56 frames)
+## SCENE STRUCTURE FOR ${config.tier} TIER:
+${sceneStructure}
 
 ## BRAND DATA TO USE
 - Name: ${brandData.name}
-- Headline: ${brandData.headline}
+- Headline: ${brandData.headline || "Transform your workflow"}
 - Tagline: ${brandData.tagline || "Scale your business with " + brandData.name}
-- CTA: ${brandData.ctaText}
-- Primary Color: ${brandData.colors.primary || "#9B5DE5"}
-- Features: ${brandData.features.map(f => f.title).join(", ") || "Fast, Easy, Powerful"}
+- CTA: ${brandData.ctaText || "Get Started"}
+- Primary Color: ${brandData.colors?.primary || "#9B5DE5"}
+- Features: ${brandData.features?.map(f => f.title).join(", ") || "Fast, Easy, Powerful"}
 - URL: ${brandData.url}
 
 ## USER REQUEST
 ${userPrompt}
 
 ## CRITICAL REQUIREMENTS
-1. **TOTAL FRAMES: 2700-3200** (90-107 seconds at 30fps) - THIS IS MANDATORY
-2. **SCENE COUNT: 20-30 scenes** - Follow the act structure above
-3. **Max individual scene: 100 frames** (3.3 seconds) - NO scene longer
-4. **Every scene has micro-animations** (breathing, glow, float)
+1. **TOTAL FRAMES: ${config.minDuration}-${config.maxDuration}** - THIS IS MANDATORY
+2. **SCENE COUNT: ${config.minScenes}-${config.maxScenes} scenes**
+3. **Max individual scene: ${config.maxSceneDuration} frames** - NO scene longer
+4. **Every scene MUST have motion** - Use ReactBits components (GlitchText, BlurText, SplitText, TypewriterText, WaveText, ShinyText)
 5. **ALL transitions are HARD CUTS** (instant, 1 frame)
-6. **Vary scene lengths** - Mix of 15, 30, 50, 70 frame scenes for rhythm
+6. **Vary scene lengths** for rhythm - Mix short (30-45 frames) and medium (60-80 frames) scenes
+7. **Motion-first approach** - Video must feel like After Effects motion graphics, NOT PowerPoint slides
+8. **NEVER use plain text** - ALL text must use ReactBits components (BlurText, SplitText, WaveText, TypewriterText, ShinyText, RotatingText)
 
 ## OUTPUT FORMAT - Return ONLY this JSON:
 
 \`\`\`json
 {
     "brandName": "${brandData.name}",
-    "totalFrames": 2957,
-    "totalDuration": 98.57,
+    "totalFrames": ${config.targetDuration},
+    "totalDuration": ${(config.targetDuration/30).toFixed(2)},
     "fps": 30,
     "frames": [
         {
@@ -681,26 +881,26 @@ ${userPrompt}
             "textContent": "",
             "textStyle": { "fontSize": 0, "fontWeight": 400, "color": "#FFFFFF", "position": "center" },
             "animations": [],
-            "continuousAnimations": []
+            "continuousAnimations": ["ambientParticles", "backgroundGrid"]
         },
         {
             "frameStart": 3,
             "frameEnd": 50,
             "durationFrames": 47,
             "durationSeconds": 1.57,
-            "sceneName": "Pain Point with Graph",
+            "sceneName": "Hook Statement",
             "sceneType": "hook",
             "background": "#000000",
-            "textContent": "Getting traffic",
+            "textContent": "Your problem statement here",
             "textStyle": { "fontSize": 100, "fontWeight": 700, "color": "#FFFFFF", "position": "center" },
-            "animations": ["wordReveal", "lineGraphDraw"],
-            "continuousAnimations": ["glowPulse"]
+            "animations": ["BlurText", "SplitText"],
+            "continuousAnimations": ["ambientParticles", "glowPulse"]
         }
     ]
 }
 \`\`\`
 
-Generate ALL 20-30 scenes following the act structure. The frames array must total to 2700-3200 frames.
+Generate ALL ${config.minScenes}-${config.maxScenes} scenes. The frames array must total to ${config.minDuration}-${config.maxDuration} frames.
 Return ONLY the JSON, nothing else.`;
 
     console.log("   Calling Gemini 3 Flash API...");
@@ -737,12 +937,12 @@ Return ONLY the JSON, nothing else.`;
 
     // Validate and fix script
     script.frames = script.frames.map((frame, i) => {
-        // Ensure no scene is longer than 100 frames (3.3 seconds)
-        if (frame.durationFrames > 100) {
-            console.warn(`   ⚠️ Scene ${i + 1} "${frame.sceneName}" too long (${frame.durationFrames}), capping at 100`);
-            frame.durationFrames = 100;
-            frame.frameEnd = frame.frameStart + 100;
-            frame.durationSeconds = 100 / 30;
+        // Ensure no scene is longer than the tier's max
+        if (frame.durationFrames > config.maxSceneDuration) {
+            console.warn(`   ⚠️ Scene ${i + 1} "${frame.sceneName}" too long (${frame.durationFrames}), capping at ${config.maxSceneDuration}`);
+            frame.durationFrames = config.maxSceneDuration;
+            frame.frameEnd = frame.frameStart + config.maxSceneDuration;
+            frame.durationSeconds = config.maxSceneDuration / 30;
         }
         return frame;
     });
@@ -752,21 +952,25 @@ Return ONLY the JSON, nothing else.`;
     script.totalFrames = lastFrame ? lastFrame.frameEnd : 0;
     script.totalDuration = script.totalFrames / 30;
 
-    // Validate against target specs
-    console.log(`\n   Script validation:`);
-    console.log(`   - Total frames: ${script.totalFrames} (target: ${TARGET_SPECS.minDuration}-${TARGET_SPECS.maxDuration})`);
-    console.log(`   - Scene count: ${script.frames.length} (target: ${TARGET_SPECS.minScenes}-${TARGET_SPECS.maxScenes})`);
+    // Validate against dynamic config (not hardcoded TARGET_SPECS)
+    console.log(`\n   Script validation (${config.tier} tier):`);
+    console.log(`   - Total frames: ${script.totalFrames} (target: ${config.minDuration}-${config.maxDuration})`);
+    console.log(`   - Scene count: ${script.frames.length} (target: ${config.minScenes}-${config.maxScenes})`);
 
-    if (script.totalFrames < TARGET_SPECS.minDuration) {
-        console.warn(`   ⚠️ Script too short! ${script.totalFrames} frames < ${TARGET_SPECS.minDuration} minimum`);
-        console.warn(`   The video will be ${(script.totalFrames/30).toFixed(1)}s instead of target ~${(TARGET_SPECS.targetDuration/30).toFixed(1)}s`);
+    if (script.totalFrames < config.minDuration) {
+        console.warn(`   ⚠️ Script too short! ${script.totalFrames} frames < ${config.minDuration} minimum`);
+        console.warn(`   The video will be ${(script.totalFrames/30).toFixed(1)}s instead of target ~${(config.targetDuration/30).toFixed(1)}s`);
     }
 
-    if (script.frames.length < TARGET_SPECS.minScenes) {
-        console.warn(`   ⚠️ Not enough scenes! ${script.frames.length} < ${TARGET_SPECS.minScenes} minimum`);
+    if (script.totalFrames > config.maxDuration) {
+        console.warn(`   ⚠️ Script too long! ${script.totalFrames} frames > ${config.maxDuration} maximum`);
     }
 
-    console.log(`\n✅ Script generated:`);
+    if (script.frames.length < config.minScenes) {
+        console.warn(`   ⚠️ Not enough scenes! ${script.frames.length} < ${config.minScenes} minimum`);
+    }
+
+    console.log(`\n✅ Script generated (${config.tier} tier):`);
     console.log(`   Scenes: ${script.frames.length}`);
     console.log(`   Total frames: ${script.totalFrames}`);
     console.log(`   Duration: ${script.totalDuration.toFixed(1)}s\n`);
@@ -779,14 +983,20 @@ Return ONLY the JSON, nothing else.`;
 // ============================================
 export async function generateVideoCode(
     brandData: BrandData,
-    script: VideoScript
+    script: VideoScript,
+    durationConfig?: DurationConfig,
+    projectName?: string  // Unique project name for this generation
 ): Promise<string> {
+    // Use provided config or calculate from brand data
+    const config = durationConfig || calculateVideoDuration(brandData);
+
     console.log(`\n${"=".repeat(60)}`);
-    console.log(`🎬 STEP 3: GENERATING VIDEO CODE`);
+    console.log(`🎬 STEP 3: GENERATING VIDEO CODE (${config.tier} tier)`);
     console.log(`${"=".repeat(60)}\n`);
 
     const frameSpec = getFrameByFrameSpec();
-    const componentName = brandData.name.replace(/[^a-zA-Z0-9]/g, "");
+    // Use unique project name if provided, otherwise derive from brand name
+    const componentName = projectName || brandData.name.replace(/[^a-zA-Z0-9]/g, "");
 
     const maxAttempts = 3;
     let attempt = 0;
@@ -801,12 +1011,13 @@ export async function generateVideoCode(
 
         const codePrompt = `Generate a COMPLETE Remotion video component. Return ONLY code, no explanations.
 ${previousIssues}
+## VIDEO TIER: ${config.tier}
 ## CRITICAL: VIDEO MUST BE ${script.totalFrames} FRAMES (${(script.totalFrames/30).toFixed(1)} seconds)
 
 The generated code MUST have:
 - Total duration: ${script.totalFrames} frames (check your Sequence components add up!)
 - Scene count: ${script.frames.length} scenes
-- NO scene longer than 100 frames
+- NO scene longer than ${config.maxSceneDuration} frames
 - Varied scene lengths for rhythm
 
 ## FRAME-BY-FRAME SPEC (FOLLOW EXACTLY)
@@ -815,12 +1026,12 @@ ${frameSpec.slice(0, 12000)}
 ## BRAND DATA
 - Name: ${brandData.name}
 - Component Name: ${componentName}
-- Primary Color: ${brandData.colors.primary || "#9B5DE5"}
+- Primary Color: ${brandData.colors?.primary || "#9B5DE5"}
 - URL: ${brandData.url}
-- Hero Screenshot: ${brandData.screenshots.hero}
-- Full Page Screenshot: ${brandData.screenshots.fullPage}
-- Logo: ${brandData.logo}
-- Features: ${brandData.features.map(f => f.title).join(", ")}
+- Hero Screenshot: ${brandData.screenshots?.hero || ""}
+- Full Page Screenshot: ${brandData.screenshots?.fullPage || ""}
+- Logo: ${brandData.logo || ""}
+- Features: ${brandData.features?.map(f => f.title).join(", ") || ""}
 
 ## SCRIPT - IMPLEMENT ALL ${script.frames.length} SCENES:
 ${JSON.stringify(script.frames, null, 2)}
@@ -829,38 +1040,98 @@ ${JSON.stringify(script.frames, null, 2)}
 1. Implement EVERY scene from the script - ${script.frames.length} total scenes
 2. Each scene: <Sequence from={frameStart} durationInFrames={durationFrames}>
 3. TOTAL of all Sequences must equal ${script.totalFrames} frames
-4. EVERY scene has continuous micro-animation:
-   - breathingScale = 1 + Math.sin(frame * 0.08) * 0.015
-   - glowPulse = 0.15 + Math.sin(frame * 0.06) * 0.08
+4. EVERY scene has continuous motion:
+   - Grid background drift: transform: translate(frame * 0.2, frame * 0.2)
+   - ReactBits text animations (BlurText, SplitText, WaveText, etc.)
+   - NO breathing scale or zoom pulsing - it looks cheap
 5. NO static frames - always moving
-6. Font: Inter, sizes from spec (100-150px hero, 60-80px headlines)
+6. Font: Outfit (or Inter fallback), sizes from spec (100-150px hero, 60-80px headlines)
 7. ALL transitions are HARD CUTS (no fades)
 8. Each scene component must be UNIQUE - don't reuse the same component
+9. Import and use ReactBits components: BlurText, SplitText, TypewriterText, WaveText, ShinyText, RotatingText, FallingText
+
+## REACTBITS IMPORTS (USE THESE):
+\`\`\`tsx
+import { BlurText, SplitText, TypewriterText, WaveText, ShinyText, RotatingText, FallingText } from '../components/ReactBits';
+\`\`\`
 
 ## SCENE TYPES TO IMPLEMENT:
-- Hook scenes: Bold text with pop animation
-- Problem scenes: Text with emphasis (rotation, caps)
-- Transition scenes: Logo scale, particle effects
-- Feature scenes: Product UI mockups
-- CTA scenes: Call to action with pulsing button
-- Social proof: Counter animation, progress arcs
+- Hook scenes: SplitText (chars) or WaveText for impact
+- Problem scenes: SplitText with bold colors + BlurText
+- Reveal scenes: BlurText for elegant reveals
+- Feature scenes: SplitText title + TypewriterText description
+- CTA scenes: ShinyText with pulsing glow
+- Background decoration: WaveText at low opacity (0.02-0.04)
+- Corner element: RotatingText badge in bottom-right (runs entire video)
+
+## BACKGROUND REQUIREMENTS:
+1. Grid + Gradient: Moving grid overlay on gradient background
+2. OR Pure Gradient: Radial/linear gradient from black to brand color
+3. NEVER solid color backgrounds
+4. Optional: Large WaveText in background at very low opacity for depth
 
 ## OUTPUT STRUCTURE:
 
 \`\`\`tsx
 import React from "react";
-import { AbsoluteFill, Sequence, useCurrentFrame, interpolate, Easing } from "remotion";
+import { AbsoluteFill, Sequence, useCurrentFrame, interpolate, spring, useVideoConfig, Img, staticFile } from "remotion";
+import { BlurText, SplitText, TypewriterText, WaveText, ShinyText, RotatingText, FallingText } from '../components/ReactBits';
 
-// Scene components - ONE FOR EACH SCENE IN THE SCRIPT
-const Scene1_BlackIntro: React.FC = () => { /* ... */ };
-const Scene2_PainPoint: React.FC = () => { /* ... */ };
+const BRAND = {
+    name: "${brandData.name}",
+    primary: "${brandData.colors?.primary || '#9B5DE5'}",
+    url: "${brandData.url}"
+};
+
+// Grid + Gradient Background component
+const GridBackground: React.FC<{frame: number}> = ({ frame }) => (
+    <AbsoluteFill>
+        <div style={{
+            position: 'absolute',
+            inset: 0,
+            background: \`linear-gradient(180deg, #000 0%, \${BRAND.primary}15 100%)\`
+        }} />
+        <div style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundImage: 'linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)',
+            backgroundSize: '60px 60px',
+            transform: \`translate(\${frame * 0.2}px, \${frame * 0.2}px)\`
+        }} />
+    </AbsoluteFill>
+);
+
+// Corner rotating text badge (runs entire video)
+const CornerBadge: React.FC<{frame: number}> = ({ frame }) => (
+    <div style={{ position: 'absolute', bottom: -80, right: -80, width: 200, height: 200, opacity: 0.4 }}>
+        <RotatingText
+            texts={[BRAND.name, "★", "PREMIUM", "★"]}
+            frame={frame}
+            rotationInterval={1800}
+            style={{ fontSize: 12, fontWeight: 800, letterSpacing: 4 }}
+        />
+    </div>
+);
+
+// Scene components using ReactBits - NO breathing scale
+const Scene1_Intro: React.FC = () => {
+    const frame = useCurrentFrame();
+    return (
+        <AbsoluteFill>
+            <GridBackground frame={frame} />
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', padding: '0 120px' }}>
+                <SplitText text="Your headline" frame={frame} splitType="chars" direction="up" style={{ fontSize: 90, fontWeight: 800, color: '#fff' }} />
+            </div>
+            <CornerBadge frame={frame} />
+        </AbsoluteFill>
+    );
+};
 // ... define ALL ${script.frames.length} scene components
 
 export const ${componentName}: React.FC = () => {
     return (
         <AbsoluteFill style={{ backgroundColor: "#000000" }}>
-            <Sequence from={0} durationInFrames={3}><Scene1_BlackIntro /></Sequence>
-            <Sequence from={3} durationInFrames={47}><Scene2_PainPoint /></Sequence>
+            <Sequence from={0} durationInFrames={50}><Scene1_Intro /></Sequence>
             {/* ... ALL ${script.frames.length} sequences totaling ${script.totalFrames} frames */}
         </AbsoluteFill>
     );
@@ -903,10 +1174,10 @@ Return ONLY the complete code. No explanations before or after.`;
 
         code = extractedCode;
 
-        // Validate video structure
-        validation = validateVideoStructure(code);
+        // Validate video structure against the dynamic config
+        validation = validateVideoStructure(code, config);
 
-        console.log(`   Generated: ${validation.totalFrames} frames, ${validation.sceneCount} scenes`);
+        console.log(`   Generated: ${validation.totalFrames} frames, ${validation.sceneCount} scenes (${config.tier} tier)`);
 
         if (validation.valid) {
             console.log(`✅ Video code valid: ${code.length} characters`);
@@ -929,18 +1200,55 @@ Return ONLY the complete code. No explanations before or after.`;
 }
 
 // ============================================
+// UNIQUE PROJECT NAME GENERATOR
+// ============================================
+/**
+ * Generate a unique project/component name for new video generations.
+ * Format: BrandName_YYYYMMDD_HHMMSS (e.g., Superlinks_20240215_143052)
+ *
+ * @param brandName - The brand name from scraped data
+ * @param existingProjectName - If provided, use this instead (for edits)
+ * @returns Unique component name safe for file system and JS
+ */
+export function generateUniqueProjectName(brandName: string, existingProjectName?: string): string {
+    if (existingProjectName) {
+        // For edits, keep the existing name
+        return existingProjectName;
+    }
+
+    // Clean the brand name (remove non-alphanumeric)
+    const cleanName = brandName.replace(/[^a-zA-Z0-9]/g, "");
+
+    // Generate timestamp: YYYYMMDD_HHMMSS
+    const now = new Date();
+    const timestamp = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, '0'),
+        String(now.getDate()).padStart(2, '0'),
+        '_',
+        String(now.getHours()).padStart(2, '0'),
+        String(now.getMinutes()).padStart(2, '0'),
+        String(now.getSeconds()).padStart(2, '0')
+    ].join('');
+
+    return `${cleanName}_${timestamp}`;
+}
+
+// ============================================
 // STEP 4: SAVE VIDEO
 // ============================================
 export async function saveVideo(
     brandData: BrandData,
     code: string,
-    script: VideoScript
+    script: VideoScript,
+    projectName?: string  // Optional: use specific project name (for unique naming)
 ): Promise<string> {
     console.log(`\n${"=".repeat(60)}`);
     console.log(`💾 STEP 4: SAVING VIDEO`);
     console.log(`${"=".repeat(60)}\n`);
 
-    const componentName = brandData.name.replace(/[^a-zA-Z0-9]/g, "");
+    // Use provided project name or generate from brand name (legacy behavior)
+    const componentName = projectName || brandData.name.replace(/[^a-zA-Z0-9]/g, "");
     const dirPath = path.join(process.cwd(), "src", componentName);
     const filePath = path.join(dirPath, "index.tsx");
 
@@ -954,6 +1262,7 @@ export async function saveVideo(
     }
 
     fs.writeFileSync(filePath, code, "utf-8");
+    console.log(`   Project: ${componentName}`);
     console.log(`   Video saved: ${filePath}`);
 
     // Save script for reference
@@ -1089,7 +1398,7 @@ export async function analyzeFrames(
 - Scene: ${scene.sceneName}
 - Text: "${scene.textContent}"
 - Background: ${scene.background}
-- Should have micro-animation effects (breathing, glow)
+- Should have motion (grid drift, text animations via ReactBits)
 
 Check:
 1. Is text visible and readable?
@@ -1218,9 +1527,9 @@ ${currentCode}
 1. **TOTAL DURATION MUST BE ${TARGET_SPECS.minDuration}-${TARGET_SPECS.maxDuration} FRAMES** (${(TARGET_SPECS.minDuration/30).toFixed(0)}-${(TARGET_SPECS.maxDuration/30).toFixed(0)} seconds)
 2. **ADD MORE SCENES** if scene count is too low
 3. **SPLIT LONG SCENES** if any scene exceeds ${TARGET_SPECS.maxSceneDuration} frames
-4. Ensure EVERY scene has micro-animation:
-   - breathingScale = 1 + Math.sin(frame * 0.08) * 0.015
-   - glowPulse = 0.15 + Math.sin(frame * 0.06) * 0.08
+4. Ensure EVERY scene has motion via ReactBits components (BlurText, SplitText, WaveText, etc.)
+   - Grid background with drift: transform: translate(frame * 0.2, frame * 0.2)
+   - NO breathing scale or zoom pulsing
 5. All transitions must be HARD CUTS (no fades)
 6. Return the COMPLETE modified code with ALL scenes
 
@@ -1337,7 +1646,7 @@ ${frameSpec.slice(0, 15000)}
 - **TOTAL DURATION: ${TARGET_SPECS.minDuration}-${TARGET_SPECS.maxDuration} frames** (${(TARGET_SPECS.minDuration/30).toFixed(0)}-${(TARGET_SPECS.maxDuration/30).toFixed(0)} seconds)
 - **SCENE COUNT: ${TARGET_SPECS.minScenes}-${TARGET_SPECS.maxScenes} scenes**
 - **MAX SCENE LENGTH: ${TARGET_SPECS.maxSceneDuration} frames** (${(TARGET_SPECS.maxSceneDuration/30).toFixed(1)}s)
-- Every scene has micro-animations (breathingScale, glowPulse)
+- Every scene uses ReactBits components for text animation
 - ALL transitions are HARD CUTS
 
 ## CURRENT VIDEO CODE
@@ -1353,9 +1662,9 @@ ${editPrompt}
 2. Ensure total frames are between ${TARGET_SPECS.minDuration}-${TARGET_SPECS.maxDuration}
 3. Ensure scene count is between ${TARGET_SPECS.minScenes}-${TARGET_SPECS.maxScenes}
 4. No scene longer than ${TARGET_SPECS.maxSceneDuration} frames
-5. Every scene must have continuous micro-animation:
-   - breathingScale = 1 + Math.sin(frame * 0.08) * 0.015
-   - glowPulse = 0.15 + Math.sin(frame * 0.06) * 0.08
+5. Every scene must use ReactBits text components (BlurText, SplitText, WaveText, TypewriterText, ShinyText)
+   - Grid background with drift animation
+   - NO breathing scale or zoom pulsing
 6. Return the COMPLETE modified code
 
 \`\`\`tsx
@@ -1710,29 +2019,39 @@ export async function runPipeline(
 
         result.brandData = brandData;
 
+        // ========== GENERATE UNIQUE PROJECT NAME ==========
+        // Each new generation gets a unique name (Brand_YYYYMMDD_HHMMSS)
+        const projectName = generateUniqueProjectName(brandData.name);
+        result.projectName = projectName;  // Store for composition registration
+        console.log(`\n📁 Project: ${projectName}`);
+
+        // ========== CALCULATE DYNAMIC DURATION ==========
+        const durationConfig = calculateVideoDuration(brandData);
+
         // ========== STEP 1.5: IMPROVISE PROMPT ==========
         const improvisedPrompt = await synthesizePrompt(brandData, input.prompt);
 
         // ========== STEP 2: GENERATE SCRIPT ==========
-        const script = await generateScript(brandData, improvisedPrompt);
+        const script = await generateScript(brandData, improvisedPrompt, durationConfig);
         result.script = script;
 
         // ========== STEP 3: GENERATE CODE ==========
-        let videoCode = await generateVideoCode(brandData, script);
+        // Pass the unique project name to code generation
+        let videoCode = await generateVideoCode(brandData, script, durationConfig, projectName);
         result.videoCode = videoCode;
 
         // ========== STEP 3.5: STRUCTURAL VALIDATION LOOP ==========
-        const componentName = brandData.name.replace(/[^a-zA-Z0-9]/g, "");
-        let structureValidation = validateVideoStructure(videoCode);
+        const componentName = projectName; // Use unique project name
+        let structureValidation = validateVideoStructure(videoCode, durationConfig);
         let structureAttempts = 0;
         const maxStructureAttempts = 3;
 
         console.log("\n" + "─".repeat(60));
-        console.log("VALIDATING VIDEO STRUCTURE");
+        console.log(`VALIDATING VIDEO STRUCTURE (${durationConfig.tier} tier)`);
         console.log("─".repeat(60));
-        console.log(`   Total frames: ${structureValidation.totalFrames} (target: ${TARGET_SPECS.minDuration}-${TARGET_SPECS.maxDuration})`);
-        console.log(`   Scene count: ${structureValidation.sceneCount} (target: ${TARGET_SPECS.minScenes}-${TARGET_SPECS.maxScenes})`);
-        console.log(`   Longest scene: ${structureValidation.longestScene} frames (max: ${TARGET_SPECS.maxSceneDuration})`);
+        console.log(`   Total frames: ${structureValidation.totalFrames} (target: ${durationConfig.minDuration}-${durationConfig.maxDuration})`);
+        console.log(`   Scene count: ${structureValidation.sceneCount} (target: ${durationConfig.minScenes}-${durationConfig.maxScenes})`);
+        console.log(`   Longest scene: ${structureValidation.longestScene} frames (max: ${durationConfig.maxSceneDuration})`);
 
         while (!structureValidation.valid && structureAttempts < maxStructureAttempts) {
             structureAttempts++;
@@ -1744,7 +2063,7 @@ export async function runPipeline(
             videoCode = await refineVideo(brandData, script, videoCode, []);
             result.videoCode = videoCode;
 
-            structureValidation = validateVideoStructure(videoCode);
+            structureValidation = validateVideoStructure(videoCode, durationConfig);
             console.log(`   After refinement: ${structureValidation.totalFrames} frames, ${structureValidation.sceneCount} scenes`);
         }
 
@@ -1755,7 +2074,7 @@ export async function runPipeline(
         }
 
         // ========== STEP 4: SAVE ==========
-        let videoPath = await saveVideo(brandData, videoCode, script);
+        let videoPath = await saveVideo(brandData, videoCode, script, projectName);
         result.finalVideoPath = videoPath;
 
         // ========== STEP 4.5: GENERATE MUSIC (if enabled) ==========
@@ -1844,8 +2163,8 @@ export async function runPipeline(
                     videoCode = await refineVideo(brandData, script, videoCode, analysis);
                     result.videoCode = videoCode;
 
-                    // Save refined code
-                    videoPath = await saveVideo(brandData, videoCode, script);
+                    // Save refined code to same project folder
+                    videoPath = await saveVideo(brandData, videoCode, script, projectName);
                     result.finalVideoPath = videoPath;
                 }
 

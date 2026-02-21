@@ -206,11 +206,11 @@ const server = Bun.serve({
                     prompt,
                 });
 
-                if (result.success && result.brandData) {
-                    // Add to compositions
-                    COMPOSITIONS[sanitizedName] = {
-                        name: sanitizedName,
-                        filePath: `src/${sanitizedName}/index.tsx`,
+                if (result.success && result.projectName) {
+                    // Add to compositions using unique project name
+                    COMPOSITIONS[result.projectName] = {
+                        name: result.projectName,
+                        filePath: `src/${result.projectName}/index.tsx`,
                     };
                 }
 
@@ -220,9 +220,10 @@ const server = Bun.serve({
                 if (result.success) {
                     return jsonResponse({
                         success: true,
-                        message: `Created ${sanitizedName} via full pipeline. Add to Root.tsx to preview.`,
+                        message: `Created ${result.projectName || sanitizedName} via full pipeline. Add to Root.tsx to preview.`,
                         filePath: result.finalVideoPath,
                         musicPath: result.musicPath,
+                        projectName: result.projectName,  // Unique project name
                         script: {
                             scenes: result.script?.frames.length,
                             totalFrames: result.script?.totalFrames,
@@ -270,12 +271,11 @@ const server = Bun.serve({
                     prompt,
                 });
 
-                if (result.success && result.brandData) {
-                    // Add to compositions for future edits
-                    const componentName = result.brandData.name.replace(/[^a-zA-Z0-9]/g, "");
-                    COMPOSITIONS[componentName] = {
-                        name: componentName,
-                        filePath: `src/${componentName}/index.tsx`,
+                if (result.success && result.projectName) {
+                    // Add to compositions using unique project name
+                    COMPOSITIONS[result.projectName] = {
+                        name: result.projectName,
+                        filePath: `src/${result.projectName}/index.tsx`,
                     };
                 }
 
@@ -285,12 +285,13 @@ const server = Bun.serve({
                 return jsonResponse({
                     success: result.success,
                     message: result.success
-                        ? `Created ${result.brandData?.name}. Add it to Root.tsx to see it in Remotion Studio.`
+                        ? `Created ${result.projectName || result.brandData?.name}. Add it to Root.tsx to see it in Remotion Studio.`
                         : result.error,
                     brandData: result.brandData,
                     script: result.script,
                     filePath: result.finalVideoPath,
                     musicPath: result.musicPath,
+                    projectName: result.projectName,  // Unique project name for frontend
                     iterations: result.iterations,
                     error: result.error,
                 });
