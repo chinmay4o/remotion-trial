@@ -1152,7 +1152,7 @@ Even text-focused scenes MUST have:
 3. NEVER solid color backgrounds
 4. ALWAYS: Large faded element for depth (shapes or WaveText at 0.03 opacity)
 
-## OUTPUT STRUCTURE:
+## OUTPUT STRUCTURE (FOLLOW THESE SCENE PATTERNS):
 
 \`\`\`tsx
 import React from "react";
@@ -1168,53 +1168,155 @@ const BRAND = {
 // Grid + Gradient Background component
 const GridBackground: React.FC<{frame: number}> = ({ frame }) => (
     <AbsoluteFill>
-        <div style={{
-            position: 'absolute',
-            inset: 0,
-            background: \`linear-gradient(180deg, #000 0%, \${BRAND.primary}15 100%)\`
-        }} />
-        <div style={{
-            position: 'absolute',
-            inset: 0,
-            backgroundImage: 'linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)',
-            backgroundSize: '60px 60px',
-            transform: \`translate(\${frame * 0.2}px, \${frame * 0.2}px)\`
-        }} />
+        <div style={{ position: 'absolute', inset: 0, background: \`linear-gradient(180deg, #000 0%, \${BRAND.primary}15 100%)\` }} />
+        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)', backgroundSize: '60px 60px', transform: \`translate(\${frame * 0.2}px, \${frame * 0.2}px)\` }} />
     </AbsoluteFill>
 );
 
-// Corner rotating text badge (runs entire video)
+// Corner rotating text badge
 const CornerBadge: React.FC<{frame: number}> = ({ frame }) => (
     <div style={{ position: 'absolute', bottom: -80, right: -80, width: 200, height: 200, opacity: 0.4 }}>
-        <RotatingText
-            texts={[BRAND.name, "★", "PREMIUM", "★"]}
-            frame={frame}
-            rotationInterval={1800}
-            style={{ fontSize: 12, fontWeight: 800, letterSpacing: 4 }}
-        />
+        <RotatingText texts={[BRAND.name, "★", "PREMIUM", "★"]} frame={frame} rotationInterval={1800} style={{ fontSize: 12, fontWeight: 800, letterSpacing: 4 }} />
     </div>
 );
 
-// Scene components using ReactBits - NO breathing scale
-const Scene1_Intro: React.FC = () => {
+// Depth layer - large faded brand text
+const DepthLayer: React.FC<{frame: number}> = ({ frame }) => (
+    <div style={{ position: 'absolute', top: '20%', left: '-10%', fontSize: 400, fontWeight: 900, opacity: 0.03, color: BRAND.primary, transform: 'rotate(-15deg)' }}>
+        <WaveText text={BRAND.name} frame={frame} amplitude={5} frequency={0.3} />
+    </div>
+);
+
+// ============ HIGH VISUAL SCENE (35% of scenes) - Feature with Browser Mockup ============
+const Scene_FeatureWithBrowser: React.FC = () => {
     const frame = useCurrentFrame();
+    const browserScale = spring({ frame, fps: 30, config: { stiffness: 100, damping: 15 } });
     return (
         <AbsoluteFill>
             <GridBackground frame={frame} />
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', padding: '0 120px' }}>
-                <SplitText text="Your headline" frame={frame} splitType="chars" direction="up" style={{ fontSize: 90, fontWeight: 800, color: '#fff' }} />
+            <DepthLayer frame={frame} />
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '100%', padding: '0 80px' }}>
+                {/* LEFT: Browser mockup with dashboard UI */}
+                <div style={{ flex: '0 0 55%', transform: \`scale(\${browserScale})\` }}>
+                    <div style={{ width: '100%', borderRadius: 12, background: '#1a1a1a', border: '1px solid #333', overflow: 'hidden', boxShadow: \`0 20px 60px \${BRAND.primary}30\` }}>
+                        <div style={{ height: 36, background: '#0d0d0d', display: 'flex', alignItems: 'center', padding: '0 12px', gap: 8 }}>
+                            <div style={{ width: 12, height: 12, borderRadius: '50%', background: '#ff5f57' }} />
+                            <div style={{ width: 12, height: 12, borderRadius: '50%', background: '#ffbd2e' }} />
+                            <div style={{ width: 12, height: 12, borderRadius: '50%', background: '#28ca41' }} />
+                        </div>
+                        <div style={{ padding: 20, background: '#0d0d0d' }}>
+                            {/* Fake dashboard content */}
+                            <div style={{ display: 'flex', gap: 16 }}>
+                                <div style={{ width: 200, height: 300, background: '#1a1a1a', borderRadius: 8, padding: 16 }}>
+                                    <div style={{ width: '80%', height: 12, background: BRAND.primary, borderRadius: 4, marginBottom: 12 }} />
+                                    <div style={{ width: '60%', height: 8, background: '#333', borderRadius: 4, marginBottom: 8 }} />
+                                    <div style={{ width: '90%', height: 8, background: '#333', borderRadius: 4 }} />
+                                </div>
+                                <div style={{ flex: 1, background: '#1a1a1a', borderRadius: 8, padding: 16 }}>
+                                    <div style={{ width: '100%', height: 150, background: \`linear-gradient(135deg, \${BRAND.primary}40, #1a1a1a)\`, borderRadius: 8 }} />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {/* RIGHT: Text */}
+                <div style={{ flex: '0 0 40%', textAlign: 'left' }}>
+                    <SplitText text="Feature Name" frame={frame} splitType="chars" direction="up" style={{ fontSize: 60, fontWeight: 800, color: '#fff' }} />
+                    <TypewriterText text="Brief description of what this feature does for the user." frame={frame - 20} typeSpeed={2} style={{ fontSize: 24, color: 'rgba(255,255,255,0.7)', marginTop: 20 }} />
+                </div>
             </div>
             <CornerBadge frame={frame} />
         </AbsoluteFill>
     );
 };
-// ... define ALL ${script.frames.length} scene components
 
+// ============ HIGH VISUAL SCENE - Product with Phone Mockup ============
+const Scene_ProductWithPhone: React.FC = () => {
+    const frame = useCurrentFrame();
+    const phoneScale = spring({ frame, fps: 30, config: { stiffness: 80, damping: 12 } });
+    return (
+        <AbsoluteFill>
+            <GridBackground frame={frame} />
+            <DepthLayer frame={frame} />
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
+                {/* Phone mockup */}
+                <div style={{ transform: \`scale(\${phoneScale})\`, marginBottom: 40 }}>
+                    <div style={{ width: 280, height: 560, borderRadius: 40, background: '#1a1a1a', border: '4px solid #333', padding: 12, boxShadow: \`0 20px 60px \${BRAND.primary}40\` }}>
+                        <div style={{ width: 60, height: 6, background: '#333', borderRadius: 3, margin: '0 auto 12px' }} />
+                        <div style={{ background: '#0d0d0d', borderRadius: 28, height: 'calc(100% - 18px)', padding: 16, overflow: 'hidden' }}>
+                            {/* Fake app UI */}
+                            <div style={{ width: 50, height: 50, borderRadius: '50%', background: BRAND.primary, margin: '20px auto' }} />
+                            <div style={{ width: '80%', height: 12, background: '#333', borderRadius: 4, margin: '16px auto' }} />
+                            <div style={{ width: '60%', height: 8, background: '#222', borderRadius: 4, margin: '8px auto' }} />
+                        </div>
+                    </div>
+                </div>
+                {/* Text below */}
+                <BlurText text="Product Name" frame={frame - 15} animateBy="words" style={{ fontSize: 48, fontWeight: 700, color: '#fff' }} />
+            </div>
+            <CornerBadge frame={frame} />
+        </AbsoluteFill>
+    );
+};
+
+// ============ HIGH VISUAL SCENE - Benefits with Icon Grid ============
+const Scene_BenefitsWithIcons: React.FC = () => {
+    const frame = useCurrentFrame();
+    const icons = ['⚡', '🚀', '💰', '🎯', '✨', '📊'];
+    return (
+        <AbsoluteFill>
+            <GridBackground frame={frame} />
+            <DepthLayer frame={frame} />
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
+                {/* Icon grid */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20, marginBottom: 40 }}>
+                    {icons.map((icon, i) => {
+                        const delay = i * 5;
+                        const iconScale = spring({ frame: Math.max(0, frame - delay), fps: 30, config: { stiffness: 200, damping: 15 } });
+                        return (
+                            <div key={i} style={{ width: 80, height: 80, borderRadius: 16, background: \`\${BRAND.primary}15\`, border: \`1px solid \${BRAND.primary}30\`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 36, transform: \`scale(\${iconScale})\` }}>
+                                {icon}
+                            </div>
+                        );
+                    })}
+                </div>
+                {/* Text */}
+                <SplitText text="Everything You Need" frame={frame - 30} splitType="words" direction="up" style={{ fontSize: 56, fontWeight: 800, color: '#fff' }} />
+            </div>
+            <CornerBadge frame={frame} />
+        </AbsoluteFill>
+    );
+};
+
+// ============ KINETIC TEXT SCENE (25% of scenes) - Framed, NOT plain ============
+const Scene_KineticText: React.FC = () => {
+    const frame = useCurrentFrame();
+    const glowPulse = Math.sin(frame * 0.1) * 0.3 + 0.7;
+    return (
+        <AbsoluteFill>
+            <GridBackground frame={frame} />
+            <DepthLayer frame={frame} />
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
+                {/* Framed text container - NOT plain text */}
+                <div style={{ padding: '40px 80px', borderRadius: 24, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', boxShadow: \`0 0 \${60 * glowPulse}px \${BRAND.primary}30\` }}>
+                    <SplitText text="Bold Statement Here" frame={frame} splitType="chars" direction="up" staggerDelay={2} style={{ fontSize: 72, fontWeight: 800, color: '#fff' }} />
+                </div>
+            </div>
+            <CornerBadge frame={frame} />
+        </AbsoluteFill>
+    );
+};
+
+// ============ MAIN COMPONENT ============
 export const ${componentName}: React.FC = () => {
     return (
         <AbsoluteFill style={{ backgroundColor: "#000000" }}>
-            <Sequence from={0} durationInFrames={50}><Scene1_Intro /></Sequence>
-            {/* ... ALL ${script.frames.length} sequences totaling ${script.totalFrames} frames */}
+            {/* MIX scene types: 35% HIGH VISUAL (browser/phone/icons), 40% MEDIUM, 25% KINETIC TEXT */}
+            <Sequence from={0} durationInFrames={60}><Scene_KineticText /></Sequence>
+            <Sequence from={60} durationInFrames={90}><Scene_FeatureWithBrowser /></Sequence>
+            <Sequence from={150} durationInFrames={75}><Scene_ProductWithPhone /></Sequence>
+            <Sequence from={225} durationInFrames={80}><Scene_BenefitsWithIcons /></Sequence>
+            {/* Continue with ${script.frames.length} total scenes, alternating visual types */}
         </AbsoluteFill>
     );
 };
