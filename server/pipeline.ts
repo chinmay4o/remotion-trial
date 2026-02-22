@@ -1062,20 +1062,95 @@ ${JSON.stringify(script.frames, null, 2)}
 import { BlurText, SplitText, TypewriterText, WaveText, ShinyText, RotatingText, FallingText } from '../components/ReactBits';
 \`\`\`
 
-## SCENE TYPES TO IMPLEMENT:
+## VISUAL INTENT FRAMEWORK (CRITICAL - NO SLIDESHOWS)
+
+There are NO plain text scenes. Every scene needs intentional visual design.
+**0% plain text on plain background** - This is slideshow territory. NEVER acceptable.
+
+### Visual Density Levels (must follow):
+- **HIGH VISUAL (35% of scenes)**: Device mockups, UI screens, icon grids
+- **MEDIUM VISUAL (40% of scenes)**: Animated shapes, visual metaphors, depth elements
+- **KINETIC TEXT (25% of scenes)**: Text as art with layering, frames, effects
+
+### Every Scene Must Score 3+ on Visual Intent:
+□ Animated background (grid/gradient) = 1 point
+□ Supporting visual RELATING to message = 1 point
+□ ReactBits text animation = 1 point
+□ Depth layer (blurred shapes, faded text) = 1 point
+□ Accents (corner badge, glow, particles) = 1 point
+
+**Score 2 or below = SLIDESHOW = UNACCEPTABLE**
+
+### Scene Type → Required Visual (MUST INCLUDE):
+| Scene Type | Visual Element (cannot skip) |
+|------------|------------------------------|
+| Feature ("AI-Powered", etc.) | Browser/dashboard mockup showing the feature |
+| Product reveal | Phone mockup with UI inside |
+| Benefit/Value prop | Icon grid (2x3 or 3x3) |
+| Audience ("For Coaches") | Visual metaphor: growth chart, tools, progress |
+| Social proof | Avatar grid, counter animation, ratings |
+| Hook/Impact | Framed text container + depth elements |
+| CTA | Button mockup + arrow/pathway visual |
+
+### Kinetic Text Scenes (still need design - NOT plain):
+Even text-focused scenes MUST have:
+- Gradient border/container around text
+- Background depth (large faded shapes or text at 0.03 opacity)
+- Animated accent (underline, glow pulse, or highlight)
+- NEVER just centered text on plain gradient
+
+## INLINE VISUAL PATTERNS (Create these in scene code):
+
+**Phone Mockup:**
+\`\`\`tsx
+<div style={{ width: 280, height: 560, borderRadius: 40, background: '#1a1a1a', border: '4px solid #333', padding: 12, boxShadow: \`0 20px 60px \${BRAND.primary}40\` }}>
+  <div style={{ width: 60, height: 6, background: '#333', borderRadius: 3, margin: '0 auto 12px' }} />
+  <div style={{ background: '#0d0d0d', borderRadius: 28, height: 'calc(100% - 18px)', padding: 16 }}>
+    {/* App UI content */}
+  </div>
+</div>
+\`\`\`
+
+**Browser Window:**
+\`\`\`tsx
+<div style={{ width: 800, height: 500, borderRadius: 12, background: '#1a1a1a', border: '1px solid #333', overflow: 'hidden' }}>
+  <div style={{ height: 36, background: '#0d0d0d', display: 'flex', alignItems: 'center', padding: '0 12px', gap: 8 }}>
+    <div style={{ width: 12, height: 12, borderRadius: '50%', background: '#ff5f57' }} />
+    <div style={{ width: 12, height: 12, borderRadius: '50%', background: '#ffbd2e' }} />
+    <div style={{ width: 12, height: 12, borderRadius: '50%', background: '#28ca41' }} />
+  </div>
+  <div style={{ padding: 20 }}>{/* Dashboard content */}</div>
+</div>
+\`\`\`
+
+**Icon Grid:**
+\`\`\`tsx
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
+  {['📊', '💰', '🚀', '⚡', '🎯', '✨'].map((icon, i) => (
+    <div key={i} style={{ width: 80, height: 80, borderRadius: 16, background: \`\${BRAND.primary}15\`, border: \`1px solid \${BRAND.primary}30\`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 36 }}>{icon}</div>
+  ))}
+</div>
+\`\`\`
+
+**Kinetic Text Frame (for text-focused scenes):**
+\`\`\`tsx
+<div style={{ padding: '32px 64px', borderRadius: 20, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', boxShadow: \`0 0 60px \${BRAND.primary}20\` }}>
+  <SplitText text="Your headline" frame={frame} ... />
+</div>
+\`\`\`
+
+## TEXT ANIMATION (ReactBits):
 - Hook scenes: SplitText (chars) or WaveText for impact
-- Problem scenes: SplitText with bold colors + BlurText
-- Reveal scenes: BlurText for elegant reveals
 - Feature scenes: SplitText title + TypewriterText description
-- CTA scenes: ShinyText with pulsing glow
+- CTA scenes: ShinyText with glow
 - Background decoration: WaveText at low opacity (0.02-0.04)
 - Corner element: RotatingText badge in bottom-right (runs entire video)
 
-## BACKGROUND REQUIREMENTS:
+## BACKGROUND REQUIREMENTS (Layer 1):
 1. Grid + Gradient: Moving grid overlay on gradient background
 2. OR Pure Gradient: Radial/linear gradient from black to brand color
 3. NEVER solid color backgrounds
-4. Optional: Large WaveText in background at very low opacity for depth
+4. ALWAYS: Large faded element for depth (shapes or WaveText at 0.03 opacity)
 
 ## OUTPUT STRUCTURE:
 
@@ -1255,21 +1330,51 @@ ${code}
 ## REVIEW CHECKLIST
 1. **Frame Accuracy**: Does each Sequence match the script's frameStart and durationFrames?
 2. **Text Content**: Does each scene display the correct textContent from the script?
-3. **ReactBits Usage**: Is every text using ReactBits components (BlurText, SplitText, WaveText, TypewriterText, ShinyText, RotatingText)?
-4. **Animations**: Are the specified animations from the script implemented?
-5. **Background**: Grid+gradient OR pure gradient - no solid colors
-6. **Corner Badge**: RotatingText badge present throughout the video
-7. **No Breathing Scale**: NO zoom in/out pulsing animations
-8. **Brand Colors**: Primary color used correctly throughout
-9. **Transitions**: All HARD CUTS (no fades between scenes)
-10. **Typography**: Proper font sizes (90-120px hero, 60-80px headlines, 36-48px body)
+3. **ReactBits Usage**: Is every text using ReactBits components?
+4. **Background**: Grid+gradient OR pure gradient - no solid colors
+5. **Corner Badge**: RotatingText badge present throughout the video
+6. **No Breathing Scale**: NO zoom in/out pulsing animations
+7. **Brand Colors**: Primary color used correctly throughout
+
+## VISUAL INTENT AUDIT (CRITICAL - NO SLIDESHOWS)
+
+**Score each scene on Visual Intent. Every scene MUST score 3+:**
+□ Animated background (grid/gradient) = 1 point
+□ Supporting visual RELATING to message = 1 point
+□ ReactBits text animation = 1 point
+□ Depth layer (blurred shapes, faded text) = 1 point
+□ Accents (corner badge, glow, particles) = 1 point
+
+**If ANY scene scores below 3, you MUST fix it:**
+
+### Scene Type → Required Visual (add if missing):
+| Scene Type | Visual to Add |
+|------------|---------------|
+| Feature | Browser/dashboard mockup with fake UI |
+| Product | Phone mockup with app UI inside |
+| Benefit | Icon grid (2x3 or 3x3 with relevant icons) |
+| Audience ("For X") | Visual metaphor (growth chart, tools, progress) |
+| Hook/CTA | Framed text container with border + glow |
+
+### Kinetic Text Scenes (text-focused but NOT plain):
+Must have:
+- Gradient border/container around text
+- Background depth element (large faded shapes or text at 0.03 opacity)
+- Some visual accent (glow, underline animation)
+
+**REJECT/FIX any scene that is plain text on gradient. Add visual layers.**
+
+### Visual Density Target:
+- 35% of scenes: HIGH visual (mockups, icons, UI)
+- 40% of scenes: MEDIUM visual (shapes, metaphors, depth)
+- 25% of scenes: Kinetic text (framed, layered, NOT plain)
 
 ## YOUR TASK
-1. Review the code against the script and checklist
-2. Fix ANY issues you find
-3. Return the COMPLETE refined code
+1. Review the code against the checklist
+2. **Score each scene on Visual Intent** - if below 3, ADD missing elements
+3. Fix ANY scene that is plain text on gradient (add mockup, icons, or frame)
+4. Return the COMPLETE refined code with visual enhancements
 
-If the code is already perfect, return it unchanged.
 Return ONLY the code, no explanations.
 
 \`\`\`tsx
