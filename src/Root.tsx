@@ -16,7 +16,9 @@ import Superlinks3 from "./Superlinks3";
 import instantyai from "./Instatlyai";
 import { CodeBuddy, CODEBUDDY_DURATION } from "./CodeBuddy";
 import { SuperlinksTurnYourKnowledgeIntoIncome } from "./SuperlinksTurnYourKnowledgeIntoIncome";
-import InstantlyaiSalesEngagementLeadIntelligence, { INSTANTLYAISALESENGAGEMENTLEADINTELLIGENCE_DURATION } from "./InstantlyaiSalesEngagementLeadIntelligence";
+import InstantlyaiSalesEngagementLeadIntelligence from "./InstantlyaiSalesEngagementLeadIntelligence";
+import boltnew from "./boltnew";
+import Groq from "./Groq";
 
 loadOutfit("normal", {
   weights: ["400", "700", "900"],
@@ -129,7 +131,23 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="InstantlyaiSalesEngagementLeadIntelligence"
         component={InstantlyaiSalesEngagementLeadIntelligence}
-        durationInFrames={3000} // 100 seconds at 30fps (30 scenes * 100 frames)
+        durationInFrames={4100} // 136.6 seconds at 30fps
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="boltnew"
+        component={boltnew}
+        durationInFrames={4100} // 136.6 seconds at 30fps
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Groq"
+        component={Groq}
+        durationInFrames={4100} // 136.6 seconds at 30fps
         fps={30}
         width={1920}
         height={1080}

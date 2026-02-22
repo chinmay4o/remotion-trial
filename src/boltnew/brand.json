@@ -1,0 +1,31 @@
+{
+  "url": "https://bolt.new/",
+  "name": "bolt.new",
+  "tagline": "",
+  "headline": "What will you build today?",
+  "subheadline": "",
+  "ctaText": "Get Started",
+  "colors": {
+    "primary": "rgba(254, 254, 255, 0.1)",
+    "secondary": "rgb(20, 136, 252)",
+    "accent": "#14B8A6",
+    "background": "rgb(30, 30, 33)",
+    "text": "rgb(255, 255, 255)"
+  },
+  "features": [],
+  "benefits": [
+    "ResourcesResourcesDocs & Help CenterBlogStatusCommunityDiscordLinkedInYouTubeTwitter/XInstagramReddit"
+  ],
+  "screenshots": {
+    "hero": "/screenshots/bolt-hero.png",
+    "fullPage": "/screenshots/bolt-full.png",
+    "additional": [
+      "/screenshots/bolt-section1.png",
+      "/screenshots/bolt-section2.png",
+      "/screenshots/bolt-section3.png"
+    ]
+  },
+  "logo": "",
+  "videos": [],
+  "rawContent": "Community\nEnterprise\nResources\nCareers\nPricing\nSign in\nGet started\nSonnet 4.6 is live on Bolt!\nWhat will you\nbuild\ntoday?\n\nCreate stunning apps & websites by chatting with AI.\n\nor import from\n\nFigma\nGitHub\nTHE #1 PROFESSIONAL VIBE CODING TOOL TRUSTED BY\nClear\nUpdate\nPlan\nBuild now\nEmpowering product builders\nwith the most powerful coding agents\n\nBolt does the heavy lifting for you, so you can focus on your vision instead of fighting errors.\n\nAlways the best, without switching tools\n\nBolt integrates the frontier coding agents from the AI labs directly inside one familiar visual interface. No more AI anxiety or juggling multiple platforms.\n\n98%\n\nless errors\n\nBolt automatically tests, refactors, and iterates reducing errors so you keep building instead of fixing.\n\nBuild big without breaking\n\nBolt handles projects 1,000 times larger than before. It's improved built-in context management can handle complexity and keep your projects running smoothly.\n\nBuild with  design system\n\nStop building from scratch. Start building on-brand.\n\nEverything you need to scale\nBuilt in.\n\nStop stitching together platforms. Bolt Cloud gives you enterprise-grade backend infrastructure including hosting, databases, integrations and more.\n\nUnlimited databases\nEnterprise-grade\nUser Management & Authentication\nSEO optimization so your project ranks from day one.\nHosting with analytics & custom domains\n\nBolt gives you everything you need inside one familiar interface no extra accounts, no steep learning curve.\n\nWhatever your role\n\nBolt gives you superpowers\n\nFrom idea to live product, Bolt adapts to the way you work turning every vision into something real & fast\n\nProduct managers\n\nGo from insight to prototype in hours and test ideas with your team before the day is over.\n\nEntrepreneurs\n\nLaunch a full business in days, not months. From landing page to product, all in one flow.\n\nMarketers\n\nSpin up high-performing campaign pages in hours, with SEO and hosting built in.\n\nAgencies\n\nMultiply your impact: deliver more projects, faster, without scaling headcount.\n\nStudents & builders\n\nLearn by doing. Take ideas from class or side projects and turn them into fully working apps.\n\nReady to build something amazing?\n\nTry it out and start building for free\n\nClear\nUpdate\nPlan\nBuild now\nResources\nPricing\nSupport\nBlog\nStatus\nCompany\nCareers\nPrivacy\nTerms\nSocial\nDiscord\nLinkedIn\nYouTube\nTwitter/X\nInstagram\nReddit\n\n© 2026 StackBlitz - All rights reserved."
+}

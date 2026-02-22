@@ -1,0 +1,79 @@
+{
+  "url": "https://groq.com/",
+  "name": "Groq",
+  "tagline": "",
+  "headline": "Groq delivers fast, low cost inference that doesn’t flake when things get real.",
+  "subheadline": "",
+  "ctaText": "Start Building",
+  "colors": {
+    "primary": "rgb(244, 62, 1)",
+    "secondary": "rgb(42, 42, 37)",
+    "accent": "#14B8A6",
+    "background": "rgb(243, 243, 238)",
+    "text": "rgb(45, 47, 51)"
+  },
+  "features": [
+    {
+      "title": "Others rely on GPUs alone. Our edge? Custom silicon.",
+      "description": "Groq pioneered the LPU in 2016, the first chip purpose-built for inference. Every design choice focuses on keeping intelligence fast and affordable."
+    },
+    {
+      "title": "Instant intelligence. Deployed worldwide.",
+      "description": "Benchmarks don’t ship. Workloads do."
+    },
+    {
+      "title": "The McLaren Formula 1 Team chooses Groq for inference.",
+      "description": "Partnership Spotlight"
+    },
+    {
+      "title": "Featured",
+      "description": "News"
+    },
+    {
+      "title": "Groq Raises $750 Million as Inference Demand Surges",
+      "description": ""
+    },
+    {
+      "title": "Day Zero Support for OpenAI Open Models",
+      "description": ""
+    },
+    {
+      "title": "From Speed to Scale: How Groq Is Optimized for MoE & Other Large Models",
+      "description": ""
+    },
+    {
+      "title": "The McLaren F1 Team chooses Groq for inference globally.",
+      "description": "Speed at a winning cost"
+    }
+  ],
+  "benefits": [
+    "Platform Arrow pointing downGroqCloudLPU ArchitectureSee Pricing",
+    "LPU Architecture",
+    "See Pricing",
+    "Solutions Arrow pointing downIndustries & Use CasesCustomer StoriesDemos",
+    "Industries & Use Cases",
+    "Customer Stories",
+    "Learn Arrow pointing downBlogChangelogWhitepapersSubscribe",
+    "Whitepapers",
+    "About Arrow pointing downAbout GroqNewsroomCareers at GroqContact Us",
+    "Careers at Groq",
+    "Developers Arrow pointing downFree API keyCommunityDocs",
+    "Free API key"
+  ],
+  "screenshots": {
+    "hero": "/screenshots/groq-hero.png",
+    "fullPage": "/screenshots/groq-full.png",
+    "additional": [
+      "/screenshots/groq-section1.png",
+      "/screenshots/groq-section2.png",
+      "/screenshots/groq-section3.png"
+    ]
+  },
+  "logo": "/screenshots/groq-logo.svg",
+  "videos": [
+    "https://cdn.sanity.io/files/chol0sk5/production/3beaea8b5af5ccf3f1b92334509d08a8f5ab0cd2.mp4#t=0.1",
+    "https://cdn.sanity.io/files/chol0sk5/production/4d6d2d5300bb019be35790dd6fe9ae3963af97cc.mp4#t=0.1",
+    "https://player.vimeo.com/video/1146979241?app_id=58479&badge=0&colors=f43e01ff%2C2d2f33%2Cffffff%2C000000&preload=auto&transparent=true&h=3d07abb1b2&autoplay=true&muted=true"
+  ],
+  "rawContent": "skip to content\nGroq\nPlatform\nSolutions\nLearn\nPricing\nAbout\nDevelopers\nEnterprises\nStart Building\n\nINFERENCE IS FUEL FOR AI\n\nGroq delivers fast, low cost inference that doesn’t flake when things get real.\nGet Started\n\nSPEED AT A WINNING COST\n\nThe McLaren F1 Team chooses Groq for inference globally.\n\nTHE GROQ LPU\n\nLPU built for inference, exceptional speed and affordability at scale.\n3M\nDEVELOPERS AND TEAMS\nTRY THE SPEED OF GROQ...\n\nBORN FOR THIS. LITERALLY.\n\nTo deliver different results, you need a different stack.\nOthers rely on GPUs alone. Our edge? Custom silicon.\n\nGroq pioneered the LPU in 2016, the first chip purpose-built for inference. Every design choice focuses on keeping intelligence fast and affordable.\n\nLearn More\n\nBENCHMARKS DON’T SHIP. WORKLOADS DO.\n\nInstant intelligence. Deployed worldwide.\n\nInference works best when it’s local. Groq’s LPU-based stack runs in data centers across the world to deliver low-latency responses from the most intelligent models.\n\nView Models\n\nTHE LPU IS THE CARTRIDGE. GROQCLOUD IS THE CONSOLE.\n\nDevs trust GroqCloud for inference that stays smart, fast and affordable.\nView Pricing\nWhat inference provider are you using or considering using to access models?\n\nSOURCE: ARTIFICIAL ANALYSIS AI ADOPTION SURVEY 2025\n\nPARTNERSHIP SPOTLIGHT\n\nThe McLaren Formula 1 Team chooses Groq for inference.\n\nThe McLaren F1 Team is fueled by decision-making, analysis, development and real-time insights. So the McLaren F1 Team chose Groq.\n\nRead More\n\nDON’T TAKE OUR WORD FOR IT.\n\nProof from the people shipping.\nRead Customer Stories\n\nIf we have things where performance matters more, we come to Groq - you deliver real, working solutions, not just buzzwords.\n\nKEVIN SCOTT, CTO, PGA OF AMERICA\n\nWe optimized our infrastructure to its limits – but the breakthrough came with GroqCloud. Overnight, our chat speed surged 7.41x while costs fell by 89%. I was stunned. So, we tripled our token consumption. We simply can’t get enough.\n\nNICOLAS BUSTAMANTE, CEO, FINTOOL\n\nGroq has created immense savings and reduced so much overhead for us. We’ve been able to keep costs for our main offerings incredibly low, helping keep our premium plan at a reasonable price for students of all backgrounds.\n\nABHIGYAN ARYA, CTO, OPENNOTE\n\nIf we have things where performance matters more, we come to Groq - you deliver real, working solutions, not just buzzwords.\n\nKEVIN SCOTT, CTO, PGA OF AMERICA\n\nWe optimized our infrastructure to its limits – but the breakthrough came with GroqCloud. Overnight, our chat speed surged 7.41x while costs fell by 89%. I was stunned. So, we tripled our token consumption. We simply can’t get enough.\n\nNICOLAS BUSTAMANTE, CEO, FINTOOL\n\nGroq has created immense savings and reduced so much overhead for us. We’ve been able to keep costs for our main offerings incredibly low, helping keep our premium plan at a reasonable price for students of all backgrounds.\n\nABHIGYAN ARYA, CTO, OPENNOTE\n\nSWITCH FASTER THAN YOU CAN READ THIS.\n\nOpenAI compatible in just two lines.\nStart Now\nPYTHON\nJAVASCRIPT\n1import os\n2import openai\n3\n4client = openai.OpenAI(\n5  base_url=\"https://api.groq.com/openai/v1\",\n6  api_key=os.environ.get(\"GROQ_API_KEY\")\n7)\nCopy\n\nNEWS\n\nFeatured\nSEPTEMBER 17, 2025\nGroq Raises $750 Million as Inference Demand Surges\nAUGUST 5, 2025\nDay Zero Support for OpenAI Open Models\nMAY 27, 2025\nFrom Speed to Scale: How Groq Is Optimized for MoE & Other Large Models\nBuild Fast\n\nSeamlessly integrate Groq starting with just a few lines of code\n\nTry Groq for Free\nGroq\nGroq Footer Links\nPLATFORM & SOLUTIONS\nGroqCloud\nLPU Architecture\nSee Pricing\nCustomer Stories\nDemos\nEnterprise Inquiry\nLEARN\nBlog\nWhitepapers\nSubscribe\nABOUT\nAbout Groq\nNewsroom\nCareers at Groq\nContact Us\nDEVELOPERS\nFree API key\nCommunity\nDocs\nTERMS & POLICIES\nWebsite Terms of Use\nPrivacy Policy\nGroq Trust Center\nCookie Notice\nGroq Privacy Portal\nGroqCloud Terms\nGroq Services Agreement\nSecurity\nTrademark Policy\nPhotography and Filming Policy\n\n© 2026 GROQ, INC., ALL RIGHTS RESERVED.\n\nManage cookies"
+}

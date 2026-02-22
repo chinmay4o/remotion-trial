@@ -4,8 +4,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Video Generator - Full Pipeline</title>
+    <title>Typeframes - Professional Video Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
     <style>
+        :root {
+            --brand-color: #FF5C35;
+            /* Coral Orange */
+            --brand-color-soft: rgba(255, 92, 53, 0.1);
+            --bg-black: #000000;
+            --bg-dark: #070707;
+            --bg-card: #0F0F0F;
+            --text-white: #FFFFFF;
+            --text-gray: #888888;
+            --border-gray: #1A1A1A;
+            --font-main: 'Lato', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -13,601 +32,723 @@
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #0a0a0a;
-            color: #ffffff;
+            font-family: var(--font-main);
+            background-color: var(--bg-black);
+            color: var(--text-white);
             min-height: 100vh;
+            overflow: hidden;
         }
 
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
+        .mono {
+            font-family: var(--font-mono);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
         }
 
-        @keyframes pulse {
-
-            0%,
-            100% {
-                opacity: 1;
-            }
-
-            50% {
-                opacity: 0.5;
-            }
+        /* Layout */
+        .app-container {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
         }
 
-        /* Floating Button */
-        .floating-button {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #9B5DE5, #EC4899);
-            border: none;
-            cursor: pointer;
+        /* Generator Side (Now on the Left) */
+        .generator-side {
+            flex: 1.2;
+            background-color: var(--bg-black);
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 20px rgba(155, 93, 229, 0.4);
-            transition: transform 0.2s, box-shadow 0.2s;
-            z-index: 9999;
+            padding: 60px;
+            overflow-y: auto;
+            position: relative;
+            border-right: 1px solid var(--border-gray);
+        }
+
+        .generator-card {
+            width: 100%;
+            max-width: 580px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-header {
+            margin-bottom: 40px;
+        }
+
+        .card-header h2 {
             font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 8px;
         }
 
-        .floating-button:hover {
-            transform: scale(1.1);
-            box-shadow: 0 6px 30px rgba(155, 93, 229, 0.6);
-        }
-
-        /* Overlay */
-        .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: rgba(0, 0, 0, 0.7);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 10000;
-            backdrop-filter: blur(4px);
-        }
-
-        .overlay.active {
-            display: flex;
-        }
-
-        /* Popup */
-        .popup {
-            background-color: #1a1a1a;
-            border-radius: 16px;
-            padding: 32px;
-            width: 90%;
-            max-width: 700px;
-            max-height: 90vh;
-            overflow: auto;
-            border: 1px solid #333;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-        }
-
-        .title {
-            font-size: 24px;
-            font-weight: 700;
-            background: linear-gradient(135deg, #9B5DE5, #EC4899);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .close-button {
-            background: transparent;
-            border: none;
-            color: #888;
-            font-size: 24px;
-            cursor: pointer;
-            padding: 4px;
-            line-height: 1;
-        }
-
-        .close-button:hover {
-            color: #fff;
+        .card-header p {
+            color: var(--text-gray);
+            font-size: 14px;
         }
 
         /* Mode Toggle */
         .mode-toggle {
             display: flex;
-            gap: 8px;
-            margin-bottom: 20px;
+            background-color: var(--bg-card);
+            padding: 5px;
+            border-radius: 14px;
+            margin-bottom: 32px;
+            border: 1px solid var(--border-gray);
         }
 
         .mode-button {
             flex: 1;
-            padding: 10px 12px;
-            font-size: 13px;
-            font-weight: 600;
-            background-color: #2a2a2a;
-            color: #888;
-            border: 2px solid #333;
-            border-radius: 8px;
+            padding: 14px;
+            font-size: 11px;
+            font-weight: 700;
+            background: transparent;
+            color: var(--text-gray);
+            border: none;
+            border-radius: 10px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: var(--font-mono);
+            text-transform: uppercase;
         }
 
         .mode-button.active {
-            background-color: #9B5DE5;
-            color: #ffffff;
-            border-color: #9B5DE5;
+            background-color: var(--bg-black);
+            color: var(--brand-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
         }
 
-        /* Form */
-        .section {
-            margin-bottom: 16px;
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 24px;
         }
 
         .label {
-            display: block;
-            font-size: 14px;
-            font-weight: 600;
-            color: #cccccc;
-            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
         }
 
         .label-hint {
+            font-size: 10px;
+            color: var(--text-gray);
             font-weight: 400;
-            color: #888;
-            font-size: 12px;
+            font-family: var(--font-mono);
         }
 
-        .select,
         .input,
-        .textarea {
+        .textarea,
+        .select {
             width: 100%;
-            padding: 12px 16px;
-            font-size: 14px;
-            background-color: #2a2a2a;
-            border: 1px solid #333;
-            border-radius: 8px;
-            color: #ffffff;
+            background-color: #0A0A0A;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            padding: 18px;
+            color: var(--text-white);
+            font-family: var(--font-main);
+            font-size: 15px;
             outline: none;
-            font-family: inherit;
+            transition: all 0.2s ease;
         }
 
-        .select:focus,
         .input:focus,
-        .textarea:focus {
-            border-color: #9B5DE5;
+        .textarea:focus,
+        .select:focus {
+            border-color: var(--brand-color);
+            background-color: #0F0F0F;
+            box-shadow: 0 0 0 1px var(--brand-color);
         }
 
         .textarea {
             resize: vertical;
-            min-height: 100px;
-            line-height: 1.5;
+            min-height: 140px;
+            line-height: 1.6;
         }
 
+        /* Buttons */
         .submit-button {
             width: 100%;
-            padding: 14px 24px;
-            font-size: 16px;
-            font-weight: 600;
-            background: linear-gradient(135deg, #9B5DE5, #EC4899);
-            color: #ffffff;
+            padding: 20px;
+            background-color: var(--brand-color);
+            color: var(--bg-black);
+            font-weight: 900;
+            font-size: 14px;
             border: none;
-            border-radius: 8px;
+            border-radius: 12px;
             cursor: pointer;
-            transition: opacity 0.2s, transform 0.2s;
-            margin-top: 8px;
+            transition: all 0.3s ease;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 10px;
         }
 
         .submit-button:hover {
-            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(255, 92, 53, 0.4);
         }
 
         .submit-button:disabled {
-            opacity: 0.5;
+            background-color: #222;
+            color: #555;
             cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
         }
 
         .secondary-button {
             width: 100%;
-            padding: 10px 20px;
-            font-size: 14px;
-            font-weight: 600;
-            background-color: transparent;
-            color: #9B5DE5;
-            border: 1px solid #9B5DE5;
-            border-radius: 8px;
+            padding: 14px;
+            background: transparent;
+            color: var(--text-gray);
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
             cursor: pointer;
             transition: all 0.2s;
-            margin-top: 8px;
+            margin-bottom: 24px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 10px;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
         }
 
         .secondary-button:hover {
-            background-color: rgba(155, 93, 229, 0.1);
+            border-color: var(--text-gray);
+            color: var(--text-white);
         }
 
-        .secondary-button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
+        /* Branding Side (Now on the Right) */
+        .branding-side {
+            flex: 0.8;
+            background-color: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px;
+            position: relative;
+            overflow: hidden;
         }
 
-        /* Pipeline Steps */
-        .pipeline-steps {
-            display: none;
-            margin-top: 20px;
-            padding: 16px;
-            background-color: #0d0d0d;
+        .branding-side::after {
+            content: '';
+            position: absolute;
+            bottom: -10%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: var(--brand-color);
+            filter: blur(150px);
+            opacity: 0.05;
+            border-radius: 50%;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--brand-color);
+            margin-bottom: 60px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-mono);
+        }
+
+        .logo-box {
+            width: 32px;
+            height: 32px;
+            background-color: var(--brand-color);
             border-radius: 8px;
-            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-black);
+            font-size: 18px;
         }
 
-        .pipeline-steps.active {
+        .branding-title {
+            font-size: 42px;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            font-weight: 900;
+        }
+
+        /* Step Slider on Right */
+        .slider-wrapper {
+            margin-top: 40px;
+            position: relative;
+            max-width: 400px;
+        }
+
+        .slide {
+            display: none;
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .slide.active {
             display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-num {
+            font-family: var(--font-mono);
+            color: var(--brand-color);
+            font-size: 14px;
+            margin-bottom: 12px;
+            display: block;
+            font-weight: 700;
+        }
+
+        .slide-heading {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .slide-text {
+            color: var(--text-gray);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* Slider Indicators */
+        .slider-nav {
+            display: flex;
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        .nav-dot {
+            width: 40px;
+            height: 4px;
+            background-color: #222;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background-color: var(--brand-color);
+            width: 60px;
+        }
+
+        /* Progress & Status Enhancements */
+        .pipeline-wrapper {
+            margin-top: 32px;
+            display: none;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .pipeline-wrapper.active {
+            display: block;
+        }
+
+        .build-progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .build-status-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--brand-color);
+            font-family: var(--font-mono);
+            letter-spacing: 0.15em;
+        }
+
+        .build-percentage {
+            font-family: var(--font-mono);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background-color: #0A0A0A;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            border: 1px solid var(--border-gray);
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--brand-color), #FF8C60, var(--brand-color));
+            background-size: 200% 100%;
+            box-shadow: 0 0 20px var(--brand-color-soft);
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: move-gradient 2s linear infinite;
+        }
+
+        @keyframes move-gradient {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: 0% 0;
+            }
+        }
+
+        .pipeline-steps {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 30px;
         }
 
         .pipeline-step {
             display: flex;
+            flex-direction: column;
             align-items: center;
             gap: 12px;
-            padding: 10px 0;
-            border-bottom: 1px solid #222;
-            color: #666;
-        }
-
-        .pipeline-step:last-child {
-            border-bottom: none;
+            text-align: center;
+            opacity: 0.3;
+            transition: all 0.3s ease;
         }
 
         .pipeline-step.active {
-            color: #9B5DE5;
+            opacity: 1;
         }
 
         .pipeline-step.complete {
-            color: #22c55e;
+            opacity: 1;
         }
 
-        .pipeline-step.error {
-            color: #ef4444;
-        }
-
-        .step-icon {
-            width: 24px;
-            height: 24px;
+        .step-indicator {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--border-gray);
+            background-color: var(--bg-card);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 14px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-gray);
+            position: relative;
+            transition: all 0.3s ease;
         }
 
-        .step-icon.spinner {
-            border: 2px solid #333;
-            border-top-color: #9B5DE5;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
+        .pipeline-step.active .step-indicator {
+            border-color: var(--brand-color);
+            color: var(--brand-color);
+            box-shadow: 0 0 20px var(--brand-color-soft);
+            animation: pulse-glow 2s infinite;
         }
 
-        .step-text {
-            flex: 1;
-            font-size: 14px;
+        .pipeline-step.complete .step-indicator {
+            background-color: var(--brand-color);
+            border-color: var(--brand-color);
+            color: var(--bg-black);
         }
 
-        /* Status */
+        .step-label {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-gray);
+        }
+
+        .pipeline-step.active .step-label {
+            color: var(--text-white);
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 5px var(--brand-color-soft);
+            }
+
+            50% {
+                box-shadow: 0 0 20px var(--brand-color-soft);
+            }
+
+            100% {
+                box-shadow: 0 0 5px var(--brand-color-soft);
+            }
+        }
+
         .status-box {
-            padding: 16px;
-            border-radius: 8px;
-            margin-top: 16px;
+            margin-top: 24px;
+            padding: 20px;
+            border-radius: 12px;
             font-size: 14px;
             display: none;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+            background-color: #0A0A0A;
+            border: 1px solid var(--border-gray);
         }
 
         .status-box.active {
-            display: block;
+            display: flex;
         }
 
         .status-box.loading {
-            background-color: rgba(155, 93, 229, 0.1);
-            border: 1px solid #9B5DE5;
-            color: #9B5DE5;
-            display: flex;
-            align-items: center;
-            gap: 12px;
+            border-color: var(--brand-color);
+            color: var(--brand-color);
         }
 
         .status-box.success {
-            background-color: rgba(34, 197, 94, 0.1);
-            border: 1px solid #22c55e;
-            color: #22c55e;
+            border-color: #22C55E;
+            color: #22C55E;
         }
 
         .status-box.error {
-            background-color: rgba(239, 68, 68, 0.1);
-            border: 1px solid #ef4444;
-            color: #ef4444;
+            border-color: #EF4444;
+            color: #EF4444;
         }
 
-        .spinner {
-            width: 16px;
-            height: 16px;
-            border: 2px solid #333;
-            border-top-color: #9B5DE5;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
+        .progress-log {
+            margin-top: 0;
+            padding: 20px;
+            background-color: #050505;
+            border-radius: 16px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            max-height: 120px;
+            overflow-y: auto;
+            border: 1px solid var(--border-gray);
+            color: #555;
+            scrollbar-width: thin;
         }
 
-        .usage {
-            margin-top: 8px;
-            font-size: 12px;
-            color: #888;
+        .log-entry {
+            margin-bottom: 8px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .log-time {
+            color: #222;
+        }
+
+        .log-msg {
+            flex: 1;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .hidden {
             display: none !important;
         }
 
-        /* Instructions */
-        .instructions {
-            text-align: center;
-            padding: 60px 20px;
-            color: #888;
-        }
+        @media (max-width: 1024px) {
+            .app-container {
+                flex-direction: column;
+                overflow-y: auto;
+                height: auto;
+            }
 
-        .instructions h1 {
-            font-size: 32px;
-            margin-bottom: 16px;
-            background: linear-gradient(135deg, #9B5DE5, #EC4899);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
+            .generator-side {
+                height: auto;
+                padding: 40px 20px;
+                border-right: none;
+                border-bottom: 1px solid var(--border-gray);
+            }
 
-        .instructions p {
-            font-size: 16px;
-            margin-bottom: 8px;
-        }
-
-        .instructions .arrow {
-            font-size: 48px;
-            margin-top: 40px;
-        }
-
-        /* Script Preview */
-        .script-preview {
-            margin-top: 16px;
-            padding: 12px;
-            background-color: #0d0d0d;
-            border-radius: 8px;
-            font-size: 12px;
-            max-height: 200px;
-            overflow: auto;
-            border: 1px solid #333;
-        }
-
-        .script-preview pre {
-            white-space: pre-wrap;
-            color: #888;
-        }
-
-        .step-time {
-            font-size: 11px;
-            color: #666;
-            margin-left: auto;
-        }
-
-        /* Progress Log */
-        .progress-log {
-            margin-top: 16px;
-            padding: 12px;
-            background-color: #0d0d0d;
-            border-radius: 8px;
-            border: 1px solid #333;
-            max-height: 150px;
-            overflow-y: auto;
-        }
-
-        .progress-log.hidden {
-            display: none;
-        }
-
-        .log-header {
-            font-size: 12px;
-            font-weight: 600;
-            color: #888;
-            margin-bottom: 8px;
-        }
-
-        .log-content {
-            font-size: 11px;
-            font-family: monospace;
-            color: #666;
-        }
-
-        .log-entry {
-            padding: 4px 0;
-            border-bottom: 1px solid #222;
-        }
-
-        .log-entry:last-child {
-            border-bottom: none;
-        }
-
-        .log-entry.info {
-            color: #9B5DE5;
-        }
-
-        .log-entry.success {
-            color: #22c55e;
-        }
-
-        .log-entry.error {
-            color: #ef4444;
-        }
-
-        .log-entry.retry {
-            color: #f59e0b;
-        }
-
-        .log-time {
-            color: #444;
-            margin-right: 8px;
-        }
-
-        /* Retry badge */
-        .retry-badge {
-            display: inline-block;
-            background-color: #f59e0b;
-            color: #000;
-            font-size: 10px;
-            font-weight: 600;
-            padding: 2px 6px;
-            border-radius: 4px;
-            margin-left: 8px;
+            .branding-side {
+                height: auto;
+                padding: 60px 20px;
+            }
         }
     </style>
 </head>
 
 <body>
-    <!-- Instructions -->
-    <div class="instructions">
-        <h1>Video Generator Pipeline</h1>
-        <p>Full pipeline: Scrape website → Generate script → Create video</p>
-        <p>Click the button in the bottom right corner to get started</p>
-        <p class="arrow">&#8600;</p>
-    </div>
-
-    <!-- Floating Button -->
-    <button class="floating-button" id="openButton" title="Generate Video">
-        &#127916;
-    </button>
-
-    <!-- Popup Overlay -->
-    <div class="overlay" id="overlay">
-        <div class="popup">
-            <!-- Header -->
-            <div class="header">
-                <h2 class="title">Video Generator</h2>
-                <button class="close-button" id="closeButton">&times;</button>
-            </div>
-
-            <!-- Mode Toggle -->
-            <div class="mode-toggle">
-                <button class="mode-button" id="editModeBtn" data-mode="edit">Edit Existing</button>
-                <button class="mode-button" id="createModeBtn" data-mode="create">Quick Create</button>
-                <button class="mode-button active" id="pipelineModeBtn" data-mode="pipeline">Full Pipeline</button>
-            </div>
-
-            <!-- Edit Mode: Composition Dropdown -->
-            <div class="section hidden" id="editSection">
-                <label class="label">Select Project</label>
-                <select class="select" id="compositionSelect">
-                    <option value="">Loading...</option>
-                </select>
-            </div>
-
-            <!-- Create Mode: Project Name -->
-            <div class="section hidden" id="createSection">
-                <label class="label">Project Name</label>
-                <input class="input" type="text" id="projectName" placeholder="e.g., MyNewVideo">
-            </div>
-
-            <!-- Pipeline Mode: URL Input -->
-            <div class="section" id="pipelineSection">
-                <label class="label">
-                    Website URL
-                    <span class="label-hint">(optional - will scrape for brand data)</span>
-                </label>
-                <input class="input" type="url" id="websiteUrl" placeholder="e.g., https://superlinks.ai">
-            </div>
-
-            <!-- Brand Name (for pipeline without URL) -->
-            <div class="section" id="brandNameSection">
-                <label class="label">
-                    Brand Name
-                    <span class="label-hint">(required if no URL provided)</span>
-                </label>
-                <input class="input" type="text" id="brandName" placeholder="e.g., Superlinks">
-            </div>
-
-            <!-- Prompt -->
-            <div class="section">
-                <label class="label" id="promptLabel">Describe your video</label>
-                <textarea class="textarea" id="prompt"
-                    placeholder="e.g., Create a promotional video for a SaaS product that helps developers manage their links. Show the pain of messy link management, reveal the solution, highlight key features like analytics and custom domains, and end with a strong CTA."></textarea>
-                <button class="secondary-button" id="refineButton">
-                    <span>✨</span> Refine Prompt with AI
-                </button>
-            </div>
-
-            <!-- Submit Button -->
-            <button class="submit-button" id="submitButton">Generate Video (Full Pipeline)</button>
-
-            <!-- Pipeline Steps -->
-            <div class="pipeline-steps" id="pipelineSteps">
-                <div class="pipeline-step" id="step-scrape">
-                    <div class="step-icon">1</div>
-                    <div class="step-text">Scraping website for brand data...</div>
-                    <div class="step-time"></div>
+    <div class="app-container">
+        <!-- Generator Side (Left) -->
+        <div class="generator-side">
+            <div class="generator-card">
+                <div class="card-header">
+                    <h2>Video Generator</h2>
+                    <p>Experience the future of automated video production.</p>
                 </div>
-                <div class="pipeline-step" id="step-script">
-                    <div class="step-icon">2</div>
-                    <div class="step-text">Generating frame-by-frame script...</div>
-                    <div class="step-time"></div>
+
+                <div class="mode-toggle">
+                    <button class="mode-button active" id="pipelineModeBtn" data-mode="pipeline">Full Pipeline</button>
+                    <button class="mode-button" id="createModeBtn" data-mode="create">Quick Create</button>
+                    <button class="mode-button" id="editModeBtn" data-mode="edit">Edit Project</button>
                 </div>
-                <div class="pipeline-step" id="step-code">
-                    <div class="step-icon">3</div>
-                    <div class="step-text">Creating video code from script...</div>
-                    <div class="step-time"></div>
+
+                <!-- Form -->
+                <div id="formContainer">
+                    <!-- Edit Mode: Composition Dropdown -->
+                    <div class="form-group hidden" id="editSection">
+                        <label class="label">Select Project <span class="label-hint">EXISTING_FILES</span></label>
+                        <select class="select" id="compositionSelect">
+                            <option value="">Loading...</option>
+                        </select>
+                    </div>
+
+                    <!-- Create Mode: Project Name -->
+                    <div class="form-group hidden" id="createSection">
+                        <label class="label">Project Name <span class="label-hint">REQUIRED</span></label>
+                        <input class="input" type="text" id="projectName" placeholder="e.g. ProductLaunch">
+                    </div>
+
+                    <!-- Pipeline Mode: URL Input -->
+                    <div class="form-group" id="pipelineSection">
+                        <label class="label">Brand URL <span class="label-hint">AUTO_SCRAPE</span></label>
+                        <input class="input" type="url" id="websiteUrl" placeholder="https://typeframes.ai">
+                    </div>
+
+                    <!-- Brand Name -->
+                    <div class="form-group" id="brandNameSection">
+                        <label class="label">Brand Name <span class="label-hint">FALLBACK</span></label>
+                        <input class="input" type="text" id="brandName" placeholder="Typeframes">
+                    </div>
+
+                    <!-- Prompt -->
+                    <div class="form-group">
+                        <label class="label" id="promptLabel">Vision <span
+                                class="label-hint">INPUT_PROMPT</span></label>
+                        <textarea class="textarea" id="prompt" placeholder="Describe your video vision..."></textarea>
+                    </div>
+
+                    <button class="secondary-button" id="refineButton">
+                        <span>✨</span> &nbsp; REFINE PROMPT WITH AI
+                    </button>
+
+                    <button class="submit-button" id="submitButton">
+                        START GENERATION
+                    </button>
                 </div>
-                <div class="pipeline-step" id="step-validate">
-                    <div class="step-icon">4</div>
-                    <div class="step-text">Validating & fixing code...</div>
-                    <div class="step-time"></div>
+
+                <!-- Pipeline Wrapper -->
+                <div class="pipeline-wrapper" id="pipelineWrapper">
+                    <div class="build-progress-header">
+                        <div class="build-status-title">BUILD IN PROGRESS</div>
+                        <div class="build-percentage" id="buildPercentage">0%</div>
+                    </div>
+
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+
+                    <div class="pipeline-steps">
+                        <div class="pipeline-step" id="step-scrape">
+                            <div class="step-indicator">01</div>
+                            <div class="step-label">SCRAPE</div>
+                        </div>
+                        <div class="pipeline-step" id="step-script">
+                            <div class="step-indicator">02</div>
+                            <div class="step-label">SCRIPT</div>
+                        </div>
+                        <div class="pipeline-step" id="step-code">
+                            <div class="step-indicator">03</div>
+                            <div class="step-label">CODE</div>
+                        </div>
+                        <div class="pipeline-step" id="step-validate">
+                            <div class="step-indicator">04</div>
+                            <div class="step-label">VALIDATE</div>
+                        </div>
+                        <div class="pipeline-step" id="step-save">
+                            <div class="step-indicator">05</div>
+                            <div class="step-label">EXPORT</div>
+                        </div>
+                    </div>
+
+                    <div class="progress-log hidden" id="progressLog">
+                        <div id="logContent"></div>
+                    </div>
                 </div>
-                <div class="pipeline-step" id="step-save">
-                    <div class="step-icon">5</div>
-                    <div class="step-text">Saving video component...</div>
-                    <div class="step-time"></div>
+
+                <!-- Status Messages -->
+                <div class="status-box" id="statusBox">
+                    <div class="spinner" id="statusSpinner"></div>
+                    <span id="statusText"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Branding Side (Right) -->
+        <div class="branding-side">
+            <div class="logo">
+                <div class="logo-box">T</div>
+                <span>TYPEFRAMES</span>
+            </div>
+
+            <h1 class="branding-title">How Typeframes Works</h1>
+
+            <div class="slider-wrapper">
+                <div class="slide active">
+                    <span class="slide-num">PHASE 01</span>
+                    <h3 class="slide-heading">Data Harvesting</h3>
+                    <p class="slide-text">Give us a URL or a brand name. Our AI scrapes your website to understand your
+                        brand's unique colors, values, and core features.</p>
+                </div>
+                <div class="slide">
+                    <span class="slide-num">PHASE 02</span>
+                    <h3 class="slide-heading">Script Synthesis</h3>
+                    <p class="slide-text">Typeframes generates a high-impact, frame-by-frame script that turns your
+                        product features into a compelling story.</p>
+                </div>
+                <div class="slide">
+                    <span class="slide-num">PHASE 03</span>
+                    <h3 class="slide-heading">Motion Build</h3>
+                    <p class="slide-text">Our engine writes Remotion code on the fly, applying professional animations
+                        and typography to bring your video to life.</p>
+                </div>
+                <div class="slide">
+                    <span class="slide-num">PHASE 04</span>
+                    <h3 class="slide-heading">Instant Preview</h3>
+                    <p class="slide-text">View your generated video in Remotion Studio instantly. Not perfect? Simply
+                        ask for edits and watch it evolve.</p>
                 </div>
             </div>
 
-            <!-- Progress Log -->
-            <div class="progress-log hidden" id="progressLog">
-                <div class="log-header">Progress Log</div>
-                <div class="log-content" id="logContent"></div>
-            </div>
-
-            <!-- Status Messages -->
-            <div class="status-box" id="statusBox">
-                <div class="spinner" id="spinner"></div>
-                <span id="statusText"></span>
-                <div class="usage" id="usageInfo"></div>
-            </div>
-
-            <!-- Script Preview -->
-            <div class="script-preview hidden" id="scriptPreview">
-                <pre id="scriptContent"></pre>
+            <div class="slider-nav" id="sliderNav">
+                <div class="nav-dot active" onclick="goToSlide(0)"></div>
+                <div class="nav-dot" onclick="goToSlide(1)"></div>
+                <div class="nav-dot" onclick="goToSlide(2)"></div>
+                <div class="nav-dot" onclick="goToSlide(3)"></div>
             </div>
         </div>
     </div>
 
     <script>
         // Elements
-        const openButton = document.getElementById('openButton');
-        const closeButton = document.getElementById('closeButton');
-        const overlay = document.getElementById('overlay');
         const editModeBtn = document.getElementById('editModeBtn');
         const createModeBtn = document.getElementById('createModeBtn');
         const pipelineModeBtn = document.getElementById('pipelineModeBtn');
@@ -622,81 +763,44 @@
         const prompt = document.getElementById('prompt');
         const promptLabel = document.getElementById('promptLabel');
         const submitButton = document.getElementById('submitButton');
+        const pipelineWrapper = document.getElementById('pipelineWrapper');
+        const progressBar = document.getElementById('progressBar');
+        const buildPercentage = document.getElementById('buildPercentage');
         const statusBox = document.getElementById('statusBox');
-        const spinner = document.getElementById('spinner');
+        const statusSpinner = document.getElementById('statusSpinner');
         const statusText = document.getElementById('statusText');
-        const usageInfo = document.getElementById('usageInfo');
-        const pipelineSteps = document.getElementById('pipelineSteps');
-        const scriptPreview = document.getElementById('scriptPreview');
-        const scriptContent = document.getElementById('scriptContent');
         const progressLog = document.getElementById('progressLog');
         const logContent = document.getElementById('logContent');
         const refineButton = document.getElementById('refineButton');
 
         let currentMode = 'pipeline';
         let currentEventSource = null;
-
-        // Step ID mapping
         const stepIds = ['scrape', 'script', 'code', 'validate', 'save'];
-
-        // Open/Close popup
-        openButton.addEventListener('click', () => {
-            overlay.classList.add('active');
-            loadCompositions();
-        });
-
-        closeButton.addEventListener('click', () => {
-            overlay.classList.remove('active');
-            resetStatus();
-            if (currentEventSource) {
-                currentEventSource.close();
-                currentEventSource = null;
-            }
-        });
-
-        overlay.addEventListener('click', (e) => {
-            if (e.target === overlay) {
-                overlay.classList.remove('active');
-                resetStatus();
-                if (currentEventSource) {
-                    currentEventSource.close();
-                    currentEventSource = null;
-                }
-            }
-        });
 
         // Mode toggle
         function setMode(mode) {
             currentMode = mode;
-
-            // Update buttons
             editModeBtn.classList.toggle('active', mode === 'edit');
             createModeBtn.classList.toggle('active', mode === 'create');
             pipelineModeBtn.classList.toggle('active', mode === 'pipeline');
 
-            // Update sections
             editSection.classList.toggle('hidden', mode !== 'edit');
             createSection.classList.toggle('hidden', mode !== 'create');
             pipelineSection.classList.toggle('hidden', mode !== 'pipeline');
             brandNameSection.classList.toggle('hidden', mode !== 'pipeline');
 
-            // Update labels and placeholders
             if (mode === 'edit') {
-                promptLabel.textContent = 'What changes do you want?';
-                prompt.placeholder = "e.g., Change the intro text to 'Welcome to the future'. Make the animations faster.";
-                submitButton.textContent = 'Apply Changes';
-            } else if (mode === 'create') {
-                promptLabel.textContent = 'Describe your video';
-                prompt.placeholder = "e.g., Create a promotional video for a SaaS product. Show the pain point, reveal the solution, highlight features.";
-                submitButton.textContent = 'Generate Video (Quick)';
+                promptLabel.innerHTML = 'EDIT REQUEST <span class="label-hint">INSTRUCTIONS</span>';
+                prompt.placeholder = "Example: Change the background to white and speed up intro...";
+                submitButton.textContent = 'APPLY REVISIONS';
             } else {
-                promptLabel.textContent = 'Describe your video';
-                prompt.placeholder = "e.g., Create a promotional video for a SaaS product that helps developers manage their links. Show the pain of messy link management, reveal the solution, highlight key features like analytics and custom domains, and end with a strong CTA.";
-                submitButton.textContent = 'Generate Video (Full Pipeline)';
+                promptLabel.innerHTML = 'VISION <span class="label-hint">INPUT_PROMPT</span>';
+                prompt.placeholder = "Describe your video vision...";
+                submitButton.textContent = 'START GENERATION';
             }
         }
 
-        editModeBtn.addEventListener('click', () => setMode('edit'));
+        editModeBtn.addEventListener('click', () => { setMode('edit'); loadCompositions(); });
         createModeBtn.addEventListener('click', () => setMode('create'));
         pipelineModeBtn.addEventListener('click', () => setMode('pipeline'));
 
@@ -705,7 +809,6 @@
             try {
                 const response = await fetch('/api/compositions');
                 const data = await response.json();
-
                 compositionSelect.innerHTML = '';
                 data.compositions.forEach(comp => {
                     const option = document.createElement('option');
@@ -722,337 +825,219 @@
         function resetStatus() {
             statusBox.className = 'status-box';
             statusText.textContent = '';
-            usageInfo.textContent = '';
-            pipelineSteps.classList.remove('active');
-            scriptPreview.classList.add('hidden');
+            pipelineWrapper.classList.remove('active');
+            progressBar.style.width = '0%';
+            buildPercentage.textContent = '0%';
             progressLog.classList.add('hidden');
             logContent.innerHTML = '';
 
-            // Reset pipeline steps
             stepIds.forEach((id, i) => {
                 const step = document.getElementById(`step-${id}`);
                 if (step) {
                     step.className = 'pipeline-step';
-                    const icon = step.querySelector('.step-icon');
-                    icon.className = 'step-icon';
-                    icon.textContent = i + 1;
-                    const time = step.querySelector('.step-time');
-                    if (time) time.textContent = '';
+                    const indicator = step.querySelector('.step-indicator');
+                    indicator.className = 'step-indicator';
+                    indicator.textContent = (i + 1).toString().padStart(2, '0');
                 }
             });
         }
 
-        // Update pipeline step by ID
-        function updateStepById(stepId, status, timeText = '') {
+        function updateStepById(stepId, status) {
             const step = document.getElementById(`step-${stepId}`);
             if (!step) return;
-
-            const icon = step.querySelector('.step-icon');
-            const time = step.querySelector('.step-time');
-            const index = stepIds.indexOf(stepId);
-
+            const indicator = step.querySelector('.step-indicator');
             step.className = `pipeline-step ${status}`;
 
-            if (status === 'active') {
-                icon.className = 'step-icon spinner';
-                icon.textContent = '';
-            } else if (status === 'complete') {
-                icon.className = 'step-icon';
-                icon.textContent = '✓';
-            } else if (status === 'error') {
-                icon.className = 'step-icon';
-                icon.textContent = '✕';
-            } else {
-                icon.className = 'step-icon';
-                icon.textContent = index + 1;
-            }
+            const index = stepIds.indexOf(stepId);
+            const progress = ((index + 1) / stepIds.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            buildPercentage.textContent = `${Math.round(progress)}%`;
 
-            if (time && timeText) {
-                time.textContent = timeText;
+            if (status === 'active') {
+                indicator.className = 'step-indicator pulsing'; // pulsing is handled by .active in CSS
+                indicator.textContent = (index + 1).toString().padStart(2, '0');
+            } else if (status === 'complete') {
+                indicator.className = 'step-indicator';
+                indicator.textContent = '✓';
+            } else if (status === 'error') {
+                indicator.className = 'step-indicator';
+                indicator.textContent = '✕';
             }
         }
 
-        // Add log entry
         function addLogEntry(message, type = 'info') {
             const entry = document.createElement('div');
             entry.className = `log-entry ${type}`;
-            const time = new Date().toLocaleTimeString();
-            entry.innerHTML = `<span class="log-time">${time}</span>${message}`;
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            entry.innerHTML = `
+                <span class="log-time">${time}</span>
+                <span class="log-msg">${message}</span>
+            `;
             logContent.appendChild(entry);
             logContent.scrollTop = logContent.scrollHeight;
             progressLog.classList.remove('hidden');
         }
 
-        // Show status
-        function showStatus(type, message, usage = null) {
+        function showStatus(type, message) {
             statusBox.className = `status-box active ${type}`;
-            spinner.style.display = type === 'loading' ? 'block' : 'none';
+            statusSpinner.style.display = type === 'loading' ? 'block' : 'none';
             statusText.textContent = message;
-
-            if (usage) {
-                usageInfo.textContent = `Tokens: ${usage.inputTokens?.toLocaleString() || 0} in / ${usage.outputTokens?.toLocaleString() || 0} out`;
-            } else {
-                usageInfo.textContent = '';
-            }
         }
 
-        // Start managed pipeline with SSE
+        // Pipeline Logic
         async function startManagedPipeline(body) {
-            // Start the pipeline
             const startResponse = await fetch('/api/pipeline/start', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(body)
             });
-
             const startData = await startResponse.json();
-
-            if (!startData.success) {
-                throw new Error(startData.error || 'Failed to start pipeline');
-            }
+            if (!startData.success) throw new Error(startData.error || 'Failed to start');
 
             const pipelineId = startData.pipelineId;
-            addLogEntry(`Pipeline started: ${pipelineId}`, 'info');
+            addLogEntry(`Pipeline ID: ${pipelineId.substring(0, 8)}... initialized`);
 
-            // Connect to SSE for progress updates
             return new Promise((resolve, reject) => {
                 currentEventSource = new EventSource(`/api/pipeline/progress/${pipelineId}`);
-
                 currentEventSource.onmessage = (event) => {
-                    try {
-                        const data = JSON.parse(event.data);
-                        handleProgressEvent(data);
-
-                        if (data.type === 'pipeline_complete') {
-                            currentEventSource.close();
-                            currentEventSource = null;
-                            resolve(data);
-                        } else if (data.type === 'pipeline_error') {
-                            currentEventSource.close();
-                            currentEventSource = null;
-                            reject(new Error(data.message));
-                        }
-                    } catch (e) {
-                        console.error('Error parsing SSE data:', e);
+                    const data = JSON.parse(event.data);
+                    handleProgressEvent(data);
+                    if (data.type === 'pipeline_complete') {
+                        currentEventSource.close();
+                        resolve(data);
+                    } else if (data.type === 'pipeline_error') {
+                        currentEventSource.close();
+                        reject(new Error(data.message));
                     }
                 };
-
-                currentEventSource.onerror = (error) => {
-                    console.error('SSE error:', error);
+                currentEventSource.onerror = () => {
                     currentEventSource.close();
-                    currentEventSource = null;
-                    reject(new Error('Lost connection to pipeline'));
+                    reject(new Error('Connectivity failure'));
                 };
             });
         }
 
-        // Handle progress events from SSE
         function handleProgressEvent(event) {
-            const { type, step, stepIndex, totalSteps, message } = event;
-
+            const { type, stepIndex, message } = event;
             switch (type) {
-                case 'connected':
-                    addLogEntry('Connected to pipeline', 'info');
-                    break;
-
                 case 'step_start':
-                    if (stepIndex !== undefined) {
-                        const stepId = stepIds[stepIndex];
-                        updateStepById(stepId, 'active');
-                    }
-                    addLogEntry(message, 'info');
+                    if (stepIndex !== undefined) updateStepById(stepIds[stepIndex], 'active');
+                    addLogEntry(message);
                     break;
-
                 case 'step_complete':
-                    if (stepIndex !== undefined) {
-                        const stepId = stepIds[stepIndex];
-                        updateStepById(stepId, 'complete');
-                    }
+                    if (stepIndex !== undefined) updateStepById(stepIds[stepIndex], 'complete');
                     addLogEntry(message, 'success');
                     break;
-
                 case 'step_error':
-                    if (stepIndex !== undefined) {
-                        const stepId = stepIds[stepIndex];
-                        updateStepById(stepId, 'error');
-                    }
+                    if (stepIndex !== undefined) updateStepById(stepIds[stepIndex], 'error');
                     addLogEntry(message, 'error');
                     break;
-
-                case 'step_retry':
-                    addLogEntry(message, 'retry');
-                    break;
-
                 case 'pipeline_complete':
-                    addLogEntry(message, 'success');
-                    if (event.data) {
-                        const { brandName, videoPath, duration } = event.data;
-                        addLogEntry(`Brand: ${brandName}, Duration: ${duration}s`, 'info');
-                    }
+                    addLogEntry('GENERATION PROTOCOL COMPLETE', 'success');
                     break;
-
-                case 'pipeline_error':
-                    addLogEntry(message, 'error');
-                    break;
-
-                default:
-                    addLogEntry(message || JSON.stringify(event), 'info');
             }
         }
 
-        // Submit
         submitButton.addEventListener('click', async () => {
             const promptValue = prompt.value.trim();
-            if (!promptValue) {
-                showStatus('error', 'Please enter a prompt');
-                return;
-            }
-
-            if (currentMode === 'edit' && !compositionSelect.value) {
-                showStatus('error', 'Please select a composition');
-                return;
-            }
-
-            if (currentMode === 'create' && !projectName.value.trim()) {
-                showStatus('error', 'Please enter a project name');
-                return;
-            }
-
-            if (currentMode === 'pipeline' && !websiteUrl.value.trim() && !brandName.value.trim()) {
-                showStatus('error', 'Please enter a website URL or brand name');
-                return;
-            }
+            if (!promptValue) { showStatus('error', 'Prompt density low. Enter details.'); return; }
+            if (currentMode === 'edit' && !compositionSelect.value) { showStatus('error', 'Project selection required.'); return; }
 
             submitButton.disabled = true;
             resetStatus();
 
             if (currentMode === 'pipeline') {
-                // Show pipeline steps and start managed pipeline
-                pipelineSteps.classList.add('active');
-                progressLog.classList.remove('hidden');
-
+                pipelineWrapper.classList.add('active');
                 try {
-                    const body = {
+                    await startManagedPipeline({
                         url: websiteUrl.value.trim() || undefined,
                         brandName: brandName.value.trim() || undefined,
                         prompt: promptValue
-                    };
-
-                    const result = await startManagedPipeline(body);
-
-                    showStatus('success', 'Video generated successfully!');
-                    prompt.value = '';
-                    websiteUrl.value = '';
-                    brandName.value = '';
-                    loadCompositions();
-
+                    });
+                    showStatus('success', 'Video synthesized. Ready in Remotion.');
+                    prompt.value = ''; websiteUrl.value = ''; brandName.value = '';
                 } catch (error) {
-                    showStatus('error', error.message || 'Pipeline failed');
+                    showStatus('error', error.message);
                 } finally {
                     submitButton.disabled = false;
                 }
                 return;
             }
 
-            // Non-pipeline modes (edit/create)
-            showStatus('loading', currentMode === 'edit' ? 'Editing video...' : 'Generating video...');
-
+            showStatus('loading', 'Transcoding request...');
             try {
-                let endpoint, body;
+                const endpoint = currentMode === 'edit' ? '/api/edit-video' : '/api/create-video';
+                const body = currentMode === 'edit'
+                    ? { compositionId: compositionSelect.value, prompt: promptValue }
+                    : { projectName: projectName.value, prompt: promptValue };
 
-                if (currentMode === 'edit') {
-                    endpoint = '/api/edit-video';
-                    body = { compositionId: compositionSelect.value, prompt: promptValue };
-                } else {
-                    endpoint = '/api/create-video';
-                    body = { projectName: projectName.value, prompt: promptValue };
-                }
-
-                const response = await fetch(endpoint, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(body)
-                });
-
-                const data = await response.json();
-
+                const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+                const data = await res.json();
                 if (data.success) {
-                    showStatus('success', data.message, data.usage);
-                    prompt.value = '';
-                    if (currentMode === 'create') {
-                        projectName.value = '';
-                    }
-                    loadCompositions();
+                    showStatus('success', 'Success. View output in Remotion.');
+                    prompt.value = ''; if (projectName) projectName.value = '';
                 } else {
-                    showStatus('error', data.error || 'An error occurred');
+                    showStatus('error', data.error || 'Synthesizer error.');
                 }
-            } catch (error) {
-                showStatus('error', 'Failed to connect to server');
+            } catch (e) {
+                showStatus('error', 'Network failure.');
             } finally {
                 submitButton.disabled = false;
             }
         });
 
-        // Refine Prompt
+        // Refine Logic
         refineButton.addEventListener('click', async () => {
             const promptValue = prompt.value.trim();
-            if (!promptValue) {
-                showStatus('error', 'Please enter a basic prompt first');
-                return;
-            }
+            if (!promptValue) { showStatus('error', 'Initial prompt required.'); return; }
 
             refineButton.disabled = true;
             const originalText = refineButton.innerHTML;
-            refineButton.innerHTML = '<span>⏳</span> Refining...';
+            refineButton.innerHTML = '<span>⏳</span> &nbsp; OPTIMIZING...';
 
             try {
                 let brandData = null;
-
-                // 1. Scrape if URL is provided
                 const url = websiteUrl.value.trim();
-                const name = brandName.value.trim();
-
                 if (url) {
-                    showStatus('loading', 'Scraping website for brand context...');
-                    const scrapeRes = await fetch('/api/scrape', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ url })
-                    });
-                    const scrapeData = await scrapeRes.json();
-                    if (scrapeData.success) {
-                        brandData = scrapeData.brandData;
-                    }
-                } else if (name) {
-                    brandData = { name, headline: '', tagline: '', features: [], colors: { primary: '' } };
+                    showStatus('loading', 'ACQUIRING BRAND ASSETS...');
+                    const sRes = await fetch('/api/scrape', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) });
+                    const sData = await sRes.json();
+                    if (sData.success) brandData = sData.brandData;
                 }
 
-                // 2. Synthesize
-                showStatus('loading', 'Synthesizing Detailed Prompt...');
-                const synthRes = await fetch('/api/synthesize-prompt', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ brandData, prompt: promptValue })
-                });
-
-                const synthData = await synthRes.json();
-
-                if (synthData.success) {
-                    prompt.value = synthData.refinedPrompt;
-                    showStatus('success', 'Prompt refined! Review it above before generating.');
-                } else {
-                    showStatus('error', synthData.error || 'Failed to refine prompt');
+                showStatus('loading', 'SYNTHESIZING OPTIMIZED PROMPT...');
+                const synRes = await fetch('/api/synthesize-prompt', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ brandData, prompt: promptValue }) });
+                const synData = await synRes.json();
+                if (synData.success) {
+                    prompt.value = synData.refinedPrompt;
+                    showStatus('success', 'PROMPT DENSITY OPTIMIZED');
                 }
-            } catch (error) {
-                console.error("Refine error:", error);
-                showStatus('error', `Refine failed: ${error.message || 'Check server logs'}`);
+            } catch (e) {
+                showStatus('error', 'Optimization failed.');
             } finally {
                 refineButton.disabled = false;
                 refineButton.innerHTML = originalText;
             }
         });
 
-        // Initialize
+        // Slider Logic
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.nav-dot');
+
+        function goToSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            currentSlide = n;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        setInterval(() => {
+            goToSlide((currentSlide + 1) % slides.length);
+        }, 6000);
+
+        // Init
         setMode('pipeline');
     </script>
 </body>

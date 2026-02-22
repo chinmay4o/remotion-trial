@@ -512,3 +512,197 @@ Before considering a video complete, verify:
 - [ ] Text has proper safe zone padding
 - [ ] Scenes vary in length (rhythm)
 - [ ] Video feels like motion graphics, NOT slides
+- [ ] **Every scene scores 3+ on Visual Intent (see Section 14)**
+- [ ] **No plain text on plain background - ever**
+
+---
+
+## 14. VISUAL INTENT FRAMEWORK (CRITICAL)
+
+### The Professional Standard
+**In professional motion graphics, there are NO "text-only" scenes.**
+
+Every frame has intentional visual design. The question isn't "does this scene need visuals?" - it's "what level of visual richness does this scene need?"
+
+### Visual Density Levels
+
+| Level | % of Video | Description | Use For |
+|-------|------------|-------------|---------|
+| **High Visual** | 35% | Device mockups, UI screens, icon grids, product shots | Features, product reveals, benefits |
+| **Medium Visual** | 40% | Animated shapes, abstract visuals, data elements that RELATE to message | Transitions, audience scenes, explanations |
+| **Kinetic Text** | 25% | Text IS the visual - sophisticated animation, depth, multiple layers | Hooks, CTAs, emphasis moments |
+
+**0% plain text on plain background** - This is the slideshow zone. Never acceptable.
+
+### Visual Intent Score (Every Scene Must Score 3+)
+
+| Element | Points |
+|---------|--------|
+| Animated background (grid drift, gradient) | 1 |
+| Supporting visual that RELATES to message | 1 |
+| Text with ReactBits animation | 1 |
+| Depth layer (blurred shapes, large faded text) | 1 |
+| Accent elements (particles, corner badge, glow) | 1 |
+
+**Score Guide:**
+- **5 points**: Hero scenes, product reveals, key moments
+- **4 points**: Feature scenes, benefits, social proof
+- **3 points**: Transitions, supporting scenes
+- **2 or below**: ❌ SLIDESHOW - needs more visual work - UNACCEPTABLE
+
+### The 4-Layer Scene Structure
+
+```
+┌─────────────────────────────────────────────────┐
+│  Layer 4: ACCENTS                               │
+│  (corner badge, particles, subtle glow)         │
+├─────────────────────────────────────────────────┤
+│  Layer 3: PRIMARY CONTENT                       │
+│  (animated text with ReactBits)                 │
+├─────────────────────────────────────────────────┤
+│  Layer 2: SUPPORTING VISUAL                     │
+│  (mockup, icons, shapes that RELATE to message) │
+├─────────────────────────────────────────────────┤
+│  Layer 1: BACKGROUND + DEPTH                    │
+│  (gradient + grid + large faded elements)       │
+└─────────────────────────────────────────────────┘
+```
+
+**Critical Rule:** Layer 2 must RELATE to the message, not be generic decoration.
+
+### Message → Visual Mapping (Required)
+
+| Message Type | Required Visual Context |
+|--------------|------------------------|
+| Feature ("AI-Powered") | Dashboard/UI showing AI in action |
+| Audience ("For Coaches") | Growth chart, progress arrow, coaching metaphor |
+| Benefit ("Save 10 hrs") | Clock, time visual, before/after comparison |
+| Product ("Link-in-Bio") | Phone mockup with the product UI |
+| Social Proof ("10K users") | Avatar grid, counter animation, ratings |
+| Action ("Start Free") | Button mockup, pathway visual, arrow |
+| Problem ("Struggling with X") | Error state, frustrated UI, chaos visual |
+| Solution ("Finally, Y") | Clean UI, checkmarks, resolved state |
+
+### Scene Archetypes
+
+#### HIGH VISUAL Scenes (35%)
+
+**Feature Showcase:**
+- Layout: Left visual (60%) + Right text (40%)
+- Visual: Browser/dashboard mockup showing the feature
+- Score: 5/5
+
+**Product Reveal:**
+- Layout: Center device mockup + floating text
+- Visual: Phone/browser with actual product UI
+- Score: 5/5
+
+**Benefit Grid:**
+- Layout: Icon grid (2x3 or 3x3) + center/bottom text
+- Visual: Icons representing each benefit
+- Score: 5/5
+
+#### MEDIUM VISUAL Scenes (40%)
+
+**Audience Scene:**
+- Layout: Abstract visual + text
+- Visual: Visual metaphor (coaches → growth chart, creators → tools)
+- Score: 4/5
+
+**Concept Illustration:**
+- Layout: Animated shapes + text
+- Visual: Abstract shapes (speed → flowing lines, growth → expanding circles)
+- Score: 4/5
+
+#### KINETIC TEXT Scenes (25%)
+
+**Hook/Impact:**
+- Layout: Full-width text as visual centerpiece
+- Required elements (NOT plain):
+  - Text container with gradient border
+  - Multiple text layers at different opacities
+  - Animated underline or highlight
+  - Background glow pulsing with text
+- Score: 3-4/5
+
+**CTA Scene:**
+- Layout: Text with button mockup
+- Required elements:
+  - Fake button/CTA element
+  - Arrow or directional element
+- Score: 3-4/5
+
+### Inline Visual Examples
+
+**Phone Mockup (create inline):**
+```tsx
+<div style={{
+  width: 280, height: 560, borderRadius: 40,
+  background: '#1a1a1a', border: '4px solid #333',
+  padding: 12, boxShadow: `0 20px 60px ${BRAND.primary}40`
+}}>
+  {/* Notch */}
+  <div style={{ width: 60, height: 6, background: '#333', borderRadius: 3, margin: '0 auto 12px' }} />
+  {/* App content inside */}
+  <div style={{ background: '#0d0d0d', borderRadius: 28, height: 'calc(100% - 18px)', padding: 16 }}>
+    {/* Fake app UI here */}
+  </div>
+</div>
+```
+
+**Browser Window (create inline):**
+```tsx
+<div style={{
+  width: 800, height: 500, borderRadius: 12,
+  background: '#1a1a1a', border: '1px solid #333',
+  overflow: 'hidden'
+}}>
+  {/* Title bar with dots */}
+  <div style={{ height: 36, background: '#0d0d0d', display: 'flex', alignItems: 'center', padding: '0 12px', gap: 8 }}>
+    <div style={{ width: 12, height: 12, borderRadius: '50%', background: '#ff5f57' }} />
+    <div style={{ width: 12, height: 12, borderRadius: '50%', background: '#ffbd2e' }} />
+    <div style={{ width: 12, height: 12, borderRadius: '50%', background: '#28ca41' }} />
+  </div>
+  {/* Dashboard content */}
+  <div style={{ padding: 20 }}>
+    {/* Fake dashboard UI here */}
+  </div>
+</div>
+```
+
+**Icon Grid (create inline):**
+```tsx
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
+  {['📊', '💰', '🚀', '⚡', '🎯', '✨'].map((icon, i) => (
+    <div key={i} style={{
+      width: 80, height: 80, borderRadius: 16,
+      background: `${BRAND.primary}15`, border: `1px solid ${BRAND.primary}30`,
+      display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 36
+    }}>{icon}</div>
+  ))}
+</div>
+```
+
+**Kinetic Text Frame (for text-focused scenes):**
+```tsx
+<div style={{
+  padding: '32px 64px', borderRadius: 20,
+  background: 'rgba(255,255,255,0.03)',
+  border: '1px solid rgba(255,255,255,0.1)',
+  boxShadow: `0 0 60px ${BRAND.primary}20`
+}}>
+  <SplitText text="Your headline" frame={frame} ... />
+</div>
+```
+
+### Visual Intent Audit Checklist
+
+For EVERY scene, verify:
+- [ ] Does the visual RELATE to the message? (not generic decoration)
+- [ ] Is there visual context that helps viewer understand the concept?
+- [ ] Score ≥ 3 on Visual Intent?
+
+**If a scene fails:**
+1. Identify what's missing from the 4 layers
+2. Add appropriate visual based on message type
+3. Never leave plain text on gradient

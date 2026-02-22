@@ -1,0 +1,888 @@
+{
+  "brandName": "bolt.new",
+  "totalFrames": 2957,
+  "totalDuration": 98.56666666666666,
+  "fps": 30,
+  "frames": [
+    {
+      "frameStart": 0,
+      "frameEnd": 3,
+      "durationFrames": 3,
+      "durationSeconds": 0.1,
+      "sceneName": "Black Intro",
+      "sceneType": "hook",
+      "background": "#000000",
+      "textContent": "",
+      "textStyle": {
+        "fontSize": 0,
+        "fontWeight": 400,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 3,
+      "frameEnd": 49,
+      "durationFrames": 46,
+      "durationSeconds": 1.53,
+      "sceneName": "Pain Point",
+      "sceneType": "hook",
+      "background": "#050505",
+      "textContent": "Coding Apps",
+      "textStyle": {
+        "fontSize": 80,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "wordReveal",
+        "lineGraphDraw"
+      ],
+      "continuousAnimations": [
+        "vibrate"
+      ]
+    },
+    {
+      "frameStart": 49,
+      "frameEnd": 50,
+      "durationFrames": 1,
+      "durationSeconds": 0.03,
+      "sceneName": "Black Transition",
+      "sceneType": "hook",
+      "background": "#000000",
+      "textContent": "",
+      "textStyle": {
+        "fontSize": 0,
+        "fontWeight": 400,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 50,
+      "frameEnd": 74,
+      "durationFrames": 24,
+      "durationSeconds": 0.8,
+      "sceneName": "Amplify Pain",
+      "sceneType": "hook",
+      "background": "#000000",
+      "textContent": "IS HAAARD!",
+      "textStyle": {
+        "fontSize": 120,
+        "fontWeight": 900,
+        "color": "#FF0000",
+        "position": "center"
+      },
+      "animations": [
+        "shake",
+        "textPop"
+      ],
+      "continuousAnimations": [
+        "glitchEffect"
+      ]
+    },
+    {
+      "frameStart": 74,
+      "frameEnd": 106,
+      "durationFrames": 32,
+      "durationSeconds": 1.07,
+      "sceneName": "Restate Problem",
+      "sceneType": "hook",
+      "background": "#050505",
+      "textContent": "Technical Debt",
+      "textStyle": {
+        "fontSize": 70,
+        "fontWeight": 600,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "zoomExit3D"
+      ],
+      "continuousAnimations": [
+        "float"
+      ]
+    },
+    {
+      "frameStart": 106,
+      "frameEnd": 150,
+      "durationFrames": 44,
+      "durationSeconds": 1.47,
+      "sceneName": "Infrastructure Pain",
+      "sceneType": "hook",
+      "background": "#050505",
+      "textContent": "Infrastructure Hell",
+      "textStyle": {
+        "fontSize": 70,
+        "fontWeight": 600,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "blurIn"
+      ],
+      "continuousAnimations": [
+        "breathing"
+      ]
+    },
+    {
+      "frameStart": 150,
+      "frameEnd": 180,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Logo Transition",
+      "sceneType": "transition",
+      "background": "rgba(254, 254, 255, 0.1)",
+      "textContent": "bolt.new",
+      "textStyle": {
+        "fontSize": 60,
+        "fontWeight": 800,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "particleExplosion"
+      ],
+      "continuousAnimations": [
+        "glowPulse"
+      ]
+    },
+    {
+      "frameStart": 180,
+      "frameEnd": 220,
+      "durationFrames": 40,
+      "durationSeconds": 1.33,
+      "sceneName": "What if",
+      "sceneType": "transition",
+      "background": "#000000",
+      "textContent": "What if you could...",
+      "textStyle": {
+        "fontSize": 50,
+        "fontWeight": 300,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "fadeSlideUp"
+      ],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 220,
+      "frameEnd": 253,
+      "durationFrames": 33,
+      "durationSeconds": 1.1,
+      "sceneName": "Spot Word",
+      "sceneType": "transition",
+      "background": "#000000",
+      "textContent": "vibe",
+      "textStyle": {
+        "fontSize": 110,
+        "fontWeight": 900,
+        "color": "#8B5CF6",
+        "position": "center"
+      },
+      "animations": [
+        "arrowBounce"
+      ],
+      "continuousAnimations": [
+        "hueRotate"
+      ]
+    },
+    {
+      "frameStart": 253,
+      "frameEnd": 303,
+      "durationFrames": 50,
+      "durationSeconds": 1.67,
+      "sceneName": "Value Prop Left",
+      "sceneType": "transition",
+      "background": "#050505",
+      "textContent": "Code your dreams",
+      "textStyle": {
+        "fontSize": 60,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "left"
+      },
+      "animations": [
+        "slideInLeft"
+      ],
+      "continuousAnimations": [
+        "breathing"
+      ]
+    },
+    {
+      "frameStart": 303,
+      "frameEnd": 333,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Value Prop More",
+      "sceneType": "transition",
+      "background": "#050505",
+      "textContent": "With just words",
+      "textStyle": {
+        "fontSize": 60,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "left"
+      },
+      "animations": [
+        "slideInLeft"
+      ],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 333,
+      "frameEnd": 403,
+      "durationFrames": 70,
+      "durationSeconds": 2.33,
+      "sceneName": "Search Bar UI",
+      "sceneType": "transition",
+      "background": "#111111",
+      "textContent": "Build a SaaS platform...",
+      "textStyle": {
+        "fontSize": 40,
+        "fontWeight": 400,
+        "color": "#AAAAAA",
+        "position": "center"
+      },
+      "animations": [
+        "typewriter",
+        "cursorBlink"
+      ],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 403,
+      "frameEnd": 418,
+      "durationFrames": 15,
+      "durationSeconds": 0.5,
+      "sceneName": "Exclamation Pop",
+      "sceneType": "reveal",
+      "background": "#8B5CF6",
+      "textContent": "!",
+      "textStyle": {
+        "fontSize": 200,
+        "fontWeight": 900,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "bouncePop"
+      ],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 418,
+      "frameEnd": 453,
+      "durationFrames": 35,
+      "durationSeconds": 1.17,
+      "sceneName": "Meet Word",
+      "sceneType": "reveal",
+      "background": "#000000",
+      "textContent": "Meet",
+      "textStyle": {
+        "fontSize": 80,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "scaleUp"
+      ],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 453,
+      "frameEnd": 523,
+      "durationFrames": 70,
+      "durationSeconds": 2.33,
+      "sceneName": "Brand Pill Reveal",
+      "sceneType": "reveal",
+      "background": "#050505",
+      "textContent": "bolt.new",
+      "textStyle": {
+        "fontSize": 90,
+        "fontWeight": 900,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "pillExpand",
+        "glowSweep"
+      ],
+      "continuousAnimations": [
+        "float"
+      ]
+    },
+    {
+      "frameStart": 523,
+      "frameEnd": 583,
+      "durationFrames": 60,
+      "durationSeconds": 2,
+      "sceneName": "Tagline Reveal",
+      "sceneType": "reveal",
+      "background": "#000000",
+      "textContent": "What will you build today?",
+      "textStyle": {
+        "fontSize": 50,
+        "fontWeight": 400,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "fadeReveal"
+      ],
+      "continuousAnimations": [
+        "glowPulse"
+      ]
+    },
+    {
+      "frameStart": 583,
+      "frameEnd": 683,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Sonnet 4.6 UI",
+      "sceneType": "product",
+      "background": "#1a1a1a",
+      "textContent": "Powered by Sonnet 4.6",
+      "textStyle": {
+        "fontSize": 40,
+        "fontWeight": 700,
+        "color": "#8B5CF6",
+        "position": "bottom"
+      },
+      "animations": [
+        "cursorMove",
+        "windowFocus"
+      ],
+      "continuousAnimations": [
+        "breathing"
+      ]
+    },
+    {
+      "frameStart": 683,
+      "frameEnd": 783,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Figma Import",
+      "sceneType": "product",
+      "background": "#1a1a1a",
+      "textContent": "Import from Figma",
+      "textStyle": {
+        "fontSize": 40,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "bottom"
+      },
+      "animations": [
+        "dragAndDrop",
+        "fileConvert"
+      ],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 783,
+      "frameEnd": 883,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Context Power",
+      "sceneType": "product",
+      "background": "#050505",
+      "textContent": "1000x More Context",
+      "textStyle": {
+        "fontSize": 50,
+        "fontWeight": 800,
+        "color": "#8B5CF6",
+        "position": "center"
+      },
+      "animations": [
+        "dataStream",
+        "zoomIn"
+      ],
+      "continuousAnimations": [
+        "glowPulse"
+      ]
+    },
+    {
+      "frameStart": 883,
+      "frameEnd": 983,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Intelligent Testing",
+      "sceneType": "product",
+      "background": "#1a1a1a",
+      "textContent": "Auto-Refactoring",
+      "textStyle": {
+        "fontSize": 40,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "bottom"
+      },
+      "animations": [
+        "codeScroll",
+        "checkMarkPop"
+      ],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 983,
+      "frameEnd": 1083,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Error Reduction",
+      "sceneType": "product",
+      "background": "#000000",
+      "textContent": "98% Fewer Errors",
+      "textStyle": {
+        "fontSize": 70,
+        "fontWeight": 900,
+        "color": "#00FF00",
+        "position": "center"
+      },
+      "animations": [
+        "numberCount",
+        "graphDrop"
+      ],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 1083,
+      "frameEnd": 1183,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Bolt Cloud DB",
+      "sceneType": "product",
+      "background": "#1a1a1a",
+      "textContent": "Unlimited Databases",
+      "textStyle": {
+        "fontSize": 40,
+        "fontWeight": 700,
+        "color": "#8B5CF6",
+        "position": "bottom"
+      },
+      "animations": [
+        "gridExpand",
+        "iconPulse"
+      ],
+      "continuousAnimations": [
+        "float"
+      ]
+    },
+    {
+      "frameStart": 1183,
+      "frameEnd": 1283,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "User Auth",
+      "sceneType": "product",
+      "background": "#1a1a1a",
+      "textContent": "Integrated Auth",
+      "textStyle": {
+        "fontSize": 40,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "bottom"
+      },
+      "animations": [
+        "lockAnimation",
+        "shieldGlow"
+      ],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 1283,
+      "frameEnd": 1383,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "SEO Hosting",
+      "sceneType": "product",
+      "background": "#050505",
+      "textContent": "SEO Optimized Hosting",
+      "textStyle": {
+        "fontSize": 40,
+        "fontWeight": 700,
+        "color": "#8B5CF6",
+        "position": "bottom"
+      },
+      "animations": [
+        "speedLines",
+        "rocketLaunch"
+      ],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 1383,
+      "frameEnd": 1483,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Visual Interface",
+      "sceneType": "product",
+      "background": "#1a1a1a",
+      "textContent": "No Steep Learning Curve",
+      "textStyle": {
+        "fontSize": 40,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "bottom"
+      },
+      "animations": [
+        "interfaceSweep",
+        "cursorClick"
+      ],
+      "continuousAnimations": [
+        "breathing"
+      ]
+    },
+    {
+      "frameStart": 1483,
+      "frameEnd": 1583,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Fast Easy Powerful",
+      "sceneType": "product",
+      "background": "#000000",
+      "textContent": "Fast. Easy. Powerful.",
+      "textStyle": {
+        "fontSize": 60,
+        "fontWeight": 900,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "wordStaggerReveal"
+      ],
+      "continuousAnimations": [
+        "glowPulse"
+      ]
+    },
+    {
+      "frameStart": 1583,
+      "frameEnd": 1683,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "GitHub Integration",
+      "sceneType": "product",
+      "background": "#1a1a1a",
+      "textContent": "Direct GitHub Import",
+      "textStyle": {
+        "fontSize": 40,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "bottom"
+      },
+      "animations": [
+        "syncIconRotate",
+        "codeFlow"
+      ],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 1683,
+      "frameEnd": 1783,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Launch Speed",
+      "sceneType": "product",
+      "background": "#050505",
+      "textContent": "Days, Not Months",
+      "textStyle": {
+        "fontSize": 50,
+        "fontWeight": 800,
+        "color": "#8B5CF6",
+        "position": "center"
+      },
+      "animations": [
+        "calendarFlip",
+        "fastForward"
+      ],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 1783,
+      "frameEnd": 1883,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Design Systems",
+      "sceneType": "product",
+      "background": "#1a1a1a",
+      "textContent": "Integrated Design Systems",
+      "textStyle": {
+        "fontSize": 40,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "bottom"
+      },
+      "animations": [
+        "colorPaletteReveal",
+        "fontCycle"
+      ],
+      "continuousAnimations": [
+        "float"
+      ]
+    },
+    {
+      "frameStart": 1883,
+      "frameEnd": 1958,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Progress Arc 1",
+      "sceneType": "social",
+      "background": "#000000",
+      "textContent": "10,000+ Projects",
+      "textStyle": {
+        "fontSize": 60,
+        "fontWeight": 800,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "arcDraw",
+        "numberCount"
+      ],
+      "continuousAnimations": [
+        "glowPulse"
+      ]
+    },
+    {
+      "frameStart": 1958,
+      "frameEnd": 2033,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Progress Arc 2",
+      "sceneType": "social",
+      "background": "#000000",
+      "textContent": "Launched on Bolt",
+      "textStyle": {
+        "fontSize": 40,
+        "fontWeight": 400,
+        "color": "#8B5CF6",
+        "position": "bottom"
+      },
+      "animations": [
+        "arcComplete"
+      ],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 2033,
+      "frameEnd": 2133,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Testimonial 1",
+      "sceneType": "social",
+      "background": "#111111",
+      "textContent": "\"Bridged the gap between vision and reality.\"",
+      "textStyle": {
+        "fontSize": 35,
+        "fontWeight": 400,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "quoteFadeIn"
+      ],
+      "continuousAnimations": [
+        "breathing"
+      ]
+    },
+    {
+      "frameStart": 2133,
+      "frameEnd": 2233,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Testimonial 2",
+      "sceneType": "social",
+      "background": "#111111",
+      "textContent": "\"No more AI anxiety.\"",
+      "textStyle": {
+        "fontSize": 40,
+        "fontWeight": 400,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "quoteFadeIn"
+      ],
+      "continuousAnimations": [
+        "breathing"
+      ]
+    },
+    {
+      "frameStart": 2233,
+      "frameEnd": 2333,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Zero Learning Curve",
+      "sceneType": "social",
+      "background": "#050505",
+      "textContent": "Zero steep learning curves.",
+      "textStyle": {
+        "fontSize": 45,
+        "fontWeight": 600,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "slideUp"
+      ],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 2333,
+      "frameEnd": 2433,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Eliminate Anxiety",
+      "sceneType": "social",
+      "background": "#000000",
+      "textContent": "Eliminate AI Friction",
+      "textStyle": {
+        "fontSize": 50,
+        "fontWeight": 700,
+        "color": "#8B5CF6",
+        "position": "center"
+      },
+      "animations": [
+        "textBlurOut"
+      ],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 2433,
+      "frameEnd": 2533,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Vision to Reality",
+      "sceneType": "social",
+      "background": "#050505",
+      "textContent": "Bridge vision and reality.",
+      "textStyle": {
+        "fontSize": 40,
+        "fontWeight": 400,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "scaleDown"
+      ],
+      "continuousAnimations": [
+        "float"
+      ]
+    },
+    {
+      "frameStart": 2533,
+      "frameEnd": 2633,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Scale Business",
+      "sceneType": "social",
+      "background": "#000000",
+      "textContent": "Scale your business with bolt.new",
+      "textStyle": {
+        "fontSize": 40,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "zoomIn"
+      ],
+      "continuousAnimations": [
+        "glowPulse"
+      ]
+    },
+    {
+      "frameStart": 2633,
+      "frameEnd": 2733,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "CTA Trial",
+      "sceneType": "cta",
+      "background": "#8B5CF6",
+      "textContent": "Start your FREE trial",
+      "textStyle": {
+        "fontSize": 60,
+        "fontWeight": 900,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "buttonPop",
+        "shimmer"
+      ],
+      "continuousAnimations": [
+        "breathing"
+      ]
+    },
+    {
+      "frameStart": 2733,
+      "frameEnd": 2833,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Brand Logo Pulse",
+      "sceneType": "cta",
+      "background": "#000000",
+      "textContent": "bolt.new",
+      "textStyle": {
+        "fontSize": 80,
+        "fontWeight": 900,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "heartbeat"
+      ],
+      "continuousAnimations": [
+        "glowPulse"
+      ]
+    },
+    {
+      "frameStart": 2833,
+      "frameEnd": 2901,
+      "durationFrames": 68,
+      "durationSeconds": 2.27,
+      "sceneName": "Final Headline",
+      "sceneType": "cta",
+      "background": "#050505",
+      "textContent": "What will you build today?",
+      "textStyle": {
+        "fontSize": 50,
+        "fontWeight": 400,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "fadeReveal"
+      ],
+      "continuousAnimations": []
+    },
+    {
+      "frameStart": 2901,
+      "frameEnd": 2957,
+      "durationFrames": 56,
+      "durationSeconds": 1.87,
+      "sceneName": "URL Hold",
+      "sceneType": "cta",
+      "background": "#000000",
+      "textContent": "https://bolt.new/",
+      "textStyle": {
+        "fontSize": 40,
+        "fontWeight": 700,
+        "color": "#8B5CF6",
+        "position": "center"
+      },
+      "animations": [
+        "slideUpHold"
+      ],
+      "continuousAnimations": [
+        "glowPulse"
+      ]
+    }
+  ]
+}
