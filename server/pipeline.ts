@@ -12,6 +12,7 @@
  */
 
 import { GoogleGenAI } from "@google/genai";
+import Anthropic from "@anthropic-ai/sdk";
 import puppeteer from "puppeteer";
 import * as fs from "fs";
 import * as path from "path";
@@ -20,8 +21,11 @@ import {
     VideoScene,
 } from "./elevenLabsMusic";
 
-// Initialize Gemini AI
-const ai = new GoogleGenAI({ apiKey: process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY || "" });
+// Initialize Gemini AI (for UI/design-focused code generation)
+const gemini = new GoogleGenAI({ apiKey: process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY || "" });
+
+// Initialize Claude (for script generation and code review/refinement)
+const claude = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || "" });
 
 // ============================================
 // PIPELINE CONFIGURATION
@@ -144,39 +148,40 @@ export interface DurationConfig {
 }
 
 // Tier configurations - auto-detected based on scraped content
+// All videos are 60-90 seconds max for optimal engagement
 const DURATION_TIERS: Record<ContentTier, DurationConfig> = {
     MINIMAL: {
         tier: "MINIMAL",
-        minDuration: 900,      // 30 seconds
-        maxDuration: 1350,     // 45 seconds
-        targetDuration: 1125,  // 37.5 seconds
-        minScenes: 8,
-        maxScenes: 15,
+        minDuration: 1800,     // 60 seconds
+        maxDuration: 2100,     // 70 seconds
+        targetDuration: 1950,  // 65 seconds
+        minScenes: 12,
+        maxScenes: 18,
         maxSceneDuration: 90,  // 3 seconds max per scene
         fps: 30,
-        description: "Short, punchy video for brands with minimal content (0-2 features)"
+        description: "Compact video for brands with minimal content (0-2 features) - 60-70s"
     },
     STANDARD: {
         tier: "STANDARD",
-        minDuration: 1500,     // 50 seconds
-        maxDuration: 2250,     // 75 seconds
-        targetDuration: 1875,  // 62.5 seconds
+        minDuration: 1800,     // 60 seconds
+        maxDuration: 2400,     // 80 seconds
+        targetDuration: 2100,  // 70 seconds
         minScenes: 15,
-        maxScenes: 25,
+        maxScenes: 22,
         maxSceneDuration: 90,
         fps: 30,
-        description: "Balanced video for brands with moderate content (3-5 features)"
+        description: "Balanced video for brands with moderate content (3-5 features) - 60-80s"
     },
     RICH: {
         tier: "RICH",
-        minDuration: 2400,     // 80 seconds
-        maxDuration: 3000,     // 100 seconds
-        targetDuration: 2700,  // 90 seconds
-        minScenes: 25,
-        maxScenes: 35,
+        minDuration: 2100,     // 70 seconds
+        maxDuration: 2700,     // 90 seconds
+        targetDuration: 2400,  // 80 seconds
+        minScenes: 18,
+        maxScenes: 28,
         maxSceneDuration: 100,
         fps: 30,
-        description: "Full-length video for content-rich brands (6+ features)"
+        description: "Full-length video for content-rich brands (6+ features) - 70-90s"
     }
 };
 
@@ -793,7 +798,7 @@ The paragraph MUST weave together the following elements into a cohesive narrati
 
 Output ONLY the single paragraph. Do not use bullet points, headers, or multiple paragraphs. Ensure the tone is sleek, energetic, and marketing-focused.`;
 
-    const response = await ai.models.generateContent({
+    const response = await gemini.models.generateContent({
         model: "gemini-3-flash-preview",
         contents: [synthesisPrompt],
     });
@@ -903,20 +908,22 @@ ${userPrompt}
 Generate ALL ${config.minScenes}-${config.maxScenes} scenes. The frames array must total to ${config.minDuration}-${config.maxDuration} frames.
 Return ONLY the JSON, nothing else.`;
 
-    console.log("   Calling Gemini 3 Flash API...");
+    console.log("   Calling Claude API for detailed script generation...");
 
-    const response = await ai.models.generateContent({
-        model: "gemini-3-flash-preview",
-        contents: [scriptPrompt],
-        config: {
-            temperature: 0.7,
-            maxOutputTokens: 16000,
-        },
+    const response = await claude.messages.create({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 16000,
+        messages: [
+            {
+                role: "user",
+                content: scriptPrompt
+            }
+        ]
     });
 
-    const responseText = response?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    const responseText = response.content[0].type === "text" ? response.content[0].text : "";
     if (!responseText) {
-        throw new Error("No response from Gemini");
+        throw new Error("No response from Claude");
     }
 
     // Parse JSON from response
@@ -932,7 +939,7 @@ Return ONLY the JSON, nothing else.`;
             throw new Error(`Failed to parse script JSON: ${e}`);
         }
     } else {
-        throw new Error("Could not find JSON in Claude response");
+        throw new Error("Could not find JSON in script response");
     }
 
     // Validate and fix script
@@ -1145,7 +1152,7 @@ Return ONLY the complete code. No explanations before or after.`;
 
         console.log("   Calling Gemini 3 Flash API...");
 
-        const response = await ai.models.generateContent({
+        const response = await gemini.models.generateContent({
             model: "gemini-3-flash-preview",
             contents: [codePrompt],
             config: {
@@ -1197,6 +1204,121 @@ Return ONLY the complete code. No explanations before or after.`;
     }
 
     return code;
+}
+
+// ============================================
+// STEP 3.5: CLAUDE CODE REVIEW & REFINEMENT
+// ============================================
+/**
+ * Claude reviews the Gemini-generated code and ensures it follows:
+ * - Frame-by-frame guidelines from the script
+ * - ReactBits component usage standards
+ * - Motion graphics quality standards
+ * - Proper timing and transitions
+ */
+export async function reviewAndRefineWithClaude(
+    code: string,
+    script: VideoScript,
+    brandData: BrandData,
+    durationConfig: DurationConfig
+): Promise<string> {
+    console.log(`\n${"=".repeat(60)}`);
+    console.log(`🔍 STEP 3.5: CLAUDE CODE REVIEW & REFINEMENT`);
+    console.log(`${"=".repeat(60)}\n`);
+
+    const frameSpec = getFrameByFrameSpec();
+
+    const reviewPrompt = `You are a senior Remotion video developer reviewing and refining code generated by another AI.
+
+## YOUR ROLE
+Review the Gemini-generated video code and refine it to EXACTLY match the frame-by-frame script.
+Ensure it follows motion graphics standards and ReactBits best practices.
+
+## FRAME-BY-FRAME SCRIPT (MUST FOLLOW EXACTLY)
+${JSON.stringify(script.frames, null, 2)}
+
+## MOTION GRAPHICS SPEC (REFERENCE)
+${frameSpec.slice(0, 8000)}
+
+## VIDEO REQUIREMENTS
+- Total Duration: ${script.totalFrames} frames (${script.totalDuration.toFixed(1)}s)
+- Scene Count: ${script.frames.length} scenes
+- Max Scene Duration: ${durationConfig.maxSceneDuration} frames
+- Brand: ${brandData.name}
+- Primary Color: ${brandData.colors?.primary || "#9B5DE5"}
+
+## CURRENT CODE TO REVIEW
+\`\`\`tsx
+${code}
+\`\`\`
+
+## REVIEW CHECKLIST
+1. **Frame Accuracy**: Does each Sequence match the script's frameStart and durationFrames?
+2. **Text Content**: Does each scene display the correct textContent from the script?
+3. **ReactBits Usage**: Is every text using ReactBits components (BlurText, SplitText, WaveText, TypewriterText, ShinyText, RotatingText)?
+4. **Animations**: Are the specified animations from the script implemented?
+5. **Background**: Grid+gradient OR pure gradient - no solid colors
+6. **Corner Badge**: RotatingText badge present throughout the video
+7. **No Breathing Scale**: NO zoom in/out pulsing animations
+8. **Brand Colors**: Primary color used correctly throughout
+9. **Transitions**: All HARD CUTS (no fades between scenes)
+10. **Typography**: Proper font sizes (90-120px hero, 60-80px headlines, 36-48px body)
+
+## YOUR TASK
+1. Review the code against the script and checklist
+2. Fix ANY issues you find
+3. Return the COMPLETE refined code
+
+If the code is already perfect, return it unchanged.
+Return ONLY the code, no explanations.
+
+\`\`\`tsx
+// Complete refined Remotion component code
+\`\`\``;
+
+    console.log("   Claude reviewing and refining code...");
+
+    const response = await claude.messages.create({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 65536,
+        messages: [
+            {
+                role: "user",
+                content: reviewPrompt
+            }
+        ]
+    });
+
+    const responseText = response.content[0].type === "text" ? response.content[0].text : "";
+    if (!responseText) {
+        console.warn("   ⚠️ No response from Claude, keeping original code");
+        return code;
+    }
+
+    // Extract code from response
+    const refinedCode = extractCode(responseText);
+
+    if (!refinedCode) {
+        console.warn("   ⚠️ Could not extract code from Claude response, keeping original");
+        return code;
+    }
+
+    // Validate the refined code
+    const validation = validateVideoStructure(refinedCode, durationConfig);
+
+    console.log(`   Claude refinement complete:`);
+    console.log(`   - Total frames: ${validation.totalFrames}`);
+    console.log(`   - Scene count: ${validation.sceneCount}`);
+    console.log(`   - Valid: ${validation.valid}`);
+
+    if (!validation.valid) {
+        console.log(`   ⚠️ Validation issues after Claude review:`);
+        validation.issues.forEach(issue => console.log(`      - ${issue}`));
+    }
+
+    console.log(`\n✅ Code refined by Claude: ${refinedCode.length} characters\n`);
+
+    return refinedCode;
 }
 
 // ============================================
@@ -1411,7 +1533,7 @@ Check:
 If frame matches expectations, respond with just: MATCHES
 If issues found, list them briefly (max 50 words).`;
 
-            const response = await ai.models.generateContent({
+            const response = await gemini.models.generateContent({
                 model: "gemini-3-flash-preview",
                 contents: [
                     {
@@ -1544,7 +1666,7 @@ If video is too short, ADD these scene types:
 // Complete fixed code here - must have ${TARGET_SPECS.minScenes}+ scenes totaling ${TARGET_SPECS.minDuration}+ frames
 \`\`\``;
 
-    const response = await ai.models.generateContent({
+    const response = await gemini.models.generateContent({
         model: "gemini-3-flash-preview",
         contents: [refinePrompt],
         config: {
@@ -1686,7 +1808,7 @@ ${editPrompt}
                 ? `\n\n## PREVIOUS ATTEMPT FAILED - FIX THESE ISSUES:\n${validation.issues.join("\n")}\n`
                 : "";
 
-            const response = await ai.models.generateContent({
+            const response = await gemini.models.generateContent({
                 model: "gemini-3-flash-preview",
                 contents: [editAttempts === 1 ? editCodePrompt : `${editCodePrompt}${previousIssues}`],
                 config: {
@@ -1951,7 +2073,7 @@ ${code}
 - Ensure proper Remotion imports
 - Return ONLY code in a tsx code block`;
 
-    const response = await ai.models.generateContent({
+    const response = await gemini.models.generateContent({
         model: "gemini-3-flash-preview",
         contents: [fixPrompt],
         config: {
@@ -2035,12 +2157,17 @@ export async function runPipeline(
         const script = await generateScript(brandData, improvisedPrompt, durationConfig);
         result.script = script;
 
-        // ========== STEP 3: GENERATE CODE ==========
-        // Pass the unique project name to code generation
+        // ========== STEP 3: GENERATE VIDEO CODE (Gemini - UI/Design focused) ==========
+        // Gemini is good at UI design, so it creates the first draft
         let videoCode = await generateVideoCode(brandData, script, durationConfig, projectName);
         result.videoCode = videoCode;
 
-        // ========== STEP 3.5: STRUCTURAL VALIDATION LOOP ==========
+        // ========== STEP 3.5: CLAUDE CODE REVIEW & REFINEMENT ==========
+        // Claude reviews and refines to ensure code follows frame guidelines
+        videoCode = await reviewAndRefineWithClaude(videoCode, script, brandData, durationConfig);
+        result.videoCode = videoCode;
+
+        // ========== STEP 3.6: STRUCTURAL VALIDATION LOOP ==========
         const componentName = projectName; // Use unique project name
         let structureValidation = validateVideoStructure(videoCode, durationConfig);
         let structureAttempts = 0;
