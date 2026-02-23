@@ -6,7 +6,7 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import { SceneWrapper, CenteredLayout, TextFrame, BrandConfig } from "../components/MotionFoundation";
-import BlurText from "../../components/ReactBits/BlurText";
+import { AnimatedText } from "../components/AnimatedText";
 import { Scene } from "../../schema/Script";
 
 export const HookScene: React.FC<{ scene: Scene }> = ({ scene }) => {
@@ -28,7 +28,7 @@ export const HookScene: React.FC<{ scene: Scene }> = ({ scene }) => {
         >
             <CenteredLayout gap={40} padding="0 150px">
                 <TextFrame primaryColor={brand.primaryColor} variant="glow">
-                    <BlurText
+                    <AnimatedText
                         text={scene.text}
                         frame={frame}
                         animateBy="words"
@@ -40,12 +40,13 @@ export const HookScene: React.FC<{ scene: Scene }> = ({ scene }) => {
                             textAlign: "center",
                             fontFamily: "Outfit, sans-serif",
                             lineHeight: 1.1,
+                            justifyContent: "center",
                         }}
                     />
                 </TextFrame>
 
                 {scene.subText && (
-                    <BlurText
+                    <AnimatedText
                         text={scene.subText}
                         frame={frame - 30}
                         animateBy="words"
@@ -55,6 +56,7 @@ export const HookScene: React.FC<{ scene: Scene }> = ({ scene }) => {
                             color: "rgba(255,255,255,0.6)",
                             fontFamily: "Outfit, sans-serif",
                             textAlign: "center",
+                            justifyContent: "center",
                         }}
                     />
                 )}

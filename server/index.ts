@@ -696,6 +696,9 @@ const server = Bun.serve({
             // Create SSE stream
             const stream = new ReadableStream({
                 start(controller) {
+                    let heartbeatInterval: ReturnType<typeof setInterval> | null = null;
+                    let isStreamClosed = false;
+
                     // Send initial status
                     const initialEvent = `data: ${JSON.stringify({
                         type: "connected",
@@ -706,14 +709,30 @@ const server = Bun.serve({
                     })}\n\n`;
                     controller.enqueue(new TextEncoder().encode(initialEvent));
 
+                    // Start heartbeat to keep connection alive during long operations
+                    // Claude API calls can take 60+ seconds, so we send a ping every 15 seconds
+                    heartbeatInterval = setInterval(() => {
+                        if (isStreamClosed) return;
+                        try {
+                            const heartbeat = `: heartbeat\n\n`;  // SSE comment - keeps connection alive
+                            controller.enqueue(new TextEncoder().encode(heartbeat));
+                        } catch (e) {
+                            // Stream closed, stop heartbeat
+                            if (heartbeatInterval) clearInterval(heartbeatInterval);
+                        }
+                    }, 15000);  // Every 15 seconds
+
                     // Subscribe to pipeline events
                     const unsubscribe = pipelineManager.subscribe(pipelineId, (event: ProgressEvent) => {
+                        if (isStreamClosed) return;
                         try {
                             const sseData = `data: ${JSON.stringify(event)}\n\n`;
                             controller.enqueue(new TextEncoder().encode(sseData));
 
                             // Close stream when pipeline completes or fails
                             if (event.type === "pipeline_complete" || event.type === "pipeline_error") {
+                                isStreamClosed = true;
+                                if (heartbeatInterval) clearInterval(heartbeatInterval);
                                 setTimeout(() => {
                                     try {
                                         controller.close();
@@ -724,6 +743,8 @@ const server = Bun.serve({
                             }
                         } catch (e) {
                             // Stream closed
+                            isStreamClosed = true;
+                            if (heartbeatInterval) clearInterval(heartbeatInterval);
                         }
                     });
 
@@ -735,6 +756,8 @@ const server = Bun.serve({
 
                     // Cleanup on close
                     return () => {
+                        isStreamClosed = true;
+                        if (heartbeatInterval) clearInterval(heartbeatInterval);
                         unsubscribe();
                         sseConnections.get(pipelineId)?.delete(controller);
                     };

@@ -1,15 +1,12 @@
 /**
  * MOTION FOUNDATION COMPONENTS
  * ============================
- * Core components that create the "premium motion graphics" feel.
- * Every scene MUST use these as its foundation.
- *
- * Based on MOTION_GRAPHICS_SPEC.md - After Effects-style videos
+ * Core components that create depth and visual interest.
+ * Use these flexibly based on what fits the video.
  */
 
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, spring, useVideoConfig } from "remotion";
-import RotatingText from "../../components/ReactBits/RotatingText";
 
 // Brand configuration passed to all components
 export interface BrandConfig {
@@ -111,7 +108,7 @@ export const DepthLayer: React.FC<{
 };
 
 /**
- * CornerBadge - Rotating text badge in corner
+ * CornerBadge - Rotating circular text badge in corner
  * Runs throughout entire video for premium feel
  */
 export const CornerBadge: React.FC<{
@@ -124,6 +121,7 @@ export const CornerBadge: React.FC<{
     position = "bottom-right"
 }) => {
     const frame = useCurrentFrame();
+    const rotation = frame * 0.5; // Slow rotation
 
     const positionStyles: Record<string, React.CSSProperties> = {
         "bottom-right": { bottom: -70, right: -70 },
@@ -132,28 +130,55 @@ export const CornerBadge: React.FC<{
         "top-left": { top: -70, left: -70 },
     };
 
+    // Create circular text by placing characters around a circle
+    const text = `${brandName.toUpperCase()} ★ PREMIUM ★ `;
+    const characters = text.split("");
+    const radius = 70;
+
     return (
         <div
             style={{
                 position: "absolute",
                 width: 180,
                 height: 180,
-                opacity: 0.5,
+                opacity: 0.4,
                 ...positionStyles[position],
             }}
         >
-            <RotatingText
-                texts={[brandName.toUpperCase(), "★", "PREMIUM", "★"]}
-                frame={frame}
-                rotationInterval={2000}
+            <div
                 style={{
-                    fontSize: 11,
-                    fontWeight: 800,
-                    letterSpacing: 4,
-                    color: primaryColor,
-                    fontFamily: "Outfit, sans-serif",
+                    position: "relative",
+                    width: "100%",
+                    height: "100%",
+                    transform: `rotate(${rotation}deg)`,
                 }}
-            />
+            >
+                {characters.map((char, i) => {
+                    const angle = (i / characters.length) * 360;
+                    const radian = (angle * Math.PI) / 180;
+                    const x = 90 + radius * Math.cos(radian);
+                    const y = 90 + radius * Math.sin(radian);
+
+                    return (
+                        <span
+                            key={i}
+                            style={{
+                                position: "absolute",
+                                left: x,
+                                top: y,
+                                fontSize: 11,
+                                fontWeight: 800,
+                                letterSpacing: 2,
+                                color: primaryColor,
+                                fontFamily: "Outfit, sans-serif",
+                                transform: `translate(-50%, -50%) rotate(${angle + 90}deg)`,
+                            }}
+                        >
+                            {char}
+                        </span>
+                    );
+                })}
+            </div>
         </div>
     );
 };

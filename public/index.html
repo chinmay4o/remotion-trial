@@ -15,12 +15,16 @@
             --brand-color: #FF5C35;
             /* Coral Orange */
             --brand-color-soft: rgba(255, 92, 53, 0.1);
-            --bg-black: #000000;
-            --bg-dark: #070707;
-            --bg-card: #0F0F0F;
-            --text-white: #FFFFFF;
-            --text-gray: #888888;
-            --border-gray: #1A1A1A;
+            --bg-black: #09090b;
+            --bg-dark: #0c0c0f;
+            --bg-card: #131316;
+            --bg-elevated: #18181b;
+            --bg-input: #1c1c20;
+            --text-white: #FAFAFA;
+            --text-gray: #a1a1aa;
+            --text-muted: #71717a;
+            --border-gray: #27272a;
+            --border-light: #3f3f46;
             --font-main: 'Lato', sans-serif;
             --font-mono: 'Space Mono', monospace;
         }
@@ -29,6 +33,35 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        /* Global custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: var(--border-gray);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: #333;
+        }
+
+        ::-webkit-scrollbar-corner {
+            background: transparent;
+        }
+
+        /* Firefox scrollbar */
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-gray) transparent;
         }
 
         body {
@@ -55,7 +88,7 @@
         /* Generator Side (Now on the Right) */
         .generator-side {
             flex: 1.2;
-            background-color: var(--bg-black);
+            background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-black) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -63,6 +96,28 @@
             overflow-y: auto;
             position: relative;
             border-left: 1px solid var(--border-gray);
+            /* Custom scrollbar styling */
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-gray) transparent;
+        }
+
+        .generator-side::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .generator-side::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .generator-side::-webkit-scrollbar-thumb {
+            background-color: var(--border-gray);
+            border-radius: 4px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+
+        .generator-side::-webkit-scrollbar-thumb:hover {
+            background-color: #333;
         }
 
         .generator-card {
@@ -79,12 +134,14 @@
         .card-header h2 {
             font-size: 28px;
             font-weight: 900;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
+            color: var(--text-white);
         }
 
         .card-header p {
-            color: var(--text-gray);
-            font-size: 14px;
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.5;
         }
 
         /* Mode Toggle */
@@ -103,7 +160,7 @@
             font-size: 11px;
             font-weight: 700;
             background: transparent;
-            color: var(--text-gray);
+            color: var(--text-muted);
             border: none;
             border-radius: 10px;
             cursor: pointer;
@@ -112,10 +169,15 @@
             text-transform: uppercase;
         }
 
+        .mode-button:hover:not(.active) {
+            color: var(--text-gray);
+            background-color: var(--bg-elevated);
+        }
+
         .mode-button.active {
-            background-color: var(--bg-black);
+            background-color: var(--bg-elevated);
             color: var(--brand-color);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
         }
 
         /* Form Elements */
@@ -129,7 +191,7 @@
             align-items: center;
             font-size: 12px;
             font-weight: 700;
-            color: var(--text-white);
+            color: var(--text-gray);
             margin-bottom: 12px;
             text-transform: uppercase;
             letter-spacing: 0.1em;
@@ -137,7 +199,7 @@
 
         .label-hint {
             font-size: 10px;
-            color: var(--text-gray);
+            color: var(--text-muted);
             font-weight: 400;
             font-family: var(--font-mono);
         }
@@ -146,7 +208,7 @@
         .textarea,
         .select {
             width: 100%;
-            background-color: #0A0A0A;
+            background-color: var(--bg-input);
             border: 1px solid var(--border-gray);
             border-radius: 12px;
             padding: 18px;
@@ -157,18 +219,297 @@
             transition: all 0.2s ease;
         }
 
+        .input:hover,
+        .textarea:hover {
+            border-color: var(--border-light);
+        }
+
         .input:focus,
         .textarea:focus,
         .select:focus {
             border-color: var(--brand-color);
-            background-color: #0F0F0F;
-            box-shadow: 0 0 0 1px var(--brand-color);
+            background-color: var(--bg-elevated);
+            box-shadow: 0 0 0 3px rgba(255, 92, 53, 0.1);
+        }
+
+        .input::placeholder,
+        .textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Custom Dropdown (shadcn style) */
+        .custom-select {
+            position: relative;
+            width: 100%;
+        }
+
+        .custom-select-trigger {
+            width: 100%;
+            padding: 18px;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            color: var(--text-white);
+            font-family: var(--font-main);
+            font-size: 15px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .custom-select-trigger:hover {
+            border-color: var(--border-light);
+            background-color: var(--bg-elevated);
+        }
+
+        .custom-select.open .custom-select-trigger {
+            border-color: var(--brand-color);
+            box-shadow: 0 0 0 3px rgba(255, 92, 53, 0.1);
+        }
+
+        .custom-select-trigger svg {
+            width: 16px;
+            height: 16px;
+            color: var(--text-muted);
+            transition: transform 0.2s ease;
+        }
+
+        .custom-select.open .custom-select-trigger svg {
+            transform: rotate(180deg);
+            color: var(--brand-color);
+        }
+
+        .custom-select-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            padding: 6px;
+            z-index: 50;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px) scale(0.98);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .custom-select.open .custom-select-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .custom-select-option {
+            padding: 12px 14px;
+            border-radius: 8px;
+            color: var(--text-gray);
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.15s ease;
+        }
+
+        .custom-select-option:hover {
+            background-color: var(--bg-elevated);
+            color: var(--text-white);
+        }
+
+        .custom-select-option.selected {
+            background-color: rgba(255, 92, 53, 0.15);
+            color: var(--brand-color);
+        }
+
+        .custom-select-option .check-icon {
+            width: 16px;
+            height: 16px;
+            opacity: 0;
+            flex-shrink: 0;
+        }
+
+        .custom-select-option.selected .check-icon {
+            opacity: 1;
+            color: var(--brand-color);
         }
 
         .textarea {
             resize: vertical;
             min-height: 140px;
             line-height: 1.6;
+        }
+
+        /* Textarea wrapper for refine button positioning */
+        .textarea-wrapper {
+            position: relative;
+        }
+
+        .textarea-wrapper .textarea {
+            padding-bottom: 50px;
+        }
+
+        /* Refine button inside textarea */
+        .refine-btn {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            padding: 10px 16px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+            color: var(--text-gray);
+            font-size: 11px;
+            font-weight: 600;
+            font-family: var(--font-mono);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .refine-btn:hover {
+            background: var(--bg-input);
+            border-color: var(--brand-color);
+            color: var(--brand-color);
+            box-shadow: 0 0 0 3px rgba(255, 92, 53, 0.1);
+        }
+
+        .refine-btn:active {
+            transform: scale(0.98);
+        }
+
+        .refine-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Sparkle icon with animation */
+        .refine-btn .sparkle {
+            display: inline-block;
+            animation: sparkle-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle-pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.7;
+                transform: scale(1.1);
+            }
+        }
+
+
+        /* Tooltip - clean white design */
+        .refine-btn .tooltip {
+            position: absolute;
+            bottom: calc(100% + 12px);
+            right: 0;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 12px;
+            font-weight: 400;
+            font-family: var(--font-main);
+            text-transform: none;
+            letter-spacing: normal;
+            color: #555;
+            line-height: 1.4;
+            width: max-content;
+            max-width: 260px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: all 0.2s ease;
+            pointer-events: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            z-index: 100;
+        }
+
+        .refine-btn .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            right: 24px;
+            border: 8px solid transparent;
+            border-top-color: #ffffff;
+        }
+
+        .refine-btn:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .refine-btn .tooltip strong {
+            color: #111;
+            display: block;
+            margin-bottom: 4px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* Loading state for refine button */
+        .refine-btn.loading .sparkle {
+            animation: spin-sparkle 1s linear infinite;
+        }
+
+        @keyframes spin-sparkle {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Validate button - matches design system */
+        .validate-button {
+            margin-top: 16px;
+            width: 100%;
+            padding: 14px 20px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            color: var(--text-gray);
+            font-weight: 700;
+            font-size: 11px;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .validate-button:hover {
+            background: var(--bg-input);
+            border-color: var(--border-light);
+            color: var(--text-white);
+        }
+
+        .validate-button:active {
+            transform: scale(0.99);
+        }
+
+        .validate-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .validate-button .validate-icon {
+            font-size: 14px;
         }
 
         /* Buttons */
@@ -202,30 +543,6 @@
             box-shadow: none;
         }
 
-        .secondary-button {
-            width: 100%;
-            padding: 14px;
-            background: transparent;
-            color: var(--text-gray);
-            border: 1px solid var(--border-gray);
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            font-family: var(--font-mono);
-            text-transform: uppercase;
-        }
-
-        .secondary-button:hover {
-            border-color: var(--text-gray);
-            color: var(--text-white);
-        }
 
         /* Branding Side (Now on the Left) */
         .branding-side {
@@ -404,7 +721,7 @@
         .progress-bar-container {
             width: 100%;
             height: 8px;
-            background-color: #0A0A0A;
+            background-color: var(--bg-card);
             border-radius: 4px;
             margin-bottom: 30px;
             overflow: hidden;
@@ -462,13 +779,13 @@
             height: 36px;
             border-radius: 10px;
             border: 1px solid var(--border-gray);
-            background-color: var(--bg-card);
+            background-color: var(--bg-elevated);
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: var(--font-mono);
             font-size: 12px;
-            color: var(--text-gray);
+            color: var(--text-muted);
             position: relative;
             transition: all 0.3s ease;
         }
@@ -515,14 +832,14 @@
 
         .status-box {
             margin-top: 24px;
-            padding: 20px;
+            padding: 16px 20px;
             border-radius: 12px;
             font-size: 14px;
             display: none;
             align-items: center;
             gap: 15px;
             font-weight: 600;
-            background-color: #0A0A0A;
+            background-color: var(--bg-card);
             border: 1px solid var(--border-gray);
         }
 
@@ -531,32 +848,53 @@
         }
 
         .status-box.loading {
-            border-color: var(--brand-color);
+            border-color: rgba(255, 92, 53, 0.3);
+            background-color: rgba(255, 92, 53, 0.05);
             color: var(--brand-color);
         }
 
         .status-box.success {
-            border-color: #22C55E;
+            border-color: rgba(34, 197, 94, 0.3);
+            background-color: rgba(34, 197, 94, 0.05);
             color: #22C55E;
         }
 
         .status-box.error {
-            border-color: #EF4444;
+            border-color: rgba(239, 68, 68, 0.3);
+            background-color: rgba(239, 68, 68, 0.05);
             color: #EF4444;
         }
 
         .progress-log {
             margin-top: 0;
             padding: 20px;
-            background-color: #050505;
-            border-radius: 16px;
+            background-color: var(--bg-card);
+            border-radius: 12px;
             font-family: var(--font-mono);
             font-size: 10px;
             max-height: 120px;
             overflow-y: auto;
             border: 1px solid var(--border-gray);
-            color: #555;
+            color: var(--text-muted);
             scrollbar-width: thin;
+            scrollbar-color: var(--border-gray) transparent;
+        }
+
+        .progress-log::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .progress-log::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .progress-log::-webkit-scrollbar-thumb {
+            background-color: var(--border-gray);
+            border-radius: 3px;
+        }
+
+        .progress-log::-webkit-scrollbar-thumb:hover {
+            background-color: #333;
         }
 
         .log-entry {
@@ -676,11 +1014,21 @@
                     <!-- Edit Mode: Composition Dropdown -->
                     <div class="form-group hidden" id="editSection">
                         <label class="label">Select Project <span class="label-hint">EXISTING_FILES</span></label>
-                        <select class="select" id="compositionSelect">
-                            <option value="">Loading...</option>
-                        </select>
-                        <button class="validate-button" id="validateFramesBtn" style="margin-top: 12px; width: 100%; padding: 12px 20px; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border: 1px solid #0f3460; border-radius: 8px; color: #4cc9f0; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s ease;">
-                            <span>🔍</span> VALIDATE & POLISH FRAMES
+                        <div class="custom-select" id="projectSelect">
+                            <button type="button" class="custom-select-trigger" id="projectSelectTrigger">
+                                <span class="selected-text">Select a project...</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                            <div class="custom-select-dropdown" id="projectSelectDropdown">
+                                <!-- Options populated by JS -->
+                            </div>
+                        </div>
+                        <input type="hidden" id="compositionSelect" value="">
+                        <button class="validate-button" id="validateFramesBtn">
+                            <span class="validate-icon">🔍</span>
+                            <span>VALIDATE & POLISH FRAMES</span>
                         </button>
                     </div>
 
@@ -706,12 +1054,18 @@
                     <div class="form-group">
                         <label class="label" id="promptLabel">Vision <span
                                 class="label-hint">INPUT_PROMPT</span></label>
-                        <textarea class="textarea" id="prompt" placeholder="Describe your video vision..."></textarea>
+                        <div class="textarea-wrapper">
+                            <textarea class="textarea" id="prompt" placeholder="Describe your video vision..."></textarea>
+                            <button class="refine-btn" id="refineButton" type="button">
+                                <span class="sparkle">✨</span>
+                                <span class="btn-text">AI REFINE</span>
+                                <div class="tooltip">
+                                    <strong>Enhance with AI</strong>
+                                    Optimizes your prompt for better video generation using brand context
+                                </div>
+                            </button>
+                        </div>
                     </div>
-
-                    <button class="secondary-button" id="refineButton">
-                        <span>✨</span> &nbsp; REFINE PROMPT WITH AI
-                    </button>
 
                     <button class="submit-button" id="submitButton">
                         START GENERATION
@@ -833,7 +1187,7 @@
             }
 
             validateFramesBtn.disabled = true;
-            validateFramesBtn.innerHTML = '<span>⏳</span> VALIDATING...';
+            validateFramesBtn.innerHTML = '<span class="validate-icon">⏳</span><span>VALIDATING...</span>';
             showStatus('info', 'Analyzing frames and fixing visual issues...');
 
             // Show progress
@@ -864,24 +1218,73 @@
                 showStatus('error', 'Failed to validate frames: ' + error.message);
             } finally {
                 validateFramesBtn.disabled = false;
-                validateFramesBtn.innerHTML = '<span>🔍</span> VALIDATE & POLISH FRAMES';
+                validateFramesBtn.innerHTML = '<span class="validate-icon">🔍</span><span>VALIDATE & POLISH FRAMES</span>';
             }
         });
+
+        // Custom dropdown elements
+        const projectSelectEl = document.getElementById('projectSelect');
+        const projectSelectTrigger = document.getElementById('projectSelectTrigger');
+        const projectSelectDropdown = document.getElementById('projectSelectDropdown');
+        const selectedTextEl = projectSelectTrigger.querySelector('.selected-text');
+
+        // Toggle dropdown
+        projectSelectTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            projectSelectEl.classList.toggle('open');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!projectSelectEl.contains(e.target)) {
+                projectSelectEl.classList.remove('open');
+            }
+        });
+
+        // Select option
+        function selectOption(value, name) {
+            compositionSelect.value = value;
+            selectedTextEl.textContent = name;
+            projectSelectEl.classList.remove('open');
+
+            // Update selected state
+            projectSelectDropdown.querySelectorAll('.custom-select-option').forEach(opt => {
+                opt.classList.toggle('selected', opt.dataset.value === value);
+            });
+        }
 
         // Load compositions
         async function loadCompositions() {
             try {
                 const response = await fetch('/api/compositions');
                 const data = await response.json();
-                compositionSelect.innerHTML = '';
-                data.compositions.forEach(comp => {
-                    const option = document.createElement('option');
-                    option.value = comp.id;
-                    option.textContent = comp.name;
-                    compositionSelect.appendChild(option);
+                projectSelectDropdown.innerHTML = '';
+
+                if (data.compositions.length === 0) {
+                    projectSelectDropdown.innerHTML = '<div class="custom-select-option" style="color: var(--text-gray); cursor: default;">No projects found</div>';
+                    return;
+                }
+
+                data.compositions.forEach((comp, index) => {
+                    const option = document.createElement('div');
+                    option.className = 'custom-select-option' + (index === 0 ? ' selected' : '');
+                    option.dataset.value = comp.id;
+                    option.innerHTML = `
+                        <svg class="check-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>${comp.name}</span>
+                    `;
+                    option.addEventListener('click', () => selectOption(comp.id, comp.name));
+                    projectSelectDropdown.appendChild(option);
                 });
+
+                // Select first option by default
+                if (data.compositions.length > 0) {
+                    selectOption(data.compositions[0].id, data.compositions[0].name);
+                }
             } catch (error) {
-                compositionSelect.innerHTML = '<option value="">Error loading</option>';
+                projectSelectDropdown.innerHTML = '<div class="custom-select-option" style="color: #ef4444; cursor: default;">Error loading projects</div>';
             }
         }
 

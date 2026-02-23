@@ -1,0 +1,580 @@
+{
+  "brandName": "Instantly.ai - Sales Engagement & Lead Intelligence",
+  "totalFrames": 2100,
+  "totalDuration": 70,
+  "fps": 30,
+  "logoUrl": "/screenshots/instantly-logo.svg",
+  "heroScreenshotUrl": "/screenshots/instantly-hero.png",
+  "frames": [
+    {
+      "frameStart": 0,
+      "frameEnd": 20,
+      "durationFrames": 20,
+      "durationSeconds": 0.67,
+      "sceneName": "Grid Intro",
+      "sceneType": "hook",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "",
+      "textStyle": {
+        "fontSize": 0,
+        "fontWeight": 400,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [],
+      "continuousAnimations": [
+        "backgroundGrid",
+        "gridDrift"
+      ]
+    },
+    {
+      "frameStart": 20,
+      "frameEnd": 140,
+      "durationFrames": 120,
+      "durationSeconds": 4,
+      "sceneName": "Problem Statement",
+      "sceneType": "hook",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Struggling to scale personalized outreach while maintaining inbox deliverability?",
+      "textStyle": {
+        "fontSize": 80,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "ambientParticles",
+        "backgroundGrid"
+      ]
+    },
+    {
+      "frameStart": 140,
+      "frameEnd": 240,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Pain Amplification",
+      "sceneType": "hook",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Manual outreach kills productivity",
+      "subText": "Poor deliverability wastes your efforts",
+      "textStyle": {
+        "fontSize": 70,
+        "fontWeight": 600,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "glowPulse",
+        "particles"
+      ]
+    },
+    {
+      "frameStart": 240,
+      "frameEnd": 320,
+      "durationFrames": 80,
+      "durationSeconds": 2.67,
+      "sceneName": "Transition",
+      "sceneType": "hook",
+      "background": "linear-gradient(135deg, #000000 0%, #2a2a2a 100%)",
+      "textContent": "There's a better way...",
+      "textStyle": {
+        "fontSize": 60,
+        "fontWeight": 500,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "scaleAnimation",
+        "gridDrift"
+      ]
+    },
+    {
+      "frameStart": 320,
+      "frameEnd": 420,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Brand Reveal",
+      "sceneType": "intro",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Meet Instantly.ai",
+      "subText": "Sales Engagement & Lead Intelligence",
+      "logoUrl": "/screenshots/instantly-logo.svg",
+      "textStyle": {
+        "fontSize": 100,
+        "fontWeight": 900,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "glowPulse",
+        "logoReveal"
+      ]
+    },
+    {
+      "frameStart": 420,
+      "frameEnd": 500,
+      "durationFrames": 80,
+      "durationSeconds": 2.67,
+      "sceneName": "Tagline",
+      "sceneType": "intro",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Find, Contact & Close Your Ideal Clients",
+      "textStyle": {
+        "fontSize": 70,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "shimmerEffect",
+        "particles"
+      ]
+    },
+    {
+      "frameStart": 500,
+      "frameEnd": 620,
+      "durationFrames": 120,
+      "durationSeconds": 4,
+      "sceneName": "Value Proposition",
+      "sceneType": "intro",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Instantly turns leads into clients",
+      "subText": "with Automated Outreach, Deliverability Network, Lead Database & CRM",
+      "textStyle": {
+        "fontSize": 80,
+        "fontWeight": 800,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "wordReveal",
+        "backgroundGrid"
+      ]
+    },
+    {
+      "frameStart": 620,
+      "frameEnd": 710,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "Feature 1",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Scale Outreach with Unlimited Email Accounts",
+      "subText": "Connect unlimited accounts that automatically rotate sending",
+      "mediaUrl": "/screenshots/instantly-hero.png",
+      "textStyle": {
+        "fontSize": 60,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "right"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "browserMockup",
+        "gridDrift"
+      ]
+    },
+    {
+      "frameStart": 710,
+      "frameEnd": 800,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "Feature 2",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Reach Primary Inboxes with Unlimited Deliverability",
+      "subText": "Enterprise-grade deliverability network ensures inbox placement",
+      "mediaUrl": "/screenshots/instantly-hero.png",
+      "textStyle": {
+        "fontSize": 60,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "left"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "browserFrame",
+        "particles"
+      ]
+    },
+    {
+      "frameStart": 800,
+      "frameEnd": 890,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "Feature 3",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Find Warm Leads with Advanced Filters & Buying Signals",
+      "subText": "Identify prospects based on technologies, headcount, and revenue",
+      "mediaUrl": "/screenshots/instantly-hero.png",
+      "textStyle": {
+        "fontSize": 60,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "right"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "browserMockup",
+        "glowPulse"
+      ]
+    },
+    {
+      "frameStart": 890,
+      "frameEnd": 980,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "Feature 4",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Enrich and Personalize Leads with AI Prompts",
+      "subText": "Craft personalized messaging and sequences for each prospect",
+      "mediaUrl": "/screenshots/instantly-hero.png",
+      "textStyle": {
+        "fontSize": 60,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "left"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "browserFrame",
+        "backgroundGrid"
+      ]
+    },
+    {
+      "frameStart": 980,
+      "frameEnd": 1070,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "Feature 5",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Drive More Replies with AI-Powered Optimization",
+      "subText": "Automatic A/Z testing with unlimited variations",
+      "mediaUrl": "/screenshots/instantly-hero.png",
+      "textStyle": {
+        "fontSize": 60,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "right"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "browserMockup",
+        "particles"
+      ]
+    },
+    {
+      "frameStart": 1070,
+      "frameEnd": 1160,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "Feature 6",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Optimize for Revenue with Campaign Pipeline Analytics",
+      "subText": "Track opportunities, conversions, and actual revenue generated",
+      "mediaUrl": "/screenshots/instantly-hero.png",
+      "textStyle": {
+        "fontSize": 60,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "left"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "browserFrame",
+        "gridDrift"
+      ]
+    },
+    {
+      "frameStart": 1160,
+      "frameEnd": 1250,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "Feature 7",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Eliminate Guesswork with Instantly Sales Accelerator",
+      "subText": "50+ SOPs, 600+ email templates, 200+ proven outreach strategies",
+      "mediaUrl": "/screenshots/instantly-hero.png",
+      "textStyle": {
+        "fontSize": 60,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "right"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "browserMockup",
+        "glowPulse"
+      ]
+    },
+    {
+      "frameStart": 1250,
+      "frameEnd": 1340,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "Feature 8",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "See why thousands of agencies, sellers, freelancers, and teams love Instantly",
+      "subText": "Trusted by sales professionals worldwide",
+      "mediaUrl": "/screenshots/instantly-hero.png",
+      "textStyle": {
+        "fontSize": 60,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "browserFrame",
+        "particles"
+      ]
+    },
+    {
+      "frameStart": 1340,
+      "frameEnd": 1460,
+      "durationFrames": 120,
+      "durationSeconds": 4,
+      "sceneName": "Social Proof Stats",
+      "sceneType": "social_proof",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Thousands of Users",
+      "subText": "Unlimited scalability • Guaranteed deliverability • AI-driven personalization",
+      "textStyle": {
+        "fontSize": 80,
+        "fontWeight": 900,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "CountingText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "numberReveal",
+        "backgroundGrid"
+      ]
+    },
+    {
+      "frameStart": 1460,
+      "frameEnd": 1560,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Testimonial",
+      "sceneType": "social_proof",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Find, Contact & Close Your Ideal Clients",
+      "subText": "Empowering sales professionals to win new customers at scale",
+      "textStyle": {
+        "fontSize": 70,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "testimonialReveal",
+        "glowPulse"
+      ]
+    },
+    {
+      "frameStart": 1560,
+      "frameEnd": 1640,
+      "durationFrames": 80,
+      "durationSeconds": 2.67,
+      "sceneName": "Results",
+      "sceneType": "social_proof",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Close More Deals Faster Than Ever Before",
+      "textStyle": {
+        "fontSize": 80,
+        "fontWeight": 800,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "resultReveal",
+        "particles"
+      ]
+    },
+    {
+      "frameStart": 1640,
+      "frameEnd": 1740,
+      "durationFrames": 100,
+      "durationSeconds": 3.33,
+      "sceneName": "Final CTA",
+      "sceneType": "cta",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Get Started Today",
+      "subText": "Join thousands of sales professionals using Instantly.ai",
+      "textStyle": {
+        "fontSize": 90,
+        "fontWeight": 900,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "ctaPulse",
+        "backgroundGrid"
+      ]
+    },
+    {
+      "frameStart": 1740,
+      "frameEnd": 1800,
+      "durationFrames": 60,
+      "durationSeconds": 2,
+      "sceneName": "Urgency",
+      "sceneType": "cta",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Start Scaling Your Outreach Now",
+      "textStyle": {
+        "fontSize": 70,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "urgencyEffect",
+        "glowPulse"
+      ]
+    },
+    {
+      "frameStart": 1800,
+      "frameEnd": 1890,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "CTA Scene",
+      "sceneType": "cta",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Get Started",
+      "subText": "Visit instantly.ai to begin your free trial",
+      "logoUrl": "/screenshots/instantly-logo.svg",
+      "textStyle": {
+        "fontSize": 80,
+        "fontWeight": 800,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "ctaButton",
+        "particles"
+      ]
+    },
+    {
+      "frameStart": 1890,
+      "frameEnd": 1980,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "URL Display",
+      "sceneType": "cta",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "instantly.ai",
+      "textStyle": {
+        "fontSize": 120,
+        "fontWeight": 900,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "urlHighlight",
+        "backgroundGrid"
+      ]
+    },
+    {
+      "frameStart": 1980,
+      "frameEnd": 2100,
+      "durationFrames": 120,
+      "durationSeconds": 4,
+      "sceneName": "Final Hold",
+      "sceneType": "cta",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Instantly.ai",
+      "subText": "instantly.ai • Sales Engagement & Lead Intelligence",
+      "logoUrl": "/screenshots/instantly-logo.svg",
+      "textStyle": {
+        "fontSize": 100,
+        "fontWeight": 900,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "finalHold",
+        "badgeDisplay"
+      ]
+    }
+  ]
+}

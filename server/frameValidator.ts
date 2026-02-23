@@ -581,8 +581,8 @@ export async function validateAndFixVideo(
             onProgress(`\n🔍 Found ${problematicFrames.length} problematic frames`);
         }
 
-        // Run 3 enhancement iterations on problematic frames
-        const MAX_ITERATIONS = 3;
+        // Get enhancement suggestions for problematic frames (single pass, retry only on failure)
+        const MAX_RETRIES = 3;
 
         for (const analysis of problematicFrames) {
             const frameNumber = analysis.frameNumber;
@@ -599,34 +599,61 @@ export async function validateAndFixVideo(
             };
 
             if (onProgress) {
-                onProgress(`\n🔧 Enhancing frame ${frameNumber} (${sceneContext.type})...`);
+                onProgress(`\n🔧 Analyzing frame ${frameNumber} (${sceneContext.type})...`);
             }
 
-            for (let iteration = 1; iteration <= MAX_ITERATIONS; iteration++) {
-                if (onProgress) {
-                    onProgress(`   Iteration ${iteration}/${MAX_ITERATIONS}...`);
+            // Try to get enhancement suggestions - retry only on failure
+            let enhancement = null;
+            let lastError = "";
+
+            for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+                try {
+                    enhancement = await suggestEnhancements(
+                        analysis.screenshotPath,
+                        frameNumber,
+                        sceneContext
+                    );
+
+                    // Success - check if we got valid suggestions
+                    if (enhancement.suggestedMicroAnimations.length > 0 || enhancement.suggestedVisualElements.length > 0) {
+                        if (onProgress) {
+                            onProgress(`   + ${enhancement.suggestedMicroAnimations.length} micro-animations suggested`);
+                            onProgress(`   + ${enhancement.suggestedVisualElements.length} visual elements suggested`);
+                        }
+
+                        corrections.push({
+                            frameNumber,
+                            iteration: attempt,
+                            issue: analysis.issues[0]?.description || "Low quality",
+                            fix: `Suggested: ${enhancement.suggestedMicroAnimations.length} animations, ${enhancement.suggestedVisualElements.length} visual elements`,
+                            success: true,
+                        });
+
+                        break; // Success, no need to retry
+                    } else if (attempt < MAX_RETRIES) {
+                        if (onProgress) {
+                            onProgress(`   ⚠️ No suggestions received, retrying (${attempt}/${MAX_RETRIES})...`);
+                        }
+                    }
+                } catch (error: any) {
+                    lastError = error.message;
+                    if (attempt < MAX_RETRIES) {
+                        if (onProgress) {
+                            onProgress(`   ⚠️ Analysis failed, retrying (${attempt}/${MAX_RETRIES})...`);
+                        }
+                    }
                 }
+            }
 
-                // Get enhancement suggestions
-                const enhancement = await suggestEnhancements(
-                    analysis.screenshotPath,
-                    frameNumber,
-                    sceneContext
-                );
-
-                // Log the suggestions (actual code modification would go here)
+            // If all retries failed, log the failure
+            if (!enhancement || (enhancement.suggestedMicroAnimations.length === 0 && enhancement.suggestedVisualElements.length === 0)) {
                 corrections.push({
                     frameNumber,
-                    iteration,
+                    iteration: MAX_RETRIES,
                     issue: analysis.issues[0]?.description || "Low quality",
-                    fix: `Suggested: ${enhancement.suggestedMicroAnimations.length} animations, ${enhancement.suggestedVisualElements.length} visual elements`,
-                    success: true,
+                    fix: `Failed to get suggestions: ${lastError || "No suggestions returned"}`,
+                    success: false,
                 });
-
-                if (onProgress) {
-                    onProgress(`   + ${enhancement.suggestedMicroAnimations.length} micro-animations suggested`);
-                    onProgress(`   + ${enhancement.suggestedVisualElements.length} visual elements suggested`);
-                }
             }
         }
 

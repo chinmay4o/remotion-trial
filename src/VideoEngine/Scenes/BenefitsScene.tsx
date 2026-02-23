@@ -7,7 +7,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { SceneWrapper, CenteredLayout, BrandConfig } from "../components/MotionFoundation";
 import { IconGrid } from "../components/Mockups";
-import BlurText from "../../components/ReactBits/BlurText";
+import { AnimatedText } from "../components/AnimatedText";
 import { Scene } from "../../schema/Script";
 
 const DEFAULT_ICONS = ["⚡", "🚀", "💰", "🎯", "✨", "📊"];
@@ -33,7 +33,7 @@ export const BenefitsScene: React.FC<{ scene: Scene }> = ({ scene }) => {
         >
             <CenteredLayout gap={60} padding="0 150px">
                 {/* Headline */}
-                <BlurText
+                <AnimatedText
                     text={scene.text}
                     frame={frame}
                     animateBy="words"
@@ -44,6 +44,7 @@ export const BenefitsScene: React.FC<{ scene: Scene }> = ({ scene }) => {
                         color: "#fff",
                         fontFamily: "Outfit, sans-serif",
                         textAlign: "center",
+                        justifyContent: "center",
                     }}
                 />
 
@@ -58,7 +59,7 @@ export const BenefitsScene: React.FC<{ scene: Scene }> = ({ scene }) => {
 
                 {/* Subtext */}
                 {scene.subText && (
-                    <BlurText
+                    <AnimatedText
                         text={scene.subText}
                         frame={frame - 50}
                         animateBy="words"
@@ -69,6 +70,7 @@ export const BenefitsScene: React.FC<{ scene: Scene }> = ({ scene }) => {
                             color: "rgba(255,255,255,0.6)",
                             fontFamily: "Outfit, sans-serif",
                             textAlign: "center",
+                            justifyContent: "center",
                         }}
                     />
                 )}

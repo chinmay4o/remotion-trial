@@ -22,6 +22,11 @@ import {
 } from "./pipeline";
 import { validateAndFixVideo, cleanupTempFolder } from "./frameValidator";
 
+// Check if frame validation is enabled (defaults to true)
+const isFrameValidationEnabled = (): boolean => {
+    return process.env.ENABLE_FRAME_VALIDATION !== 'false';
+};
+
 // Pipeline Status
 export type PipelineStatus =
     | "queued"
@@ -470,25 +475,97 @@ export class PipelineManager {
                 const componentName = state.projectName;
                 let code = state.videoCode;
                 let attempts = 0;
-                const maxAttempts = 3;
+                const maxAttempts = 5; // Increased from 3 - keep trying until it compiles
+                let lastValidation: { valid: boolean; errors: string[]; warnings: string[] } | null = null;
+
+                console.log("\n🔍 Starting TypeScript validation loop (max " + maxAttempts + " attempts)...");
+
+                // Create temp directory for TypeScript validation
+                const tempDir = path.join(__dirname, "..", "src", ".temp-validate");
+                if (!fs.existsSync(tempDir)) {
+                    fs.mkdirSync(tempDir, { recursive: true });
+                }
+                const tempFilePath = path.join(tempDir, "index.tsx");
 
                 while (attempts < maxAttempts) {
                     attempts++;
-                    const validation = await validateCode(code, componentName);
+                    console.log(`\n   Attempt ${attempts}/${maxAttempts}...`);
+
+                    // Save code to temp file for TypeScript validation
+                    fs.writeFileSync(tempFilePath, code, "utf-8");
+
+                    // Run validation including TypeScript check
+                    const validation = await validateCode(code, componentName, tempFilePath);
+                    lastValidation = {
+                        valid: validation.valid,
+                        errors: validation.errors.map(e => `Line ${e.line}: ${e.message}`),
+                        warnings: validation.warnings.map(w => `Line ${w.line}: ${w.message}`)
+                    };
 
                     if (validation.valid) {
+                        console.log(`   ✅ Code validation PASSED on attempt ${attempts}`);
                         state.videoCode = code;
                         step.result = { valid: true, attempts };
                         break;
                     }
 
-                    if (attempts < maxAttempts) {
-                        code = await autoFixCode(code, validation, componentName);
-                    } else {
-                        // Use best effort code
-                        state.videoCode = code;
-                        step.result = { valid: false, attempts, issues: validation.errors.length };
+                    // Log current errors
+                    console.log(`   ❌ Found ${validation.errors.length} errors:`);
+                    validation.errors.slice(0, 5).forEach(e => console.log(`      - Line ${e.line}: ${e.message}`));
+                    if (validation.errors.length > 5) {
+                        console.log(`      ... and ${validation.errors.length - 5} more`);
                     }
+
+                    if (attempts < maxAttempts) {
+                        console.log(`   🔧 Attempting auto-fix...`);
+                        code = await autoFixCode(code, validation, componentName);
+                    }
+                }
+
+                // Cleanup temp file
+                try {
+                    if (fs.existsSync(tempFilePath)) fs.unlinkSync(tempFilePath);
+                    if (fs.existsSync(tempDir)) fs.rmdirSync(tempDir);
+                } catch (e) { /* ignore cleanup errors */ }
+
+                // After all attempts, check if we have critical failures
+                if (lastValidation && !lastValidation.valid) {
+                    // Check for critical errors that would make the code completely unusable
+                    const criticalErrors = lastValidation.errors.filter(err =>
+                        err.includes("No Sequence components") ||
+                        err.includes("No default export") ||
+                        err.includes("Missing default export") || // New check
+                        err.includes("Missing duration export") || // New check
+                        err.includes("Syntax error") ||
+                        err.includes("starts with markdown") ||
+                        err.includes("code fence") ||
+                        // TypeScript errors that will crash at runtime
+                        err.includes("Cannot find name") ||
+                        err.includes("is not defined") ||
+                        err.includes("TS2304") || // Cannot find name
+                        err.includes("TS2552") || // Cannot find name (did you mean)
+                        err.includes("TS2554") || // Expected X arguments
+                        err.includes("TS2305") || // has no exported member
+                        err.includes("TS2307") || // Cannot find module
+                        err.includes("motion.") || // framer-motion usage
+                        err.includes("animated.") || // react-spring usage
+                        err.includes("Extrapolate.") // old Remotion API
+                    );
+
+                    if (criticalErrors.length > 0) {
+                        console.log(`\n❌ Code validation FAILED with critical errors after ${attempts} attempts:`);
+                        criticalErrors.forEach(err => console.log(`   - ${err}`));
+                        throw new Error(
+                            `Code validation failed with critical errors: ${criticalErrors.join("; ")}. ` +
+                            `The generated code is not usable and would break Remotion Studio.`
+                        );
+                    }
+
+                    // Non-critical errors: warn but continue with best-effort code
+                    console.log(`\n⚠️ Code has ${lastValidation.errors.length} non-critical issues after ${attempts} attempts`);
+                    console.log(`   Continuing with best-effort code...`);
+                    state.videoCode = code;
+                    step.result = { valid: false, attempts, issues: lastValidation.errors.length };
                 }
                 break;
             }
@@ -510,6 +587,18 @@ export class PipelineManager {
             }
 
             case "frame_validate": {
+                // Check if frame validation is disabled via env variable
+                if (!isFrameValidationEnabled()) {
+                    console.log("\n" + "=".repeat(60));
+                    console.log("⏭️  STEP 6: FRAME VALIDATION (SKIPPED)");
+                    console.log("=".repeat(60));
+                    console.log("   ENABLE_FRAME_VALIDATION=false - skipping frame validation\n");
+
+                    step.status = "skipped";
+                    step.result = { skipped: true, reason: "ENABLE_FRAME_VALIDATION=false" };
+                    break;
+                }
+
                 if (!state.projectName || !state.script || !state.finalVideoPath) {
                     throw new Error("Video must be saved before frame validation");
                 }
@@ -557,14 +646,30 @@ export class PipelineManager {
                     }
                 );
 
+                // Clean up temp screenshots
+                cleanupTempFolder(state.projectName);
+
+                // CHECK FOR VALIDATION FAILURE
+                // If 0 frames were analyzed, the composition doesn't exist or couldn't be captured
+                if (validationResult.analyzedFrames === 0) {
+                    console.log(`\n❌ Frame validation FAILED:`);
+                    console.log(`   0 frames could be captured - composition "${state.projectName}" may not exist in Root.tsx`);
+                    console.log(`   Or Remotion Studio isn't running on expected port`);
+                    console.log(`   Temp screenshots cleaned up`);
+
+                    throw new Error(
+                        `Frame validation failed: Could not capture any frames. ` +
+                        `Composition "${state.projectName}" may not exist or has invalid syntax. ` +
+                        `Check that: 1) Remotion Studio is running, 2) The composition ID is valid (no underscores), ` +
+                        `3) The component compiles without errors.`
+                    );
+                }
+
                 console.log(`\n✅ Frame validation complete:`);
                 console.log(`   Overall score: ${validationResult.overallScore}/100`);
                 console.log(`   Frames analyzed: ${validationResult.analyzedFrames}`);
                 console.log(`   Issues found: ${validationResult.issues.length}`);
                 console.log(`   Corrections applied: ${validationResult.corrections.length}`);
-
-                // Clean up temp screenshots
-                cleanupTempFolder(state.projectName);
                 console.log(`   Temp screenshots cleaned up`);
 
                 step.result = {

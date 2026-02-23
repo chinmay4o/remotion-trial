@@ -7,7 +7,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { SceneWrapper, SplitLayout, StackLayout, BrandConfig } from "../components/MotionFoundation";
 import { BrowserMockup } from "../components/Mockups";
-import BlurText from "../../components/ReactBits/BlurText";
+import { AnimatedText } from "../components/AnimatedText";
 import { Scene } from "../../schema/Script";
 
 export const FeatureScene: React.FC<{ scene: Scene }> = ({ scene }) => {
@@ -43,7 +43,7 @@ export const FeatureScene: React.FC<{ scene: Scene }> = ({ scene }) => {
                     />
                 }
             >
-                <BlurText
+                <AnimatedText
                     text={scene.text}
                     frame={frame - 10}
                     animateBy="words"
@@ -58,7 +58,7 @@ export const FeatureScene: React.FC<{ scene: Scene }> = ({ scene }) => {
                 />
 
                 {scene.subText && (
-                    <BlurText
+                    <AnimatedText
                         text={scene.subText}
                         frame={frame - 25}
                         animateBy="words"

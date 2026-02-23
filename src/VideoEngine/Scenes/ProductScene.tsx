@@ -7,7 +7,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { SceneWrapper, CenteredLayout, StackLayout, BrandConfig } from "../components/MotionFoundation";
 import { PhoneMockup } from "../components/Mockups";
-import BlurText from "../../components/ReactBits/BlurText";
+import { AnimatedText } from "../components/AnimatedText";
 import { Scene } from "../../schema/Script";
 
 export const ProductScene: React.FC<{ scene: Scene }> = ({ scene }) => {
@@ -40,7 +40,7 @@ export const ProductScene: React.FC<{ scene: Scene }> = ({ scene }) => {
 
                 {/* Text below */}
                 <StackLayout gap={16} align="center">
-                    <BlurText
+                    <AnimatedText
                         text={scene.text}
                         frame={frame - 20}
                         animateBy="words"
@@ -51,6 +51,7 @@ export const ProductScene: React.FC<{ scene: Scene }> = ({ scene }) => {
                             color: "#fff",
                             fontFamily: "Outfit, sans-serif",
                             textAlign: "center",
+                            justifyContent: "center",
                         }}
                     />
 

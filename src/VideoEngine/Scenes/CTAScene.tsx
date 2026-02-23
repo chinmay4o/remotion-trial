@@ -6,7 +6,7 @@
 import React from "react";
 import { useCurrentFrame, spring, useVideoConfig } from "remotion";
 import { SceneWrapper, CenteredLayout, TextFrame, BrandConfig } from "../components/MotionFoundation";
-import BlurText from "../../components/ReactBits/BlurText";
+import { AnimatedText } from "../components/AnimatedText";
 import { Scene } from "../../schema/Script";
 
 export const CTAScene: React.FC<{ scene: Scene }> = ({ scene }) => {
@@ -38,7 +38,7 @@ export const CTAScene: React.FC<{ scene: Scene }> = ({ scene }) => {
             <CenteredLayout gap={50} padding="0 150px">
                 {/* Main CTA text in glowing frame */}
                 <TextFrame primaryColor={brand.primaryColor} variant="solid">
-                    <BlurText
+                    <AnimatedText
                         text={scene.text}
                         frame={frame}
                         animateBy="words"
@@ -50,6 +50,7 @@ export const CTAScene: React.FC<{ scene: Scene }> = ({ scene }) => {
                             fontFamily: "Outfit, sans-serif",
                             textAlign: "center",
                             lineHeight: 1.1,
+                            justifyContent: "center",
                         }}
                     />
                 </TextFrame>

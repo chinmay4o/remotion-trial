@@ -6,7 +6,7 @@
 import React from "react";
 import { useCurrentFrame, Img } from "remotion";
 import { SceneWrapper, CenteredLayout, BrandConfig } from "../components/MotionFoundation";
-import BlurText from "../../components/ReactBits/BlurText";
+import { AnimatedText } from "../components/AnimatedText";
 import { Scene } from "../../schema/Script";
 
 export const IntroScene: React.FC<{ scene: Scene }> = ({ scene }) => {
@@ -49,7 +49,7 @@ export const IntroScene: React.FC<{ scene: Scene }> = ({ scene }) => {
                         textShadow: `0 0 ${80 * glowIntensity}px ${brand.primaryColor}60`,
                     }}
                 >
-                    <BlurText
+                    <AnimatedText
                         text={scene.text}
                         frame={frame}
                         animateBy="characters"
@@ -62,6 +62,7 @@ export const IntroScene: React.FC<{ scene: Scene }> = ({ scene }) => {
                             fontFamily: "Outfit, sans-serif",
                             textAlign: "center",
                             letterSpacing: "-0.02em",
+                            justifyContent: "center",
                         }}
                     />
                 </div>

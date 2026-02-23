@@ -1885,23 +1885,30 @@ export function generateUniqueProjectName(brandName: string, existingProjectName
         return existingProjectName;
     }
 
-    // Clean the brand name (remove non-alphanumeric, keep only a-zA-Z0-9)
-    // Remotion composition IDs only allow: a-z, A-Z, 0-9, -
-    const cleanName = brandName.replace(/[^a-zA-Z0-9]/g, "");
+    // Extract just the brand name (first word, or domain-style name)
+    // "Instantly.ai - Sales Engagement" → "Instantly"
+    // "My Brand Name" → "MyBrand"
+    let shortName = brandName
+        .split(/[-–—|:]/)[0]  // Take first part before separators
+        .trim()
+        .split(/\s+/)          // Split by whitespace
+        .slice(0, 2)           // Take first 2 words max
+        .join("")              // Join without spaces
+        .replace(/[^a-zA-Z0-9]/g, "");  // Clean non-alphanumeric
 
-    // Generate timestamp: YYYYMMDD-HHMMSS (using dash, not underscore - Remotion requirement)
-    const now = new Date();
-    const timestamp = [
-        now.getFullYear(),
-        String(now.getMonth() + 1).padStart(2, '0'),
-        String(now.getDate()).padStart(2, '0'),
-        '-',
-        String(now.getHours()).padStart(2, '0'),
-        String(now.getMinutes()).padStart(2, '0'),
-        String(now.getSeconds()).padStart(2, '0')
-    ].join('');
+    // Limit to 15 chars for readability
+    if (shortName.length > 15) {
+        shortName = shortName.slice(0, 15);
+    }
 
-    return `${cleanName}-${timestamp}`;
+    // Generate 5-character nano ID (alphanumeric)
+    const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
+    let nanoId = "";
+    for (let i = 0; i < 5; i++) {
+        nanoId += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+
+    return `${shortName}-${nanoId}`;
 }
 
 // ============================================
@@ -2729,9 +2736,22 @@ export async function validateCode(code: string, componentName: string, filePath
         errors.push({ line: 1, message: "Missing Remotion imports" });
     }
 
-    // Check for component export
-    if (!code.includes(`export const ${componentName}`) && !code.includes(`export default ${componentName}`)) {
-        warnings.push({ line: 1, message: `Component ${componentName} may not be properly exported` });
+    // Check for required exports - CRITICAL for Root.tsx imports
+    const hasDefaultExport = code.includes(`export default ${componentName}`) ||
+                             code.includes(`export default function ${componentName}`) ||
+                             code.includes(`export { ${componentName} as default }`);
+
+    if (!hasDefaultExport) {
+        errors.push({ line: 1, message: `Missing default export: Must have 'export default ${componentName}'` });
+    }
+
+    // Check for duration constant export (required for Root.tsx)
+    const durationConstName = componentName.toUpperCase().replace(/-/g, "_") + "_DURATION";
+    const hasDurationExport = code.includes(`export const ${durationConstName}`) ||
+                              code.includes(`export { ${durationConstName}`);
+
+    if (!hasDurationExport) {
+        errors.push({ line: 1, message: `Missing duration export: Must have 'export const ${durationConstName} = <number>'` });
     }
 
     // Check for common issues that cause runtime errors
@@ -2793,6 +2813,9 @@ export async function autoFixCode(
         ...validation.warnings.map(w => `WARNING Line ${w.line}: ${w.message}`),
     ].join("\n");
 
+    // Generate the required constant names
+    const durationConstName = componentName.toUpperCase().replace(/-/g, "_") + "_DURATION";
+
     const fixPrompt = `Fix these issues in the Remotion code. Return ONLY the complete fixed code, no explanations.
 
 ## ISSUES
@@ -2803,11 +2826,39 @@ ${issues}
 ${code}
 \`\`\`
 
-## REQUIREMENTS
-- Fix all errors
-- Ensure component is named "${componentName}"
-- Ensure proper Remotion imports
-- Return ONLY code in a tsx code block`;
+## CRITICAL REQUIREMENTS (MUST FOLLOW EXACTLY)
+
+### 1. EXPORTS (MANDATORY - Root.tsx will fail without these)
+The file MUST have BOTH of these exports at the end:
+
+\`\`\`tsx
+// Duration constant - BEFORE the default export
+export const ${durationConstName} = <totalFrames>;
+
+// Main component - Default export
+const ${componentName}: React.FC = () => {
+    return (
+        <AbsoluteFill>
+            {/* ... scenes ... */}
+        </AbsoluteFill>
+    );
+};
+
+export default ${componentName};
+\`\`\`
+
+### 2. IMPORTS (MANDATORY)
+\`\`\`tsx
+import React from "react";
+import { AbsoluteFill, Sequence, useCurrentFrame, interpolate, spring, useVideoConfig, Img, staticFile } from "remotion";
+\`\`\`
+
+### 3. Fix all TypeScript errors
+- No undefined variables
+- No missing imports
+- Proper types for all components
+
+Return ONLY the complete fixed code in a tsx code block. No explanations.`;
 
     const response = await claude.messages.create({
         model: "claude-sonnet-4-20250514",

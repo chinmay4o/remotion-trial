@@ -9,8 +9,10 @@ import { TypeFramesAIVideoCreation, DURATION as TypeFramesDuration } from "./Typ
 import { TypeFramesAIVideoCreation as TypeFramesAIVideoCreationV2 } from "./TypeFramesAIVideoCreation_20260223_062547";
 
 // Setup for Google Fonts
+import InstantlyaiSalesEngagementLeadIntelligence, { INSTANTLYAISALESENGAGEMENTLEADINTELLIGENCE_20260223_211353_DURATION } from "./InstantlyaiSalesEngagementLeadIntelligence-20260223-211353";
 import { loadFont as loadOutfit } from "@remotion/google-fonts/Outfit";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
+// import InstantlyaiSalesEngagementLeadInt/elligence from "./InstantlyaiSalesEngagementLeadIntelligence-20260223-163036";
 
 loadOutfit("normal", {
   weights: ["400", "700", "900"],
@@ -23,6 +25,15 @@ loadInter("normal", {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* <Composition
+        id="InstantlyaiSalesEngagementLeadIntelligence-20260223-163036"
+        component={InstantlyaiSalesEngagementLeadIntelligence}
+        durationInFrames={2010}
+        fps={30}
+        width={1920}
+        height={1080}
+      /> */}
+
       {/* VideoEngine - Professional Motion Graphics System */}
       <Composition
         id="VideoEngine"
@@ -35,7 +46,6 @@ export const RemotionRoot: React.FC = () => {
           script: exampleScript
         }}
       />
-
       {/* TypeFrames compositions */}
       <Composition
         id="TypeFramesAIVideoCreation"
@@ -75,6 +85,14 @@ export const RemotionRoot: React.FC = () => {
         id="PremiumLaunch"
         component={PremiumLaunch}
         durationInFrames={900}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+          <Composition
+        id="InstantlyaiSalesEngagementLeadIntelligence-20260223-211353"
+        component={InstantlyaiSalesEngagementLeadIntelligence}
+        durationInFrames={INSTANTLYAISALESENGAGEMENTLEADINTELLIGENCE_20260223_211353_DURATION}
         fps={30}
         width={1920}
         height={1080}
