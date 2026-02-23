@@ -23,7 +23,7 @@ export interface FrameAnalysis {
 }
 
 export interface FrameIssue {
-    type: "empty" | "layout" | "missing_content" | "text_overflow" | "misaligned" | "low_contrast" | "missing_brand" | "needs_animation" | "needs_visual_element";
+    type: "empty" | "layout" | "missing_content" | "text_overflow" | "misaligned" | "low_contrast" | "missing_brand" | "needs_animation" | "needs_visual_element" | "plain_background" | "static_feel";
     severity: "critical" | "major" | "minor";
     description: string;
     location?: string;
@@ -192,22 +192,39 @@ export class FrameValidator {
         const imageBuffer = fs.readFileSync(screenshotPath);
         const base64Image = imageBuffer.toString("base64");
 
-        const prompt = `Analyze this video frame screenshot for quality issues. This is frame ${frameNumber} of a motion graphics marketing video.
+        const prompt = `Analyze this video frame screenshot for quality issues. This is frame ${frameNumber} of a PREMIUM motion graphics marketing video.
 
-Check for these issues:
-1. EMPTY/BLACK FRAME: Is the frame mostly black or empty with no visible content?
-2. LAYOUT ISSUES: Is content misaligned, overlapping, or positioned incorrectly?
-3. MISSING CONTENT: Should there be text, images, or UI elements that are missing?
-4. TEXT OVERFLOW: Is text cut off, overflowing containers, or too small to read?
-5. LOW CONTRAST: Is text hard to read against the background?
-6. MISSING BRAND: Are brand elements (logo, colors, assets) missing when they should be present?
+Check for these issues (BE VERY STRICT):
+
+**CRITICAL ISSUES (MUST FIX):**
+1. PLAIN BLACK BACKGROUND: Is the background just solid black (#000, #000000) with NO visual depth?
+   - Premium videos NEVER have plain black backgrounds
+   - Should have: subtle grid patterns, radial gradients, blur/glow effects, depth layers
+   - If you see JUST black with no texture/gradient/grid, this is CRITICAL
+
+2. EMPTY/BLACK FRAME: Is the frame mostly empty with no visible content?
+
+3. STATIC/POWERPOINT FEEL: Does this look like a static slide instead of motion graphics?
+   - No visible animation motion blur or dynamic elements
+   - Everything looks frozen/static
+
+**MAJOR ISSUES:**
+4. LAYOUT ISSUES: Is content misaligned, overlapping, or positioned incorrectly?
+5. MISSING CONTENT: Should there be text, images, or UI elements that are missing?
+6. TEXT OVERFLOW: Is text cut off, overflowing containers, or too small to read?
+7. LOW CONTRAST: Is text hard to read against the background?
+8. MISSING BRAND: Are brand elements (logo, colors, assets) missing when they should be present?
+
+**MINOR ISSUES:**
+9. MISSING VISUAL DEPTH: No subtle visual elements like glows, gradients, grids in background
+10. NO MICRO-ANIMATION EVIDENCE: Scene feels flat without breathing/floating/pulsing elements
 
 Respond in JSON format:
 {
     "score": <0-100 quality score>,
     "issues": [
         {
-            "type": "<empty|layout|missing_content|text_overflow|misaligned|low_contrast|missing_brand>",
+            "type": "<empty|layout|missing_content|text_overflow|misaligned|low_contrast|missing_brand|plain_background|static_feel|needs_animation|needs_visual_element>",
             "severity": "<critical|major|minor>",
             "description": "<what's wrong>",
             "location": "<where in the frame>"
@@ -216,7 +233,13 @@ Respond in JSON format:
     "suggestions": ["<specific fix suggestion>"]
 }
 
-If the frame looks good, return score 80+ with empty issues array.`;
+SCORING GUIDE:
+- Score 90+: Premium quality with visual depth, animations, and polish
+- Score 70-89: Good but missing some premium elements
+- Score 50-69: Needs significant improvement
+- Score <50: Critical issues must be fixed
+
+If the background is plain black without any gradients/grids/glows, score should be MAX 60.`;
 
         try {
             const response = await claude.messages.create({
@@ -268,62 +291,70 @@ If the frame looks good, return score 80+ with empty issues array.`;
     }
 
     /**
-     * Validate scene frames (start and end of each scene)
-     * Uses CLI-based rendering for reliability
+     * Validate scene frames (end of each scene only - when animations are complete)
+     * Uses Puppeteer + Remotion Studio for frame capture
      */
     async validateSceneFrames(
         sceneContexts: SceneContext[],
         onProgress?: (current: number, total: number, analysis?: FrameAnalysis) => void
     ): Promise<FrameAnalysis[]> {
+        // Initialize browser for Puppeteer-based screenshots
+        await this.init();
+
         const results: FrameAnalysis[] = [];
-        const framesToAnalyze: Array<{ frame: number; label: string }> = [];
 
-        // Collect start and end frames for each scene
-        for (const scene of sceneContexts) {
-            framesToAnalyze.push({ frame: scene.startFrame, label: `${scene.type} START` });
-            // End frame is 1 before next scene starts (or last frame of scene)
-            const endFrame = scene.endFrame - 1;
-            if (endFrame > scene.startFrame) {
-                framesToAnalyze.push({ frame: endFrame, label: `${scene.type} END` });
-            }
-        }
+        try {
+            const framesToAnalyze: Array<{ frame: number; label: string }> = [];
 
-        // Remove duplicates and sort
-        const uniqueFrames = Array.from(
-            new Map(framesToAnalyze.map(f => [f.frame, f])).values()
-        ).sort((a, b) => a.frame - b.frame);
-
-        const total = uniqueFrames.length;
-        let current = 0;
-        let consecutiveErrors = 0;
-        const MAX_CONSECUTIVE_ERRORS = 3;
-
-        for (const { frame: frameNumber, label } of uniqueFrames) {
-            current++;
-            if (onProgress) {
-                onProgress(current, total);
+            // Collect only END frames for each scene (when animations are complete)
+            for (const scene of sceneContexts) {
+                // End frame is 1 before next scene starts (or last frame of scene)
+                const endFrame = scene.endFrame - 1;
+                if (endFrame >= scene.startFrame) {
+                    framesToAnalyze.push({ frame: endFrame, label: `${scene.type} END` });
+                }
             }
 
-            try {
-                // Use CLI-based screenshot (more reliable than Puppeteer)
-                const screenshotPath = await this.screenshotFrameWithCLI(frameNumber);
-                const analysis = await this.analyzeFrame(screenshotPath, frameNumber);
-                results.push(analysis);
-                consecutiveErrors = 0;
+            // Remove duplicates and sort
+            const uniqueFrames = Array.from(
+                new Map(framesToAnalyze.map(f => [f.frame, f])).values()
+            ).sort((a, b) => a.frame - b.frame);
 
+            const total = uniqueFrames.length;
+            let current = 0;
+            let consecutiveErrors = 0;
+            const MAX_CONSECUTIVE_ERRORS = 3;
+
+            for (const { frame: frameNumber, label } of uniqueFrames) {
+                current++;
                 if (onProgress) {
-                    onProgress(current, total, analysis);
+                    onProgress(current, total);
                 }
-                console.log(`   ✓ Frame ${frameNumber} (${label}): Score ${analysis.score}/100`);
-            } catch (error: any) {
-                consecutiveErrors++;
-                console.error(`   ✗ Error capturing frame ${frameNumber} (${label}):`, error.message);
 
-                if (consecutiveErrors >= MAX_CONSECUTIVE_ERRORS) {
-                    console.warn(`\n⚠️ Too many consecutive errors. Check that composition "${this.projectName}" exists in Root.tsx\n`);
-                    break;
+                try {
+                    // Use Puppeteer + Studio (CLI requires bundling which doesn't work for new compositions)
+                    const screenshotPath = await this.screenshotFrame(frameNumber);
+                    const analysis = await this.analyzeFrame(screenshotPath, frameNumber);
+                    results.push(analysis);
+                    consecutiveErrors = 0;
+
+                    if (onProgress) {
+                        onProgress(current, total, analysis);
+                    }
+                    console.log(`   ✓ Frame ${frameNumber} (${label}): Score ${analysis.score}/100`);
+                } catch (error: any) {
+                    consecutiveErrors++;
+                    console.error(`   ✗ Error capturing frame ${frameNumber} (${label}):`, error.message);
+
+                    if (consecutiveErrors >= MAX_CONSECUTIVE_ERRORS) {
+                        console.warn(`\n⚠️ Too many consecutive errors. Check that composition "${this.projectName}" exists in Root.tsx\n`);
+                        break;
+                    }
                 }
             }
+        } finally {
+            // Always cleanup browser resources
+            await this.close();
         }
 
         return results;
@@ -529,8 +560,8 @@ export async function validateAndFixVideo(
 
     try {
         // No need to init Puppeteer - using CLI-based rendering
-        if (onProgress) onProgress("📸 Capturing scene frames (start + end of each scene)...");
-        if (onProgress) onProgress(`   Using Remotion CLI for reliable frame capture`);
+        if (onProgress) onProgress("📸 Capturing scene frames (end of each scene)...");
+        if (onProgress) onProgress(`   Using Puppeteer + Remotion Studio for frame capture`);
         if (onProgress) onProgress(`   Scenes to validate: ${sceneContexts.length}`);
 
         // Analyze start and end frames of each scene

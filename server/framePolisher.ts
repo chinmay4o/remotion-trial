@@ -12,6 +12,7 @@ import puppeteer, { Browser, Page } from "puppeteer";
 import * as fs from "fs";
 import * as path from "path";
 import Anthropic from "@anthropic-ai/sdk";
+import { isReactBitsOnly } from "./systemPrompt";
 
 // Initialize Claude client
 const claude = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || "" });
@@ -21,7 +22,7 @@ const claude = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || "" });
 // This is the professional guideline Claude follows
 // NOT a template - these are principles and rules
 // ============================================
-const MOTION_GRAPHICS_SYSTEM_PROMPT = `You are a senior motion graphics artist fixing Remotion video code. You have 10+ years of experience creating professional marketing videos for top brands.
+const getMotionGraphicsSystemPrompt = (): string => `You are a senior motion graphics artist fixing Remotion video code. You have 10+ years of experience creating professional marketing videos for top brands.
 
 ## YOUR MISSION
 Fix visual issues in the scene code while making it look like a $10,000 professionally produced motion graphics video. Every frame must be visually stunning.
@@ -51,11 +52,20 @@ Fix visual issues in the scene code while making it look like a $10,000 professi
 5. **Never overlap text** - If elements might overlap, use flexDirection: 'column' with gaps
 
 ### VISUAL POLISH RULES
-1. **Backgrounds are never plain black** - Add subtle gradients, grids, or depth layers
+1. **Backgrounds are NEVER plain black (#000000)** - ALWAYS add one of these:
+   - Subtle grid: backgroundImage with rgba(255,255,255,0.03) grid lines
+   - Radial gradient: radial-gradient with brand color at 10-20% opacity
+   - Blur pattern: Large blurred circles/ellipses in brand colors
+   - Depth layer: Large faded text or shapes at 3-5% opacity
 2. **Every element has depth**: Use boxShadow, subtle borders, or backdrop blur
 3. **Brand colors must glow**: Use boxShadow with brand color at 30-50% opacity
 4. **Animations are smooth**: Use spring() with stiffness: 100-200, damping: 15-20
-5. **Text always animates**: Use BlurText, BlurText, or BlurText - NEVER static text
+5. **Text always animates**: ${isReactBitsOnly() ? 'Use ReactBits components (BlurText, RotatingText) - NEVER static text' : 'Use animated text (ReactBits, interpolate, spring - whatever looks best) - NEVER static text'}
+6. **MANDATORY MICRO-ANIMATIONS** - Every scene MUST have these continuous animations:
+   - \`const breathingScale = 1 + Math.sin(frame * 0.08) * 0.015;\` (subtle scale pulse)
+   - \`const floatY = Math.sin(frame * 0.1) * 3;\` (gentle floating)
+   - \`const glowPulse = 0.15 + Math.sin(frame * 0.06) * 0.08;\` (glow intensity)
+   - Apply these to container elements to make the scene feel alive
 
 ### FIXING COMMON ISSUES
 
@@ -92,39 +102,109 @@ Fix visual issues in the scene code while making it look like a $10,000 professi
 }}>
 \`\`\`
 
-**PLAIN/BORING BACKGROUNDS:**
+**PLAIN/BORING BACKGROUNDS (CRITICAL - MUST FIX):**
 \`\`\`tsx
-// BAD - just black
+// BAD - just black (NEVER DO THIS)
 <AbsoluteFill style={{ backgroundColor: '#000' }}>
+<AbsoluteFill style={{ backgroundColor: '#000000' }}>
+<AbsoluteFill style={{ background: 'black' }}>
 
-// GOOD - depth and visual interest
+// GOOD - layered depth with premium visual interest
 <AbsoluteFill style={{ backgroundColor: '#0a0a0a' }}>
-  {/* Gradient overlay */}
+  {/* Layer 1: Radial gradient with brand color glow */}
   <div style={{
     position: 'absolute',
     inset: 0,
-    background: 'radial-gradient(circle at 50% 50%, rgba(BRAND_COLOR, 0.15) 0%, transparent 70%)'
+    background: 'radial-gradient(ellipse at 50% 40%, rgba(BRAND_COLOR, 0.15) 0%, transparent 60%)'
   }} />
-  {/* Subtle grid */}
+  {/* Layer 2: Secondary blur accent */}
+  <div style={{
+    position: 'absolute',
+    inset: 0,
+    background: 'radial-gradient(ellipse at 80% 80%, rgba(BRAND_COLOR, 0.08) 0%, transparent 40%)'
+  }} />
+  {/* Layer 3: Animated subtle grid */}
   <div style={{
     position: 'absolute',
     inset: 0,
     backgroundImage: 'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)',
-    backgroundSize: '60px 60px'
+    backgroundSize: '60px 60px',
+    transform: \`translate(\${frame * 0.15}px, \${frame * 0.15}px)\`
   }} />
+  {/* Layer 4: Depth text (optional but premium) */}
+  <div style={{
+    position: 'absolute',
+    top: '15%',
+    left: '-5%',
+    fontSize: 300,
+    fontWeight: 900,
+    opacity: 0.03,
+    color: 'BRAND_COLOR',
+    fontFamily: 'Outfit, sans-serif'
+  }}>
+    BRAND
+  </div>
 \`\`\`
 
-**STATIC ELEMENTS:**
+**STATIC ELEMENTS (MUST ADD MICRO-ANIMATIONS):**
 \`\`\`tsx
-// BAD - no animation
+// BAD - no animation, feels dead
 <div style={{ fontSize: 80 }}>Hello World</div>
 
-// GOOD - animated entrance
+// GOOD - animated entrance PLUS continuous micro-animations
 const frame = useCurrentFrame();
 const scale = spring({ frame, fps: 30, config: { stiffness: 150, damping: 15 } });
-<div style={{ transform: \`scale(\${scale})\`, opacity: scale }}>
-  <BlurText text="Hello World" frame={frame} style={{ fontSize: 80, fontWeight: 800 }} />
+// MANDATORY micro-animations for premium feel
+const breathingScale = 1 + Math.sin(frame * 0.08) * 0.012;
+const floatY = Math.sin(frame * 0.1) * 2;
+const glowIntensity = 0.3 + Math.sin(frame * 0.06) * 0.1;
+
+<div style={{
+  transform: \`scale(\${scale * breathingScale}) translateY(\${floatY}px)\`,
+  opacity: scale,
+  filter: \`drop-shadow(0 0 \${20 * glowIntensity}px BRAND_COLOR)\`
+}}>
+  <BlurText text="Hello World" frame={frame} style={{ fontSize: 80, fontWeight: 800, fontFamily: 'Outfit, sans-serif' }} />
 </div>
+\`\`\`
+
+**EXCESSIVE EMPTY SPACE (content too small for 1920x1080):**
+\`\`\`tsx
+// BAD - content doesn't fill the frame, too much empty space
+<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
+  <div style={{ width: 400, height: 300 }}>
+    <BlurText text="Small content" style={{ fontSize: 40 }} />
+  </div>
+</div>
+
+// GOOD - content fills 60-80% of frame, larger elements
+<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', padding: 60 }}>
+  <div style={{ width: '100%', maxWidth: 1600, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 40 }}>
+    {/* Large visual element */}
+    <div style={{ width: 200, height: 200, borderRadius: 50, background: BRAND.primary, boxShadow: '0 0 100px ' + BRAND.primary }} />
+    {/* Large headline */}
+    <BlurText text="Bold Statement" style={{ fontSize: 100, fontWeight: 900 }} />
+    {/* Supporting text */}
+    <BlurText text="Supporting description that adds context" style={{ fontSize: 40, maxWidth: 1000 }} />
+  </div>
+</div>
+\`\`\`
+
+**ANIMATION TIMING (scene ends before animation completes):**
+\`\`\`tsx
+// BAD - too many staggered elements for short scene (60 frames)
+<BlurText text="First line" frame={frame} />
+<BlurText text="Second line with many words" frame={frame - 30} animateBy="words" />
+<BlurText text="Third line" frame={frame - 60} /> // This won't even start!
+
+// GOOD - faster animations for short scenes
+// For BlurText: reduce staggerDelay and ensure all text reveals within scene duration
+<BlurText text="First line" frame={frame} staggerDelay={3} animationDuration={15} />
+<BlurText text="Second line" frame={frame - 10} staggerDelay={3} animationDuration={15} />
+
+// FORMULA: Total frames = startDelay + (wordCount × staggerDelay) + animationDuration
+// For "Hello World" (2 words): 0 + (2 × 5) + 20 = 30 frames needed
+// If scene is 60 frames and text starts at frame-30, animation completes at frame 30 ✓
 \`\`\`
 
 ## OUTPUT REQUIREMENTS
@@ -133,16 +213,34 @@ const scale = spring({ frame, fps: 30, config: { stiffness: 150, damping: 15 } }
 3. Fix ALL visual issues mentioned
 4. Add polish even if not requested - make it look professional
 5. Use proper TypeScript/TSX syntax
-6. Import statements are NOT needed - they're at file top`;
+6. Import statements are NOT needed - they're at file top
+
+## MANDATORY ENHANCEMENTS (ALWAYS ADD THESE)
+Even if not requested, ALWAYS add these to every scene:
+1. **Background layers**: If background is black (#000, #000000), ADD gradient/grid layers
+2. **Micro-animations**: Add breathingScale, floatY, glowPulse calculations at scene start
+3. **Apply micro-animations**: Use transform with breathing/float effects on main containers
+4. **Glow effects**: Add drop-shadow or boxShadow with brand color for key elements
+5. **Grid animation**: If using grid background, make it drift with frame * 0.15`;
 
 // ============================================
 // TYPES
 // ============================================
 interface FrameIssue {
-    type: "text_overflow" | "word_break" | "wrong_font" | "misaligned" | "cramped" | "empty" | "low_contrast" | "no_animation" | "plain_background";
+    type: "text_overflow" | "word_break" | "wrong_font" | "misaligned" | "cramped" | "empty" | "low_contrast" | "no_animation" | "plain_background" | "excessive_empty_space" | "animation_incomplete";
     severity: "critical" | "major" | "minor";
     description: string;
     location: string;
+}
+
+/**
+ * Get the end frame offset for a scene.
+ * Captures the last frame of the scene when all animations should be complete.
+ */
+function calculateAnimationEndFrame(_sceneCode: string, sceneDuration: number): number {
+    // Capture the end frame of the scene (1 frame before scene ends)
+    // This ensures all animations have completed
+    return Math.max(sceneDuration - 1, 0);
 }
 
 interface SceneAnalysis {
@@ -343,11 +441,23 @@ CHECK FOR THESE ISSUES:
    - Not enough breathing room?
    - Text bunched up?
 
-5. **PLAIN/BORING BACKGROUND** (MINOR):
+5. **EXCESSIVE EMPTY SPACE** (MAJOR):
+   - Is there too much empty/unused space in the CENTER of the frame?
+   - Is the content too small relative to the 1920x1080 canvas?
+   - Could the main content be larger to fill the frame better?
+   - Is there a large black/empty area where content should be?
+   - Professional videos use 60-80% of the frame - is this frame under-utilizing space?
+
+6. **ANIMATION INCOMPLETE** (CRITICAL):
+   - Does text appear partially revealed, blurry, or mid-animation?
+   - Are elements still fading in or not fully visible?
+   - Does any text look like it's still animating (blur effect visible, partial opacity)?
+
+7. **PLAIN/BORING BACKGROUND** (MINOR):
    - Is it just flat black with no visual interest?
    - No gradients, grids, or depth?
 
-6. **NO ANIMATION VISIBLE** (MINOR):
+8. **NO ANIMATION VISIBLE** (MINOR):
    - Does this look like a static PowerPoint slide?
 
 Respond in JSON:
@@ -355,7 +465,7 @@ Respond in JSON:
     "score": <0-100>,
     "issues": [
         {
-            "type": "<text_overflow|word_break|wrong_font|misaligned|cramped|empty|plain_background|no_animation>",
+            "type": "<text_overflow|word_break|wrong_font|misaligned|cramped|empty|plain_background|no_animation|excessive_empty_space|animation_incomplete>",
             "severity": "<critical|major|minor>",
             "description": "<specific description>",
             "location": "<where: top/center/bottom + left/center/right>"
@@ -363,7 +473,8 @@ Respond in JSON:
     ]
 }
 
-Score 90+ = professional quality, no issues. Score below 70 = needs fixing.`;
+Score 90+ = professional quality, no issues. Score below 70 = needs fixing.
+IMPORTANT: Pay special attention to excessive empty space in the center - content should fill at least 60% of the frame.`;
 
     try {
         const response = await claude.messages.create({
@@ -427,7 +538,7 @@ Fix ALL issues following the motion graphics guidelines. Make it look profession
         const response = await claude.messages.create({
             model: "claude-sonnet-4-20250514",
             max_tokens: 4000,
-            system: MOTION_GRAPHICS_SYSTEM_PROMPT,
+            system: getMotionGraphicsSystemPrompt(),
             messages: [{ role: "user", content: userPrompt }]
         });
 
@@ -523,11 +634,15 @@ export async function polishExistingProject(
     for (const scene of scenes) {
         if (!scene.code) continue;
 
-        // Screenshot middle of scene
-        const midFrame = scene.startFrame + Math.floor(scene.duration / 2);
+        // Calculate frame when animations should be complete (not mid-scene)
+        // This ensures we capture the scene AFTER text animations finish
+        const animationEndOffset = calculateAnimationEndFrame(scene.code, scene.duration);
+        const captureFrame = scene.startFrame + animationEndOffset;
+
+        log(`   ${scene.name}: capturing at frame ${captureFrame} (offset +${animationEndOffset}/${scene.duration})`);
 
         try {
-            const screenshotPath = await screenshotFrame(page, projectName, midFrame, outputFolder, compositionId);
+            const screenshotPath = await screenshotFrame(page, projectName, captureFrame, outputFolder, compositionId);
             const analysis = await analyzeFrame(screenshotPath);
 
             result.framesAnalyzed++;
@@ -537,7 +652,7 @@ export async function polishExistingProject(
             sceneAnalyses.push({
                 sceneName: scene.name,
                 sceneIndex: scenes.indexOf(scene),
-                frameNumber: midFrame,
+                frameNumber: captureFrame,
                 screenshotPath,
                 score: analysis.score,
                 issues: analysis.issues,

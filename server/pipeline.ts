@@ -20,7 +20,7 @@ import {
     generateMusicForVideo,
     VideoScene,
 } from "./elevenLabsMusic";
-import { REMOTION_SYSTEM_PROMPT, GEMINI_VISUAL_REFINEMENT_PROMPT } from "./systemPrompt";
+import { getRemotionSystemPrompt, GEMINI_VISUAL_REFINEMENT_PROMPT, isReactBitsOnly } from "./systemPrompt";
 
 // Initialize Gemini AI (for visual refinement after Claude generates initial code)
 const gemini = new GoogleGenAI({ apiKey: process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY || "" });
@@ -33,6 +33,35 @@ const claude = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || "" });
 // ============================================
 export const PIPELINE_CONFIG = {
     ENABLE_MUSIC_GENERATION: false,  // Set to true to enable ElevenLabs music generation
+};
+
+/**
+ * Get text animation instructions based on REACT_BITS_ONLY setting
+ */
+const getTextAnimationInstructions = (): string => {
+    if (isReactBitsOnly()) {
+        return `**TEXT ANIMATION REQUIREMENTS:**
+- EVERY scene MUST use ReactBits components (BlurText, RotatingText, CountingText)
+- NO plain text - all text must be animated with ReactBits
+- Use BlurText for headlines, RotatingText for word cycles, CountingText for numbers`;
+    } else {
+        return `**TEXT ANIMATION REQUIREMENTS:**
+- Use whatever text animation approach makes the video look best
+- Options: ReactBits components (BlurText, RotatingText), custom interpolate animations, spring physics, or a mix
+- Focus on visual impact and smooth motion - choose the right tool for each scene`;
+    }
+};
+
+/**
+ * Get React Bits import statement based on setting
+ */
+const getReactBitsImport = (): string => {
+    if (isReactBitsOnly()) {
+        return `import { BlurText, RotatingText, CountingText, GradientText } from '../components/ReactBits';`;
+    } else {
+        return `// Optional: Import ReactBits if using animated text components
+// import { BlurText, RotatingText, CountingText, GradientText } from '../components/ReactBits';`;
+    }
 };
 
 // Types
@@ -272,10 +301,8 @@ ACT 3: CTA (frames 600-900+, ~10 seconds) - 2-4 scenes
 - Scene 8: Call to action with BlurText + pulsing glow (60 frames)
 - Scene 9: URL/brand hold with BlurText corner badge (45 frames)
 
-**MOTION REQUIREMENTS FOR MINIMAL TIER:**
-- EVERY scene must use at least 1-2 ReactBits components (BlurText, BlurText, BlurText, BlurText)
-- Continuous animations: grid drift, corner BlurText badge, ReactBits text effects
-- Use BlurText for hook scenes, BlurText for reveals, BlurText for accents
+${getTextAnimationInstructions()}
+- Continuous animations: grid drift, corner badge, text effects
 - Background: grid+gradient OR pure gradient (NO solid colors)`;
 
     } else if (config.tier === "STANDARD") {
@@ -294,18 +321,17 @@ ACT 2: BRAND REVEAL (frames 300-600, ~10 seconds) - 3-4 scenes
 - Scene 8-9: Core value proposition with BlurText (75 frames each)
 
 ACT 3: FEATURES (frames 600-1500, ~30 seconds) - 5-10 scenes
-${featureCount > 0 ? `- Feature scenes: ${brandData.features.slice(0, 5).map((f, i) => `\n  * Scene ${10+i}: "${f.title}" with BlurText + BlurText description (60-80 frames)`).join('')}` : '- Use generic benefit statements with BlurText, BlurText, BlurText'}
+${featureCount > 0 ? `- Feature scenes: ${brandData.features.slice(0, 5).map((f, i) => `\n  * Scene ${10+i}: "${f.title}" with BlurText + BlurText description (60-80 frames)`).join('')}` : '- Use generic benefit statements with BlurText, RotatingText, CountingText'}
 
 ACT 4: CTA (frames 1500-2000+, ~15 seconds) - 3-5 scenes
 - Social proof with BlurText or BlurText (90 frames)
 - Call to action with BlurText + pulsing glow (75 frames)
 - URL hold with BlurText corner badge (60 frames)
 
-**MOTION REQUIREMENTS FOR STANDARD TIER:**
-- Use 1-2 ReactBits components per scene (BlurText, BlurText, BlurText)
+${getTextAnimationInstructions()}
 - Background: alternating grid+gradient and pure gradient
 - Include BrowserFrame for product mockup with hero screenshot
-- Corner BlurText badge throughout`;
+- Continuous corner badge throughout`;
 
     } else {
         return `
@@ -339,11 +365,10 @@ ACT 5: CTA (frames 2500-3000, ~17 seconds) - 3-4 scenes
 - Urgency with BlurText effect (60 frames)
 - URL/brand hold with BlurText badge (60 frames)
 
-**MOTION REQUIREMENTS FOR RICH TIER:**
-- Full motion: grid drift, corner BlurText badge, background decorative text
+${getTextAnimationInstructions()}
+- Full motion: grid drift, corner badge, background decorative elements
 - BrowserFrame for hero screenshot mockup
-- Every scene uses ReactBits components - NO plain text
-- Background decorative text using BlurText at low opacity`;
+- Background decorative text at low opacity for depth`;
     }
 }
 
@@ -425,16 +450,26 @@ function validateVideoStructure(code: string, config?: DurationConfig): VideoCod
     // This catches copy-paste patterns, not natural duration similarity
     let consecutiveSame = 1;
     let maxConsecutiveSame = 1;
+    let problematicDuration = 0;
+    let problematicStartIndex = 0;
     for (let i = 1; i < sequences.length; i++) {
         if (sequences[i].duration === sequences[i-1].duration) {
             consecutiveSame++;
-            maxConsecutiveSame = Math.max(maxConsecutiveSame, consecutiveSame);
+            if (consecutiveSame > maxConsecutiveSame) {
+                maxConsecutiveSame = consecutiveSame;
+                problematicDuration = sequences[i].duration;
+                problematicStartIndex = i - consecutiveSame + 1;
+            }
         } else {
             consecutiveSame = 1;
         }
     }
-    if (maxConsecutiveSame >= 5) {
-        issues.push(`Too many consecutive same-duration scenes: ${maxConsecutiveSame}. Vary scene lengths.`);
+    if (maxConsecutiveSame >= 3) {
+        issues.push(
+            `${maxConsecutiveSame} consecutive scenes have identical duration (${problematicDuration} frames) starting at scene ${problematicStartIndex + 1}. ` +
+            `FIX: Change durations to alternate pattern like ${problematicDuration - 15}, ${problematicDuration + 10}, ${problematicDuration - 5}, ${problematicDuration + 20}. ` +
+            `NO two adjacent scenes should have the same durationInFrames.`
+        );
     }
 
     // Check DURATION export matches
@@ -457,22 +492,210 @@ function validateVideoStructure(code: string, config?: DurationConfig): VideoCod
 
 // Extract code from Claude response - with strict validation
 function extractCode(response: string): string | null {
-    // Try to find code block
-    const codeMatch = response.match(/```(?:tsx?|javascript|jsx)?\n([\s\S]*?)```/);
+    // Try multiple patterns for code blocks (handles various AI response formats)
+    const codePatterns = [
+        /```(?:tsx?|javascript|jsx)?\s*\n([\s\S]*?)```/,  // Standard: ```tsx\n...```
+        /```(?:tsx?|javascript|jsx)?\s*\r?\n([\s\S]*?)```/,  // Windows line endings
+        /```(?:tsx?|javascript|jsx)?([\s\S]*?)```/,  // No newline after language
+    ];
 
-    if (codeMatch && codeMatch[1]) {
-        const code = codeMatch[1].trim();
-        if (isValidCode(code)) {
-            return code;
+    for (const pattern of codePatterns) {
+        const codeMatch = response.match(pattern);
+        if (codeMatch && codeMatch[1]) {
+            let code = codeMatch[1].trim();
+            // Double-check: strip any remaining code fences that might be nested
+            code = code.replace(/^```(?:tsx?|javascript|jsx)?\s*\n?/, '').replace(/```\s*$/, '').trim();
+            if (isValidCode(code)) {
+                return code;
+            }
         }
     }
 
-    // If no code block, check if entire response is code
-    if (isValidCode(response)) {
-        return response.trim();
+    // If no code block found, check if entire response is code
+    // But first strip any code fences if present at start/end
+    let cleanedResponse = response.trim();
+    cleanedResponse = cleanedResponse.replace(/^```(?:tsx?|javascript|jsx)?\s*\n?/, '').replace(/```\s*$/, '').trim();
+
+    if (isValidCode(cleanedResponse)) {
+        return cleanedResponse;
     }
 
     return null;
+}
+
+// ============================================
+// SCENE-BY-SCENE CODE PARSING
+// ============================================
+interface ParsedCode {
+    header: string;      // imports, BRAND config, helper components (GridBackground, etc.)
+    scenes: Array<{
+        name: string;
+        code: string;
+    }>;
+    footer: string;      // main export component with Sequences, DURATION export
+}
+
+/**
+ * Parse video code into header, individual scenes, and footer
+ * This allows Gemini to refine each scene separately without losing structure
+ */
+function parseVideoCode(code: string): ParsedCode | null {
+    try {
+        // Find all Scene component definitions
+        // Matches multiple naming patterns:
+        // - Scene_xxx (Scene_Hook, Scene_Feature)
+        // - Scene1_xxx (Scene1_GridIntro, Scene2_ProblemStatement)
+        // - SceneXxx (SceneHook, SceneFeature)
+        const sceneRegex = /const (Scene\d*_?\w+):\s*React\.FC(?:<[^>]*>)?\s*=\s*(?:\(\)|[^=]*?)\s*=>\s*\{[\s\S]*?\n\};\n/g;
+        const scenes: Array<{ name: string; code: string; start: number; end: number }> = [];
+
+        let match;
+        while ((match = sceneRegex.exec(code)) !== null) {
+            scenes.push({
+                name: match[1],
+                code: match[0],
+                start: match.index,
+                end: match.index + match[0].length
+            });
+        }
+
+        if (scenes.length === 0) {
+            console.log("   ⚠️ No Scene components found for parsing");
+            return null;
+        }
+
+        // Header is everything before first scene
+        const header = code.slice(0, scenes[0].start);
+
+        // Footer is everything after last scene
+        const footer = code.slice(scenes[scenes.length - 1].end);
+
+        // Verify footer has the main export and Sequences
+        if (!footer.includes('<Sequence') || !footer.includes('export')) {
+            console.log("   ⚠️ Footer missing Sequences or export");
+            return null;
+        }
+
+        return {
+            header,
+            scenes: scenes.map(s => ({ name: s.name, code: s.code })),
+            footer
+        };
+    } catch (error) {
+        console.log("   ⚠️ Failed to parse video code:", error);
+        return null;
+    }
+}
+
+/**
+ * Refine a single scene component with Gemini
+ */
+async function refineSceneWithGemini(
+    sceneName: string,
+    sceneCode: string,
+    brandColors: { primary: string; name: string }
+): Promise<string> {
+    const scenePrompt = `You are a motion graphics expert. Enhance this single scene component visually.
+
+## BRAND
+- Primary color: ${brandColors.primary}
+- Brand name: ${brandColors.name}
+
+## RULES
+1. Keep the component name exactly: ${sceneName}
+2. Keep all existing animations and timing
+3. Enhance: shadows, glows, gradients, micro-animations
+4. Add: depth layers, subtle particles, polish
+5. MUST keep: fontFamily: "Outfit, sans-serif" on ALL text
+6. Return ONLY the refined component code (no imports, no exports)
+
+## SCENE TO REFINE
+\`\`\`tsx
+${sceneCode}
+\`\`\`
+
+Return the refined scene component:`;
+
+    try {
+        const response = await gemini.models.generateContent({
+            model: "gemini-2.0-flash",
+            contents: [scenePrompt],
+            config: {
+                temperature: 0.4,
+                maxOutputTokens: 8192,  // Much smaller - single scene only
+            },
+        });
+
+        const responseText = response?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        if (!responseText) return sceneCode;
+
+        // Extract code from response
+        let refinedScene = extractCode(responseText);
+        if (!refinedScene) {
+            // Try to use response directly if it looks like code
+            refinedScene = responseText.trim()
+                .replace(/^```(?:tsx?|javascript|jsx)?\s*\n?/, '')
+                .replace(/```\s*$/, '')
+                .trim();
+        }
+
+        // Validate the refined scene has the same component name
+        if (refinedScene && refinedScene.includes(`const ${sceneName}`)) {
+            return refinedScene;
+        }
+
+        return sceneCode; // Return original if refinement failed
+    } catch (error) {
+        console.log(`   ⚠️ Gemini failed for ${sceneName}, keeping original`);
+        return sceneCode;
+    }
+}
+
+/**
+ * Refine video code scene-by-scene with Gemini
+ * This prevents truncation by processing each scene individually
+ */
+async function refineCodeSceneByScene(
+    code: string,
+    brandData: BrandData,
+    maxParallel: number = 3  // Process 3 scenes at a time
+): Promise<string> {
+    console.log("   🎨 Phase 2: Gemini scene-by-scene refinement...");
+
+    // Parse code into parts
+    const parsed = parseVideoCode(code);
+    if (!parsed) {
+        console.log("   ⚠️ Could not parse code, skipping Gemini refinement");
+        return code;
+    }
+
+    console.log(`   📦 Parsed: ${parsed.scenes.length} scenes to refine`);
+
+    const brandColors = {
+        primary: brandData.colors?.primary || "#9B5DE5",
+        name: brandData.name
+    };
+
+    // Refine scenes in batches
+    const refinedScenes: string[] = [];
+    for (let i = 0; i < parsed.scenes.length; i += maxParallel) {
+        const batch = parsed.scenes.slice(i, i + maxParallel);
+        const batchPromises = batch.map(scene =>
+            refineSceneWithGemini(scene.name, scene.code, brandColors)
+        );
+
+        const batchResults = await Promise.all(batchPromises);
+        refinedScenes.push(...batchResults);
+
+        console.log(`   ✅ Refined scenes ${i + 1}-${Math.min(i + maxParallel, parsed.scenes.length)}/${parsed.scenes.length}`);
+    }
+
+    // Reassemble the code
+    const refinedCode = parsed.header + refinedScenes.join('\n') + parsed.footer;
+
+    console.log(`   ✅ Gemini refinement complete: ${refinedCode.length} chars`);
+
+    return refinedCode;
 }
 
 // ============================================
@@ -864,15 +1087,26 @@ ${sceneStructure}
 - Features: ${brandData.features?.map(f => f.title).join(", ") || "Fast, Easy, Powerful"}
 - URL: ${brandData.url}
 
-## BRAND ASSETS (MUST USE IN VIDEO)
+## BRAND ASSETS (STRATEGIC USE)
 - Logo URL: ${brandData.logo || ""}
-- Hero Screenshot: ${brandData.screenshots?.hero || ""}
+- Hero Screenshot: ${brandData.screenshots?.hero || ""} (USE SPARINGLY - only for brand reveal)
 - Full Page Screenshot: ${brandData.screenshots?.fullPage || ""}
 
-**IMPORTANT: You MUST include these assets in your scenes:**
-1. Logo: Use in the intro/brand reveal scene (logoUrl field)
-2. Hero Screenshot: Use in feature/product showcase scenes (mediaUrl field)
-3. For "feature" and "product" scenes, ALWAYS set mediaUrl to the hero screenshot
+**IMPORTANT ASSET RULES:**
+1. **Logo**: Use ONLY in intro/brand reveal scene and final hold scene (logoUrl field)
+2. **Hero Screenshot**: Use in EXACTLY ONE scene - the brand reveal/intro scene ONLY (mediaUrl field)
+3. **Feature scenes MUST NOT use mediaUrl** - Instead, they should use:
+   - Custom animated backgrounds (grid patterns, radial gradients, blur patterns)
+   - Dynamic typography animations (BlurText, RotatingText)
+   - Abstract visual elements (glowing orbs, animated shapes, floating particles)
+4. **NO scene should repeat the same asset** - Each scene must be visually unique
+5. **Backgrounds must have visual depth** - Use layered gradients, subtle grids, or blur patterns
+
+**BACKGROUND OPTIONS FOR SCENES (NEVER plain black):**
+- Subtle grid: "backgroundImage: 'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)'"
+- Radial gradient: "radial-gradient(circle at 50% 50%, ${brandData.colors?.primary || '#9B5DE5'}15 0%, transparent 70%)"
+- Blur pattern: "radial-gradient(ellipse at 30% 40%, ${brandData.colors?.primary || '#9B5DE5'}10 0%, transparent 50%)"
+- Depth layer: Large faded brand text in background at 3% opacity
 
 ## USER REQUEST
 ${userPrompt}
@@ -881,12 +1115,27 @@ ${userPrompt}
 1. **GRACEFUL ENDING IS MANDATORY** - Video MUST end with CTA → URL → Final Hold sequence
 2. **Content-driven length** - Use only as many scenes as needed for the content, don't pad
 3. **Max individual scene: ${config.maxSceneDuration} frames** - NO scene longer
-4. **Every scene MUST have motion** - Use ReactBits components (BlurText, BlurText, BlurText)
+4. **Every scene MUST have motion** - ${isReactBitsOnly() ? 'Use ReactBits components (BlurText, RotatingText, CountingText)' : 'Use animated text (ReactBits, interpolate, spring - whatever looks best)'}
 5. **ALL transitions are HARD CUTS** (instant, 1 frame)
-6. **Vary scene lengths** for rhythm - Mix short (30-45 frames) and medium (60-80 frames) scenes
-7. **Motion-first approach** - Video must feel like After Effects motion graphics, NOT PowerPoint slides
-8. **NEVER use plain text** - ALL text must use ReactBits components (BlurText, BlurText, BlurText)
-9. **DO NOT exceed ${(config.maxDuration/30).toFixed(0)} seconds** - Shorter is better than longer
+6. **Motion-first approach** - Video must feel like After Effects motion graphics, NOT PowerPoint slides
+7. **Text animations** - ${isReactBitsOnly() ? 'ALL text must use ReactBits components (BlurText, RotatingText, CountingText)' : 'Make text look polished with your choice of animation approach'}
+8. **DO NOT exceed ${(config.maxDuration/30).toFixed(0)} seconds** - Shorter is better than longer
+9. **HERO SCREENSHOT ONLY ONCE** - The mediaUrl with hero screenshot should appear in EXACTLY ONE scene (brand reveal). All other scenes must NOT have mediaUrl.
+10. **NO BLACK BACKGROUNDS** - Every scene background MUST be a gradient, grid pattern, or blur pattern. NEVER use "#000000" or "black".
+11. **CONTINUOUS MICRO-ANIMATIONS** - Every scene MUST have at least 2 continuousAnimations (e.g., breathingScale, floatY, glowPulse, gridDrift, particles)
+12. **VISUAL VARIETY** - Each scene must have a different visual style (background pattern, color temperature, element positioning)
+
+## ⚠️ DURATION VARIETY - THIS IS A HARD VALIDATION RULE
+**NO TWO ADJACENT SCENES CAN HAVE THE SAME durationFrames VALUE - VALIDATION WILL FAIL**
+
+❌ BAD (will FAIL validation - 3+ same durations in a row):
+Scene 8: durationFrames: 90, Scene 9: durationFrames: 90, Scene 10: durationFrames: 90
+
+✓ GOOD (will PASS validation - each scene different from neighbors):
+Scene 8: durationFrames: 85, Scene 9: durationFrames: 105, Scene 10: durationFrames: 75, Scene 11: durationFrames: 95
+
+**For feature scenes**: Use alternating pattern like 85, 105, 75, 95, 110, 80 (NEVER repeat adjacent)
+**General rule**: short(60-80) → medium(85-100) → long(105-120) → vary, but NEVER same as previous scene
 
 ## OUTPUT FORMAT - Return ONLY this JSON:
 
@@ -906,7 +1155,8 @@ ${userPrompt}
             "durationSeconds": 0.1,
             "sceneName": "Black Intro",
             "sceneType": "hook",
-            "background": "#000000",
+            "background": "#0a0a0a",
+            "backgroundPattern": "subtleGrid",
             "textContent": "",
             "textStyle": { "fontSize": 0, "fontWeight": 400, "color": "#FFFFFF", "position": "center" },
             "animations": [],
@@ -919,13 +1169,14 @@ ${userPrompt}
             "durationSeconds": 2.9,
             "sceneName": "Brand Reveal",
             "sceneType": "intro",
-            "background": "#000000",
+            "background": "radial-gradient(ellipse at 50% 50%, ${brandData.colors?.primary || '#9B5DE5'}20 0%, #0a0a0a 70%)",
             "textContent": "${brandData.name}",
             "subText": "${brandData.tagline || ""}",
             "logoUrl": "${brandData.logo || ""}",
+            "mediaUrl": "${brandData.screenshots?.hero || ""}",
             "textStyle": { "fontSize": 140, "fontWeight": 900, "color": "#FFFFFF", "position": "center" },
             "animations": ["BlurText"],
-            "continuousAnimations": ["glowPulse", "particles"]
+            "continuousAnimations": ["glowPulse", "particles", "breathingScale"]
         },
         {
             "frameStart": 90,
@@ -934,13 +1185,13 @@ ${userPrompt}
             "durationSeconds": 3.0,
             "sceneName": "Feature Showcase",
             "sceneType": "feature",
-            "background": "#000000",
+            "background": "linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%)",
+            "backgroundPattern": "subtleGrid",
             "textContent": "Feature headline",
             "subText": "Feature description",
-            "mediaUrl": "${brandData.screenshots?.hero || ""}",
-            "textStyle": { "fontSize": 60, "fontWeight": 800, "color": "#FFFFFF", "position": "right" },
+            "textStyle": { "fontSize": 60, "fontWeight": 800, "color": "#FFFFFF", "position": "center" },
             "animations": ["BlurText", "BlurText"],
-            "continuousAnimations": ["browserMockup", "gridDrift"]
+            "continuousAnimations": ["gridDrift", "floatingParticles", "glowPulse"]
         }
     ]
 }
@@ -1040,6 +1291,9 @@ export async function generateVideoCode(
     // Use provided config or calculate from brand data
     const config = durationConfig || calculateVideoDuration(brandData);
 
+    // Get frame-by-frame spec for detailed visual guidance
+    const frameSpec = getFrameByFrameSpec();
+
     console.log(`\n${"=".repeat(60)}`);
     console.log(`🎬 STEP 3: GENERATING VIDEO CODE (${config.tier} tier)`);
     console.log(`   Phase 1: Claude SDK generates initial code`);
@@ -1072,7 +1326,13 @@ The generated code MUST have:
 - Total duration: ${script.totalFrames} frames (check your Sequence components add up!)
 - Scene count: ${script.frames.length} scenes
 - NO scene longer than ${config.maxSceneDuration} frames
-- Varied scene lengths for rhythm
+
+## CRITICAL: DURATION VARIETY (DO NOT SKIP)
+- **NO TWO ADJACENT SCENES can have the same durationInFrames**
+- Max 2 scenes in a row with same duration (e.g., 90, 90, 85 is OK but 90, 90, 90 is NOT)
+- Feature scenes MUST alternate: e.g., 85, 100, 75, 95, 110, 80 (NOT 90, 90, 90, 90)
+- Use this variety pattern: short(60-80), medium(85-100), long(105-120), medium, short...
+- Good video rhythm needs unpredictable pacing - it feels dynamic, not robotic
 
 ## FRAME-BY-FRAME SPEC (FOLLOW EXACTLY)
 ${frameSpec.slice(0, 12000)}
@@ -1092,23 +1352,27 @@ ${JSON.stringify(script.frames, null, 2)}
 
 ## REQUIREMENTS
 1. Implement EVERY scene from the script - ${script.frames.length} total scenes
-2. Each scene: <Sequence from={frameStart} durationInFrames={durationFrames}>
+2. Each scene: <Sequence from={frameStart} durationInFrames={VARIED_DURATION}>
 3. TOTAL of all Sequences must equal ${script.totalFrames} frames
+4. **OVERRIDE SCRIPT DURATIONS**: If the script has consecutive scenes with same durationFrames, YOU MUST vary them!
+   - The script durations are SUGGESTIONS, not requirements
+   - Validation FAILS if 3+ adjacent scenes have identical durationInFrames
+   - Add/subtract 10-25 frames from each scene to create variety while keeping the total correct
 4. EVERY scene has continuous motion:
    - Grid background drift: transform: translate(frame * 0.2, frame * 0.2)
-   - ReactBits text animations (BlurText, BlurText, BlurText)
+   - ReactBits text animations (BlurText, RotatingText, CountingText)
    - Spring animations for UI elements entering
    - NO breathing scale or zoom pulsing - it looks cheap
 5. NO static frames - always moving
 6. Font: Outfit (or Inter fallback), sizes from spec (100-150px hero, 60-80px headlines)
 7. ALL transitions are HARD CUTS (no fades)
 8. Each scene component must be UNIQUE - don't reuse the same component
-9. Import and use ReactBits components: BlurText, BlurText, BlurText
+9. ${isReactBitsOnly() ? 'Import and use ReactBits components: BlurText, RotatingText, CountingText' : 'Use animated text (ReactBits, interpolate, spring - your choice)'}
 10. USE BRAND ASSETS: Include logo in intro, hero screenshot in product/feature scenes
 
-## REACTBITS IMPORTS (USE THESE):
+## IMPORTS:
 \`\`\`tsx
-import { BlurText, BlurText, BlurText } from '../components/ReactBits';
+${getReactBitsImport()}
 import { Img } from 'remotion';
 \`\`\`
 
@@ -1131,7 +1395,7 @@ There are NO plain text scenes. Every scene needs intentional visual design.
 ### Every Scene Must Score 3+ on Visual Intent:
 □ Animated background (grid/gradient) = 1 point
 □ Supporting visual RELATING to message = 1 point
-□ ReactBits text animation = 1 point
+□ Polished text animation = 1 point
 □ Depth layer (blurred shapes, faded text) = 1 point
 □ Accents (corner badge, glow, particles) = 1 point
 
@@ -1213,7 +1477,7 @@ Even text-focused scenes MUST have:
 \`\`\`tsx
 import React from "react";
 import { AbsoluteFill, Sequence, useCurrentFrame, interpolate, spring, useVideoConfig, Img, staticFile } from "remotion";
-import { BlurText, BlurText, BlurText } from '../components/ReactBits';
+${getReactBitsImport()}
 
 const BRAND = {
     name: "${brandData.name}",
@@ -1391,7 +1655,7 @@ Return ONLY the complete code. No explanations before or after.`;
         const claudeResponse = await claude.messages.create({
             model: "claude-sonnet-4-20250514",
             max_tokens: 16000,
-            system: REMOTION_SYSTEM_PROMPT,
+            system: getRemotionSystemPrompt(),
             messages: [{ role: "user", content: claudeCodePrompt }]
         });
 
@@ -1416,45 +1680,15 @@ Return ONLY the complete code. No explanations before or after.`;
         console.log(`   ✅ Claude generated ${extractedCode.length} chars of initial code`);
 
         // ============================================
-        // PHASE 2: GEMINI REFINES FOR VISUAL APPEAL
+        // PHASE 2: GEMINI REFINES SCENE-BY-SCENE
+        // This prevents truncation by processing each scene individually
+        // Structure (imports, Sequences, exports) is NEVER touched
         // ============================================
-        console.log("   🎨 Phase 2: Calling Gemini for visual refinement...");
-
-        const geminiRefinementPrompt = `${GEMINI_VISUAL_REFINEMENT_PROMPT}
-
-## BRAND COLORS TO USE
-- Primary: ${brandData.colors?.primary || "#9B5DE5"}
-- Name: ${brandData.name}
-
-## CURRENT CODE TO REFINE
-\`\`\`tsx
-${extractedCode}
-\`\`\`
-
-Enhance the visual appeal while keeping the structure intact. Return ONLY the refined code in a tsx code block.`;
-
-        const geminiResponse = await gemini.models.generateContent({
-            model: "gemini-2.0-flash",
-            contents: [geminiRefinementPrompt],
-            config: {
-                temperature: 0.5,
-                maxOutputTokens: 65536,
-            },
-        });
-
-        const geminiResponseText = geminiResponse?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-
-        if (geminiResponseText) {
-            const refinedCode = extractCode(geminiResponseText);
-            if (refinedCode && refinedCode.length > extractedCode.length * 0.5) {
-                // Only use refined code if it's reasonably complete
-                extractedCode = refinedCode;
-                console.log(`   ✅ Gemini refined to ${extractedCode.length} chars`);
-            } else {
-                console.log("   ⚠️ Gemini refinement incomplete, keeping Claude's code");
-            }
-        } else {
-            console.log("   ⚠️ No response from Gemini, keeping Claude's code");
+        try {
+            extractedCode = await refineCodeSceneByScene(extractedCode, brandData, 3);
+        } catch (geminiError: any) {
+            console.log(`   ⚠️ Gemini refinement failed: ${geminiError.message}`);
+            console.log("   Continuing with Claude's code...");
         }
 
         code = extractedCode;
@@ -1475,9 +1709,14 @@ Enhance the visual appeal while keeping the structure intact. Return ONLY the re
         validation.issues.forEach(issue => console.log(`   - ${issue}`));
 
         if (attempt >= maxAttempts) {
-            console.log(`⚠️ Max attempts reached. Using best effort code.`);
-            // Still return the code, but log warning
-            return code;
+            // Check if we have at least SOME valid structure
+            if (validation.sceneCount > 0 && validation.totalFrames > 0) {
+                console.log(`⚠️ Max attempts reached. Code has ${validation.sceneCount} scenes, ${validation.totalFrames} frames - using with warnings.`);
+                return code;
+            } else {
+                // Code is truly broken - no Sequences found
+                throw new Error(`Video code generation failed after ${maxAttempts} attempts. No valid Sequence components found. This may be due to code truncation.`);
+            }
         }
     }
 
@@ -1510,7 +1749,7 @@ export async function reviewAndRefineWithClaude(
 
 ## YOUR ROLE
 Review the Gemini-generated video code and refine it to EXACTLY match the frame-by-frame script.
-Ensure it follows motion graphics standards and ReactBits best practices.
+Ensure it follows motion graphics standards and best practices for polished text animations.
 
 ## FRAME-BY-FRAME SCRIPT (MUST FOLLOW EXACTLY)
 ${JSON.stringify(script.frames, null, 2)}
@@ -1544,7 +1783,7 @@ ${code}
 **Score each scene on Visual Intent. Every scene MUST score 3+:**
 □ Animated background (grid/gradient) = 1 point
 □ Supporting visual RELATING to message = 1 point
-□ ReactBits text animation = 1 point
+□ Polished text animation = 1 point
 □ Depth layer (blurred shapes, faded text) = 1 point
 □ Accents (corner badge, glow, particles) = 1 point
 
@@ -1646,22 +1885,23 @@ export function generateUniqueProjectName(brandName: string, existingProjectName
         return existingProjectName;
     }
 
-    // Clean the brand name (remove non-alphanumeric)
+    // Clean the brand name (remove non-alphanumeric, keep only a-zA-Z0-9)
+    // Remotion composition IDs only allow: a-z, A-Z, 0-9, -
     const cleanName = brandName.replace(/[^a-zA-Z0-9]/g, "");
 
-    // Generate timestamp: YYYYMMDD_HHMMSS
+    // Generate timestamp: YYYYMMDD-HHMMSS (using dash, not underscore - Remotion requirement)
     const now = new Date();
     const timestamp = [
         now.getFullYear(),
         String(now.getMonth() + 1).padStart(2, '0'),
         String(now.getDate()).padStart(2, '0'),
-        '_',
+        '-',
         String(now.getHours()).padStart(2, '0'),
         String(now.getMinutes()).padStart(2, '0'),
         String(now.getSeconds()).padStart(2, '0')
     ].join('');
 
-    return `${cleanName}_${timestamp}`;
+    return `${cleanName}-${timestamp}`;
 }
 
 // ============================================
@@ -1987,14 +2227,18 @@ export async function refineVideo(
     brandData: BrandData,
     script: VideoScript,
     currentCode: string,
-    analysis: FrameAnalysis[]
+    analysis: FrameAnalysis[],
+    durationConfig?: DurationConfig
 ): Promise<string> {
+    // Use provided config or fall back to STANDARD tier
+    const config = durationConfig || DURATION_TIERS.STANDARD;
+
     console.log(`\n${"=".repeat(60)}`);
-    console.log(`🔧 STEP 7: REFINING VIDEO`);
+    console.log(`🔧 STEP 7: REFINING VIDEO (${config.tier} tier)`);
     console.log(`${"=".repeat(60)}\n`);
 
-    // First check structural validation
-    const structureValidation = validateVideoStructure(currentCode);
+    // First check structural validation with the correct config
+    const structureValidation = validateVideoStructure(currentCode, config);
     const structureIssues = structureValidation.issues;
 
     // Then check frame analysis issues
@@ -2015,13 +2259,15 @@ export async function refineVideo(
 
     const refinePrompt = `Fix these issues in the Remotion video code. Return ONLY the complete fixed code.
 
+## VIDEO TIER: ${config.tier}
+
 ## CRITICAL STRUCTURAL ISSUES TO FIX:
 ${structureIssues.length > 0 ? structureIssues.join("\n") : "None"}
 
 Current video stats:
-- Total frames: ${structureValidation.totalFrames} (TARGET: ${TARGET_SPECS.minDuration}-${TARGET_SPECS.maxDuration})
-- Scene count: ${structureValidation.sceneCount} (TARGET: ${TARGET_SPECS.minScenes}-${TARGET_SPECS.maxScenes})
-- Longest scene: ${structureValidation.longestScene} frames (MAX: ${TARGET_SPECS.maxSceneDuration})
+- Total frames: ${structureValidation.totalFrames} (TARGET: ${config.minDuration}-${config.maxDuration})
+- Scene count: ${structureValidation.sceneCount} (TARGET: ${config.minScenes}-${config.maxScenes})
+- Longest scene: ${structureValidation.longestScene} frames (MAX: ${config.maxSceneDuration})
 
 ## FRAME ANALYSIS ISSUES:
 ${frameIssuesList || "None"}
@@ -2032,10 +2278,10 @@ ${currentCode}
 \`\`\`
 
 ## FIX REQUIREMENTS
-1. **TOTAL DURATION MUST BE ${TARGET_SPECS.minDuration}-${TARGET_SPECS.maxDuration} FRAMES** (${(TARGET_SPECS.minDuration/30).toFixed(0)}-${(TARGET_SPECS.maxDuration/30).toFixed(0)} seconds)
+1. **TOTAL DURATION MUST BE ${config.minDuration}-${config.maxDuration} FRAMES** (${(config.minDuration/30).toFixed(0)}-${(config.maxDuration/30).toFixed(0)} seconds)
 2. **ADD MORE SCENES** if scene count is too low
-3. **SPLIT LONG SCENES** if any scene exceeds ${TARGET_SPECS.maxSceneDuration} frames
-4. Ensure EVERY scene has motion via ReactBits components (BlurText, BlurText, BlurText, etc.)
+3. **SPLIT LONG SCENES** if any scene exceeds ${config.maxSceneDuration} frames
+4. Ensure EVERY scene has motion via ReactBits components (BlurText, RotatingText, CountingText, etc.)
    - Grid background with drift: transform: translate(frame * 0.2, frame * 0.2)
    - NO breathing scale or zoom pulsing
 5. All transitions must be HARD CUTS (no fades)
@@ -2049,7 +2295,7 @@ If video is too short, ADD these scene types:
 - Additional CTA variations
 
 \`\`\`tsx
-// Complete fixed code here - must have ${TARGET_SPECS.minScenes}+ scenes totaling ${TARGET_SPECS.minDuration}+ frames
+// Complete fixed code here - must have ${config.minScenes}+ scenes totaling ${config.minDuration}+ frames
 \`\`\``;
 
     const response = await claude.messages.create({
@@ -2151,7 +2397,7 @@ ${frameSpec.slice(0, 15000)}
 - **TOTAL DURATION: ${TARGET_SPECS.minDuration}-${TARGET_SPECS.maxDuration} frames** (${(TARGET_SPECS.minDuration/30).toFixed(0)}-${(TARGET_SPECS.maxDuration/30).toFixed(0)} seconds)
 - **SCENE COUNT: ${TARGET_SPECS.minScenes}-${TARGET_SPECS.maxScenes} scenes**
 - **MAX SCENE LENGTH: ${TARGET_SPECS.maxSceneDuration} frames** (${(TARGET_SPECS.maxSceneDuration/30).toFixed(1)}s)
-- Every scene uses ReactBits components for text animation
+- ${isReactBitsOnly() ? 'Every scene uses ReactBits components for text animation' : 'Every scene has polished text animations'}
 - ALL transitions are HARD CUTS
 
 ## CURRENT VIDEO CODE
@@ -2167,7 +2413,7 @@ ${editPrompt}
 2. Ensure total frames are between ${TARGET_SPECS.minDuration}-${TARGET_SPECS.maxDuration}
 3. Ensure scene count is between ${TARGET_SPECS.minScenes}-${TARGET_SPECS.maxScenes}
 4. No scene longer than ${TARGET_SPECS.maxSceneDuration} frames
-5. Every scene must use ReactBits text components (BlurText, BlurText, BlurText)
+5. ${isReactBitsOnly() ? 'Every scene must use ReactBits text components (BlurText, RotatingText, CountingText)' : 'Every scene should have polished text animations (ReactBits, interpolate, or spring)'}
    - Grid background with drift animation
    - NO breathing scale or zoom pulsing
 6. Return the COMPLETE modified code
@@ -2383,13 +2629,92 @@ ${editPrompt}
 // ============================================
 // VALIDATION HELPERS (for server/index.ts)
 // ============================================
+import { execSync } from "child_process";
+
 export interface ValidationResult {
     valid: boolean;
     errors: Array<{ line: number; message: string }>;
     warnings: Array<{ line: number; message: string }>;
 }
 
-export async function validateCode(code: string, componentName: string): Promise<ValidationResult> {
+/**
+ * Run TypeScript compiler on a file to catch runtime errors at build time
+ * This catches errors like: undefined variables, wrong function signatures, missing imports
+ */
+export async function runTypeScriptValidation(filePath: string): Promise<{ errors: Array<{ line: number; message: string }>; warnings: Array<{ line: number; message: string }> }> {
+    const errors: Array<{ line: number; message: string }> = [];
+    const warnings: Array<{ line: number; message: string }> = [];
+
+    try {
+        const projectRoot = path.resolve(__dirname, "..");
+        const relativePath = path.relative(projectRoot, filePath);
+
+        // Run tsc on the specific file with skipLibCheck to avoid node_modules errors
+        const result = execSync(
+            `npx tsc --noEmit --skipLibCheck "${relativePath}" 2>&1`,
+            {
+                cwd: projectRoot,
+                encoding: 'utf-8',
+                timeout: 30000 // 30 second timeout
+            }
+        );
+
+        // If we get here with output, check for errors
+        if (result && result.trim()) {
+            const lines = result.split('\n');
+            for (const line of lines) {
+                // Parse TypeScript error format: file.tsx(line,col): error TS####: message
+                const match = line.match(/\((\d+),\d+\):\s*(error|warning)\s*TS\d+:\s*(.+)/);
+                if (match) {
+                    const lineNum = parseInt(match[1], 10);
+                    const type = match[2];
+                    const message = match[3];
+
+                    // Focus on critical runtime errors
+                    const isCritical =
+                        message.includes("Cannot find name") ||
+                        message.includes("is not defined") ||
+                        message.includes("Expected") ||
+                        message.includes("has no exported member") ||
+                        message.includes("Property") && message.includes("does not exist");
+
+                    if (type === 'error' && isCritical) {
+                        errors.push({ line: lineNum, message });
+                    } else if (type === 'warning' || !isCritical) {
+                        warnings.push({ line: lineNum, message });
+                    }
+                }
+            }
+        }
+    } catch (error: any) {
+        // tsc exits with non-zero when there are errors, so we need to parse stdout/stderr
+        const output = error.stdout || error.stderr || error.message || '';
+        const lines = output.split('\n');
+
+        for (const line of lines) {
+            const match = line.match(/\((\d+),\d+\):\s*error\s*TS(\d+):\s*(.+)/);
+            if (match) {
+                const lineNum = parseInt(match[1], 10);
+                const errorCode = match[2];
+                const message = match[3];
+
+                // Critical errors that will crash at runtime
+                const criticalCodes = ['2304', '2552', '2554', '2339', '2345', '2322'];
+                if (criticalCodes.includes(errorCode) ||
+                    message.includes("Cannot find name") ||
+                    message.includes("Expected")) {
+                    errors.push({ line: lineNum, message: `TS${errorCode}: ${message}` });
+                } else {
+                    warnings.push({ line: lineNum, message: `TS${errorCode}: ${message}` });
+                }
+            }
+        }
+    }
+
+    return { errors, warnings };
+}
+
+export async function validateCode(code: string, componentName: string, filePath?: string): Promise<ValidationResult> {
     const errors: Array<{ line: number; message: string }> = [];
     const warnings: Array<{ line: number; message: string }> = [];
 
@@ -2409,14 +2734,45 @@ export async function validateCode(code: string, componentName: string): Promise
         warnings.push({ line: 1, message: `Component ${componentName} may not be properly exported` });
     }
 
-    // Check for common issues
+    // Check for common issues that cause runtime errors
     const lines = code.split("\n");
     lines.forEach((line, i) => {
-        // Check for undefined variables that look like they should be defined
-        if (line.includes("undefined") && !line.includes("typeof")) {
-            warnings.push({ line: i + 1, message: "Possible undefined variable" });
+        // Check for framer-motion usage (not compatible with Remotion)
+        if (line.includes("motion.") || line.includes("<motion.")) {
+            errors.push({ line: i + 1, message: "Using motion.* (framer-motion) - not compatible with Remotion. Use regular div with interpolate." });
+        }
+        // Check for animated.* (react-spring)
+        if (line.includes("animated.") || line.includes("<animated.")) {
+            errors.push({ line: i + 1, message: "Using animated.* (react-spring) - not compatible with Remotion. Use regular div with interpolate." });
+        }
+        // Check for Extrapolate (old Remotion API)
+        if (line.includes("Extrapolate.")) {
+            errors.push({ line: i + 1, message: "Using Extrapolate.CLAMP - use string 'clamp' instead" });
+        }
+        // Check for wrong interpolate syntax
+        if (line.includes("interpolate([") && !line.includes("interpolate([frame]")) {
+            warnings.push({ line: i + 1, message: "Possible wrong interpolate syntax - first arg should be a number, not array" });
+        }
+        // Check for spring without fps
+        if (line.includes("spring({") && !line.includes("fps:") && !line.includes("fps :")) {
+            errors.push({ line: i + 1, message: "spring() call missing fps parameter" });
         }
     });
+
+    // If filePath is provided, run TypeScript validation
+    if (filePath && fs.existsSync(filePath)) {
+        console.log("🔍 Running TypeScript validation...");
+        const tsResult = await runTypeScriptValidation(filePath);
+        errors.push(...tsResult.errors);
+        warnings.push(...tsResult.warnings);
+
+        if (tsResult.errors.length > 0) {
+            console.log(`❌ TypeScript found ${tsResult.errors.length} critical errors`);
+            tsResult.errors.forEach(e => console.log(`   Line ${e.line}: ${e.message}`));
+        } else {
+            console.log("✅ TypeScript validation passed");
+        }
+    }
 
     return {
         valid: errors.length === 0,
@@ -2564,7 +2920,7 @@ export async function runPipeline(
 
             // Refine to fix structure
             console.log("   Refining video structure...");
-            videoCode = await refineVideo(brandData, script, videoCode, []);
+            videoCode = await refineVideo(brandData, script, videoCode, [], durationConfig);
             result.videoCode = videoCode;
 
             structureValidation = validateVideoStructure(videoCode, durationConfig);
@@ -2664,7 +3020,7 @@ export async function runPipeline(
                         console.log(`\n⚠️ Structure issues: ${structureValidation.issues.join("; ")}`);
                     }
                     console.log(`\n⚠️ ${matchPercent.toFixed(0)}% frames match - refining...\n`);
-                    videoCode = await refineVideo(brandData, script, videoCode, analysis);
+                    videoCode = await refineVideo(brandData, script, videoCode, analysis, durationConfig);
                     result.videoCode = videoCode;
 
                     // Save refined code to same project folder
