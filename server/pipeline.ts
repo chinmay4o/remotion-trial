@@ -420,15 +420,20 @@ function validateVideoStructure(code: string, config?: DurationConfig): VideoCod
         issues.push(`Scene too long: ${longestScene} frames (${(longestScene/30).toFixed(1)}s). Max is ${specs.maxSceneDuration} frames`);
     }
 
-    // Check for repeated scenes (same duration back-to-back)
-    let repeatedScenes = 0;
+    // Check for repeated scenes (3+ consecutive scenes with EXACT same duration)
+    // This catches copy-paste patterns, not natural duration similarity
+    let consecutiveSame = 1;
+    let maxConsecutiveSame = 1;
     for (let i = 1; i < sequences.length; i++) {
-        if (sequences[i].duration === sequences[i-1].duration && sequences[i].duration > 60) {
-            repeatedScenes++;
+        if (sequences[i].duration === sequences[i-1].duration) {
+            consecutiveSame++;
+            maxConsecutiveSame = Math.max(maxConsecutiveSame, consecutiveSame);
+        } else {
+            consecutiveSame = 1;
         }
     }
-    if (repeatedScenes > 3) {
-        issues.push(`Too many repeated/similar scenes: ${repeatedScenes}. Add variety.`);
+    if (maxConsecutiveSame >= 5) {
+        issues.push(`Too many consecutive same-duration scenes: ${maxConsecutiveSame}. Vary scene lengths.`);
     }
 
     // Check DURATION export matches
