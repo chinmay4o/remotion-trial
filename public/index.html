@@ -52,7 +52,7 @@
             width: 100vw;
         }
 
-        /* Generator Side (Now on the Left) */
+        /* Generator Side (Now on the Right) */
         .generator-side {
             flex: 1.2;
             background-color: var(--bg-black);
@@ -62,7 +62,7 @@
             padding: 60px;
             overflow-y: auto;
             position: relative;
-            border-right: 1px solid var(--border-gray);
+            border-left: 1px solid var(--border-gray);
         }
 
         .generator-card {
@@ -227,16 +227,32 @@
             color: var(--text-white);
         }
 
-        /* Branding Side (Now on the Right) */
+        /* Branding Side (Now on the Left) */
         .branding-side {
             flex: 0.8;
-            background-color: var(--bg-dark);
+            background-image: url('/typeframes-bg.png');
+            background-size: 200% 100%;
+            background-position: right center;
+            background-repeat: no-repeat;
             display: flex;
             flex-direction: column;
             justify-content: center;
             padding: 80px;
             position: relative;
             overflow: hidden;
+        }
+
+        .branding-side::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 100%);
+            z-index: 0;
+        }
+
+        .branding-side > * {
+            position: relative;
+            z-index: 1;
         }
 
         .branding-side::after {
@@ -597,7 +613,51 @@
 
 <body>
     <div class="app-container">
-        <!-- Generator Side (Left) -->
+        <!-- Branding Side (Left) -->
+        <div class="branding-side">
+            <div class="logo">
+                <div class="logo-box">T</div>
+                <span>TYPEFRAMES</span>
+            </div>
+
+            <h1 class="branding-title">How Typeframes Works</h1>
+
+            <div class="slider-wrapper">
+                <div class="slide active">
+                    <span class="slide-num">PHASE 01</span>
+                    <h3 class="slide-heading">Data Harvesting</h3>
+                    <p class="slide-text">Give us a URL or a brand name. Our AI scrapes your website to understand your
+                        brand's unique colors, values, and core features.</p>
+                </div>
+                <div class="slide">
+                    <span class="slide-num">PHASE 02</span>
+                    <h3 class="slide-heading">Script Synthesis</h3>
+                    <p class="slide-text">Typeframes generates a high-impact, frame-by-frame script that turns your
+                        product features into a compelling story.</p>
+                </div>
+                <div class="slide">
+                    <span class="slide-num">PHASE 03</span>
+                    <h3 class="slide-heading">Motion Build</h3>
+                    <p class="slide-text">Our engine writes Remotion code on the fly, applying professional animations
+                        and typography to bring your video to life.</p>
+                </div>
+                <div class="slide">
+                    <span class="slide-num">PHASE 04</span>
+                    <h3 class="slide-heading">Instant Preview</h3>
+                    <p class="slide-text">View your generated video in Remotion Studio instantly. Not perfect? Simply
+                        ask for edits and watch it evolve.</p>
+                </div>
+            </div>
+
+            <div class="slider-nav" id="sliderNav">
+                <div class="nav-dot active" onclick="goToSlide(0)"></div>
+                <div class="nav-dot" onclick="goToSlide(1)"></div>
+                <div class="nav-dot" onclick="goToSlide(2)"></div>
+                <div class="nav-dot" onclick="goToSlide(3)"></div>
+            </div>
+        </div>
+
+        <!-- Generator Side (Right) -->
         <div class="generator-side">
             <div class="generator-card">
                 <div class="card-header">
@@ -619,6 +679,9 @@
                         <select class="select" id="compositionSelect">
                             <option value="">Loading...</option>
                         </select>
+                        <button class="validate-button" id="validateFramesBtn" style="margin-top: 12px; width: 100%; padding: 12px 20px; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border: 1px solid #0f3460; border-radius: 8px; color: #4cc9f0; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s ease;">
+                            <span>🔍</span> VALIDATE & POLISH FRAMES
+                        </button>
                     </div>
 
                     <!-- Create Mode: Project Name -->
@@ -701,50 +764,6 @@
                 </div>
             </div>
         </div>
-
-        <!-- Branding Side (Right) -->
-        <div class="branding-side">
-            <div class="logo">
-                <div class="logo-box">T</div>
-                <span>TYPEFRAMES</span>
-            </div>
-
-            <h1 class="branding-title">How Typeframes Works</h1>
-
-            <div class="slider-wrapper">
-                <div class="slide active">
-                    <span class="slide-num">PHASE 01</span>
-                    <h3 class="slide-heading">Data Harvesting</h3>
-                    <p class="slide-text">Give us a URL or a brand name. Our AI scrapes your website to understand your
-                        brand's unique colors, values, and core features.</p>
-                </div>
-                <div class="slide">
-                    <span class="slide-num">PHASE 02</span>
-                    <h3 class="slide-heading">Script Synthesis</h3>
-                    <p class="slide-text">Typeframes generates a high-impact, frame-by-frame script that turns your
-                        product features into a compelling story.</p>
-                </div>
-                <div class="slide">
-                    <span class="slide-num">PHASE 03</span>
-                    <h3 class="slide-heading">Motion Build</h3>
-                    <p class="slide-text">Our engine writes Remotion code on the fly, applying professional animations
-                        and typography to bring your video to life.</p>
-                </div>
-                <div class="slide">
-                    <span class="slide-num">PHASE 04</span>
-                    <h3 class="slide-heading">Instant Preview</h3>
-                    <p class="slide-text">View your generated video in Remotion Studio instantly. Not perfect? Simply
-                        ask for edits and watch it evolve.</p>
-                </div>
-            </div>
-
-            <div class="slider-nav" id="sliderNav">
-                <div class="nav-dot active" onclick="goToSlide(0)"></div>
-                <div class="nav-dot" onclick="goToSlide(1)"></div>
-                <div class="nav-dot" onclick="goToSlide(2)"></div>
-                <div class="nav-dot" onclick="goToSlide(3)"></div>
-            </div>
-        </div>
     </div>
 
     <script>
@@ -772,6 +791,7 @@
         const progressLog = document.getElementById('progressLog');
         const logContent = document.getElementById('logContent');
         const refineButton = document.getElementById('refineButton');
+        const validateFramesBtn = document.getElementById('validateFramesBtn');
 
         let currentMode = 'pipeline';
         let currentEventSource = null;
@@ -803,6 +823,50 @@
         editModeBtn.addEventListener('click', () => { setMode('edit'); loadCompositions(); });
         createModeBtn.addEventListener('click', () => setMode('create'));
         pipelineModeBtn.addEventListener('click', () => setMode('pipeline'));
+
+        // Validate Frames button handler
+        validateFramesBtn.addEventListener('click', async () => {
+            const selectedProject = compositionSelect.value;
+            if (!selectedProject) {
+                showStatus('error', 'Please select a project first.');
+                return;
+            }
+
+            validateFramesBtn.disabled = true;
+            validateFramesBtn.innerHTML = '<span>⏳</span> VALIDATING...';
+            showStatus('info', 'Analyzing frames and fixing visual issues...');
+
+            // Show progress
+            pipelineWrapper.classList.add('visible');
+            addLogEntry('Starting frame validation for ' + selectedProject, 'info');
+
+            try {
+                const response = await fetch('/api/validate-frames', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ projectName: selectedProject })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    addLogEntry(`✅ Frames analyzed: ${result.framesAnalyzed}`, 'success');
+                    addLogEntry(`🔍 Issues found: ${result.issuesFound}`, 'info');
+                    addLogEntry(`🔧 Issues fixed: ${result.issuesFixed}`, 'success');
+                    addLogEntry(`📊 Score: ${result.beforeScore}% → ${result.afterScore}%`, 'success');
+                    showStatus('success', `Polish complete! Fixed ${result.issuesFixed} issues.`);
+                } else {
+                    addLogEntry('❌ ' + (result.error || 'Validation failed'), 'error');
+                    showStatus('error', result.error || 'Validation failed');
+                }
+            } catch (error) {
+                addLogEntry('❌ Error: ' + error.message, 'error');
+                showStatus('error', 'Failed to validate frames: ' + error.message);
+            } finally {
+                validateFramesBtn.disabled = false;
+                validateFramesBtn.innerHTML = '<span>🔍</span> VALIDATE & POLISH FRAMES';
+            }
+        });
 
         // Load compositions
         async function loadCompositions() {

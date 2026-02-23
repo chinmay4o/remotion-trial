@@ -9,7 +9,6 @@ export {
     KineticText,
     WaveText,
     CascadeText,
-    TypewriterText,
     ScatterText,
     GlitchText,
     type KineticMode,

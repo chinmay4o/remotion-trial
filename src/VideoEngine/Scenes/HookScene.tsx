@@ -1,30 +1,66 @@
+/**
+ * HOOK SCENE - Kinetic Text with Frame
+ * Uses: CenteredLayout (column, centered)
+ */
+
 import React from "react";
-import { AbsoluteFill, Img, useCurrentFrame } from "remotion";
-import { Scene } from "../../schema/Script";
+import { useCurrentFrame } from "remotion";
+import { SceneWrapper, CenteredLayout, TextFrame, BrandConfig } from "../components/MotionFoundation";
 import BlurText from "../../components/ReactBits/BlurText";
+import { Scene } from "../../schema/Script";
 
 export const HookScene: React.FC<{ scene: Scene }> = ({ scene }) => {
-    const bgColor = scene.theme === "light" ? "#ffffff" : scene.theme === "brand" ? "#F56B3D" : "#09090b";
-    const textColor = scene.theme === "light" ? "#000000" : "#ffffff";
     const frame = useCurrentFrame();
 
+    const brand: BrandConfig = {
+        name: scene.brandName || "Brand",
+        primaryColor: scene.primaryColor || "#F56B3D",
+    };
+
     return (
-        <AbsoluteFill style={{ backgroundColor: bgColor, justifyContent: "center", alignItems: "center", padding: "80px" }}>
-            {scene.mediaUrl && (
-                <Img
-                    src={scene.mediaUrl}
-                    style={{ width: "100%", height: "100%", position: "absolute", objectFit: "cover", opacity: 0.3 }}
-                />
-            )}
-            <BlurText
-                text={scene.text}
-                startDelay={10}
-                animateBy="words"
-                direction="top"
-                className="text-[120px] font-black leading-[1.1] text-center tracking-tight font-outfit"
-                style={{ color: textColor, zIndex: 10, textShadow: "0 10px 30px rgba(0,0,0,0.5)" }}
-                frame={frame}
-            />
-        </AbsoluteFill>
+        <SceneWrapper
+            brand={brand}
+            showDepthLayer={true}
+            showParticles={true}
+            showCornerBadge={true}
+            showGlowOrb={true}
+            glowOrbPosition={{ x: "50%", y: "50%" }}
+        >
+            <CenteredLayout gap={40} padding="0 150px">
+                <TextFrame primaryColor={brand.primaryColor} variant="glow">
+                    <BlurText
+                        text={scene.text}
+                        frame={frame}
+                        animateBy="words"
+                        staggerDelay={4}
+                        style={{
+                            fontSize: 90,
+                            fontWeight: 900,
+                            color: "#fff",
+                            textAlign: "center",
+                            fontFamily: "Outfit, sans-serif",
+                            lineHeight: 1.1,
+                        }}
+                    />
+                </TextFrame>
+
+                {scene.subText && (
+                    <BlurText
+                        text={scene.subText}
+                        frame={frame - 30}
+                        animateBy="words"
+                        staggerDelay={4}
+                        style={{
+                            fontSize: 32,
+                            color: "rgba(255,255,255,0.6)",
+                            fontFamily: "Outfit, sans-serif",
+                            textAlign: "center",
+                        }}
+                    />
+                )}
+            </CenteredLayout>
+        </SceneWrapper>
     );
 };
+
+export default HookScene;

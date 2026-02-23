@@ -20,11 +20,12 @@ import {
     generateMusicForVideo,
     VideoScene,
 } from "./elevenLabsMusic";
+import { REMOTION_SYSTEM_PROMPT, GEMINI_VISUAL_REFINEMENT_PROMPT } from "./systemPrompt";
 
-// Initialize Gemini AI (for UI/design-focused code generation)
+// Initialize Gemini AI (for visual refinement after Claude generates initial code)
 const gemini = new GoogleGenAI({ apiKey: process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY || "" });
 
-// Initialize Claude (for script generation and code review/refinement)
+// Initialize Claude (for script generation AND initial code generation)
 const claude = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || "" });
 
 // ============================================
@@ -147,41 +148,41 @@ export interface DurationConfig {
     description: string;
 }
 
-// Tier configurations - auto-detected based on scraped content
-// All videos are 60-90 seconds max for optimal engagement
+// Tier configurations - CONTENT-DRIVEN durations
+// Videos scale based on actual content, not forced to fixed lengths
 const DURATION_TIERS: Record<ContentTier, DurationConfig> = {
     MINIMAL: {
         tier: "MINIMAL",
-        minDuration: 1800,     // 60 seconds
-        maxDuration: 2100,     // 70 seconds
-        targetDuration: 1950,  // 65 seconds
-        minScenes: 12,
-        maxScenes: 18,
+        minDuration: 900,      // 30 seconds - short punchy videos
+        maxDuration: 1500,     // 50 seconds
+        targetDuration: 1200,  // 40 seconds
+        minScenes: 6,
+        maxScenes: 12,
         maxSceneDuration: 90,  // 3 seconds max per scene
         fps: 30,
-        description: "Compact video for brands with minimal content (0-2 features) - 60-70s"
+        description: "Short punchy video for simple brands (0-2 features) - 30-50s"
     },
     STANDARD: {
         tier: "STANDARD",
-        minDuration: 1800,     // 60 seconds
-        maxDuration: 2400,     // 80 seconds
-        targetDuration: 2100,  // 70 seconds
-        minScenes: 15,
-        maxScenes: 22,
+        minDuration: 1200,     // 40 seconds
+        maxDuration: 2100,     // 70 seconds
+        targetDuration: 1650,  // 55 seconds
+        minScenes: 10,
+        maxScenes: 18,
         maxSceneDuration: 90,
         fps: 30,
-        description: "Balanced video for brands with moderate content (3-5 features) - 60-80s"
+        description: "Balanced video for moderate content (3-5 features) - 40-70s"
     },
     RICH: {
         tier: "RICH",
-        minDuration: 2100,     // 70 seconds
-        maxDuration: 2700,     // 90 seconds
-        targetDuration: 2400,  // 80 seconds
-        minScenes: 18,
-        maxScenes: 28,
-        maxSceneDuration: 100,
+        minDuration: 1800,     // 60 seconds
+        maxDuration: 3600,     // 120 seconds (2 minutes)
+        targetDuration: 2700,  // 90 seconds
+        minScenes: 15,
+        maxScenes: 35,
+        maxSceneDuration: 120, // 4 seconds
         fps: 30,
-        description: "Full-length video for content-rich brands (6+ features) - 70-90s"
+        description: "Full-length video for content-rich brands (6+ features) - 60-120s"
     }
 };
 
@@ -259,22 +260,22 @@ Focus on IMPACT over INFORMATION. Use high motion density.
 
 ACT 1: HOOK (frames 0-200, ~7 seconds) - 3-4 scenes
 - Scene 1: Grid + gradient background intro (15 frames)
-- Scene 2: Bold problem statement with SplitText chars animation (50 frames)
-- Scene 3: Amplify with WaveText or BlurText (45 frames)
+- Scene 2: Bold problem statement with BlurText chars animation (50 frames)
+- Scene 3: Amplify with BlurText (45 frames)
 
 ACT 2: SOLUTION REVEAL (frames 200-600, ~13 seconds) - 3-5 scenes
 - Scene 4: "Meet ${brandData.name}" with BlurText reveal (60 frames)
-- Scene 5: Brand tagline with ShinyText shimmer (50 frames)
-- Scene 6-7: Key value props with TypewriterText (50 frames each)
+- Scene 5: Brand tagline with BlurText shimmer (50 frames)
+- Scene 6-7: Key value props with BlurText (50 frames each)
 
 ACT 3: CTA (frames 600-900+, ~10 seconds) - 2-4 scenes
-- Scene 8: Call to action with SplitText + pulsing glow (60 frames)
-- Scene 9: URL/brand hold with RotatingText corner badge (45 frames)
+- Scene 8: Call to action with BlurText + pulsing glow (60 frames)
+- Scene 9: URL/brand hold with BlurText corner badge (45 frames)
 
 **MOTION REQUIREMENTS FOR MINIMAL TIER:**
-- EVERY scene must use at least 1-2 ReactBits components (BlurText, SplitText, WaveText, TypewriterText, ShinyText, RotatingText)
-- Continuous animations: grid drift, corner RotatingText badge, ReactBits text effects
-- Use SplitText for hook scenes, BlurText for reveals, ShinyText for accents
+- EVERY scene must use at least 1-2 ReactBits components (BlurText, BlurText, BlurText, BlurText)
+- Continuous animations: grid drift, corner BlurText badge, ReactBits text effects
+- Use BlurText for hook scenes, BlurText for reveals, BlurText for accents
 - Background: grid+gradient OR pure gradient (NO solid colors)`;
 
     } else if (config.tier === "STANDARD") {
@@ -283,28 +284,28 @@ ACT 3: CTA (frames 600-900+, ~10 seconds) - 2-4 scenes
 Balance information with visual engagement.
 
 ACT 1: HOOK (frames 0-300, ~10 seconds) - 4-5 scenes
-- Scenes 1-2: Problem statement with SplitText/WaveText (100 frames)
+- Scenes 1-2: Problem statement with BlurText/BlurText (100 frames)
 - Scenes 3-4: Amplify pain point with BlurText (100 frames)
 - Scene 5: Transition to solution (100 frames)
 
 ACT 2: BRAND REVEAL (frames 300-600, ~10 seconds) - 3-4 scenes
 - Scene 6: "Meet ${brandData.name}" with BlurText (75 frames)
-- Scene 7: Tagline with ShinyText sweep (60 frames)
-- Scene 8-9: Core value proposition with SplitText (75 frames each)
+- Scene 7: Tagline with BlurText sweep (60 frames)
+- Scene 8-9: Core value proposition with BlurText (75 frames each)
 
 ACT 3: FEATURES (frames 600-1500, ~30 seconds) - 5-10 scenes
-${featureCount > 0 ? `- Feature scenes: ${brandData.features.slice(0, 5).map((f, i) => `\n  * Scene ${10+i}: "${f.title}" with SplitText + TypewriterText description (60-80 frames)`).join('')}` : '- Use generic benefit statements with SplitText, BlurText, TypewriterText'}
+${featureCount > 0 ? `- Feature scenes: ${brandData.features.slice(0, 5).map((f, i) => `\n  * Scene ${10+i}: "${f.title}" with BlurText + BlurText description (60-80 frames)`).join('')}` : '- Use generic benefit statements with BlurText, BlurText, BlurText'}
 
 ACT 4: CTA (frames 1500-2000+, ~15 seconds) - 3-5 scenes
-- Social proof with SplitText or BlurText (90 frames)
-- Call to action with ShinyText + pulsing glow (75 frames)
-- URL hold with RotatingText corner badge (60 frames)
+- Social proof with BlurText or BlurText (90 frames)
+- Call to action with BlurText + pulsing glow (75 frames)
+- URL hold with BlurText corner badge (60 frames)
 
 **MOTION REQUIREMENTS FOR STANDARD TIER:**
-- Use 1-2 ReactBits components per scene (BlurText, SplitText, WaveText, TypewriterText, ShinyText)
+- Use 1-2 ReactBits components per scene (BlurText, BlurText, BlurText)
 - Background: alternating grid+gradient and pure gradient
 - Include BrowserFrame for product mockup with hero screenshot
-- Corner RotatingText badge throughout`;
+- Corner BlurText badge throughout`;
 
     } else {
         return `
@@ -313,36 +314,36 @@ Full narrative with comprehensive feature showcase.
 
 ACT 1: HOOK (frames 0-400, ~13 seconds) - 5-6 scenes
 - Grid+gradient intro (20 frames)
-- Problem statement with SplitText chars (120 frames)
-- Pain amplification with WaveText + BlurText (100 frames)
+- Problem statement with BlurText chars (120 frames)
+- Pain amplification with BlurText + BlurText (100 frames)
 - Transition with scale animation (80 frames)
 
 ACT 2: BRAND INTRO (frames 400-800, ~13 seconds) - 4-5 scenes
 - "Meet ${brandData.name}" reveal with BlurText (100 frames)
-- Tagline with ShinyText shimmer (80 frames)
-- Value proposition with SplitText words (120 frames)
+- Tagline with BlurText shimmer (80 frames)
+- Value proposition with BlurText words (120 frames)
 
 ACT 3: PRODUCT SHOWCASE (frames 800-2000, ~40 seconds) - 12-18 scenes
-${brandData.features.map((f, i) => `- Feature ${i+1}: "${f.title}" with SplitText + TypewriterText (60-90 frames)`).join('\n')}
+${brandData.features.map((f, i) => `- Feature ${i+1}: "${f.title}" with BlurText + BlurText (60-90 frames)`).join('\n')}
 - Use BrowserFrame with hero screenshot for product reveal
-- Use TypewriterText for feature descriptions
+- Use BlurText for feature descriptions
 - Alternate layouts with different ReactBits components
 
 ACT 4: SOCIAL PROOF (frames 2000-2500, ~17 seconds) - 4-5 scenes
-- Stats/metrics with SplitText bold numbers (120 frames)
-- Testimonials with TypewriterText (100 frames)
+- Stats/metrics with BlurText bold numbers (120 frames)
+- Testimonials with BlurText (100 frames)
 - Results with BlurText reveal (80 frames)
 
 ACT 5: CTA (frames 2500-3000, ~17 seconds) - 3-4 scenes
-- Final CTA with ShinyText + SplitText (100 frames)
-- Urgency with WaveText effect (60 frames)
-- URL/brand hold with RotatingText badge (60 frames)
+- Final CTA with BlurText + BlurText (100 frames)
+- Urgency with BlurText effect (60 frames)
+- URL/brand hold with BlurText badge (60 frames)
 
 **MOTION REQUIREMENTS FOR RICH TIER:**
-- Full motion: grid drift, corner RotatingText badge, background decorative text
+- Full motion: grid drift, corner BlurText badge, background decorative text
 - BrowserFrame for hero screenshot mockup
 - Every scene uses ReactBits components - NO plain text
-- Background decorative text using WaveText at low opacity`;
+- Background decorative text using BlurText at low opacity`;
     }
 }
 
@@ -803,12 +804,13 @@ The paragraph MUST weave together the following elements into a cohesive narrati
 
 Output ONLY the single paragraph. Do not use bullet points, headers, or multiple paragraphs. Ensure the tone is sleek, energetic, and marketing-focused.`;
 
-    const response = await gemini.models.generateContent({
-        model: "gemini-3-flash-preview",
-        contents: [synthesisPrompt],
+    const response = await claude.messages.create({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 2000,
+        messages: [{ role: "user", content: synthesisPrompt }]
     });
 
-    const refinedPrompt = response?.candidates?.[0]?.content?.parts?.[0]?.text || originalPrompt;
+    const refinedPrompt = response.content[0].type === "text" ? response.content[0].text : originalPrompt;
     
     console.log("✅ Detailed prompt synthesized\n");
     
@@ -840,11 +842,15 @@ export async function generateScript(
 ${config.description}
 
 ## TARGET SPECIFICATIONS
-- **Total Duration:** ${(config.minDuration/30).toFixed(0)}-${(config.maxDuration/30).toFixed(0)} seconds
-- **Total Frames:** ${config.minDuration}-${config.maxDuration} frames at 30fps
-- **Target Frames:** ${config.targetDuration} frames (${(config.targetDuration/30).toFixed(1)} seconds)
+- **Ideal Duration:** ${(config.targetDuration/30).toFixed(0)} seconds (can be shorter if content is complete)
+- **Maximum:** ${(config.maxDuration/30).toFixed(0)} seconds - NEVER exceed this
 - **Scene Count:** ${config.minScenes}-${config.maxScenes} scenes
-- **Max Scene Duration:** ${config.maxSceneDuration} frames (${(config.maxSceneDuration/30).toFixed(1)} seconds)
+- **CRITICAL: Video MUST end gracefully** - Always include proper closing sequence
+
+## MANDATORY ENDING STRUCTURE (ALWAYS INCLUDE THESE LAST 3 SCENES):
+1. **CTA Scene** (60-90 frames): Clear call to action with button visual
+2. **URL Display** (60-90 frames): Show the website URL prominently
+3. **Final Hold** (90-120 frames): Brand name + URL + badge, hold for viewer to absorb
 
 ## SCENE STRUCTURE FOR ${config.tier} TIER:
 ${sceneStructure}
@@ -858,18 +864,29 @@ ${sceneStructure}
 - Features: ${brandData.features?.map(f => f.title).join(", ") || "Fast, Easy, Powerful"}
 - URL: ${brandData.url}
 
+## BRAND ASSETS (MUST USE IN VIDEO)
+- Logo URL: ${brandData.logo || ""}
+- Hero Screenshot: ${brandData.screenshots?.hero || ""}
+- Full Page Screenshot: ${brandData.screenshots?.fullPage || ""}
+
+**IMPORTANT: You MUST include these assets in your scenes:**
+1. Logo: Use in the intro/brand reveal scene (logoUrl field)
+2. Hero Screenshot: Use in feature/product showcase scenes (mediaUrl field)
+3. For "feature" and "product" scenes, ALWAYS set mediaUrl to the hero screenshot
+
 ## USER REQUEST
 ${userPrompt}
 
 ## CRITICAL REQUIREMENTS
-1. **TOTAL FRAMES: ${config.minDuration}-${config.maxDuration}** - THIS IS MANDATORY
-2. **SCENE COUNT: ${config.minScenes}-${config.maxScenes} scenes**
+1. **GRACEFUL ENDING IS MANDATORY** - Video MUST end with CTA → URL → Final Hold sequence
+2. **Content-driven length** - Use only as many scenes as needed for the content, don't pad
 3. **Max individual scene: ${config.maxSceneDuration} frames** - NO scene longer
-4. **Every scene MUST have motion** - Use ReactBits components (GlitchText, BlurText, SplitText, TypewriterText, WaveText, ShinyText)
+4. **Every scene MUST have motion** - Use ReactBits components (BlurText, BlurText, BlurText)
 5. **ALL transitions are HARD CUTS** (instant, 1 frame)
 6. **Vary scene lengths** for rhythm - Mix short (30-45 frames) and medium (60-80 frames) scenes
 7. **Motion-first approach** - Video must feel like After Effects motion graphics, NOT PowerPoint slides
-8. **NEVER use plain text** - ALL text must use ReactBits components (BlurText, SplitText, WaveText, TypewriterText, ShinyText, RotatingText)
+8. **NEVER use plain text** - ALL text must use ReactBits components (BlurText, BlurText, BlurText)
+9. **DO NOT exceed ${(config.maxDuration/30).toFixed(0)} seconds** - Shorter is better than longer
 
 ## OUTPUT FORMAT - Return ONLY this JSON:
 
@@ -879,6 +896,8 @@ ${userPrompt}
     "totalFrames": ${config.targetDuration},
     "totalDuration": ${(config.targetDuration/30).toFixed(2)},
     "fps": 30,
+    "logoUrl": "${brandData.logo || ""}",
+    "heroScreenshotUrl": "${brandData.screenshots?.hero || ""}",
     "frames": [
         {
             "frameStart": 0,
@@ -895,16 +914,33 @@ ${userPrompt}
         },
         {
             "frameStart": 3,
-            "frameEnd": 50,
-            "durationFrames": 47,
-            "durationSeconds": 1.57,
-            "sceneName": "Hook Statement",
-            "sceneType": "hook",
+            "frameEnd": 90,
+            "durationFrames": 87,
+            "durationSeconds": 2.9,
+            "sceneName": "Brand Reveal",
+            "sceneType": "intro",
             "background": "#000000",
-            "textContent": "Your problem statement here",
-            "textStyle": { "fontSize": 100, "fontWeight": 700, "color": "#FFFFFF", "position": "center" },
-            "animations": ["BlurText", "SplitText"],
-            "continuousAnimations": ["ambientParticles", "glowPulse"]
+            "textContent": "${brandData.name}",
+            "subText": "${brandData.tagline || ""}",
+            "logoUrl": "${brandData.logo || ""}",
+            "textStyle": { "fontSize": 140, "fontWeight": 900, "color": "#FFFFFF", "position": "center" },
+            "animations": ["BlurText"],
+            "continuousAnimations": ["glowPulse", "particles"]
+        },
+        {
+            "frameStart": 90,
+            "frameEnd": 180,
+            "durationFrames": 90,
+            "durationSeconds": 3.0,
+            "sceneName": "Feature Showcase",
+            "sceneType": "feature",
+            "background": "#000000",
+            "textContent": "Feature headline",
+            "subText": "Feature description",
+            "mediaUrl": "${brandData.screenshots?.hero || ""}",
+            "textStyle": { "fontSize": 60, "fontWeight": 800, "color": "#FFFFFF", "position": "right" },
+            "animations": ["BlurText", "BlurText"],
+            "continuousAnimations": ["browserMockup", "gridDrift"]
         }
     ]
 }
@@ -991,7 +1027,9 @@ Return ONLY the JSON, nothing else.`;
 }
 
 // ============================================
-// STEP 3: GENERATE VIDEO CODE (with validation loop)
+// STEP 3: GENERATE VIDEO CODE
+// Phase 1: Claude generates initial code with systemPrompt
+// Phase 2: Gemini refines for visual appeal
 // ============================================
 export async function generateVideoCode(
     brandData: BrandData,
@@ -1004,9 +1042,10 @@ export async function generateVideoCode(
 
     console.log(`\n${"=".repeat(60)}`);
     console.log(`🎬 STEP 3: GENERATING VIDEO CODE (${config.tier} tier)`);
+    console.log(`   Phase 1: Claude SDK generates initial code`);
+    console.log(`   Phase 2: Gemini refines for visual appeal`);
     console.log(`${"=".repeat(60)}\n`);
 
-    const frameSpec = getFrameByFrameSpec();
     // Use unique project name if provided, otherwise derive from brand name
     const componentName = projectName || brandData.name.replace(/[^a-zA-Z0-9]/g, "");
 
@@ -1021,7 +1060,10 @@ export async function generateVideoCode(
 
         const previousIssues = attempt > 1 ? `\n\n## PREVIOUS ATTEMPT FAILED - FIX THESE ISSUES:\n${validation.issues.join("\n")}\n` : "";
 
-        const codePrompt = `Generate a COMPLETE Remotion video component. Return ONLY code, no explanations.
+        // ============================================
+        // PHASE 1: CLAUDE GENERATES INITIAL CODE
+        // ============================================
+        const claudeCodePrompt = `Generate a COMPLETE Remotion video component. Return ONLY code, no explanations.
 ${previousIssues}
 ## VIDEO TIER: ${config.tier}
 ## CRITICAL: VIDEO MUST BE ${script.totalFrames} FRAMES (${(script.totalFrames/30).toFixed(1)} seconds)
@@ -1054,18 +1096,27 @@ ${JSON.stringify(script.frames, null, 2)}
 3. TOTAL of all Sequences must equal ${script.totalFrames} frames
 4. EVERY scene has continuous motion:
    - Grid background drift: transform: translate(frame * 0.2, frame * 0.2)
-   - ReactBits text animations (BlurText, SplitText, WaveText, etc.)
+   - ReactBits text animations (BlurText, BlurText, BlurText)
+   - Spring animations for UI elements entering
    - NO breathing scale or zoom pulsing - it looks cheap
 5. NO static frames - always moving
 6. Font: Outfit (or Inter fallback), sizes from spec (100-150px hero, 60-80px headlines)
 7. ALL transitions are HARD CUTS (no fades)
 8. Each scene component must be UNIQUE - don't reuse the same component
-9. Import and use ReactBits components: BlurText, SplitText, TypewriterText, WaveText, ShinyText, RotatingText, FallingText
+9. Import and use ReactBits components: BlurText, BlurText, BlurText
+10. USE BRAND ASSETS: Include logo in intro, hero screenshot in product/feature scenes
 
 ## REACTBITS IMPORTS (USE THESE):
 \`\`\`tsx
-import { BlurText, SplitText, TypewriterText, WaveText, ShinyText, RotatingText, FallingText } from '../components/ReactBits';
+import { BlurText, BlurText, BlurText } from '../components/ReactBits';
+import { Img } from 'remotion';
 \`\`\`
+
+## BRAND ASSETS - YOU MUST USE THESE:
+${brandData.logo ? `- Logo: Use <Img src="${brandData.logo}" /> in intro/brand reveal scenes` : ""}
+${brandData.screenshots?.hero ? `- Hero Screenshot: Use <Img src="${brandData.screenshots.hero}" /> inside BrowserMockup/PhoneMockup for product showcases` : ""}
+
+**CRITICAL: Every feature/product scene MUST show the actual product screenshot, not placeholder UI.**
 
 ## VISUAL INTENT FRAMEWORK (CRITICAL - NO SLIDESHOWS)
 
@@ -1140,29 +1191,29 @@ Even text-focused scenes MUST have:
 **Kinetic Text Frame (for text-focused scenes):**
 \`\`\`tsx
 <div style={{ padding: '32px 64px', borderRadius: 20, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', boxShadow: \`0 0 60px \${BRAND.primary}20\` }}>
-  <SplitText text="Your headline" frame={frame} ... />
+  <BlurText text="Your headline" frame={frame} ... />
 </div>
 \`\`\`
 
 ## TEXT ANIMATION (ReactBits):
-- Hook scenes: SplitText (chars) or WaveText for impact
-- Feature scenes: SplitText title + TypewriterText description
-- CTA scenes: ShinyText with glow
-- Background decoration: WaveText at low opacity (0.02-0.04)
-- Corner element: RotatingText badge in bottom-right (runs entire video)
+- Hook scenes: BlurText (chars) or BlurText for impact
+- Feature scenes: BlurText title + BlurText description
+- CTA scenes: BlurText with glow
+- Background decoration: BlurText at low opacity (0.02-0.04)
+- Corner element: BlurText badge in bottom-right (runs entire video)
 
 ## BACKGROUND REQUIREMENTS (Layer 1):
 1. Grid + Gradient: Moving grid overlay on gradient background
 2. OR Pure Gradient: Radial/linear gradient from black to brand color
 3. NEVER solid color backgrounds
-4. ALWAYS: Large faded element for depth (shapes or WaveText at 0.03 opacity)
+4. ALWAYS: Large faded element for depth (shapes or BlurText at 0.03 opacity)
 
 ## OUTPUT STRUCTURE (FOLLOW THESE SCENE PATTERNS):
 
 \`\`\`tsx
 import React from "react";
 import { AbsoluteFill, Sequence, useCurrentFrame, interpolate, spring, useVideoConfig, Img, staticFile } from "remotion";
-import { BlurText, SplitText, TypewriterText, WaveText, ShinyText, RotatingText, FallingText } from '../components/ReactBits';
+import { BlurText, BlurText, BlurText } from '../components/ReactBits';
 
 const BRAND = {
     name: "${brandData.name}",
@@ -1181,14 +1232,14 @@ const GridBackground: React.FC<{frame: number}> = ({ frame }) => (
 // Corner rotating text badge
 const CornerBadge: React.FC<{frame: number}> = ({ frame }) => (
     <div style={{ position: 'absolute', bottom: -80, right: -80, width: 200, height: 200, opacity: 0.4 }}>
-        <RotatingText texts={[BRAND.name, "★", "PREMIUM", "★"]} frame={frame} rotationInterval={1800} style={{ fontSize: 12, fontWeight: 800, letterSpacing: 4 }} />
+        <BlurText texts={[BRAND.name, "★", "PREMIUM", "★"]} frame={frame} rotationInterval={1800} style={{ fontSize: 12, fontWeight: 800, letterSpacing: 4 }} />
     </div>
 );
 
 // Depth layer - large faded brand text
 const DepthLayer: React.FC<{frame: number}> = ({ frame }) => (
     <div style={{ position: 'absolute', top: '20%', left: '-10%', fontSize: 400, fontWeight: 900, opacity: 0.03, color: BRAND.primary, transform: 'rotate(-15deg)' }}>
-        <WaveText text={BRAND.name} frame={frame} amplitude={5} frequency={0.3} />
+        <BlurText text={BRAND.name} frame={frame} amplitude={5} frequency={0.3} />
     </div>
 );
 
@@ -1226,8 +1277,8 @@ const Scene_FeatureWithBrowser: React.FC = () => {
                 </div>
                 {/* RIGHT: Text */}
                 <div style={{ flex: '0 0 40%', textAlign: 'left' }}>
-                    <SplitText text="Feature Name" frame={frame} splitType="chars" direction="up" style={{ fontSize: 60, fontWeight: 800, color: '#fff' }} />
-                    <TypewriterText text="Brief description of what this feature does for the user." frame={frame - 20} typeSpeed={2} style={{ fontSize: 24, color: 'rgba(255,255,255,0.7)', marginTop: 20 }} />
+                    <BlurText text="Feature Name" frame={frame} mode="chars" animation="slideUp" style={{ fontSize: 60, fontWeight: 800, color: '#fff' }} />
+                    <BlurText text="Brief description of what this feature does for the user." frame={frame - 20} typeSpeed={2} style={{ fontSize: 24, color: 'rgba(255,255,255,0.7)', marginTop: 20 }} />
                 </div>
             </div>
             <CornerBadge frame={frame} />
@@ -1286,7 +1337,7 @@ const Scene_BenefitsWithIcons: React.FC = () => {
                     })}
                 </div>
                 {/* Text */}
-                <SplitText text="Everything You Need" frame={frame - 30} splitType="words" direction="up" style={{ fontSize: 56, fontWeight: 800, color: '#fff' }} />
+                <BlurText text="Everything You Need" frame={frame - 30} mode="words" animation="slideUp" style={{ fontSize: 56, fontWeight: 800, color: '#fff' }} />
             </div>
             <CornerBadge frame={frame} />
         </AbsoluteFill>
@@ -1304,7 +1355,7 @@ const Scene_KineticText: React.FC = () => {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
                 {/* Framed text container - NOT plain text */}
                 <div style={{ padding: '40px 80px', borderRadius: 24, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', boxShadow: \`0 0 \${60 * glowPulse}px \${BRAND.primary}30\` }}>
-                    <SplitText text="Bold Statement Here" frame={frame} splitType="chars" direction="up" staggerDelay={2} style={{ fontSize: 72, fontWeight: 800, color: '#fff' }} />
+                    <BlurText text="Bold Statement Here" frame={frame} mode="chars" animation="slideUp" stagger={2} style={{ fontSize: 72, fontWeight: 800, color: '#fff' }} />
                 </div>
             </div>
             <CornerBadge frame={frame} />
@@ -1332,33 +1383,78 @@ export default ${componentName};
 
 Return ONLY the complete code. No explanations before or after.`;
 
-        console.log("   Calling Gemini 3 Flash API...");
+        // ============================================
+        // PHASE 1: CLAUDE GENERATES INITIAL CODE
+        // ============================================
+        console.log("   📝 Phase 1: Calling Claude SDK for initial code...");
 
-        const response = await gemini.models.generateContent({
-            model: "gemini-3-flash-preview",
-            contents: [codePrompt],
-            config: {
-                temperature: 0.4,
-                maxOutputTokens: 65536,
-            },
+        const claudeResponse = await claude.messages.create({
+            model: "claude-sonnet-4-20250514",
+            max_tokens: 16000,
+            system: REMOTION_SYSTEM_PROMPT,
+            messages: [{ role: "user", content: claudeCodePrompt }]
         });
 
-        const responseText = response?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        if (!responseText) {
-            throw new Error("No response from Gemini");
+        const claudeResponseText = claudeResponse.content[0].type === "text" ? claudeResponse.content[0].text : "";
+        if (!claudeResponseText) {
+            throw new Error("No response from Claude");
         }
 
-        // Extract code
-        const extractedCode = extractCode(responseText);
+        // Extract code from Claude's response
+        let extractedCode = extractCode(claudeResponseText);
 
         if (!extractedCode) {
             console.error("❌ Claude did not return valid code!");
-            console.error("Response preview:", responseText.slice(0, 500));
+            console.error("Response preview:", claudeResponseText.slice(0, 500));
             if (attempt < maxAttempts) {
                 console.log("   Retrying...");
                 continue;
             }
             throw new Error("Claude response did not contain valid code after " + maxAttempts + " attempts.");
+        }
+
+        console.log(`   ✅ Claude generated ${extractedCode.length} chars of initial code`);
+
+        // ============================================
+        // PHASE 2: GEMINI REFINES FOR VISUAL APPEAL
+        // ============================================
+        console.log("   🎨 Phase 2: Calling Gemini for visual refinement...");
+
+        const geminiRefinementPrompt = `${GEMINI_VISUAL_REFINEMENT_PROMPT}
+
+## BRAND COLORS TO USE
+- Primary: ${brandData.colors?.primary || "#9B5DE5"}
+- Name: ${brandData.name}
+
+## CURRENT CODE TO REFINE
+\`\`\`tsx
+${extractedCode}
+\`\`\`
+
+Enhance the visual appeal while keeping the structure intact. Return ONLY the refined code in a tsx code block.`;
+
+        const geminiResponse = await gemini.models.generateContent({
+            model: "gemini-2.0-flash",
+            contents: [geminiRefinementPrompt],
+            config: {
+                temperature: 0.5,
+                maxOutputTokens: 65536,
+            },
+        });
+
+        const geminiResponseText = geminiResponse?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+
+        if (geminiResponseText) {
+            const refinedCode = extractCode(geminiResponseText);
+            if (refinedCode && refinedCode.length > extractedCode.length * 0.5) {
+                // Only use refined code if it's reasonably complete
+                extractedCode = refinedCode;
+                console.log(`   ✅ Gemini refined to ${extractedCode.length} chars`);
+            } else {
+                console.log("   ⚠️ Gemini refinement incomplete, keeping Claude's code");
+            }
+        } else {
+            console.log("   ⚠️ No response from Gemini, keeping Claude's code");
         }
 
         code = extractedCode;
@@ -1439,7 +1535,7 @@ ${code}
 2. **Text Content**: Does each scene display the correct textContent from the script?
 3. **ReactBits Usage**: Is every text using ReactBits components?
 4. **Background**: Grid+gradient OR pure gradient - no solid colors
-5. **Corner Badge**: RotatingText badge present throughout the video
+5. **Corner Badge**: BlurText badge present throughout the video
 6. **No Breathing Scale**: NO zoom in/out pulsing animations
 7. **Brand Colors**: Primary color used correctly throughout
 
@@ -1613,6 +1709,84 @@ export async function saveVideo(
 }
 
 // ============================================
+// STEP 4.5: REGISTER IN ROOT.TSX
+// ============================================
+/**
+ * Automatically registers a new video component in Root.tsx
+ * This adds the import and Composition entry so it appears in Remotion Studio
+ */
+export function registerInRoot(
+    projectName: string,
+    durationInFrames: number = 900,
+    fps: number = 30
+): boolean {
+    console.log(`\n${"=".repeat(60)}`);
+    console.log(`📝 REGISTERING IN ROOT.TSX`);
+    console.log(`${"=".repeat(60)}\n`);
+
+    const rootPath = path.join(process.cwd(), "src", "Root.tsx");
+
+    if (!fs.existsSync(rootPath)) {
+        console.log(`   ❌ Root.tsx not found at ${rootPath}`);
+        return false;
+    }
+
+    let rootContent = fs.readFileSync(rootPath, "utf-8");
+
+    // Check if already registered
+    if (rootContent.includes(`from "./${projectName}"`)) {
+        console.log(`   ⚠️ ${projectName} already registered in Root.tsx`);
+        return true;
+    }
+
+    // Duration constant name (uppercase with underscores)
+    const durationConstName = `${projectName.toUpperCase().replace(/[^A-Z0-9]/g, "_")}_DURATION`;
+
+    // 1. Add import statement - use default import for component, named for duration
+    const importStatement = `import ${projectName}, { ${durationConstName} } from "./${projectName}";\n`;
+
+    // Find where to insert - after the CodeBuddy import (or last import before loadFont)
+    const codeBuddyImport = rootContent.indexOf('import { CodeBuddy');
+    const loadFontImport = rootContent.indexOf('import { loadFont');
+
+    let insertPoint: number;
+    if (codeBuddyImport !== -1) {
+        insertPoint = rootContent.indexOf("\n", codeBuddyImport) + 1;
+    } else if (loadFontImport !== -1) {
+        insertPoint = loadFontImport;
+    } else {
+        // Fallback: insert before "export const RemotionRoot"
+        insertPoint = rootContent.indexOf("export const RemotionRoot");
+    }
+
+    rootContent = rootContent.slice(0, insertPoint) + importStatement + rootContent.slice(insertPoint);
+
+    // 2. Add Composition entry before the closing </>
+    const compositionEntry = `      <Composition
+        id="${projectName}"
+        component={${projectName}}
+        durationInFrames={${durationConstName}}
+        fps={30}
+        width={1920}
+        height={1080}
+      />\n`;
+
+    // Find the closing </> tag
+    const closingTag = rootContent.lastIndexOf("</>");
+    if (closingTag !== -1) {
+        rootContent = rootContent.slice(0, closingTag) + compositionEntry + "    " + rootContent.slice(closingTag);
+    }
+
+    // Write updated Root.tsx
+    fs.writeFileSync(rootPath, rootContent, "utf-8");
+    console.log(`   ✅ Added ${projectName} to Root.tsx`);
+    console.log(`   📁 Import: ${projectName}, ${durationConstName}`);
+    console.log(`   🎬 Composition ID: ${projectName}\n`);
+
+    return true;
+}
+
+// ============================================
 // STEP 5: CAPTURE FRAMES
 // ============================================
 export async function captureFrames(
@@ -1745,31 +1919,31 @@ Check:
 If frame matches expectations, respond with just: MATCHES
 If issues found, list them briefly (max 50 words).`;
 
-            const response = await gemini.models.generateContent({
-                model: "gemini-3-flash-preview",
-                contents: [
+            const response = await claude.messages.create({
+                model: "claude-sonnet-4-20250514",
+                max_tokens: 500,
+                messages: [
                     {
                         role: "user",
-                        parts: [
+                        content: [
                             {
-                                inlineData: {
-                                    mimeType: "image/png",
+                                type: "image",
+                                source: {
+                                    type: "base64",
+                                    media_type: "image/png",
                                     data: frameBase64,
                                 },
                             },
                             {
+                                type: "text",
                                 text: analysisPrompt,
                             },
                         ],
                     },
                 ],
-                config: {
-                    temperature: 0.3,
-                    maxOutputTokens: 500,
-                },
             });
 
-            const analysisText = response?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+            const analysisText = response.content[0].type === "text" ? response.content[0].text : "";
             const matches = analysisText.toUpperCase().includes("MATCHES");
 
             analyses.push({
@@ -1861,7 +2035,7 @@ ${currentCode}
 1. **TOTAL DURATION MUST BE ${TARGET_SPECS.minDuration}-${TARGET_SPECS.maxDuration} FRAMES** (${(TARGET_SPECS.minDuration/30).toFixed(0)}-${(TARGET_SPECS.maxDuration/30).toFixed(0)} seconds)
 2. **ADD MORE SCENES** if scene count is too low
 3. **SPLIT LONG SCENES** if any scene exceeds ${TARGET_SPECS.maxSceneDuration} frames
-4. Ensure EVERY scene has motion via ReactBits components (BlurText, SplitText, WaveText, etc.)
+4. Ensure EVERY scene has motion via ReactBits components (BlurText, BlurText, BlurText, etc.)
    - Grid background with drift: transform: translate(frame * 0.2, frame * 0.2)
    - NO breathing scale or zoom pulsing
 5. All transitions must be HARD CUTS (no fades)
@@ -1878,18 +2052,15 @@ If video is too short, ADD these scene types:
 // Complete fixed code here - must have ${TARGET_SPECS.minScenes}+ scenes totaling ${TARGET_SPECS.minDuration}+ frames
 \`\`\``;
 
-    const response = await gemini.models.generateContent({
-        model: "gemini-3-flash-preview",
-        contents: [refinePrompt],
-        config: {
-            temperature: 0.4,
-            maxOutputTokens: 65536,
-        },
+    const response = await claude.messages.create({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 16000,
+        messages: [{ role: "user", content: refinePrompt }]
     });
 
-    const responseText = response?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    const responseText = response.content[0].type === "text" ? response.content[0].text : "";
     if (!responseText) {
-        throw new Error("No response from Gemini");
+        throw new Error("No response from Claude");
     }
 
     const refinedCode = extractCode(responseText);
@@ -1996,7 +2167,7 @@ ${editPrompt}
 2. Ensure total frames are between ${TARGET_SPECS.minDuration}-${TARGET_SPECS.maxDuration}
 3. Ensure scene count is between ${TARGET_SPECS.minScenes}-${TARGET_SPECS.maxScenes}
 4. No scene longer than ${TARGET_SPECS.maxSceneDuration} frames
-5. Every scene must use ReactBits text components (BlurText, SplitText, WaveText, TypewriterText, ShinyText)
+5. Every scene must use ReactBits text components (BlurText, BlurText, BlurText)
    - Grid background with drift animation
    - NO breathing scale or zoom pulsing
 6. Return the COMPLETE modified code
@@ -2020,18 +2191,15 @@ ${editPrompt}
                 ? `\n\n## PREVIOUS ATTEMPT FAILED - FIX THESE ISSUES:\n${validation.issues.join("\n")}\n`
                 : "";
 
-            const response = await gemini.models.generateContent({
-                model: "gemini-3-flash-preview",
-                contents: [editAttempts === 1 ? editCodePrompt : `${editCodePrompt}${previousIssues}`],
-                config: {
-                    temperature: 0.4,
-                    maxOutputTokens: 65536,
-                },
+            const response = await claude.messages.create({
+                model: "claude-sonnet-4-20250514",
+                max_tokens: 16000,
+                messages: [{ role: "user", content: editAttempts === 1 ? editCodePrompt : `${editCodePrompt}${previousIssues}` }]
             });
 
-            const responseText = response?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+            const responseText = response.content[0].type === "text" ? response.content[0].text : "";
             if (!responseText) {
-                throw new Error("No response from Gemini");
+                throw new Error("No response from Claude");
             }
 
             // Extract code
@@ -2285,16 +2453,13 @@ ${code}
 - Ensure proper Remotion imports
 - Return ONLY code in a tsx code block`;
 
-    const response = await gemini.models.generateContent({
-        model: "gemini-3-flash-preview",
-        contents: [fixPrompt],
-        config: {
-            temperature: 0.3,
-            maxOutputTokens: 32000,
-        },
+    const response = await claude.messages.create({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 16000,
+        messages: [{ role: "user", content: fixPrompt }]
     });
 
-    const responseText = response?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    const responseText = response.content[0].type === "text" ? response.content[0].text : "";
     if (!responseText) {
         return code;
     }

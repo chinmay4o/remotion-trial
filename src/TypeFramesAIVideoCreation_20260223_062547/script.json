@@ -1,0 +1,404 @@
+{
+  "brandName": "TypeFrames - AI Video Creation",
+  "totalFrames": 1248,
+  "totalDuration": 41.6,
+  "fps": 30,
+  "logoUrl": "",
+  "heroScreenshotUrl": "/screenshots/typeframes-hero.png",
+  "frames": [
+    {
+      "frameStart": 0,
+      "frameEnd": 3,
+      "durationFrames": 3,
+      "durationSeconds": 0.1,
+      "sceneName": "Black Intro",
+      "sceneType": "hook",
+      "background": "#000000",
+      "textContent": "",
+      "textStyle": {
+        "fontSize": 0,
+        "fontWeight": 400,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [],
+      "continuousAnimations": [
+        "ambientParticles",
+        "backgroundGrid"
+      ]
+    },
+    {
+      "frameStart": 3,
+      "frameEnd": 93,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "Problem Statement",
+      "sceneType": "hook",
+      "background": "linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%)",
+      "textContent": "Tired of expensive, time-consuming video editing?",
+      "textStyle": {
+        "fontSize": 80,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "backgroundGrid",
+        "particles"
+      ]
+    },
+    {
+      "frameStart": 93,
+      "frameEnd": 168,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Pain Point",
+      "sceneType": "hook",
+      "background": "linear-gradient(45deg, #2d2d2d 0%, #1a1a1a 100%)",
+      "textContent": "Studio-grade videos shouldn't require a team",
+      "textStyle": {
+        "fontSize": 70,
+        "fontWeight": 600,
+        "color": "#FF6B6B",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "glowPulse",
+        "backgroundGrid"
+      ]
+    },
+    {
+      "frameStart": 168,
+      "frameEnd": 243,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Solution Transition",
+      "sceneType": "hook",
+      "background": "linear-gradient(135deg, #1a1a1a 0%, #000000 100%)",
+      "textContent": "What if one prompt could change everything?",
+      "textStyle": {
+        "fontSize": 75,
+        "fontWeight": 700,
+        "color": "#4ECDC4",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "ambientParticles",
+        "gridDrift"
+      ]
+    },
+    {
+      "frameStart": 243,
+      "frameEnd": 318,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Brand Reveal",
+      "sceneType": "intro",
+      "background": "#000000",
+      "textContent": "Meet TypeFrames - AI Video Creation",
+      "logoUrl": "",
+      "textStyle": {
+        "fontSize": 90,
+        "fontWeight": 900,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "glowPulse",
+        "particles"
+      ]
+    },
+    {
+      "frameStart": 318,
+      "frameEnd": 378,
+      "durationFrames": 60,
+      "durationSeconds": 2,
+      "sceneName": "Tagline",
+      "sceneType": "intro",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Studio-grade videos from a single prompt",
+      "textStyle": {
+        "fontSize": 65,
+        "fontWeight": 600,
+        "color": "#4ECDC4",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "backgroundGrid",
+        "ambientParticles"
+      ]
+    },
+    {
+      "frameStart": 378,
+      "frameEnd": 453,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Core Value",
+      "sceneType": "intro",
+      "background": "linear-gradient(45deg, #1a1a1a 0%, #2d2d2d 100%)",
+      "textContent": "Transform plain-English visions into professional motion graphics",
+      "textStyle": {
+        "fontSize": 60,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "glowPulse",
+        "gridDrift"
+      ]
+    },
+    {
+      "frameStart": 453,
+      "frameEnd": 528,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Speed Feature",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Professional animations in seconds, not hours",
+      "mediaUrl": "/screenshots/typeframes-hero.png",
+      "textStyle": {
+        "fontSize": 70,
+        "fontWeight": 800,
+        "color": "#FFFFFF",
+        "position": "left"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "browserMockup",
+        "particles"
+      ]
+    },
+    {
+      "frameStart": 528,
+      "frameEnd": 603,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Quality Feature",
+      "sceneType": "feature",
+      "background": "linear-gradient(45deg, #1a1a1a 0%, #000000 100%)",
+      "textContent": "High-fidelity 4K exports with fluid transitions",
+      "mediaUrl": "/screenshots/typeframes-hero.png",
+      "textStyle": {
+        "fontSize": 65,
+        "fontWeight": 700,
+        "color": "#4ECDC4",
+        "position": "right"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "browserMockup",
+        "glowPulse"
+      ]
+    },
+    {
+      "frameStart": 603,
+      "frameEnd": 678,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Automation Feature",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #2d2d2d 0%, #000000 100%)",
+      "textContent": "Automated scene building and complex transitions",
+      "mediaUrl": "/screenshots/typeframes-hero.png",
+      "textStyle": {
+        "fontSize": 60,
+        "fontWeight": 800,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "browserMockup",
+        "backgroundGrid"
+      ]
+    },
+    {
+      "frameStart": 678,
+      "frameEnd": 753,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Use Cases",
+      "sceneType": "feature",
+      "background": "linear-gradient(45deg, #000000 0%, #2d2d2d 100%)",
+      "textContent": "Social ads • Product demos • Brand stories • Logo animations",
+      "textStyle": {
+        "fontSize": 50,
+        "fontWeight": 600,
+        "color": "#FF6B6B",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "ambientParticles",
+        "gridDrift"
+      ]
+    },
+    {
+      "frameStart": 753,
+      "frameEnd": 828,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Target Audience",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #1a1a1a 0%, #000000 100%)",
+      "textContent": "Perfect for marketers, founders, and creative professionals",
+      "textStyle": {
+        "fontSize": 65,
+        "fontWeight": 700,
+        "color": "#4ECDC4",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "glowPulse",
+        "particles"
+      ]
+    },
+    {
+      "frameStart": 828,
+      "frameEnd": 903,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Power Statement",
+      "sceneType": "feature",
+      "background": "linear-gradient(45deg, #2d2d2d 0%, #1a1a1a 100%)",
+      "textContent": "Command a professional animation studio's power",
+      "textStyle": {
+        "fontSize": 70,
+        "fontWeight": 800,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "backgroundGrid",
+        "ambientParticles"
+      ]
+    },
+    {
+      "frameStart": 903,
+      "frameEnd": 993,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "Social Proof",
+      "sceneType": "social",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "Join thousands creating professional videos instantly",
+      "textStyle": {
+        "fontSize": 75,
+        "fontWeight": 700,
+        "color": "#4ECDC4",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "glowPulse",
+        "particles"
+      ]
+    },
+    {
+      "frameStart": 993,
+      "frameEnd": 1068,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "CTA",
+      "sceneType": "cta",
+      "background": "linear-gradient(45deg, #1a1a1a 0%, #000000 100%)",
+      "textContent": "Generate Video",
+      "subText": "Start creating studio-grade videos today",
+      "textStyle": {
+        "fontSize": 90,
+        "fontWeight": 900,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "glowPulse",
+        "backgroundGrid"
+      ]
+    },
+    {
+      "frameStart": 1068,
+      "frameEnd": 1158,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "URL Display",
+      "sceneType": "url",
+      "background": "#000000",
+      "textContent": "https://www.typeframes.com/",
+      "textStyle": {
+        "fontSize": 80,
+        "fontWeight": 700,
+        "color": "#4ECDC4",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "ambientParticles",
+        "glowPulse"
+      ]
+    },
+    {
+      "frameStart": 1158,
+      "frameEnd": 1248,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "Final Hold",
+      "sceneType": "final",
+      "background": "#000000",
+      "textContent": "TypeFrames - AI Video Creation",
+      "subText": "https://www.typeframes.com/",
+      "textStyle": {
+        "fontSize": 100,
+        "fontWeight": 900,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [],
+      "continuousAnimations": [
+        "glowPulse",
+        "particles",
+        "backgroundGrid"
+      ]
+    }
+  ]
+}

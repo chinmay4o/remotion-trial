@@ -1,17 +1,16 @@
 import React from "react";
 import { Composition } from "remotion";
 import { RemotionVideo } from "./VideoEngine/RemotionVideo";
-import { exampleScript } from "./schema/Script";
+import { exampleScript, calculateTotalFrames } from "./schema/Script";
 import { PremiumLaunch } from "./PremiumLaunch";
 import { OutrankLaunch } from "./OutrankLaunch";
 import { OutrankMotion } from "./OutrankMotion";
-import { SuperlinksLaunch } from "./SuperlinksLaunch";
-import { OutrankStyleVideo } from "./OutrankStyle";
+import { TypeFramesAIVideoCreation, DURATION as TypeFramesDuration } from "./TypeFramesAIVideoCreation";
+import { TypeFramesAIVideoCreation as TypeFramesAIVideoCreationV2 } from "./TypeFramesAIVideoCreation_20260223_062547";
 
 // Setup for Google Fonts
 import { loadFont as loadOutfit } from "@remotion/google-fonts/Outfit";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
-import { CodeBuddy, CODEBUDDY_DURATION } from "./CodeBuddy";
 
 loadOutfit("normal", {
   weights: ["400", "700", "900"],
@@ -24,27 +23,42 @@ loadInter("normal", {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      {/* Outrank Style - Full 98.6 second video matching reference */}
+      {/* VideoEngine - Professional Motion Graphics System */}
       <Composition
-        id="OutrankStyle"
-        component={OutrankStyleVideo}
-        durationInFrames={2958} // 98.6 seconds at 30fps
+        id="VideoEngine"
+        component={RemotionVideo}
+        durationInFrames={calculateTotalFrames(exampleScript)}
+        fps={exampleScript.fps}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          script: exampleScript
+        }}
+      />
+
+      {/* TypeFrames compositions */}
+      <Composition
+        id="TypeFramesAIVideoCreation"
+        component={TypeFramesAIVideoCreation}
+        durationInFrames={TypeFramesDuration}
         fps={30}
         width={1920}
         height={1080}
       />
       <Composition
-        id="SuperlinksLaunch"
-        component={SuperlinksLaunch}
-        durationInFrames={1050} // ~35 seconds at 30fps (StoryMotion version)
+        id="TypeFramesAIVideoCreationV2"
+        component={TypeFramesAIVideoCreationV2}
+        durationInFrames={1248}
         fps={30}
         width={1920}
         height={1080}
       />
+
+      {/* Legacy compositions */}
       <Composition
         id="OutrankMotion"
         component={OutrankMotion}
-        durationInFrames={1200} // ~40 seconds at 30fps (with buffers)
+        durationInFrames={1200}
         fps={30}
         width={1920}
         height={1080}
@@ -52,7 +66,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="OutrankLaunch"
         component={OutrankLaunch}
-        durationInFrames={1110} // 37 seconds at 30fps
+        durationInFrames={1110}
         fps={30}
         width={1920}
         height={1080}
@@ -60,29 +74,10 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="PremiumLaunch"
         component={PremiumLaunch}
-        durationInFrames={900} // 30 seconds at 30fps
+        durationInFrames={900}
         fps={30}
         width={1920}
         height={1080}
-      />
-      <Composition
-        id="CodeBuddy"
-        component={CodeBuddy}
-        durationInFrames={CODEBUDDY_DURATION} // 90 seconds at 30fps
-        fps={30}
-        width={1920}
-        height={1080}
-      />
-      <Composition
-        id="VideoEngine"
-        component={RemotionVideo}
-        durationInFrames={Math.round(exampleScript.scenes.reduce((acc, s) => acc + s.durationInSeconds, 0) * exampleScript.fps)}
-        fps={exampleScript.fps}
-        width={1920}
-        height={1080}
-        defaultProps={{
-          script: exampleScript
-        }}
       />
     </>
   );

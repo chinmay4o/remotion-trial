@@ -8,6 +8,8 @@
 
 import { runPipeline, scrapeWebsite, editVideoPipeline, synthesizePrompt } from "./pipeline";
 import { getPipelineManager, ProgressEvent } from "./pipelineManager";
+import { videoEnginePipelineManager } from "./pipelineManager-videoengine";
+import { polishExistingProject } from "./framePolisher";
 import * as fs from "fs";
 import * as path from "path";
 
@@ -29,17 +31,25 @@ const COMPOSITIONS: Record<string, { name: string; filePath: string }> = {
         name: "Superlinks Launch",
         filePath: "src/SuperlinksLaunch/index.tsx",
     },
-    OutrankMotion: {
-        name: "Outrank Motion",
-        filePath: "src/OutrankMotion/index.tsx",
+    Superliinks2: {
+        name: "Superlinks 2",
+        filePath: "src/Superliinks2/index.tsx",
     },
-    OutrankLaunch: {
-        name: "Outrank Launch",
-        filePath: "src/OutrankLaunch/index.tsx",
+    CodeBuddy: {
+        name: "Code Buddy",
+        filePath: "src/CodeBuddy/index.tsx",
     },
-    PremiumLaunch: {
-        name: "Premium Launch",
-        filePath: "src/PremiumLaunch/index.tsx",
+    InstantlyaiSalesEngagementLeadIntelligence: {
+        name: "Instantly.ai Sales Engagement",
+        filePath: "src/InstantlyaiSalesEngagementLeadIntelligence/index.tsx",
+    },
+    TypeFramesAIVideoCreation: {
+        name: "TypeFrames AI Video Creation",
+        filePath: "src/TypeFramesAIVideoCreation/index.tsx",
+    },
+    TypeFramesAIVideoCreationV2: {
+        name: "TypeFrames AI Video Creation V2",
+        filePath: "src/TypeFramesAIVideoCreation_20260223_062547/index.tsx",
     },
 };
 
@@ -83,19 +93,81 @@ const server = Bun.serve({
             return new Response("Not found", { status: 404 });
         }
 
+        // Serve static assets (images, css, js) from public folder
+        if (pathname.match(/\.(png|jpg|jpeg|gif|svg|ico|css|js|woff|woff2|ttf)$/)) {
+            const filePath = path.join(process.cwd(), "public", pathname);
+            const file = Bun.file(filePath);
+            if (await file.exists()) {
+                const ext = pathname.split('.').pop();
+                const mimeTypes: Record<string, string> = {
+                    png: 'image/png',
+                    jpg: 'image/jpeg',
+                    jpeg: 'image/jpeg',
+                    gif: 'image/gif',
+                    svg: 'image/svg+xml',
+                    ico: 'image/x-icon',
+                    css: 'text/css',
+                    js: 'application/javascript',
+                    woff: 'font/woff',
+                    woff2: 'font/woff2',
+                    ttf: 'font/ttf',
+                };
+                return new Response(file, {
+                    headers: {
+                        "Content-Type": mimeTypes[ext || 'png'] || 'application/octet-stream',
+                        ...corsHeaders
+                    },
+                });
+            }
+            return new Response("Not found", { status: 404 });
+        }
+
         // Health check
         if (pathname === "/health") {
             return jsonResponse({ status: "ok", timestamp: new Date().toISOString() });
         }
 
-        // List compositions
+        // List compositions - dynamically scan src folder for projects with index.tsx
         if (pathname === "/api/compositions" && req.method === "GET") {
-            const compositions = Object.entries(COMPOSITIONS).map(([id, { name, filePath }]) => ({
-                id,
-                name,
-                filePath,
-            }));
-            return jsonResponse({ compositions });
+            try {
+                const srcPath = path.join(process.cwd(), "src");
+                const dirs = fs.readdirSync(srcPath, { withFileTypes: true });
+
+                // Folders to exclude (not video projects)
+                const excludeFolders = new Set([
+                    'components', 'schema', 'VideoEngine', 'VideoGenerator',
+                    'StoryMotion', 'HelloWorld', '__tests__', 'types'
+                ]);
+
+                const compositions = dirs
+                    .filter(dirent => {
+                        if (!dirent.isDirectory()) return false;
+                        if (excludeFolders.has(dirent.name)) return false;
+                        // Check if index.tsx exists
+                        const indexPath = path.join(srcPath, dirent.name, "index.tsx");
+                        return fs.existsSync(indexPath);
+                    })
+                    .map(dirent => {
+                        const name = dirent.name;
+                        // Convert folder name to display name
+                        const displayName = name
+                            .replace(/([A-Z])/g, ' $1') // Add space before capitals
+                            .replace(/_/g, ' ')          // Replace underscores with spaces
+                            .replace(/^\s+/, '')         // Trim leading space
+                            .replace(/\d{8}_\d{6}$/, '(V2)'); // Replace timestamps with V2
+                        return {
+                            id: name,
+                            name: displayName,
+                            filePath: `src/${name}/index.tsx`,
+                        };
+                    })
+                    .sort((a, b) => a.name.localeCompare(b.name));
+
+                return jsonResponse({ compositions });
+            } catch (error) {
+                console.error("Error listing compositions:", error);
+                return jsonResponse({ compositions: [], error: "Failed to list projects" });
+            }
         }
 
         // Edit video - FULL PIPELINE
@@ -445,6 +517,124 @@ const server = Bun.serve({
             }
         }
 
+        // ============================================
+        // VIDEOENGINE PIPELINE (NEW - Recommended)
+        // Uses pre-built professional scenes, no Gemini code generation
+        // ============================================
+        if (pathname === "/api/videoengine/start" && req.method === "POST") {
+            try {
+                const body = await req.json();
+                const { url, brandName, prompt } = body;
+
+                if (!prompt && !url) {
+                    return jsonResponse({ success: false, error: "URL or prompt is required" }, 400);
+                }
+
+                const pipelineId = await videoEnginePipelineManager.start({ url, brandName, prompt: prompt || "" });
+
+                console.log(`\n🎬 Started VideoEngine pipeline: ${pipelineId}`);
+
+                return jsonResponse({
+                    success: true,
+                    pipelineId,
+                    message: "VideoEngine pipeline started. Uses pre-built professional scenes.",
+                });
+
+            } catch (error: any) {
+                console.error("❌ Failed to start VideoEngine pipeline:", error.message);
+                return jsonResponse({ success: false, error: error.message }, 500);
+            }
+        }
+
+        // Get VideoEngine pipeline status
+        if (pathname.startsWith("/api/videoengine/status/") && req.method === "GET") {
+            const pipelineId = pathname.replace("/api/videoengine/status/", "");
+            const status = videoEnginePipelineManager.getStatus(pipelineId);
+
+            if (!status) {
+                return jsonResponse({ success: false, error: "Pipeline not found" }, 404);
+            }
+
+            return jsonResponse({
+                success: true,
+                pipeline: status,
+            });
+        }
+
+        // List all VideoEngine pipelines
+        if (pathname === "/api/videoengine/list" && req.method === "GET") {
+            const pipelines = videoEnginePipelineManager.getAllPipelines();
+
+            return jsonResponse({
+                success: true,
+                pipelines: pipelines.map(p => ({
+                    id: p.id,
+                    status: p.status,
+                    currentStep: p.steps[p.currentStepIndex]?.name,
+                    progress: `${p.currentStepIndex}/${p.steps.length}`,
+                    createdAt: p.createdAt,
+                    brandName: p.brandData?.name,
+                    projectName: p.projectName,
+                })),
+            });
+        }
+
+        // ============================================
+        // FRAME VALIDATION / POLISH ENDPOINT
+        // Validates and fixes visual issues in existing projects
+        // Uses Puppeteer screenshots + Gemini Vision + Claude
+        // ============================================
+        if (pathname === "/api/validate-frames" && req.method === "POST") {
+            const startTime = Date.now();
+
+            try {
+                const body = await req.json();
+                const { projectName } = body;
+
+                if (!projectName) {
+                    return jsonResponse({ success: false, error: "projectName is required" }, 400);
+                }
+
+                // Check if project exists
+                const projectPath = path.join(process.cwd(), "src", projectName, "index.tsx");
+                if (!fs.existsSync(projectPath)) {
+                    return jsonResponse({
+                        success: false,
+                        error: `Project "${projectName}" not found at src/${projectName}/index.tsx`
+                    }, 404);
+                }
+
+                console.log(`\n🎨 Starting frame validation for ${projectName}...`);
+
+                const result = await polishExistingProject(projectName);
+
+                const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
+                console.log(`\n✅ Frame validation completed in ${elapsed}s`);
+
+                return jsonResponse({
+                    success: true,
+                    message: `Validated and polished ${projectName}. ${result.scenesFixed.length} scenes fixed.`,
+                    result: {
+                        projectName: result.projectName,
+                        framesAnalyzed: result.framesAnalyzed,
+                        issuesFound: result.issuesFound,
+                        issuesFixed: result.issuesFixed,
+                        scenesFixed: result.scenesFixed,
+                        beforeScore: result.beforeScore,
+                        afterScore: result.afterScore,
+                    },
+                    duration: `${elapsed}s`,
+                });
+
+            } catch (error: any) {
+                console.error("❌ Frame validation failed:", error.message);
+                return jsonResponse({
+                    success: false,
+                    error: error.message || "Frame validation failed"
+                }, 500);
+            }
+        }
+
         // Get pipeline status
         if (pathname.startsWith("/api/pipeline/status/") && req.method === "GET") {
             const pipelineId = pathname.replace("/api/pipeline/status/", "");
@@ -585,4 +775,10 @@ console.log(`   POST /api/pipeline/start      - Start managed pipeline (async)`)
 console.log(`   GET  /api/pipeline/status/:id - Get pipeline status`);
 console.log(`   POST /api/pipeline/resume/:id - Resume failed pipeline`);
 console.log(`   GET  /api/pipeline/list       - List all pipelines`);
-console.log(`   GET  /api/pipeline/progress/:id - SSE progress stream\n`);
+console.log(`   GET  /api/pipeline/progress/:id - SSE progress stream`);
+console.log(`   ---`);
+console.log(`   POST /api/videoengine/start   - Start VideoEngine pipeline (RECOMMENDED)`);
+console.log(`   GET  /api/videoengine/status/:id - Get VideoEngine pipeline status`);
+console.log(`   GET  /api/videoengine/list    - List VideoEngine pipelines`);
+console.log(`   ---`);
+console.log(`   POST /api/validate-frames     - Validate & polish existing project frames\n`);

@@ -15,9 +15,12 @@ import {
     generateScript,
     generateVideoCode,
     saveVideo,
+    generateUniqueProjectName,
+    registerInRoot,
     validateCode,
     autoFixCode,
 } from "./pipeline";
+import { validateAndFixVideo, cleanupTempFolder } from "./frameValidator";
 
 // Pipeline Status
 export type PipelineStatus =
@@ -62,6 +65,7 @@ export interface PipelineState {
     script?: VideoScript;
     videoCode?: string;
     finalVideoPath?: string;
+    projectName?: string;  // Unique project name for each video
     createdAt: number;
     updatedAt: number;
     completedAt?: number;
@@ -114,6 +118,7 @@ export class PipelineManager {
             { id: "code", name: "Generating Video Code", status: "pending", retries: 0, maxRetries: 2 },
             { id: "validate", name: "Validating Code", status: "pending", retries: 0, maxRetries: 3 },
             { id: "save", name: "Saving Video", status: "pending", retries: 0, maxRetries: 2 },
+            { id: "frame_validate", name: "Validating Frames", status: "pending", retries: 0, maxRetries: 1 },
         ];
     }
 
@@ -382,6 +387,7 @@ export class PipelineManager {
                 timestamp: Date.now(),
                 data: {
                     brandName: state.brandData?.name,
+                    projectName: state.projectName,
                     videoPath: state.finalVideoPath,
                     duration: state.script?.totalDuration,
                 },
@@ -432,11 +438,14 @@ export class PipelineManager {
                         features: [],
                         benefits: [],
                         screenshots: { hero: "", fullPage: "", additional: [] },
+                        logo: "",
                         videos: [],
                         rawContent: input.prompt,
                     };
                     step.status = "skipped";
                 }
+                // Generate unique project name for this video
+                state.projectName = generateUniqueProjectName(state.brandData!.name);
                 step.result = state.brandData;
                 break;
             }
@@ -456,9 +465,9 @@ export class PipelineManager {
             }
 
             case "validate": {
-                if (!state.videoCode || !state.brandData) throw new Error("Code not available");
+                if (!state.videoCode || !state.brandData || !state.projectName) throw new Error("Code not available");
 
-                const componentName = state.brandData.name.replace(/[^a-zA-Z0-9]/g, "");
+                const componentName = state.projectName;
                 let code = state.videoCode;
                 let attempts = 0;
                 const maxAttempts = 3;
@@ -485,13 +494,85 @@ export class PipelineManager {
             }
 
             case "save": {
-                if (!state.brandData || !state.videoCode || !state.script) {
+                if (!state.brandData || !state.videoCode || !state.script || !state.projectName) {
                     throw new Error("Dependencies not available");
                 }
 
-                const filePath = await saveVideo(state.brandData, state.videoCode, state.script);
+                const filePath = await saveVideo(state.brandData, state.videoCode, state.script, state.projectName);
                 state.finalVideoPath = filePath;
-                step.result = { path: filePath };
+
+                // Register the new video in Root.tsx so it appears in Remotion Studio
+                const durationInFrames = Math.round(state.script.totalDuration * 30);
+                registerInRoot(state.projectName, durationInFrames, 30);
+
+                step.result = { path: filePath, projectName: state.projectName };
+                break;
+            }
+
+            case "frame_validate": {
+                if (!state.projectName || !state.script || !state.finalVideoPath) {
+                    throw new Error("Video must be saved before frame validation");
+                }
+
+                console.log("\n" + "=".repeat(60));
+                console.log("🎬 STEP 6: FRAME VALIDATION (CLI + Claude Vision)");
+                console.log("=".repeat(60) + "\n");
+
+                // Build scene contexts from script
+                const sceneContexts: Array<{
+                    startFrame: number;
+                    endFrame: number;
+                    type: string;
+                    message: string;
+                    duration: number;
+                }> = [];
+
+                let currentFrame = 0;
+                for (const frame of state.script.frames) {
+                    sceneContexts.push({
+                        startFrame: frame.frameStart,
+                        endFrame: frame.frameEnd,
+                        type: frame.sceneType || "unknown",
+                        message: frame.textContent || frame.sceneName || "",
+                        duration: frame.durationFrames,
+                    });
+                    currentFrame = frame.frameEnd;
+                }
+
+                const totalFrames = state.script.totalFrames || currentFrame;
+
+                // Run frame validation with 3 enhancement iterations per frame
+                const validationResult = await validateAndFixVideo(
+                    state.projectName,
+                    totalFrames,
+                    state.finalVideoPath,
+                    sceneContexts,
+                    (msg) => {
+                        this.emit(state.id, {
+                            pipelineId: state.id,
+                            type: "step_start",
+                            message: msg,
+                            timestamp: Date.now(),
+                        });
+                    }
+                );
+
+                console.log(`\n✅ Frame validation complete:`);
+                console.log(`   Overall score: ${validationResult.overallScore}/100`);
+                console.log(`   Frames analyzed: ${validationResult.analyzedFrames}`);
+                console.log(`   Issues found: ${validationResult.issues.length}`);
+                console.log(`   Corrections applied: ${validationResult.corrections.length}`);
+
+                // Clean up temp screenshots
+                cleanupTempFolder(state.projectName);
+                console.log(`   Temp screenshots cleaned up`);
+
+                step.result = {
+                    overallScore: validationResult.overallScore,
+                    analyzedFrames: validationResult.analyzedFrames,
+                    issuesFound: validationResult.issues.length,
+                    correctionsApplied: validationResult.corrections.length,
+                };
                 break;
             }
 

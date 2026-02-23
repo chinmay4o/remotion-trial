@@ -1,0 +1,560 @@
+{
+  "brandName": "TypeFrames - AI Video Creation",
+  "totalFrames": 1740,
+  "totalDuration": 58,
+  "fps": 30,
+  "frames": [
+    {
+      "frameStart": 0,
+      "frameEnd": 3,
+      "durationFrames": 3,
+      "durationSeconds": 0.1,
+      "sceneName": "Black Intro",
+      "sceneType": "hook",
+      "background": "#000000",
+      "textContent": "",
+      "textStyle": {
+        "fontSize": 0,
+        "fontWeight": 400,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [],
+      "continuousAnimations": [
+        "ambientParticles",
+        "backgroundGrid"
+      ]
+    },
+    {
+      "frameStart": 3,
+      "frameEnd": 75,
+      "durationFrames": 72,
+      "durationSeconds": 2.4,
+      "sceneName": "Hook Problem Statement",
+      "sceneType": "hook",
+      "background": "gradient",
+      "textContent": "Creating studio-grade videos is expensive and complex",
+      "textStyle": {
+        "fontSize": 90,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "WaveText"
+      ],
+      "continuousAnimations": [
+        "ambientParticles",
+        "glowPulse"
+      ]
+    },
+    {
+      "frameStart": 75,
+      "frameEnd": 135,
+      "durationFrames": 60,
+      "durationSeconds": 2,
+      "sceneName": "Pain Point Amplifier",
+      "sceneType": "hook",
+      "background": "gridGradient",
+      "textContent": "High costs. Technical barriers. Time consuming.",
+      "textStyle": {
+        "fontSize": 80,
+        "fontWeight": 600,
+        "color": "#FF4444",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "GlitchText"
+      ],
+      "continuousAnimations": [
+        "backgroundGrid",
+        "staticNoise"
+      ]
+    },
+    {
+      "frameStart": 135,
+      "frameEnd": 195,
+      "durationFrames": 60,
+      "durationSeconds": 2,
+      "sceneName": "More Pain Points",
+      "sceneType": "hook",
+      "background": "gradient",
+      "textContent": "Your creative vision stuck in plain English",
+      "textStyle": {
+        "fontSize": 85,
+        "fontWeight": 600,
+        "color": "#CCCCCC",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "ambientParticles",
+        "slowPulse"
+      ]
+    },
+    {
+      "frameStart": 195,
+      "frameEnd": 270,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Solution Transition",
+      "sceneType": "hook",
+      "background": "gridGradient",
+      "textContent": "What if AI could transform words into motion?",
+      "textStyle": {
+        "fontSize": 88,
+        "fontWeight": 700,
+        "color": "#00FFAA",
+        "position": "center"
+      },
+      "animations": [
+        "ShinyText",
+        "WaveText"
+      ],
+      "continuousAnimations": [
+        "backgroundGrid",
+        "energyPulse"
+      ]
+    },
+    {
+      "frameStart": 270,
+      "frameEnd": 345,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Brand Reveal",
+      "sceneType": "brand",
+      "background": "gradient",
+      "textContent": "Meet TypeFrames - AI Video Creation",
+      "textStyle": {
+        "fontSize": 95,
+        "fontWeight": 800,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "ShinyText"
+      ],
+      "continuousAnimations": [
+        "ambientParticles",
+        "brandGlow"
+      ]
+    },
+    {
+      "frameStart": 345,
+      "frameEnd": 405,
+      "durationFrames": 60,
+      "durationSeconds": 2,
+      "sceneName": "Tagline",
+      "sceneType": "brand",
+      "background": "gridGradient",
+      "textContent": "Studio-grade videos from a single prompt",
+      "textStyle": {
+        "fontSize": 78,
+        "fontWeight": 600,
+        "color": "#FFAA00",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "WaveText"
+      ],
+      "continuousAnimations": [
+        "backgroundGrid",
+        "goldShimmer"
+      ]
+    },
+    {
+      "frameStart": 405,
+      "frameEnd": 480,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Value Proposition 1",
+      "sceneType": "brand",
+      "background": "gradient",
+      "textContent": "Transform plain English into professional motion graphics",
+      "textStyle": {
+        "fontSize": 82,
+        "fontWeight": 600,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "ambientParticles",
+        "typewriterGlow"
+      ]
+    },
+    {
+      "frameStart": 480,
+      "frameEnd": 555,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Value Proposition 2",
+      "sceneType": "brand",
+      "background": "gridGradient",
+      "textContent": "Cinematic effects and animations in seconds",
+      "textStyle": {
+        "fontSize": 84,
+        "fontWeight": 700,
+        "color": "#00DDFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "ShinyText"
+      ],
+      "continuousAnimations": [
+        "backgroundGrid",
+        "cinematicGlow"
+      ]
+    },
+    {
+      "frameStart": 555,
+      "frameEnd": 630,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Feature Fast",
+      "sceneType": "features",
+      "background": "gradient",
+      "textContent": "Lightning Fast: Rapid AI generation saves hours",
+      "textStyle": {
+        "fontSize": 86,
+        "fontWeight": 700,
+        "color": "#FF6600",
+        "position": "center"
+      },
+      "animations": [
+        "WaveText",
+        "GlitchText"
+      ],
+      "continuousAnimations": [
+        "ambientParticles",
+        "speedLines"
+      ]
+    },
+    {
+      "frameStart": 630,
+      "frameEnd": 705,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Feature Easy",
+      "sceneType": "features",
+      "background": "gridGradient",
+      "textContent": "Effortlessly Easy: Three steps to professional videos",
+      "textStyle": {
+        "fontSize": 84,
+        "fontWeight": 700,
+        "color": "#00FF88",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "backgroundGrid",
+        "easeGlow"
+      ]
+    },
+    {
+      "frameStart": 705,
+      "frameEnd": 780,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Feature Powerful",
+      "sceneType": "features",
+      "background": "gradient",
+      "textContent": "Incredibly Powerful: 4K renders with studio quality",
+      "textStyle": {
+        "fontSize": 82,
+        "fontWeight": 700,
+        "color": "#AA00FF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "ShinyText"
+      ],
+      "continuousAnimations": [
+        "ambientParticles",
+        "powerPulse"
+      ]
+    },
+    {
+      "frameStart": 780,
+      "frameEnd": 855,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Use Case 1",
+      "sceneType": "features",
+      "background": "gridGradient",
+      "textContent": "Perfect for social media ads and brand stories",
+      "textStyle": {
+        "fontSize": 80,
+        "fontWeight": 600,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "WaveText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "backgroundGrid",
+        "socialGlow"
+      ]
+    },
+    {
+      "frameStart": 855,
+      "frameEnd": 930,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Use Case 2",
+      "sceneType": "features",
+      "background": "gradient",
+      "textContent": "Logo animations and explainer videos at scale",
+      "textStyle": {
+        "fontSize": 82,
+        "fontWeight": 600,
+        "color": "#FFCC00",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "ambientParticles",
+        "scaleEffect"
+      ]
+    },
+    {
+      "frameStart": 930,
+      "frameEnd": 1020,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "Target Audience",
+      "sceneType": "features",
+      "background": "gridGradient",
+      "textContent": "Built for SaaS founders, marketing teams, and creators",
+      "textStyle": {
+        "fontSize": 78,
+        "fontWeight": 600,
+        "color": "#00AAFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "WaveText"
+      ],
+      "continuousAnimations": [
+        "backgroundGrid",
+        "targetGlow"
+      ]
+    },
+    {
+      "frameStart": 1020,
+      "frameEnd": 1110,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "Product Demo Context",
+      "sceneType": "features",
+      "background": "gradient",
+      "textContent": "From abstract concept to professional production",
+      "textStyle": {
+        "fontSize": 84,
+        "fontWeight": 700,
+        "color": "#FF00AA",
+        "position": "center"
+      },
+      "animations": [
+        "ShinyText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "ambientParticles",
+        "transformGlow"
+      ]
+    },
+    {
+      "frameStart": 1110,
+      "frameEnd": 1200,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "Results Promise",
+      "sceneType": "features",
+      "background": "gridGradient",
+      "textContent": "Professional videos that capture attention and drive results",
+      "textStyle": {
+        "fontSize": 80,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "WaveText"
+      ],
+      "continuousAnimations": [
+        "backgroundGrid",
+        "resultsGlow"
+      ]
+    },
+    {
+      "frameStart": 1200,
+      "frameEnd": 1290,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "Workflow Highlight",
+      "sceneType": "features",
+      "background": "gradient",
+      "textContent": "Streamlined three-step workflow replaces complex editing",
+      "textStyle": {
+        "fontSize": 78,
+        "fontWeight": 600,
+        "color": "#00FF66",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "ambientParticles",
+        "workflowLines"
+      ]
+    },
+    {
+      "frameStart": 1290,
+      "frameEnd": 1380,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "Social Proof",
+      "sceneType": "cta",
+      "background": "gridGradient",
+      "textContent": "Join thousands creating studio-grade content instantly",
+      "textStyle": {
+        "fontSize": 82,
+        "fontWeight": 700,
+        "color": "#FFAA44",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "ShinyText"
+      ],
+      "continuousAnimations": [
+        "backgroundGrid",
+        "socialProof"
+      ]
+    },
+    {
+      "frameStart": 1380,
+      "frameEnd": 1470,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "Final CTA",
+      "sceneType": "cta",
+      "background": "gradient",
+      "textContent": "Scale your business with TypeFrames",
+      "textStyle": {
+        "fontSize": 92,
+        "fontWeight": 800,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "ShinyText",
+        "WaveText"
+      ],
+      "continuousAnimations": [
+        "ambientParticles",
+        "ctaPulse",
+        "glowPulse"
+      ]
+    },
+    {
+      "frameStart": 1500,
+      "frameEnd": 1575,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "Action Button",
+      "sceneType": "cta",
+      "background": "gridGradient",
+      "textContent": "Generate Video Now",
+      "textStyle": {
+        "fontSize": 88,
+        "fontWeight": 800,
+        "color": "#00FF00",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "GlitchText"
+      ],
+      "continuousAnimations": [
+        "backgroundGrid",
+        "buttonGlow"
+      ]
+    },
+    {
+      "frameStart": 1575,
+      "frameEnd": 1650,
+      "durationFrames": 75,
+      "durationSeconds": 2.5,
+      "sceneName": "URL Display",
+      "sceneType": "cta",
+      "background": "gradient",
+      "textContent": "typeframes.com",
+      "textStyle": {
+        "fontSize": 85,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "BlurText",
+        "BlurText"
+      ],
+      "continuousAnimations": [
+        "ambientParticles",
+        "urlGlow",
+        "RotatingText"
+      ]
+    },
+    {
+      "frameStart": 1650,
+      "frameEnd": 1740,
+      "durationFrames": 90,
+      "durationSeconds": 3,
+      "sceneName": "URL Hold with Badge",
+      "sceneType": "cta",
+      "background": "gridGradient",
+      "textContent": "typeframes.com",
+      "textStyle": {
+        "fontSize": 95,
+        "fontWeight": 800,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "animations": [
+        "ShinyText"
+      ],
+      "continuousAnimations": [
+        "backgroundGrid",
+        "urlGlow",
+        "RotatingText",
+        "finalPulse"
+      ]
+    }
+  ]
+}
