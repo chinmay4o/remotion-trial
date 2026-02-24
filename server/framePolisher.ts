@@ -580,7 +580,8 @@ function extractBrandColors(code: string): { primary: string; accent: string } {
  */
 export async function polishExistingProject(
     projectName: string,
-    onProgress?: (message: string) => void
+    onProgress?: (message: string) => void,
+    explicitFilePath?: string
 ): Promise<PolishResult> {
     const log = (msg: string) => {
         console.log(msg);
@@ -591,9 +592,24 @@ export async function polishExistingProject(
     log(`🎨 FRAME POLISHER - ${projectName}`);
     log(`${"=".repeat(60)}\n`);
 
-    const componentPath = path.join(process.cwd(), "src", projectName, "index.tsx");
+    // Try to find the component file - folder first, then direct file
+    let componentPath: string;
+    if (explicitFilePath) {
+        componentPath = explicitFilePath;
+    } else {
+        const folderPath = path.join(process.cwd(), "src", projectName, "index.tsx");
+        const directPath = path.join(process.cwd(), "src", projectName + ".tsx");
+        if (fs.existsSync(folderPath)) {
+            componentPath = folderPath;
+        } else if (fs.existsSync(directPath)) {
+            componentPath = directPath;
+        } else {
+            throw new Error(`Project not found at ${folderPath} or ${directPath}`);
+        }
+    }
+
     if (!fs.existsSync(componentPath)) {
-        throw new Error(`Project not found: ${componentPath}`);
+        throw new Error(`Project file not found: ${componentPath}`);
     }
 
     let fullCode = fs.readFileSync(componentPath, "utf-8");

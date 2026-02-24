@@ -11,8 +11,10 @@ import { TypeFramesAIVideoCreation as TypeFramesAIVideoCreationV2 } from "./Type
 // Setup for Google Fonts
 import InstantlyaiSalesEngagementLeadIntelligence, { INSTANTLYAISALESENGAGEMENTLEADINTELLIGENCE_20260223_211353_DURATION } from "./InstantlyaiSalesEngagementLeadIntelligence-20260223-211353";
 // import AIStudio20260223225056, { AISTUDIO_20260223_225056_DURATION } from "./AIStudio-20260223-225056"; // Incomplete generated file
+import GoogleDeepMind_20260224_083738, { GOOGLEDEEPMIND_20260224_083738_DURATION } from "./GoogleDeepMind-20260224-083738";
 import { loadFont as loadOutfit } from "@remotion/google-fonts/Outfit";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
+import { loadFont as loadDMSans } from "@remotion/google-fonts/DMSans";
 // import InstantlyaiSalesEngagementLeadInt/elligence from "./InstantlyaiSalesEngagementLeadIntelligence-20260223-163036";
 
 loadOutfit("normal", {
@@ -20,6 +22,11 @@ loadOutfit("normal", {
 });
 
 loadInter("normal", {
+  weights: ["400", "500", "600", "700", "800"],
+});
+
+// DM Sans - Google DeepMind's custom font family
+loadDMSans("normal", {
   weights: ["400", "500", "600", "700", "800"],
 });
 
@@ -99,6 +106,14 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
       />
 {/* AIStudio-20260223-225056 - Commented out: incomplete generated file */}
+      <Composition
+        id="GoogleDeepMind-20260224-083738"
+        component={GoogleDeepMind_20260224_083738}
+        durationInFrames={GOOGLEDEEPMIND_20260224_083738_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
     </>
   );
 };

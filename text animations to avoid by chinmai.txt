@@ -1,0 +1,67 @@
+# Text Animations to Avoid - by Chinmai
+# This file tracks animations that should NOT be used in energetic product videos
+
+## Removed Animations:
+
+### Frame 1 (OpeningSpark):
+- BlurText with staggerDelay=4, animationDuration=20 (character-by-character)
+  - Problem: Too slow, appears lethargically. 27 characters * 4 frames = 108 frames just to start revealing. Not energetic enough for a banger product video.
+  - Replaced with: Instant spring-based scale + fade in
+
+### Frame 4 (TextToMagic):
+- Floating wavy letters animation ("TEXT TO VIDEO")
+  - Problem: Animation doesn't complete within frame duration, exits incomplete. Wavy text is distracting and not impactful.
+  - Replaced with: Fast morphing text reveal with impact
+
+---
+
+## MAJOR REDESIGN (v2): UNIFIED MOTION GRAPHICS
+Frames 1-4 rebuilt with continuous flow and SVG animations.
+
+## MAJOR REDESIGN (v3): CONTEXTUAL SVG ANIMATIONS
+Complete rewrite with SVG animations that VISUALIZE the narrative:
+
+### Frame 1: SparkBurstSVG
+- Radiating light rays from center (12 rays, staggered)
+- Pulsing core with glow gradient
+- Orbiting spark particles
+- Communicates: "Innovation/Vision"
+
+### Frame 2: TangledComplexitySVG
+- Tangled, wobbling cables (8 lines with chaos math)
+- Problem icons ($, clock, gear) that shake
+- Warm warning colors (red/orange)
+- Communicates: "Complexity/Pain points"
+
+### Frame 3: ConvergingSolutionSVG
+- 12 lines converging from chaos to order
+- Lines morph from wavy to straight
+- Central logo circle forms
+- "Veo" text reveals
+- Communicates: "Solution emerges from chaos"
+
+### Frame 4: TextToVideoPipelineSVG (THE KEY VISUALIZATION)
+- LEFT: Text input box with typing animation + cursor
+- MIDDLE: Processing circle with rotating sparkles, flowing particles
+- RIGHT: Video output filling with gradient (sunset colors)
+- "4K HDR" quality badge
+- Arrow flow indicators
+- Communicates: "Text goes in → Magic happens → Video comes out"
+
+### Frames 5-11: Feature-specific SVGs
+- AudioWavesSVG: Animated waveform bars
+- PhysicsSimSVG: Bouncing ball with squash/stretch + equations
+- CreatorIconsSVG: Icons with connecting lines
+- CTAArrowSVG: Pulsing arrow with ripple effect
+- BrandLogoSVG: Orbiting particles around logo
+
+---
+
+## General Guidelines:
+1. Avoid character-by-character BlurText for main headlines (too slow)
+2. Ensure all animations complete within 60-70% of frame duration
+3. Prefer instant reveals with spring physics for impact
+4. Motion graphics should morph/transform, not slowly fade in
+5. NEVER treat frames as separate slides - they must flow into each other
+6. Visual elements should PERSIST and TRANSFORM, not appear/disappear
+7. Each frame's end state must set up the next frame's start state

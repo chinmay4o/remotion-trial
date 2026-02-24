@@ -6,52 +6,124 @@
  * Usage: bun run server
  */
 
-import { runPipeline, scrapeWebsite, editVideoPipeline, synthesizePrompt } from "./pipeline";
+import { runPipeline, scrapeWebsite, editVideoPipeline, synthesizePrompt } from "./pipeline/index";
 import { getPipelineManager, ProgressEvent } from "./pipelineManager";
-import { videoEnginePipelineManager } from "./pipelineManager-videoengine";
 import { polishExistingProject } from "./framePolisher";
+import { serverLog, startTimer } from "./logger";
 import * as fs from "fs";
 import * as path from "path";
 
 const PORT = process.env.PORT || 3001;
 
-// Initialize Pipeline Manager (no longer needs Anthropic - uses Gemini internally)
+// Initialize Pipeline Manager
 const pipelineManager = getPipelineManager();
 
 // Active SSE connections for pipeline progress
 const sseConnections: Map<string, Set<ReadableStreamDefaultController>> = new Map();
 
-// Composition mapping (id -> file path)
-const COMPOSITIONS: Record<string, { name: string; filePath: string }> = {
-    OutrankStyle: {
-        name: "Outrank Style (Full Video)",
-        filePath: "src/OutrankStyle/index.tsx",
-    },
-    SuperlinksLaunch: {
-        name: "Superlinks Launch",
-        filePath: "src/SuperlinksLaunch/index.tsx",
-    },
-    Superliinks2: {
-        name: "Superlinks 2",
-        filePath: "src/Superliinks2/index.tsx",
-    },
-    CodeBuddy: {
-        name: "Code Buddy",
-        filePath: "src/CodeBuddy/index.tsx",
-    },
-    InstantlyaiSalesEngagementLeadIntelligence: {
-        name: "Instantly.ai Sales Engagement",
-        filePath: "src/InstantlyaiSalesEngagementLeadIntelligence/index.tsx",
-    },
-    TypeFramesAIVideoCreation: {
-        name: "TypeFrames AI Video Creation",
-        filePath: "src/TypeFramesAIVideoCreation/index.tsx",
-    },
-    TypeFramesAIVideoCreationV2: {
-        name: "TypeFrames AI Video Creation V2",
-        filePath: "src/TypeFramesAIVideoCreation_20260223_062547/index.tsx",
-    },
-};
+// Helper function to parse Root.tsx and extract active compositions
+function getActiveCompositionsFromRoot(): Record<string, { name: string; filePath: string }> {
+    const rootPath = path.join(process.cwd(), "src", "Root.tsx");
+    const compositions: Record<string, { name: string; filePath: string }> = {};
+
+    try {
+        const rootContent = fs.readFileSync(rootPath, "utf-8");
+
+        // Parse imports to build a map of component name -> file path
+        // Handle both default imports and named imports with aliases
+        const importMap: Record<string, string> = {};
+        const importRegex = /import\s+(?:([A-Za-z_][A-Za-z0-9_]*)\s*,?\s*)?(?:\{([^}]*)\})?\s+from\s+["']\.\/([^"']+)["']/g;
+        let importMatch;
+        while ((importMatch = importRegex.exec(rootContent)) !== null) {
+            const defaultImport = importMatch[1];
+            const namedImports = importMatch[2];
+            const importPath = importMatch[3];
+
+            // Map default import
+            if (defaultImport) {
+                importMap[defaultImport] = importPath;
+            }
+
+            // Map named imports (handle aliases like "Foo as Bar")
+            if (namedImports) {
+                const imports = namedImports.split(',');
+                for (const imp of imports) {
+                    const trimmed = imp.trim();
+                    if (!trimmed || trimmed.includes('DURATION')) continue;
+
+                    // Check for alias: "OriginalName as AliasName"
+                    const asMatch = trimmed.match(/([A-Za-z_][A-Za-z0-9_]*)\s+as\s+([A-Za-z_][A-Za-z0-9_]*)/);
+                    if (asMatch) {
+                        // Use the alias name as the key
+                        importMap[asMatch[2]] = importPath;
+                    } else {
+                        // No alias, use the original name
+                        const nameMatch = trimmed.match(/^([A-Za-z_][A-Za-z0-9_]*)/);
+                        if (nameMatch) {
+                            importMap[nameMatch[1]] = importPath;
+                        }
+                    }
+                }
+            }
+        }
+
+        // Find all active (non-commented) Composition elements
+        // Remove block comments first
+        const withoutBlockComments = rootContent.replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
+        // Remove single line comments
+        const withoutComments = withoutBlockComments.replace(/\/\/.*$/gm, '');
+
+        // Match Composition elements with their IDs
+        const compositionRegex = /<Composition[^>]*\sid=["']([^"']+)["'][^>]*component=\{([^}]+)\}/g;
+        let compMatch;
+        while ((compMatch = compositionRegex.exec(withoutComments)) !== null) {
+            const compositionId = compMatch[1];
+            const componentName = compMatch[2].trim();
+
+            // Find the file path for this component
+            let filePath = importMap[componentName];
+            if (filePath) {
+                // Check if it's a directory or a file
+                const fullPathWithIndex = path.join(process.cwd(), "src", filePath, "index.tsx");
+                const fullPathDirect = path.join(process.cwd(), "src", filePath + ".tsx");
+
+                if (fs.existsSync(fullPathWithIndex)) {
+                    filePath = `src/${filePath}/index.tsx`;
+                } else if (fs.existsSync(fullPathDirect)) {
+                    filePath = `src/${filePath}.tsx`;
+                } else {
+                    // Try the import path directly
+                    filePath = `src/${filePath}`;
+                }
+            } else {
+                // Default to folder with index.tsx
+                filePath = `src/${compositionId}/index.tsx`;
+            }
+
+            // Create display name from composition ID
+            const displayName = compositionId
+                .replace(/-\d{8}-\d{6}$/, '') // Remove timestamp suffixes
+                .replace(/([a-z])([A-Z])/g, '$1 $2') // Add space before capitals
+                .replace(/-/g, ' ') // Replace hyphens with spaces
+                .replace(/\s+/g, ' ') // Normalize spaces
+                .trim();
+
+            compositions[compositionId] = {
+                name: displayName,
+                filePath: filePath,
+            };
+        }
+
+        serverLog.info({ count: Object.keys(compositions).length }, "Loaded compositions from Root.tsx");
+    } catch (error: any) {
+        serverLog.error({ err: error }, "Failed to parse Root.tsx for compositions");
+    }
+
+    return compositions;
+}
+
+// Dynamically loaded compositions from Root.tsx (cached, refresh on each API call)
+let COMPOSITIONS: Record<string, { name: string; filePath: string }> = {};
 
 // CORS headers
 const corsHeaders = {
@@ -127,45 +199,23 @@ const server = Bun.serve({
             return jsonResponse({ status: "ok", timestamp: new Date().toISOString() });
         }
 
-        // List compositions - dynamically scan src folder for projects with index.tsx
+        // List compositions - parse Root.tsx to get active compositions
         if (pathname === "/api/compositions" && req.method === "GET") {
             try {
-                const srcPath = path.join(process.cwd(), "src");
-                const dirs = fs.readdirSync(srcPath, { withFileTypes: true });
+                // Refresh compositions from Root.tsx on each request
+                COMPOSITIONS = getActiveCompositionsFromRoot();
 
-                // Folders to exclude (not video projects)
-                const excludeFolders = new Set([
-                    'components', 'schema', 'VideoEngine', 'VideoGenerator',
-                    'StoryMotion', 'HelloWorld', '__tests__', 'types'
-                ]);
-
-                const compositions = dirs
-                    .filter(dirent => {
-                        if (!dirent.isDirectory()) return false;
-                        if (excludeFolders.has(dirent.name)) return false;
-                        // Check if index.tsx exists
-                        const indexPath = path.join(srcPath, dirent.name, "index.tsx");
-                        return fs.existsSync(indexPath);
-                    })
-                    .map(dirent => {
-                        const name = dirent.name;
-                        // Convert folder name to display name
-                        const displayName = name
-                            .replace(/([A-Z])/g, ' $1') // Add space before capitals
-                            .replace(/_/g, ' ')          // Replace underscores with spaces
-                            .replace(/^\s+/, '')         // Trim leading space
-                            .replace(/\d{8}_\d{6}$/, '(V2)'); // Replace timestamps with V2
-                        return {
-                            id: name,
-                            name: displayName,
-                            filePath: `src/${name}/index.tsx`,
-                        };
-                    })
+                const compositions = Object.entries(COMPOSITIONS)
+                    .map(([id, comp]) => ({
+                        id,
+                        name: comp.name,
+                        filePath: comp.filePath,
+                    }))
                     .sort((a, b) => a.name.localeCompare(b.name));
 
                 return jsonResponse({ compositions });
-            } catch (error) {
-                console.error("Error listing compositions:", error);
+            } catch (error: any) {
+                serverLog.error({ err: error }, "Error listing compositions");
                 return jsonResponse({ compositions: [], error: "Failed to list projects" });
             }
         }
@@ -195,8 +245,7 @@ const server = Bun.serve({
 
                 const existingCode = fs.readFileSync(filePath, "utf-8");
 
-                console.log(`\n✏️ Starting FULL EDIT PIPELINE for ${compositionId}`);
-                console.log(`   Prompt: "${prompt.substring(0, 50)}..."`);
+                serverLog.info({ compositionId, prompt: prompt.substring(0, 50) }, "Starting FULL EDIT PIPELINE");
 
                 // Run the full edit pipeline with:
                 // - Structure validation (2700-3200 frames, 20-30 scenes)
@@ -210,7 +259,7 @@ const server = Bun.serve({
                 );
 
                 const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
-                console.log(`\n✅ Edit pipeline completed in ${elapsed}s`);
+                serverLog.info({ duration: elapsed, compositionId }, "Edit pipeline completed");
 
                 if (result.success) {
                     return jsonResponse({
@@ -233,7 +282,7 @@ const server = Bun.serve({
                 }
 
             } catch (error: any) {
-                console.error("❌ Error editing video:", error.message);
+                serverLog.error({ err: error }, "Error editing video");
                 return jsonResponse({ success: false, error: error.message || "Failed to edit video" }, 500);
             }
         }
@@ -260,16 +309,11 @@ const server = Bun.serve({
                     return jsonResponse({ success: false, error: "Invalid project name" }, 400);
                 }
 
-                console.log(`\n🎬 Starting FULL CREATE PIPELINE for "${sanitizedName}"`);
-                console.log(`   User description: "${prompt.substring(0, 80)}..."`);
-                console.log(`   URL: ${url || "none"}`);
-                console.log(`\n   Pipeline will:`);
-                console.log(`   1. Generate full script (20-30 scenes, 90-107 seconds)`);
-                console.log(`   2. Generate video code following frame-by-frame spec`);
-                console.log(`   3. Validate structure`);
-                console.log(`   4. Capture frames with Puppeteer`);
-                console.log(`   5. Analyze frames with Claude Vision`);
-                console.log(`   6. Refine until video matches spec\n`);
+                serverLog.info({
+                    projectName: sanitizedName,
+                    prompt: prompt.substring(0, 80),
+                    url: url || "none"
+                }, "Starting FULL CREATE PIPELINE");
 
                 // Run the FULL pipeline
                 const result = await runPipeline({
@@ -287,7 +331,11 @@ const server = Bun.serve({
                 }
 
                 const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
-                console.log(`\n✅ Create pipeline completed in ${elapsed}s`);
+                serverLog.info({
+                    duration: elapsed,
+                    projectName: result.projectName || sanitizedName,
+                    success: result.success
+                }, "Create pipeline completed");
 
                 if (result.success) {
                     return jsonResponse({
@@ -315,7 +363,7 @@ const server = Bun.serve({
                 }
 
             } catch (error: any) {
-                console.error("❌ Error creating video:", error.message);
+                serverLog.error({ err: error }, "Error creating video");
                 return jsonResponse({ success: false, error: error.message || "Failed to create video" }, 500);
             }
         }
@@ -332,10 +380,7 @@ const server = Bun.serve({
                     return jsonResponse({ success: false, error: "Prompt is required" }, 400);
                 }
 
-                console.log(`\n🚀 Starting full pipeline...`);
-                console.log(`   URL: ${url || "none"}`);
-                console.log(`   Brand: ${brandName || "from scrape"}`);
-                console.log(`   Prompt: "${prompt.substring(0, 50)}..."\n`);
+                serverLog.info({ url: url || "none", brandName: brandName || "from scrape", prompt: prompt.substring(0, 50) }, "Starting full pipeline");
 
                 const result = await runPipeline({
                     url,
@@ -352,7 +397,7 @@ const server = Bun.serve({
                 }
 
                 const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
-                console.log(`\n✅ Pipeline completed in ${elapsed}s`);
+                serverLog.info({ duration: elapsed, projectName: result.projectName }, "Pipeline completed");
 
                 return jsonResponse({
                     success: result.success,
@@ -369,7 +414,7 @@ const server = Bun.serve({
                 });
 
             } catch (error: any) {
-                console.error("❌ Pipeline failed:", error.message);
+                serverLog.error({ err: error }, "Pipeline failed");
                 return jsonResponse({ success: false, error: error.message || "Pipeline failed" }, 500);
             }
         }
@@ -384,7 +429,7 @@ const server = Bun.serve({
                     return jsonResponse({ success: false, error: "URL is required" }, 400);
                 }
 
-                console.log(`\n🔍 Scraping ${url}...`);
+                serverLog.info({ url }, "Scraping website");
                 const brandData = await scrapeWebsite(url);
 
                 return jsonResponse({
@@ -393,7 +438,7 @@ const server = Bun.serve({
                 });
 
             } catch (error: any) {
-                console.error("❌ Scraping failed:", error.message);
+                serverLog.error({ err: error }, "Scraping failed");
                 return jsonResponse({ success: false, error: error.message || "Scraping failed" }, 500);
             }
         }
@@ -408,7 +453,7 @@ const server = Bun.serve({
                     return jsonResponse({ success: false, error: "Prompt is required" }, 400);
                 }
 
-                console.log(`\n🧠 Synthesizing prompt for ${brandData?.name || "unknown brand"}...`);
+                serverLog.info({ brandName: brandData?.name || "unknown" }, "Synthesizing prompt");
                 
                 const refinedPrompt = await synthesizePrompt(brandData || { name: "Product", headline: "", tagline: "", features: [], colors: { primary: "" } }, prompt);
 
@@ -418,7 +463,7 @@ const server = Bun.serve({
                 });
 
             } catch (error: any) {
-                console.error("❌ Synthesis failed:", error.message);
+                serverLog.error({ err: error }, "Synthesis failed");
                 return jsonResponse({ success: false, error: error.message || "Synthesis failed" }, 500);
             }
         }
@@ -438,14 +483,12 @@ const server = Bun.serve({
                     }, 400);
                 }
 
-                console.log(`\n🎵 Generating music with ElevenLabs for ${compositionId}...`);
-                console.log(`   Duration: ${durationSeconds}s`);
-                console.log(`   Description: ${description || "default"}`);
+                serverLog.info({ compositionId, durationSeconds, description: description || "default" }, "Generating music with ElevenLabs");
 
-                const { generateMusicForVideo, VideoScene } = await import("./elevenLabsMusic");
+                const { generateMusicForVideo } = await import("./elevenLabsMusic");
 
                 // Create basic scene structure
-                const scenes: typeof VideoScene[] = [];
+                const scenes: Array<{ index: number; name: string; startFrame: number; durationInFrames: number }> = [];
                 const sceneDuration = 100; // ~3.3 seconds per scene
                 const totalFrames = durationSeconds * 30;
                 const numScenes = Math.ceil(totalFrames / sceneDuration);
@@ -469,7 +512,7 @@ const server = Bun.serve({
                 );
 
                 const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
-                console.log(`\n✅ Music generated in ${elapsed}s: ${musicPath}`);
+                serverLog.info({ duration: elapsed, musicPath }, "Music generated");
 
                 return jsonResponse({
                     success: true,
@@ -479,10 +522,89 @@ const server = Bun.serve({
                 });
 
             } catch (error: any) {
-                console.error("❌ Music generation failed:", error.message);
+                serverLog.error({ err: error }, "Music generation failed");
                 return jsonResponse({
                     success: false,
                     error: error.message || "Music generation failed"
+                }, 500);
+            }
+        }
+
+        // ============================================
+        // FRAME VALIDATION / POLISH ENDPOINT
+        // Validates and fixes visual issues in existing projects
+        // Uses Puppeteer screenshots + Gemini Vision + Claude
+        // ============================================
+        if (pathname === "/api/validate-frames" && req.method === "POST") {
+            const startTime = Date.now();
+
+            try {
+                const body = await req.json();
+                const { projectName } = body;
+
+                if (!projectName) {
+                    return jsonResponse({ success: false, error: "projectName is required" }, 400);
+                }
+
+                // Look up composition from COMPOSITIONS (parsed from Root.tsx)
+                // Refresh compositions first
+                COMPOSITIONS = getActiveCompositionsFromRoot();
+                const composition = COMPOSITIONS[projectName];
+
+                // Check if project exists - try folder first, then direct file
+                let projectPath: string;
+                if (composition) {
+                    projectPath = path.join(process.cwd(), composition.filePath);
+                } else {
+                    // Fallback: try folder then direct file
+                    const folderPath = path.join(process.cwd(), "src", projectName, "index.tsx");
+                    const directPath = path.join(process.cwd(), "src", projectName + ".tsx");
+                    if (fs.existsSync(folderPath)) {
+                        projectPath = folderPath;
+                    } else if (fs.existsSync(directPath)) {
+                        projectPath = directPath;
+                    } else {
+                        return jsonResponse({
+                            success: false,
+                            error: `Project "${projectName}" not found. Checked: src/${projectName}/index.tsx and src/${projectName}.tsx`
+                        }, 404);
+                    }
+                }
+
+                if (!fs.existsSync(projectPath)) {
+                    return jsonResponse({
+                        success: false,
+                        error: `Project "${projectName}" file not found at ${projectPath}`
+                    }, 404);
+                }
+
+                serverLog.info({ projectName, projectPath }, "Starting frame validation");
+
+                const result = await polishExistingProject(projectName, undefined, projectPath);
+
+                const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
+                serverLog.info({ duration: elapsed, projectName, scenesFixed: result.scenesFixed.length }, "Frame validation completed");
+
+                return jsonResponse({
+                    success: true,
+                    message: `Validated and polished ${projectName}. ${result.scenesFixed.length} scenes fixed.`,
+                    result: {
+                        projectName: result.projectName,
+                        framesAnalyzed: result.framesAnalyzed,
+                        issuesFound: result.issuesFound,
+                        issuesFixed: result.issuesFixed,
+                        scenesFixed: result.scenesFixed,
+                        beforeScore: result.beforeScore,
+                        afterScore: result.afterScore,
+                    },
+                    duration: `${elapsed}s`,
+                });
+
+            } catch (error: any) {
+                serverLog.error({ err: error }, "Frame validation failed");
+                return jsonResponse({
+                    success: false,
+                    error: error.message || "Frame validation failed"
                 }, 500);
             }
         }
@@ -503,7 +625,7 @@ const server = Bun.serve({
 
                 const pipelineId = await pipelineManager.start({ url, brandName, prompt });
 
-                console.log(`\n🚀 Started managed pipeline: ${pipelineId}`);
+                serverLog.info({ pipelineId }, "Started managed pipeline");
 
                 return jsonResponse({
                     success: true,
@@ -512,126 +634,8 @@ const server = Bun.serve({
                 });
 
             } catch (error: any) {
-                console.error("❌ Failed to start pipeline:", error.message);
+                serverLog.error({ err: error }, "Failed to start pipeline");
                 return jsonResponse({ success: false, error: error.message }, 500);
-            }
-        }
-
-        // ============================================
-        // VIDEOENGINE PIPELINE (NEW - Recommended)
-        // Uses pre-built professional scenes, no Gemini code generation
-        // ============================================
-        if (pathname === "/api/videoengine/start" && req.method === "POST") {
-            try {
-                const body = await req.json();
-                const { url, brandName, prompt } = body;
-
-                if (!prompt && !url) {
-                    return jsonResponse({ success: false, error: "URL or prompt is required" }, 400);
-                }
-
-                const pipelineId = await videoEnginePipelineManager.start({ url, brandName, prompt: prompt || "" });
-
-                console.log(`\n🎬 Started VideoEngine pipeline: ${pipelineId}`);
-
-                return jsonResponse({
-                    success: true,
-                    pipelineId,
-                    message: "VideoEngine pipeline started. Uses pre-built professional scenes.",
-                });
-
-            } catch (error: any) {
-                console.error("❌ Failed to start VideoEngine pipeline:", error.message);
-                return jsonResponse({ success: false, error: error.message }, 500);
-            }
-        }
-
-        // Get VideoEngine pipeline status
-        if (pathname.startsWith("/api/videoengine/status/") && req.method === "GET") {
-            const pipelineId = pathname.replace("/api/videoengine/status/", "");
-            const status = videoEnginePipelineManager.getStatus(pipelineId);
-
-            if (!status) {
-                return jsonResponse({ success: false, error: "Pipeline not found" }, 404);
-            }
-
-            return jsonResponse({
-                success: true,
-                pipeline: status,
-            });
-        }
-
-        // List all VideoEngine pipelines
-        if (pathname === "/api/videoengine/list" && req.method === "GET") {
-            const pipelines = videoEnginePipelineManager.getAllPipelines();
-
-            return jsonResponse({
-                success: true,
-                pipelines: pipelines.map(p => ({
-                    id: p.id,
-                    status: p.status,
-                    currentStep: p.steps[p.currentStepIndex]?.name,
-                    progress: `${p.currentStepIndex}/${p.steps.length}`,
-                    createdAt: p.createdAt,
-                    brandName: p.brandData?.name,
-                    projectName: p.projectName,
-                })),
-            });
-        }
-
-        // ============================================
-        // FRAME VALIDATION / POLISH ENDPOINT
-        // Validates and fixes visual issues in existing projects
-        // Uses Puppeteer screenshots + Gemini Vision + Claude
-        // ============================================
-        if (pathname === "/api/validate-frames" && req.method === "POST") {
-            const startTime = Date.now();
-
-            try {
-                const body = await req.json();
-                const { projectName } = body;
-
-                if (!projectName) {
-                    return jsonResponse({ success: false, error: "projectName is required" }, 400);
-                }
-
-                // Check if project exists
-                const projectPath = path.join(process.cwd(), "src", projectName, "index.tsx");
-                if (!fs.existsSync(projectPath)) {
-                    return jsonResponse({
-                        success: false,
-                        error: `Project "${projectName}" not found at src/${projectName}/index.tsx`
-                    }, 404);
-                }
-
-                console.log(`\n🎨 Starting frame validation for ${projectName}...`);
-
-                const result = await polishExistingProject(projectName);
-
-                const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
-                console.log(`\n✅ Frame validation completed in ${elapsed}s`);
-
-                return jsonResponse({
-                    success: true,
-                    message: `Validated and polished ${projectName}. ${result.scenesFixed.length} scenes fixed.`,
-                    result: {
-                        projectName: result.projectName,
-                        framesAnalyzed: result.framesAnalyzed,
-                        issuesFound: result.issuesFound,
-                        issuesFixed: result.issuesFixed,
-                        scenesFixed: result.scenesFixed,
-                        beforeScore: result.beforeScore,
-                        afterScore: result.afterScore,
-                    },
-                    duration: `${elapsed}s`,
-                });
-
-            } catch (error: any) {
-                console.error("❌ Frame validation failed:", error.message);
-                return jsonResponse({
-                    success: false,
-                    error: error.message || "Frame validation failed"
-                }, 500);
             }
         }
 
@@ -709,18 +713,16 @@ const server = Bun.serve({
                     })}\n\n`;
                     controller.enqueue(new TextEncoder().encode(initialEvent));
 
-                    // Start heartbeat to keep connection alive during long operations
-                    // Claude API calls can take 60+ seconds, so we send a ping every 15 seconds
+                    // Start heartbeat to keep connection alive
                     heartbeatInterval = setInterval(() => {
                         if (isStreamClosed) return;
                         try {
-                            const heartbeat = `: heartbeat\n\n`;  // SSE comment - keeps connection alive
+                            const heartbeat = `: heartbeat\n\n`;
                             controller.enqueue(new TextEncoder().encode(heartbeat));
                         } catch (e) {
-                            // Stream closed, stop heartbeat
                             if (heartbeatInterval) clearInterval(heartbeatInterval);
                         }
-                    }, 15000);  // Every 15 seconds
+                    }, 15000);
 
                     // Subscribe to pipeline events
                     const unsubscribe = pipelineManager.subscribe(pipelineId, (event: ProgressEvent) => {
@@ -729,20 +731,14 @@ const server = Bun.serve({
                             const sseData = `data: ${JSON.stringify(event)}\n\n`;
                             controller.enqueue(new TextEncoder().encode(sseData));
 
-                            // Close stream when pipeline completes or fails
                             if (event.type === "pipeline_complete" || event.type === "pipeline_error") {
                                 isStreamClosed = true;
                                 if (heartbeatInterval) clearInterval(heartbeatInterval);
                                 setTimeout(() => {
-                                    try {
-                                        controller.close();
-                                    } catch (e) {
-                                        // Already closed
-                                    }
+                                    try { controller.close(); } catch (e) {}
                                 }, 1000);
                             }
                         } catch (e) {
-                            // Stream closed
                             isStreamClosed = true;
                             if (heartbeatInterval) clearInterval(heartbeatInterval);
                         }
@@ -754,7 +750,6 @@ const server = Bun.serve({
                     }
                     sseConnections.get(pipelineId)!.add(controller);
 
-                    // Cleanup on close
                     return () => {
                         isStreamClosed = true;
                         if (heartbeatInterval) clearInterval(heartbeatInterval);
@@ -763,8 +758,7 @@ const server = Bun.serve({
                     };
                 },
                 cancel() {
-                    // Client disconnected
-                    console.log(`SSE client disconnected from pipeline ${pipelineId}`);
+                    serverLog.debug({ pipelineId }, "SSE client disconnected");
                 },
             });
 
@@ -783,25 +777,27 @@ const server = Bun.serve({
     },
 });
 
-console.log(`\n🚀 Video Generation Server running on http://localhost:${server.port}`);
-console.log(`\n   Endpoints:`);
-console.log(`   GET  /                        - Video Generator UI`);
-console.log(`   GET  /api/compositions        - List available compositions`);
-console.log(`   POST /api/generate-music      - Generate music with Lyria`);
-console.log(`   POST /api/edit-video          - Edit existing video`);
-console.log(`   POST /api/create-video        - Create new video (simple)`);
-console.log(`   POST /api/pipeline            - Full pipeline (sync, blocking)`);
-console.log(`   POST /api/scrape              - Scrape website only`);
-console.log(`   GET  /health                  - Health check`);
-console.log(`   ---`);
-console.log(`   POST /api/pipeline/start      - Start managed pipeline (async)`);
-console.log(`   GET  /api/pipeline/status/:id - Get pipeline status`);
-console.log(`   POST /api/pipeline/resume/:id - Resume failed pipeline`);
-console.log(`   GET  /api/pipeline/list       - List all pipelines`);
-console.log(`   GET  /api/pipeline/progress/:id - SSE progress stream`);
-console.log(`   ---`);
-console.log(`   POST /api/videoengine/start   - Start VideoEngine pipeline (RECOMMENDED)`);
-console.log(`   GET  /api/videoengine/status/:id - Get VideoEngine pipeline status`);
-console.log(`   GET  /api/videoengine/list    - List VideoEngine pipelines`);
-console.log(`   ---`);
-console.log(`   POST /api/validate-frames     - Validate & polish existing project frames\n`);
+serverLog.info({ port: server.port, url: `http://localhost:${server.port}` }, "Video Generation Server started");
+
+// Also print human-readable startup info
+console.log(`
+Video Generation Server running on http://localhost:${server.port}
+
+Endpoints:
+  GET  /                        - Video Generator UI
+  GET  /api/compositions        - List available compositions
+  POST /api/generate-music      - Generate music with Lyria
+  POST /api/edit-video          - Edit existing video
+  POST /api/create-video        - Create new video (simple)
+  POST /api/pipeline            - Full pipeline (sync, blocking)
+  POST /api/scrape              - Scrape website only
+  POST /api/synthesize-prompt   - Synthesize detailed prompt
+  POST /api/validate-frames     - Validate & polish existing project frames
+  GET  /health                  - Health check
+  ---
+  POST /api/pipeline/start      - Start managed pipeline (async, with progress)
+  GET  /api/pipeline/status/:id - Get pipeline status
+  POST /api/pipeline/resume/:id - Resume paused pipeline
+  GET  /api/pipeline/list       - List all pipelines
+  GET  /api/pipeline/progress/:id - SSE progress stream
+`);

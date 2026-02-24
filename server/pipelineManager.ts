@@ -19,7 +19,7 @@ import {
     registerInRoot,
     validateCode,
     autoFixCode,
-} from "./pipeline";
+} from "./pipeline/index";
 import { validateAndFixVideo, cleanupTempFolder } from "./frameValidator";
 
 // Check if frame validation is enabled (defaults to true)
