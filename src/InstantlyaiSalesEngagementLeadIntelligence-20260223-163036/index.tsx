@@ -256,7 +256,7 @@ const Scene3_PainAmplification: React.FC = () => {
     const frame = useCurrentFrame();
     const icons = ['💔', '📉', '⏰', '❌', '😤', '🚫'];
 
-    const containerStyle = {
+    const containerStyle: React.CSSProperties = {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -293,7 +293,7 @@ const Scene3_PainAmplification: React.FC = () => {
         }
     });
 
-    const textStyle1 = {
+    const textStyle1: React.CSSProperties = {
         fontSize: 64,
         fontWeight: 700,
         color: '#fff',
@@ -303,7 +303,7 @@ const Scene3_PainAmplification: React.FC = () => {
         textShadow: '2px 2px 4px rgba(0, 0, 0, 0.3)', // Text shadow for depth
     };
 
-    const textStyle2 = {
+    const textStyle2: React.CSSProperties = {
         fontSize: 48,
         fontWeight: 500,
         color: 'rgba(255,255,255,0.7)',
@@ -319,7 +319,7 @@ const Scene3_PainAmplification: React.FC = () => {
         const opacity = Math.random() * 0.3 + 0.1;
         const animationDelay = Math.random() * 5;
 
-        const particleStyle = {
+        const particleStyle: React.CSSProperties = {
             position: 'absolute',
             top: `${y}%`,
             left: `${x}%`,
@@ -506,7 +506,7 @@ const Scene5_BrandReveal: React.FC = () => {
 const Scene6_Tagline: React.FC = () => {
     const frame = useCurrentFrame();
 
-    const taglineStyle = {
+    const taglineStyle: React.CSSProperties = {
         fontSize: 48,
         fontWeight: 700,
         color: '#fff',
@@ -516,7 +516,7 @@ const Scene6_Tagline: React.FC = () => {
         textShadow: '2px 2px 4px rgba(0, 0, 0, 0.3)', // Subtle shadow
     };
 
-    const subTaglineStyle = {
+    const subTaglineStyle: React.CSSProperties = {
         fontSize: 36,
         fontWeight: 500,
         color: 'rgba(255,255,255,0.8)',
@@ -525,7 +525,7 @@ const Scene6_Tagline: React.FC = () => {
         textShadow: '1px 1px 2px rgba(0, 0, 0, 0.2)', // Subtle shadow
     };
 
-    const particleStyle = {
+    const particleStyle: React.CSSProperties = {
         position: 'absolute',
         width: '4px',
         height: '4px',

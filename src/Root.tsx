@@ -10,6 +10,7 @@ import { TypeFramesAIVideoCreation as TypeFramesAIVideoCreationV2 } from "./Type
 
 // Setup for Google Fonts
 import InstantlyaiSalesEngagementLeadIntelligence, { INSTANTLYAISALESENGAGEMENTLEADINTELLIGENCE_20260223_211353_DURATION } from "./InstantlyaiSalesEngagementLeadIntelligence-20260223-211353";
+// import AIStudio20260223225056, { AISTUDIO_20260223_225056_DURATION } from "./AIStudio-20260223-225056"; // Incomplete generated file
 import { loadFont as loadOutfit } from "@remotion/google-fonts/Outfit";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 // import InstantlyaiSalesEngagementLeadInt/elligence from "./InstantlyaiSalesEngagementLeadIntelligence-20260223-163036";
@@ -97,6 +98,7 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+{/* AIStudio-20260223-225056 - Commented out: incomplete generated file */}
     </>
   );
 };

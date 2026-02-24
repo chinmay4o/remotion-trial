@@ -5,6 +5,11 @@
  * Focus: Scene flow, visual design thinking, not rigid templates.
  */
 
+// Check if React Bits components are required (defaults to true)
+export const isReactBitsOnly = (): boolean => {
+    return process.env.REACT_BITS_ONLY !== 'false';
+};
+
 export const getRemotionSystemPrompt = (): string => {
     return `You are an expert motion graphics editor creating premium videos with Remotion.
 

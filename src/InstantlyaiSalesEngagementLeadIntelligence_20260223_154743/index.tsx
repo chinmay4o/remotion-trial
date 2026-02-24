@@ -379,7 +379,7 @@ const Scene15_Feature8: React.FC = () => {
 
 const Scene16_SocialProofStats: React.FC = () => {
     const frame = useCurrentFrame();
-    const count = interpolate(frame, [0, 90], [0, 10000], {extrapolateRight: 'clamp', easing: Easing.easeOut});
+    const count = interpolate(frame, [0, 90], [0, 10000], {extrapolateRight: 'clamp', easing: Easing.out(Easing.ease)});
     return (
         <AbsoluteFill>
             <GridBackground frame={frame} />
