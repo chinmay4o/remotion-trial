@@ -903,7 +903,7 @@ const MotionGraphicsIntro: React.FC = () => {
                             opacity: interpolate(phase1Frame, [20, 45], [0, 1], { extrapolateRight: 'clamp' }),
                             transform: `translateY(${interpolate(phase1Frame, [20, 45], [30, 0], { extrapolateRight: 'clamp' })}px)`
                         }}>
-                            The future of video creation
+                            The Future Of Video Creation
                         </div>
                         <div style={{
                             fontSize: 32,
@@ -914,7 +914,7 @@ const MotionGraphicsIntro: React.FC = () => {
                             opacity: interpolate(phase1Frame, [40, 65], [0, 1], { extrapolateRight: 'clamp' }),
                             transform: `translateY(${interpolate(phase1Frame, [40, 65], [20, 0], { extrapolateRight: 'clamp' })}px)`
                         }}>
-                            begins with a single spark
+                            Begins With A Single Spark
                         </div>
                     </div>
                 </div>

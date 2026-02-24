@@ -122,11 +122,16 @@ ${userPrompt}
 - Full Page Screenshot: ${brandData.screenshots?.fullPage || "none"}
 
 ## VIDEO PARAMETERS
-- Target Duration: ${(config.targetDuration/30).toFixed(0)}-${(config.maxDuration/30).toFixed(0)} seconds
 - FPS: 30
 - Resolution: 1920x1080
-- Scene Count: ${config.minScenes}-${config.maxScenes} scenes
 - Max Scene Duration: ${config.maxSceneDuration} frames (~${(config.maxSceneDuration/30).toFixed(1)}s)
+
+## MANDATORY: 11-FRAME RULE
+The video script MUST have EXACTLY 11 frames (scenes). No more, no fewer.
+- If content has many features, condense them into 11 frames
+- If content is sparse, expand and pace it across 11 frames
+- This ensures complete narrative arc and proper video pacing
+- Total duration will naturally be determined by how you pace the 11 frames
 
 ## ANIMATION APPROACH
 ${getAnimationApproach()}
@@ -185,6 +190,7 @@ Return a JSON script with your creative vision:
 \`\`\`
 
 **IMPORTANT**:
+- The "frames" array MUST contain EXACTLY 11 frames - this is mandatory
 - Design a unique video for this specific brand
 - Let your creative instincts guide scene structure
 - The "visualConcept" and "motionConcept" fields are for YOUR creative vision
@@ -224,6 +230,12 @@ Return ONLY the JSON, no explanations.`;
         }
     } else {
         throw new Error("Could not find JSON in script response");
+    }
+
+    // MANDATORY: Validate 11-frame rule
+    if (script.frames.length !== 11) {
+        log.error({ actualFrames: script.frames.length }, "Script does not have exactly 11 frames - this is a hard requirement");
+        throw new Error(`Script must have exactly 11 frames, but got ${script.frames.length}. Please regenerate.`);
     }
 
     // Validate and fix script (minimal corrections, preserve creativity)

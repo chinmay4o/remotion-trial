@@ -512,6 +512,191 @@
             font-size: 14px;
         }
 
+        /* Generate Script Button */
+        .generate-script-btn {
+            width: 100%;
+            padding: 14px 20px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            color: var(--text-gray);
+            font-weight: 700;
+            font-size: 11px;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            margin-bottom: 10px;
+        }
+
+        .generate-script-btn:hover {
+            background: var(--bg-input);
+            border-color: #9B5DE5;
+            color: #9B5DE5;
+            box-shadow: 0 0 0 3px rgba(155, 93, 229, 0.1);
+        }
+
+        .generate-script-btn:active {
+            transform: scale(0.99);
+        }
+
+        .generate-script-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .generate-script-btn .script-icon {
+            font-size: 14px;
+        }
+
+        /* Script Preview Panel */
+        .script-preview {
+            margin-top: 24px;
+            display: none;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .script-preview.active {
+            display: block;
+        }
+
+        .script-preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .script-preview-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #9B5DE5;
+            font-family: var(--font-mono);
+            letter-spacing: 0.15em;
+        }
+
+        .script-preview-meta {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .script-frames-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-gray) transparent;
+        }
+
+        .script-frames-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .script-frames-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .script-frames-container::-webkit-scrollbar-thumb {
+            background-color: var(--border-gray);
+            border-radius: 3px;
+        }
+
+        .script-frame {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-gray);
+            transition: background-color 0.2s ease;
+        }
+
+        .script-frame:last-child {
+            border-bottom: none;
+        }
+
+        .script-frame:hover {
+            background-color: var(--bg-elevated);
+        }
+
+        .script-frame-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .script-frame-number {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 700;
+            color: #9B5DE5;
+            background: rgba(155, 93, 229, 0.15);
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+
+        .script-frame-type {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .script-frame-duration {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .script-frame-content {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-white);
+            margin-bottom: 4px;
+        }
+
+        .script-frame-subtext {
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-bottom: 8px;
+        }
+
+        .script-frame-visual {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .script-close-btn,
+        .script-copy-btn {
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-size: 10px;
+            font-family: var(--font-mono);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .script-close-btn:hover,
+        .script-copy-btn:hover {
+            border-color: var(--text-gray);
+            color: var(--text-white);
+        }
+
+        .script-copy-btn.copied {
+            border-color: #22C55E;
+            color: #22C55E;
+        }
+
         /* Buttons */
         .submit-button {
             width: 100%;
@@ -1067,9 +1252,29 @@
                         </div>
                     </div>
 
+                    <button class="generate-script-btn" id="generateScriptBtn">
+                        <span class="script-icon">📝</span>
+                        <span>GENERATE SCRIPT</span>
+                    </button>
+
                     <button class="submit-button" id="submitButton">
                         START GENERATION
                     </button>
+                </div>
+
+                <!-- Script Preview Panel -->
+                <div class="script-preview" id="scriptPreview">
+                    <div class="script-preview-header">
+                        <div class="script-preview-title">GENERATED SCRIPT</div>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span class="script-preview-meta" id="scriptMeta">11 frames • 0s</span>
+                            <button class="script-copy-btn" id="copyScriptBtn">📋 COPY</button>
+                            <button class="script-close-btn" id="closeScriptBtn">CLOSE</button>
+                        </div>
+                    </div>
+                    <div class="script-frames-container" id="scriptFramesContainer">
+                        <!-- Frames will be populated by JS -->
+                    </div>
                 </div>
 
                 <!-- Pipeline Wrapper -->
@@ -1146,8 +1351,15 @@
         const logContent = document.getElementById('logContent');
         const refineButton = document.getElementById('refineButton');
         const validateFramesBtn = document.getElementById('validateFramesBtn');
+        const generateScriptBtn = document.getElementById('generateScriptBtn');
+        const scriptPreview = document.getElementById('scriptPreview');
+        const scriptMeta = document.getElementById('scriptMeta');
+        const scriptFramesContainer = document.getElementById('scriptFramesContainer');
+        const closeScriptBtn = document.getElementById('closeScriptBtn');
+        const copyScriptBtn = document.getElementById('copyScriptBtn');
 
         let currentMode = 'pipeline';
+        let generatedScript = null;
         let currentEventSource = null;
         const stepIds = ['scrape', 'script', 'code', 'validate', 'save'];
 
@@ -1450,6 +1662,108 @@
                 showStatus('error', 'Network failure.');
             } finally {
                 submitButton.disabled = false;
+            }
+        });
+
+        // Generate Script Logic
+        generateScriptBtn.addEventListener('click', async () => {
+            const promptValue = prompt.value.trim();
+            if (!promptValue) {
+                showStatus('error', 'Enter a prompt to generate script.');
+                return;
+            }
+
+            generateScriptBtn.disabled = true;
+            generateScriptBtn.innerHTML = '<span class="script-icon">⏳</span><span>GENERATING...</span>';
+            showStatus('loading', 'GENERATING 11-FRAME SCRIPT...');
+
+            try {
+                const response = await fetch('/api/generate-script', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        url: websiteUrl.value.trim() || undefined,
+                        brandName: brandName.value.trim() || undefined,
+                        prompt: promptValue
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    generatedScript = data.script;
+                    displayScript(data.script);
+                    showStatus('success', `Script generated: ${data.script.frames.length} frames, ${data.script.totalDuration.toFixed(1)}s`);
+                } else {
+                    showStatus('error', data.error || 'Script generation failed');
+                }
+            } catch (error) {
+                showStatus('error', 'Network error: ' + error.message);
+            } finally {
+                generateScriptBtn.disabled = false;
+                generateScriptBtn.innerHTML = '<span class="script-icon">📝</span><span>GENERATE SCRIPT</span>';
+            }
+        });
+
+        // Display script in preview panel
+        function displayScript(script) {
+            scriptMeta.textContent = `${script.frames.length} frames • ${script.totalDuration.toFixed(1)}s`;
+            scriptFramesContainer.innerHTML = '';
+
+            script.frames.forEach((frame, index) => {
+                const frameEl = document.createElement('div');
+                frameEl.className = 'script-frame';
+                frameEl.innerHTML = `
+                    <div class="script-frame-header">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="script-frame-number">FRAME ${index + 1}</span>
+                            <span class="script-frame-type">${frame.sceneType || 'scene'}</span>
+                        </div>
+                        <span class="script-frame-duration">${frame.durationSeconds?.toFixed(1) || '?'}s</span>
+                    </div>
+                    <div class="script-frame-content">${escapeHtml(frame.textContent || frame.sceneName || '')}</div>
+                    ${frame.subText ? `<div class="script-frame-subtext">${escapeHtml(frame.subText)}</div>` : ''}
+                    ${frame.visualConcept ? `<div class="script-frame-visual">🎨 ${escapeHtml(frame.visualConcept)}</div>` : ''}
+                `;
+                scriptFramesContainer.appendChild(frameEl);
+            });
+
+            scriptPreview.classList.add('active');
+        }
+
+        // Helper to escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Close script preview
+        closeScriptBtn.addEventListener('click', () => {
+            scriptPreview.classList.remove('active');
+        });
+
+        // Copy script to clipboard
+        copyScriptBtn.addEventListener('click', async () => {
+            if (!generatedScript) {
+                showStatus('error', 'No script to copy');
+                return;
+            }
+
+            try {
+                const scriptJson = JSON.stringify(generatedScript, null, 2);
+                await navigator.clipboard.writeText(scriptJson);
+
+                // Visual feedback
+                copyScriptBtn.innerHTML = '✓ COPIED';
+                copyScriptBtn.classList.add('copied');
+
+                setTimeout(() => {
+                    copyScriptBtn.innerHTML = '📋 COPY';
+                    copyScriptBtn.classList.remove('copied');
+                }, 2000);
+            } catch (err) {
+                showStatus('error', 'Failed to copy: ' + err.message);
             }
         });
 

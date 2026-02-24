@@ -6,7 +6,7 @@
  * Usage: bun run server
  */
 
-import { runPipeline, scrapeWebsite, editVideoPipeline, synthesizePrompt } from "./pipeline/index";
+import { runPipeline, scrapeWebsite, editVideoPipeline, synthesizePrompt, generateScript } from "./pipeline/index";
 import { getPipelineManager, ProgressEvent } from "./pipelineManager";
 import { polishExistingProject } from "./framePolisher";
 import { serverLog, startTimer } from "./logger";
@@ -454,7 +454,7 @@ const server = Bun.serve({
                 }
 
                 serverLog.info({ brandName: brandData?.name || "unknown" }, "Synthesizing prompt");
-                
+
                 const refinedPrompt = await synthesizePrompt(brandData || { name: "Product", headline: "", tagline: "", features: [], colors: { primary: "" } }, prompt);
 
                 return jsonResponse({
@@ -465,6 +465,64 @@ const server = Bun.serve({
             } catch (error: any) {
                 serverLog.error({ err: error }, "Synthesis failed");
                 return jsonResponse({ success: false, error: error.message || "Synthesis failed" }, 500);
+            }
+        }
+
+        // Generate script only (without generating video code)
+        // Returns the 11-frame script structure for preview/editing
+        if (pathname === "/api/generate-script" && req.method === "POST") {
+            const startTime = Date.now();
+
+            try {
+                const body = await req.json();
+                const { url, brandName, prompt } = body;
+
+                if (!prompt) {
+                    return jsonResponse({ success: false, error: "Prompt is required" }, 400);
+                }
+
+                serverLog.info({ url: url || "none", brandName: brandName || "from scrape" }, "Generating script only");
+
+                // Step 1: Get brand data (scrape if URL provided, or use minimal data)
+                let brandData;
+                if (url) {
+                    brandData = await scrapeWebsite(url);
+                } else {
+                    brandData = {
+                        name: brandName || "Product",
+                        headline: "",
+                        tagline: "",
+                        features: [],
+                        colors: { primary: "#9B5DE5" },
+                        url: "",
+                    };
+                }
+
+                // Step 2: Synthesize the prompt with brand context
+                const refinedPrompt = await synthesizePrompt(brandData, prompt);
+
+                // Step 3: Generate the script (exactly 11 frames)
+                const script = await generateScript(brandData, refinedPrompt);
+
+                const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
+                serverLog.info({
+                    duration: elapsed,
+                    brandName: brandData.name,
+                    frames: script.frames.length,
+                    totalDuration: script.totalDuration
+                }, "Script generated");
+
+                return jsonResponse({
+                    success: true,
+                    script,
+                    brandData,
+                    refinedPrompt,
+                    message: `Generated ${script.frames.length}-frame script for ${brandData.name}`,
+                });
+
+            } catch (error: any) {
+                serverLog.error({ err: error }, "Script generation failed");
+                return jsonResponse({ success: false, error: error.message || "Script generation failed" }, 500);
             }
         }
 
@@ -786,6 +844,7 @@ Video Generation Server running on http://localhost:${server.port}
 Endpoints:
   GET  /                        - Video Generator UI
   GET  /api/compositions        - List available compositions
+  POST /api/generate-script     - Generate 11-frame script only (preview)
   POST /api/generate-music      - Generate music with Lyria
   POST /api/edit-video          - Edit existing video
   POST /api/create-video        - Create new video (simple)
