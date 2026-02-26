@@ -136,6 +136,21 @@ The video script MUST have EXACTLY 11 frames (scenes). No more, no fewer.
 ## ANIMATION APPROACH
 ${getAnimationApproach()}
 
+## HEADLINE FORMATTING (MANDATORY)
+1. **Title Case**: All headlines MUST use Title Case (First Letter Of Each Word Capitalized)
+   - Correct: "Transform Your Workflow"
+   - Wrong: "TRANSFORM YOUR WORKFLOW" or "transform your workflow"
+
+2. **Headline Length**:
+   - For messaging frames: 3-5 words (minimum 3, maximum 5)
+   - For brand/product reveals: Can be 1-2 words (e.g., just "Imagen" or "Google DeepMind")
+
+3. **Complete Thoughts**: Headlines must be self-explanatory (except brand reveals)
+   - Bad: "10x Faster" (incomplete - faster what?)
+   - Good: "Generate Images 10x Faster"
+   - Bad: "Unlock Unlimited" (incomplete)
+   - Good: "Unlock Creative Possibilities"
+
 ## CREATIVE GUIDELINES (not rigid rules)
 Think like a motion graphics artist, not a template filler:
 
@@ -145,6 +160,7 @@ Think like a motion graphics artist, not a template filler:
 4. **Transitions**: Use hard cuts, but consider visual continuity between scenes
 5. **Pacing**: Vary scene durations naturally based on content importance
 6. **Ending**: The video should conclude naturally with brand presence
+7. **SVG Animations**: Design CONTEXTUAL animations that visually explain each frame's message - not generic decorative particles
 
 ## WHAT TO AVOID
 - Cookie-cutter templates (every video looking the same)
@@ -152,6 +168,8 @@ Think like a motion graphics artist, not a template filler:
 - Repetitive visual patterns
 - Static "slideshow" feel
 - Plain black backgrounds (use gradients, subtle patterns for depth)
+- Incomplete headlines that don't make sense alone
+- ALL CAPS or all lowercase (use Title Case)
 
 ## OUTPUT FORMAT
 Return a JSON script with your creative vision:
