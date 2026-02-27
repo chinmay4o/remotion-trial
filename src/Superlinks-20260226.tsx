@@ -1,11 +1,11 @@
 import React from "react";
-import { AbsoluteFill, Sequence, useCurrentFrame, interpolate, spring, Easing } from "remotion";
+import { AbsoluteFill, useCurrentFrame, interpolate, spring, Easing } from "remotion";
 
 // Typography: DM Sans - Premium font for modern SaaS
 const BRAND = {
     name: "Superlinks",
-    primary: "#F56B3D", // Orange
-    secondary: "#FFB84D", // Gold
+    primary: "#F56B3D",
+    secondary: "#FFB84D",
     dark: "#0a0a0f",
     accent: "#F56B3D",
     url: "https://superlinks.ai",
@@ -15,196 +15,364 @@ const BRAND = {
 };
 
 // ============================================================================
-// BACKGROUND ANIMATION COMPONENTS (for standout frames)
+// TIMING CONFIGURATION - Continuous flow with morph zones
+// ============================================================================
+const SCENE_DURATION = 136;
+const MORPH_DURATION = 35; // Frames dedicated to morphing between scenes
+
+// Scene boundaries (content peaks in middle, morphs at edges)
+const getSceneInfo = (sceneIndex: number) => {
+    const start = sceneIndex * SCENE_DURATION;
+    const end = start + SCENE_DURATION;
+    const morphInEnd = start + MORPH_DURATION; // Morph-in zone
+    const morphOutStart = end - MORPH_DURATION; // Morph-out zone
+    return { start, end, morphInEnd, morphOutStart };
+};
+
+// Helper: Get scene progress with morph phases
+const getScenePhase = (frame: number, sceneIndex: number) => {
+    const { start, end, morphInEnd, morphOutStart } = getSceneInfo(sceneIndex);
+    const localFrame = frame - start;
+
+    // Progress through entire scene (0 to 1)
+    const sceneProgress = interpolate(frame, [start, end], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    // Morph-in: 0 at start, 1 when morph complete
+    const morphInProgress = interpolate(frame, [start, morphInEnd], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    // Morph-out: 1 at start of morph, 0 at scene end
+    const morphOutProgress = interpolate(frame, [morphOutStart, end], [1, 0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    // Content visibility (full during middle, fading at edges)
+    const contentVisibility = Math.min(morphInProgress, morphOutProgress);
+
+    // Is this frame within this scene's range?
+    const isActive = frame >= start && frame < end;
+
+    // Is this frame in a morph zone?
+    const isMorphingIn = frame >= start && frame < morphInEnd;
+    const isMorphingOut = frame >= morphOutStart && frame < end;
+
+    return {
+        localFrame,
+        sceneProgress,
+        morphInProgress,
+        morphOutProgress,
+        contentVisibility,
+        isActive,
+        isMorphingIn,
+        isMorphingOut
+    };
+};
+
+// ============================================================================
+// CONTINUOUS FLOWING BACKGROUND
+// ============================================================================
+const ContinuousBackground: React.FC<{ frame: number }> = ({ frame }) => {
+    const progress = frame / 1500;
+
+    // Flowing energy stream that persists throughout
+    const streamY = 540 + Math.sin(frame * 0.008) * 50;
+    const streamPhase = frame * 0.02;
+
+    // Color evolution based on overall progress
+    const hue = 15 + progress * 25; // Orange to gold shift
+
+    return (
+        <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
+            {/* Base gradient */}
+            <div style={{
+                position: 'absolute',
+                inset: 0,
+                background: `linear-gradient(135deg,
+                    #0a0a12 0%,
+                    #0d0d18 50%,
+                    #0a0a12 100%)`
+            }} />
+
+            {/* Central energy glow that moves */}
+            <div style={{
+                position: 'absolute',
+                left: 960 + Math.sin(frame * 0.006) * 150 - 400,
+                top: streamY - 300,
+                width: 800,
+                height: 600,
+                background: `radial-gradient(ellipse,
+                    hsla(${hue}, 85%, 55%, 0.12) 0%,
+                    hsla(${hue}, 85%, 55%, 0.04) 40%,
+                    transparent 70%)`,
+                filter: 'blur(40px)',
+                pointerEvents: 'none'
+            }} />
+
+            {/* Continuous flowing particles - these NEVER stop */}
+            <svg width="1920" height="1080" viewBox="0 0 1920 1080"
+                 style={{ position: 'absolute', inset: 0 }}>
+                <defs>
+                    <linearGradient id="flow-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor={BRAND.primary} stopOpacity="0" />
+                        <stop offset="50%" stopColor={BRAND.primary} stopOpacity="0.6" />
+                        <stop offset="100%" stopColor={BRAND.primary} stopOpacity="0" />
+                    </linearGradient>
+                </defs>
+
+                {/* Main flowing energy stream */}
+                <path
+                    d={`M -100 ${streamY}
+                        Q 480 ${streamY + Math.sin(streamPhase) * 80} 960 ${streamY}
+                        Q 1440 ${streamY - Math.sin(streamPhase) * 80} 2020 ${streamY}`}
+                    fill="none"
+                    stroke="url(#flow-gradient)"
+                    strokeWidth="3"
+                    opacity={0.4}
+                />
+
+                {/* Flowing particles along the stream */}
+                {Array.from({ length: 20 }, (_, i) => {
+                    const t = ((frame * 0.008 + i * 0.05) % 1);
+                    const x = t * 2020 - 100;
+                    const waveOffset = Math.sin(t * Math.PI * 2 + streamPhase) * 80;
+                    const y = streamY + waveOffset * (t < 0.5 ? 1 : -1);
+                    const size = 2 + Math.sin(i) * 1;
+                    const opacity = 0.3 + Math.sin(t * Math.PI) * 0.4;
+
+                    return (
+                        <circle
+                            key={i}
+                            cx={x}
+                            cy={y}
+                            r={size}
+                            fill={i % 3 === 0 ? BRAND.primary : BRAND.secondary}
+                            opacity={opacity}
+                        />
+                    );
+                })}
+
+                {/* Ambient floating particles */}
+                {Array.from({ length: 30 }, (_, i) => {
+                    const baseX = (i * 137 + 50) % 1920;
+                    const baseY = (i * 89 + 30) % 1080;
+                    const x = baseX + Math.sin(frame * 0.01 + i * 0.5) * 30;
+                    const y = baseY + Math.cos(frame * 0.008 + i * 0.3) * 25;
+                    const size = 1 + (i % 3);
+                    const opacity = 0.05 + (i % 5) * 0.02;
+
+                    return (
+                        <circle
+                            key={`ambient-${i}`}
+                            cx={x}
+                            cy={y}
+                            r={size}
+                            fill={i % 4 === 0 ? BRAND.primary : '#ffffff'}
+                            opacity={opacity}
+                        />
+                    );
+                })}
+            </svg>
+        </div>
+    );
+};
+
+// ============================================================================
+// MORPH TRANSITION COMPONENTS
 // ============================================================================
 
-// Floating particles background - subtle ambient effect
-const FloatingParticlesBG: React.FC<{ frame: number; color?: string }> = ({ frame, color = BRAND.primary }) => {
+// Morphing particles that transform between shapes
+interface MorphParticle {
+    fromX: number;
+    fromY: number;
+    toX: number;
+    toY: number;
+    color: string;
+    size: number;
+}
+
+const MorphingParticles: React.FC<{
+    particles: MorphParticle[];
+    progress: number; // 0 = from positions, 1 = to positions
+    opacity?: number;
+}> = ({ particles, progress, opacity = 1 }) => {
+    const easedProgress = Easing.bezier(0.4, 0, 0.2, 1)(progress);
+
     return (
-        <svg width="1920" height="1080" viewBox="0 0 1920 1080" style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
-            {Array.from({ length: 25 }, (_, i) => {
-                const baseX = (i * 173) % 1920;
-                const baseY = (i * 97) % 1080;
-                const x = baseX + Math.sin(frame * 0.02 + i * 0.5) * 30;
-                const y = baseY + Math.cos(frame * 0.015 + i * 0.3) * 25;
-                const size = 2 + (i % 3);
-                const opacity = 0.1 + (i % 5) * 0.03;
+        <>
+            {particles.map((p, i) => {
+                const x = interpolate(easedProgress, [0, 1], [p.fromX, p.toX]);
+                const y = interpolate(easedProgress, [0, 1], [p.fromY, p.toY]);
+                const scale = 1 + Math.sin(progress * Math.PI) * 0.3; // Bulge during morph
 
                 return (
                     <circle
                         key={i}
                         cx={x}
                         cy={y}
-                        r={size}
-                        fill={i % 3 === 0 ? color : "#ffffff"}
+                        r={p.size * scale}
+                        fill={p.color}
                         opacity={opacity}
                     />
                 );
             })}
-        </svg>
-    );
-};
-
-// Flowing horizontal lines background
-const FlowingLinesBG: React.FC<{ frame: number }> = ({ frame }) => {
-    return (
-        <svg width="1920" height="1080" viewBox="0 0 1920 1080" style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
-            <defs>
-                <linearGradient id="line-fade" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor={BRAND.primary} stopOpacity="0"/>
-                    <stop offset="50%" stopColor={BRAND.primary} stopOpacity="0.15"/>
-                    <stop offset="100%" stopColor={BRAND.primary} stopOpacity="0"/>
-                </linearGradient>
-            </defs>
-            {Array.from({ length: 8 }, (_, i) => {
-                const y = 150 + i * 120;
-                const offset = frame * (1 + i * 0.2);
-                return (
-                    <line
-                        key={i}
-                        x1={-100 + (offset % 400)}
-                        y1={y}
-                        x2={2020 + (offset % 400)}
-                        y2={y}
-                        stroke="url(#line-fade)"
-                        strokeWidth="1"
-                        strokeDasharray="40 80"
-                        opacity={0.08}
-                    />
-                );
-            })}
-        </svg>
-    );
-};
-
-// Geometric grid background with subtle pulse
-const GeometricGridBG: React.FC<{ frame: number }> = ({ frame }) => {
-    const pulse = 0.5 + Math.sin(frame * 0.03) * 0.2;
-    return (
-        <svg width="1920" height="1080" viewBox="0 0 1920 1080" style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
-            <defs>
-                <radialGradient id="grid-glow" cx="50%" cy="50%" r="60%">
-                    <stop offset="0%" stopColor={BRAND.primary} stopOpacity={0.08 * pulse}/>
-                    <stop offset="100%" stopColor={BRAND.primary} stopOpacity="0"/>
-                </radialGradient>
-            </defs>
-            {/* Central glow */}
-            <ellipse cx="960" cy="540" rx="800" ry="500" fill="url(#grid-glow)"/>
-
-            {/* Subtle diamond pattern */}
-            {Array.from({ length: 6 }, (_, i) => {
-                const size = 100 + i * 80;
-                const rotation = frame * 0.1 + i * 15;
-                const opacity = 0.04 - i * 0.005;
-                return (
-                    <rect
-                        key={i}
-                        x={960 - size/2}
-                        y={540 - size/2}
-                        width={size}
-                        height={size}
-                        fill="none"
-                        stroke={BRAND.primary}
-                        strokeWidth="1"
-                        opacity={opacity}
-                        transform={`rotate(${rotation}, 960, 540)`}
-                    />
-                );
-            })}
-        </svg>
+        </>
     );
 };
 
 // ============================================================================
-// SVG ANIMATION COMPONENTS
+// SCENE 1: KNOWLEDGE TRAPPED
 // ============================================================================
+const Scene1_KnowledgeTrapped: React.FC<{
+    frame: number;
+    phase: ReturnType<typeof getScenePhase>;
+    nextPhase: ReturnType<typeof getScenePhase>;
+}> = ({ frame, phase, nextPhase }) => {
+    const { localFrame, morphInProgress, morphOutProgress, contentVisibility } = phase;
 
-// === SCENE 1: KNOWLEDGE TRAPPED - Brain with locked chains ===
-const KnowledgeTrappedSVG: React.FC<{ frame: number }> = ({ frame }) => {
-    const entryProgress = interpolate(frame, [0, 30], [0, 1], { extrapolateRight: 'clamp' });
-    const chainPulse = 0.3 + Math.sin(frame * 0.1) * 0.15;
-    const brainRotation = Math.sin(frame * 0.02) * 3;
+    // Brain animation
+    const brainScale = interpolate(morphInProgress, [0, 1], [0.5, 1]);
+    const brainRotation = Math.sin(localFrame * 0.02) * 3;
+
+    // Chains pulse
+    const chainPulse = 0.5 + Math.sin(localFrame * 0.1) * 0.2;
+
+    // During morph-out: chains break apart and scatter toward barrier positions
+    const chainScatter = interpolate(morphOutProgress, [0, 1], [1, 0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    // Text animations
+    const textOpacity = contentVisibility;
+    const textY = interpolate(morphInProgress, [0, 1], [30, 0]);
 
     return (
-        <svg width="500" height="350" viewBox="0 0 500 350" style={{ margin: '0 auto' }}>
-            <defs>
-                <filter id="brain-glow">
-                    <feGaussianBlur stdDeviation="4" result="blur"/>
-                    <feMerge>
-                        <feMergeNode in="blur"/>
-                        <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                </filter>
-                <linearGradient id="brain-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#ffffff" stopOpacity="0.9"/>
-                    <stop offset="100%" stopColor="#aaaaaa" stopOpacity="0.6"/>
-                </linearGradient>
-            </defs>
+        <div style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity: phase.isActive ? 1 : 0,
+            pointerEvents: phase.isActive ? 'auto' : 'none'
+        }}>
+            {/* Text */}
+            <div style={{
+                textAlign: 'center',
+                opacity: textOpacity,
+                transform: `translateY(${textY}px)`
+            }}>
+                <div style={{
+                    fontSize: 56,
+                    fontWeight: 700,
+                    fontFamily: BRAND.fontHeading,
+                    color: '#ffffff',
+                }}>
+                    Your Knowledge Stays Trapped
+                </div>
+                <div style={{
+                    fontSize: 38,
+                    fontWeight: 400,
+                    fontFamily: BRAND.fontHeading,
+                    color: '#a0a0a0',
+                    marginTop: 16,
+                }}>
+                    While others profit from theirs
+                </div>
+            </div>
 
-            {/* Central brain - simple geometric representation */}
-            <g transform={`translate(250, 150) rotate(${brainRotation})`} opacity={entryProgress}>
-                <ellipse cx="0" cy="-10" rx="55" ry="50" fill="none" stroke="url(#brain-grad)" strokeWidth="2.5" filter="url(#brain-glow)"/>
-                <ellipse cx="-25" cy="0" rx="30" ry="35" fill="none" stroke="url(#brain-grad)" strokeWidth="2"/>
-                <ellipse cx="25" cy="0" rx="30" ry="35" fill="none" stroke="url(#brain-grad)" strokeWidth="2"/>
-                <line x1="0" y1="-50" x2="0" y2="40" stroke="url(#brain-grad)" strokeWidth="1.5" strokeDasharray="4 3"/>
-                <path d="M -40 -20 Q -20 -30 0 -20" fill="none" stroke="#ffffff" strokeWidth="1" opacity="0.5"/>
-                <path d="M 0 -20 Q 20 -30 40 -20" fill="none" stroke="#ffffff" strokeWidth="1" opacity="0.5"/>
-                <ellipse cx="0" cy="0" rx="25" ry="22" fill="#ffffff" opacity="0.08"/>
-            </g>
+            {/* SVG Animation */}
+            <div style={{ marginTop: 50 }}>
+                <svg width="500" height="350" viewBox="0 0 500 350" style={{ display: 'block', margin: '0 auto' }}>
+                    <defs>
+                        <filter id="brain-glow-1">
+                            <feGaussianBlur stdDeviation="4" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                        <linearGradient id="brain-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.9"/>
+                            <stop offset="100%" stopColor="#cccccc" stopOpacity="0.7"/>
+                        </linearGradient>
+                    </defs>
 
-            {/* Chains wrapping around */}
-            {Array.from({ length: 6 }, (_, i) => {
-                const angle = (i / 6) * Math.PI * 2 - Math.PI / 2;
-                const radius = 85 + Math.sin(frame * 0.08 + i) * 5;
-                const x1 = 250 + Math.cos(angle) * radius;
-                const y1 = 150 + Math.sin(angle) * radius * 0.7;
-                const x2 = 250 + Math.cos(angle + 0.5) * (radius + 30);
-                const y2 = 150 + Math.sin(angle + 0.5) * (radius + 30) * 0.7;
-
-                return (
-                    <g key={i} opacity={entryProgress * chainPulse}>
-                        <path
-                            d={`M ${x1} ${y1} Q ${250 + Math.cos(angle + 0.25) * (radius + 15)} ${150 + Math.sin(angle + 0.25) * (radius + 15) * 0.7} ${x2} ${y2}`}
-                            fill="none"
-                            stroke="#555555"
-                            strokeWidth="4"
-                            strokeLinecap="round"
-                        />
-                        <circle cx={x1} cy={y1} r="6" fill="#444444" stroke="#666666" strokeWidth="2"/>
+                    {/* Central brain - morphs smaller during transition */}
+                    <g transform={`translate(250, 150) rotate(${brainRotation}) scale(${brainScale * (1 - chainScatter * 0.3)})`}
+                       opacity={contentVisibility}>
+                        <ellipse cx="0" cy="-10" rx="55" ry="50" fill="none"
+                                 stroke="url(#brain-grad-1)" strokeWidth="2.5" filter="url(#brain-glow-1)"/>
+                        <ellipse cx="-25" cy="0" rx="30" ry="35" fill="none"
+                                 stroke="url(#brain-grad-1)" strokeWidth="2"/>
+                        <ellipse cx="25" cy="0" rx="30" ry="35" fill="none"
+                                 stroke="url(#brain-grad-1)" strokeWidth="2"/>
+                        <ellipse cx="0" cy="0" rx="25" ry="22" fill="#ffffff" opacity="0.08"/>
                     </g>
-                );
-            })}
 
-            {/* Lock icon at bottom */}
-            <g transform="translate(250, 280)" opacity={entryProgress}>
-                <rect x="-20" y="-15" width="40" height="30" rx="4" fill="#333333" stroke="#555555" strokeWidth="2"/>
-                <path d="M -12 -15 L -12 -28 Q -12 -40 0 -40 Q 12 -40 12 -28 L 12 -15" fill="none" stroke="#555555" strokeWidth="3" strokeLinecap="round"/>
-                <circle cx="0" cy="0" r="5" fill="#666666"/>
-                <rect x="-2" y="0" width="4" height="8" fill="#666666"/>
-            </g>
+                    {/* Chains - scatter during morph-out toward barrier icon positions */}
+                    {Array.from({ length: 6 }, (_, i) => {
+                        const angle = (i / 6) * Math.PI * 2 - Math.PI / 2;
+                        const radius = 85;
 
-            {/* Dim particles */}
-            {Array.from({ length: 8 }, (_, i) => {
-                const particleAngle = (frame * 0.02) + (i / 8) * Math.PI * 2;
-                const particleRadius = 100 + Math.sin(i * 2) * 10;
-                const x = 250 + Math.cos(particleAngle) * particleRadius;
-                const y = 150 + Math.sin(particleAngle) * particleRadius * 0.6;
-                const particleOpacity = entryProgress * (0.2 + Math.sin(frame * 0.1 + i) * 0.1);
+                        // Start positions (around brain)
+                        const startX = 250 + Math.cos(angle) * radius;
+                        const startY = 150 + Math.sin(angle) * radius * 0.7;
 
-                return (
-                    <circle key={`p-${i}`} cx={x} cy={y} r="2" fill="#ffffff" opacity={particleOpacity}/>
-                );
-            })}
-        </svg>
+                        // End positions (toward next scene barrier icons)
+                        const targetX = 150 + (i % 3) * 100;
+                        const targetY = 175;
+
+                        // Interpolate during scatter
+                        const x = interpolate(chainScatter, [0, 1], [startX, targetX]);
+                        const y = interpolate(chainScatter, [0, 1], [startY, targetY]);
+                        const chainOpacity = chainPulse * contentVisibility;
+                        const scatter = chainScatter * 20;
+
+                        return (
+                            <g key={i} opacity={chainOpacity}>
+                                <circle
+                                    cx={x + Math.sin(i + localFrame * 0.1) * scatter}
+                                    cy={y + Math.cos(i + localFrame * 0.1) * scatter}
+                                    r={6 - chainScatter * 2}
+                                    fill="#555555"
+                                    stroke="#808080"
+                                    strokeWidth="2"
+                                />
+                            </g>
+                        );
+                    })}
+
+                    {/* Lock - transforms into X mark during morph */}
+                    <g transform={`translate(250, 280) scale(${1 - chainScatter * 0.5})`}
+                       opacity={contentVisibility * (1 - chainScatter * 0.8)}>
+                        <rect x="-20" y="-15" width="40" height="30" rx="4"
+                              fill="#404040" stroke="#707070" strokeWidth="2"/>
+                        <circle cx="0" cy="0" r="5" fill="#808080"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
     );
 };
 
-// === SCENE 2: TECHNICAL BARRIERS - Brick walls with icons ===
-const TechnicalBarriersSVG: React.FC<{ frame: number }> = ({ frame }) => {
-    const entryProgress = interpolate(frame, [0, 30], [0, 1], { extrapolateRight: 'clamp' });
-
-    const wall1X = interpolate(frame, [0, 25], [-200, 100], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
-    const wall2X = interpolate(frame, [10, 35], [700, 550], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
+// ============================================================================
+// SCENE 2: TECHNICAL BARRIERS
+// ============================================================================
+const Scene2_TechnicalBarriers: React.FC<{
+    frame: number;
+    phase: ReturnType<typeof getScenePhase>;
+    prevPhase: ReturnType<typeof getScenePhase>;
+    nextPhase: ReturnType<typeof getScenePhase>;
+}> = ({ frame, phase, prevPhase, nextPhase }) => {
+    const { localFrame, morphInProgress, morphOutProgress, contentVisibility } = phase;
 
     const barriers = [
         { symbol: '</>', label: 'Code', x: 180, y: 150, color: '#ff6b6b' },
@@ -212,234 +380,329 @@ const TechnicalBarriersSVG: React.FC<{ frame: number }> = ({ frame }) => {
         { symbol: '@', label: 'Marketing', x: 520, y: 150, color: '#54a0ff' },
     ];
 
+    // During morph-in: particles from scene 1 converge into barrier positions
+    const formProgress = morphInProgress;
+
+    // During morph-out: barriers explode outward into burst rays
+    const explodeProgress = interpolate(morphOutProgress, [0, 1], [1, 0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    // Text
+    const textOpacity = contentVisibility;
+    const textY = interpolate(morphInProgress, [0, 1], [30, 0]);
+
     return (
-        <svg width="700" height="300" viewBox="0 0 700 300" style={{ margin: '0 auto' }}>
-            <defs>
-                <filter id="barrier-glow">
-                    <feGaussianBlur stdDeviation="3" result="blur"/>
-                    <feMerge>
-                        <feMergeNode in="blur"/>
-                        <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                </filter>
-            </defs>
+        <div style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity: phase.isActive ? 1 : 0,
+            pointerEvents: phase.isActive ? 'auto' : 'none'
+        }}>
+            {/* Text */}
+            <div style={{
+                textAlign: 'center',
+                opacity: textOpacity,
+                transform: `translateY(${textY}px)`
+            }}>
+                <div style={{
+                    fontSize: 52,
+                    fontWeight: 700,
+                    fontFamily: BRAND.fontHeading,
+                    color: '#ffffff',
+                }}>
+                    Technical Barriers Block Success
+                </div>
+                <div style={{
+                    fontSize: 36,
+                    fontWeight: 400,
+                    fontFamily: BRAND.fontHeading,
+                    color: '#a0a0a0',
+                    marginTop: 16,
+                }}>
+                    Coding, hosting, payments, marketing...
+                </div>
+            </div>
 
-            {/* Brick wall sections */}
-            <g transform={`translate(${wall1X}, 0)`} opacity={entryProgress}>
-                {Array.from({ length: 3 }, (_, row) => (
-                    <g key={`row1-${row}`}>
-                        {Array.from({ length: 3 }, (_, col) => (
-                            <rect
-                                key={`brick1-${row}-${col}`}
-                                x={col * 45 + (row % 2) * 22}
-                                y={row * 25 + 50}
-                                width="40"
-                                height="20"
-                                rx="2"
-                                fill="none"
-                                stroke="#444444"
-                                strokeWidth="1.5"
-                                opacity={0.6}
-                            />
-                        ))}
-                    </g>
-                ))}
-            </g>
+            {/* SVG */}
+            <div style={{ marginTop: 50 }}>
+                <svg width="700" height="300" viewBox="0 0 700 300" style={{ display: 'block', margin: '0 auto' }}>
+                    <defs>
+                        <filter id="barrier-glow-2">
+                            <feGaussianBlur stdDeviation="3" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
 
-            <g transform={`translate(${wall2X}, 30)`} opacity={entryProgress}>
-                {Array.from({ length: 3 }, (_, row) => (
-                    <g key={`row2-${row}`}>
-                        {Array.from({ length: 3 }, (_, col) => (
-                            <rect
-                                key={`brick2-${row}-${col}`}
-                                x={col * 45 + (row % 2) * 22}
-                                y={row * 25 + 40}
-                                width="40"
-                                height="20"
-                                rx="2"
-                                fill="none"
-                                stroke="#444444"
-                                strokeWidth="1.5"
-                                opacity={0.6}
-                            />
-                        ))}
-                    </g>
-                ))}
-            </g>
+                    {/* Brick walls - form during morph-in */}
+                    {[{ tx: 100, ty: 0 }, { tx: 550, ty: 30 }].map((wall, wi) => (
+                        <g key={wi} transform={`translate(${wall.tx}, ${wall.ty})`}
+                           opacity={formProgress * contentVisibility * 0.7}>
+                            {Array.from({ length: 3 }, (_, row) => (
+                                Array.from({ length: 3 }, (_, col) => (
+                                    <rect
+                                        key={`${row}-${col}`}
+                                        x={col * 45 + (row % 2) * 22}
+                                        y={row * 25 + 50}
+                                        width="40"
+                                        height="20"
+                                        rx="2"
+                                        fill="none"
+                                        stroke="#606060"
+                                        strokeWidth="1.5"
+                                        opacity={0.7}
+                                    />
+                                ))
+                            ))}
+                        </g>
+                    ))}
 
-            {/* Barrier icons */}
-            {barriers.map((barrier, i) => {
-                const delay = i * 12;
-                const iconProgress = interpolate(frame, [delay + 15, delay + 40], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-                const shake = Math.sin(frame * 0.15 + i * 2) * 3;
+                    {/* Barrier icons - form from converging particles, explode to rays */}
+                    {barriers.map((barrier, i) => {
+                        const delay = i * 0.15;
+                        const iconForm = interpolate(formProgress, [delay, delay + 0.5], [0, 1], {
+                            extrapolateLeft: 'clamp',
+                            extrapolateRight: 'clamp'
+                        });
 
-                return (
-                    <g key={i} transform={`translate(${barrier.x + shake}, ${barrier.y})`} opacity={iconProgress}>
-                        <circle r="40" fill={barrier.color} opacity="0.1"/>
-                        <circle r="34" fill="none" stroke={barrier.color} strokeWidth="2" opacity="0.8"/>
-                        <circle r="26" fill="#1a1a2e" opacity="0.9"/>
-                        <text
-                            textAnchor="middle"
-                            dominantBaseline="central"
-                            fontSize="20"
-                            fill={barrier.color}
-                            fontFamily="monospace"
-                            fontWeight="bold"
-                        >
-                            {barrier.symbol}
-                        </text>
-                        <text
-                            y="55"
-                            textAnchor="middle"
-                            fontSize="13"
-                            fill="#888888"
-                            fontFamily="'DM Sans', sans-serif"
-                        >
-                            {barrier.label}
-                        </text>
-                    </g>
-                );
-            })}
+                        const shake = Math.sin(localFrame * 0.15 + i * 2) * 3 * contentVisibility;
 
-            {/* X marks */}
-            {barriers.map((barrier, i) => {
-                const xProgress = interpolate(frame, [50 + i * 8, 65 + i * 8], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-                return (
-                    <g key={`x-${i}`} transform={`translate(${barrier.x}, ${barrier.y})`} opacity={xProgress * 0.7}>
-                        <line x1="-12" y1="-12" x2="12" y2="12" stroke="#ff4444" strokeWidth="3" strokeLinecap="round"/>
-                        <line x1="12" y1="-12" x2="-12" y2="12" stroke="#ff4444" strokeWidth="3" strokeLinecap="round"/>
-                    </g>
-                );
-            })}
-        </svg>
+                        // During explode: move toward center (where burst will happen)
+                        const explodeX = interpolate(explodeProgress, [0, 1], [barrier.x, 350]);
+                        const explodeY = interpolate(explodeProgress, [0, 1], [barrier.y, 150]);
+                        const explodeScale = interpolate(explodeProgress, [0, 1], [1, 0.3]);
+
+                        return (
+                            <g key={i}
+                               transform={`translate(${explodeX + shake}, ${explodeY}) scale(${iconForm * explodeScale})`}
+                               opacity={contentVisibility}
+                               filter="url(#barrier-glow-2)">
+                                <circle r="40" fill={barrier.color} opacity="0.15"/>
+                                <circle r="34" fill="none" stroke={barrier.color} strokeWidth="2" opacity="0.9"/>
+                                <circle r="26" fill="#1a1a2e" opacity="0.95"/>
+                                <text
+                                    textAnchor="middle"
+                                    dominantBaseline="central"
+                                    fontSize="20"
+                                    fill={barrier.color}
+                                    fontFamily="monospace"
+                                    fontWeight="bold"
+                                >
+                                    {barrier.symbol}
+                                </text>
+                                <text
+                                    y="55"
+                                    textAnchor="middle"
+                                    fontSize="13"
+                                    fill="#a0a0a0"
+                                    fontFamily={BRAND.fontHeading}
+                                >
+                                    {barrier.label}
+                                </text>
+                            </g>
+                        );
+                    })}
+
+                    {/* X marks - appear and then transform during explode */}
+                    {barriers.map((barrier, i) => {
+                        const xAppear = interpolate(localFrame, [50 + i * 8, 65 + i * 8], [0, 1], {
+                            extrapolateLeft: 'clamp',
+                            extrapolateRight: 'clamp'
+                        });
+                        const explodeX = interpolate(explodeProgress, [0, 1], [barrier.x, 350]);
+                        const explodeY = interpolate(explodeProgress, [0, 1], [barrier.y, 150]);
+
+                        return (
+                            <g key={`x-${i}`}
+                               transform={`translate(${explodeX}, ${explodeY})`}
+                               opacity={xAppear * contentVisibility * (1 - explodeProgress * 0.5)}>
+                                <line x1="-12" y1="-12" x2="12" y2="12" stroke="#ff4444" strokeWidth="3" strokeLinecap="round"/>
+                                <line x1="12" y1="-12" x2="-12" y2="12" stroke="#ff4444" strokeWidth="3" strokeLinecap="round"/>
+                            </g>
+                        );
+                    })}
+                </svg>
+            </div>
+        </div>
     );
 };
 
-// === SCENE 3: SOLUTION REVEAL - Explosive burst with bridge forming ===
-const SolutionRevealSVG: React.FC<{ frame: number }> = ({ frame }) => {
-    const burstProgress = interpolate(frame, [0, 40], [0, 1], { extrapolateRight: 'clamp' });
-    const bridgeProgress = interpolate(frame, [30, 70], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-    const pulseScale = 1 + Math.sin(frame * 0.12) * 0.03;
+// ============================================================================
+// SCENE 3: SOLUTION REVEAL (Burst emerges from barrier explosion)
+// ============================================================================
+const Scene3_SolutionReveal: React.FC<{
+    frame: number;
+    phase: ReturnType<typeof getScenePhase>;
+}> = ({ frame, phase }) => {
+    const { localFrame, morphInProgress, morphOutProgress, contentVisibility } = phase;
+
+    // Burst expands from the center where barriers converged
+    const burstScale = interpolate(morphInProgress, [0, 0.6], [0.3, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    // Rays extend outward
+    const rayExtend = interpolate(localFrame, [0, 40], [0, 1], { extrapolateRight: 'clamp' });
+
+    // Bridge forms
+    const bridgeProgress = interpolate(localFrame, [30, 70], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    // During morph-out: rays converge to form product shapes
+    const convergeProgress = interpolate(morphOutProgress, [0, 1], [1, 0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    const textOpacity = contentVisibility;
+    const textScale = interpolate(morphInProgress, [0, 1], [0.85, 1]);
 
     return (
-        <svg width="600" height="350" viewBox="0 0 600 350" style={{ margin: '0 auto' }}>
-            <defs>
-                <radialGradient id="burst-gradient" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor={BRAND.primary} stopOpacity="0.8"/>
-                    <stop offset="50%" stopColor={BRAND.primary} stopOpacity="0.3"/>
-                    <stop offset="100%" stopColor={BRAND.primary} stopOpacity="0"/>
-                </radialGradient>
-                <filter id="burst-glow">
-                    <feGaussianBlur stdDeviation="6" result="blur"/>
-                    <feMerge>
-                        <feMergeNode in="blur"/>
-                        <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                </filter>
-                <linearGradient id="bridge-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor={BRAND.primary}/>
-                    <stop offset="50%" stopColor={BRAND.secondary}/>
-                    <stop offset="100%" stopColor={BRAND.primary}/>
-                </linearGradient>
-            </defs>
+        <div style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity: phase.isActive ? 1 : 0,
+            pointerEvents: phase.isActive ? 'auto' : 'none'
+        }}>
+            {/* Text */}
+            <div style={{
+                textAlign: 'center',
+                opacity: textOpacity,
+                transform: `scale(${textScale})`
+            }}>
+                <div style={{
+                    fontSize: 60,
+                    fontWeight: 800,
+                    fontFamily: BRAND.fontHeading,
+                    color: '#ffffff',
+                }}>
+                    <span style={{ color: BRAND.primary }}>Superlinks</span> Changes Everything
+                </div>
+                <div style={{
+                    fontSize: 36,
+                    fontWeight: 400,
+                    fontFamily: BRAND.fontHeading,
+                    color: '#bbbbbb',
+                    marginTop: 16,
+                }}>
+                    AI-powered. All-in-one. No code needed.
+                </div>
+            </div>
 
-            {/* Central burst */}
-            <circle
-                cx="300" cy="150"
-                r={80 * burstProgress * pulseScale}
-                fill="url(#burst-gradient)"
-            />
+            {/* SVG */}
+            <div style={{ marginTop: 50 }}>
+                <svg width="600" height="350" viewBox="0 0 600 350" style={{ display: 'block', margin: '0 auto' }}>
+                    <defs>
+                        <radialGradient id="burst-grad-3" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stopColor={BRAND.primary} stopOpacity="0.9"/>
+                            <stop offset="60%" stopColor={BRAND.primary} stopOpacity="0.3"/>
+                            <stop offset="100%" stopColor={BRAND.primary} stopOpacity="0"/>
+                        </radialGradient>
+                        <filter id="burst-glow-3">
+                            <feGaussianBlur stdDeviation="6" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                        <linearGradient id="bridge-grad-3" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stopColor={BRAND.primary}/>
+                            <stop offset="50%" stopColor={BRAND.secondary}/>
+                            <stop offset="100%" stopColor={BRAND.primary}/>
+                        </linearGradient>
+                    </defs>
 
-            {/* Radiating rays */}
-            {Array.from({ length: 14 }, (_, i) => {
-                const angle = (i / 14) * Math.PI * 2;
-                const delay = i * 1.5;
-                const rayProgress = interpolate(frame, [delay, delay + 25], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-                const rayLength = 100 * rayProgress;
-                const x1 = 300 + Math.cos(angle) * 40;
-                const y1 = 150 + Math.sin(angle) * 40;
-                const x2 = 300 + Math.cos(angle) * (40 + rayLength);
-                const y2 = 150 + Math.sin(angle) * (40 + rayLength);
-
-                return (
-                    <line
-                        key={i}
-                        x1={x1} y1={y1} x2={x2} y2={y2}
-                        stroke={BRAND.primary}
-                        strokeWidth={2.5 - i * 0.1}
-                        strokeLinecap="round"
-                        opacity={rayProgress * 0.7}
-                        filter="url(#burst-glow)"
+                    {/* Central burst - emerges from where barriers converged */}
+                    <circle
+                        cx="300" cy="150"
+                        r={80 * burstScale}
+                        fill="url(#burst-grad-3)"
+                        opacity={contentVisibility}
                     />
-                );
-            })}
 
-            {/* Bridge/path forming */}
-            <g opacity={bridgeProgress}>
-                <path
-                    d={`M 80 300 Q 180 ${250 - bridgeProgress * 40} 300 ${230 - bridgeProgress * 30} Q 420 ${250 - bridgeProgress * 40} 520 300`}
-                    fill="none"
-                    stroke="url(#bridge-gradient)"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                    filter="url(#burst-glow)"
-                    strokeDasharray={500}
-                    strokeDashoffset={500 * (1 - bridgeProgress)}
-                />
+                    {/* Radiating rays - during morph-out they converge to product positions */}
+                    {Array.from({ length: 12 }, (_, i) => {
+                        const angle = (i / 12) * Math.PI * 2;
+                        const rayLength = 100 * rayExtend;
 
-                {[130, 300, 470].map((x, i) => {
-                    const supportProgress = interpolate(frame, [40 + i * 10, 60 + i * 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-                    return (
-                        <line
-                            key={`support-${i}`}
-                            x1={x} y1={300}
-                            x2={x} y2={300 - supportProgress * 60}
-                            stroke={BRAND.primary}
-                            strokeWidth="2"
-                            opacity={supportProgress * 0.6}
-                        />
-                    );
-                })}
-            </g>
+                        // Start from center
+                        const x1 = 300 + Math.cos(angle) * 40;
+                        const y1 = 150 + Math.sin(angle) * 40;
 
-            {/* Geometric shapes emerging */}
-            {Array.from({ length: 6 }, (_, i) => {
-                const shapeDelay = 20 + i * 8;
-                const shapeProgress = interpolate(frame, [shapeDelay, shapeDelay + 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-                const angle = (i / 6) * Math.PI * 2;
-                const radius = 120;
-                const x = 300 + Math.cos(angle) * radius * shapeProgress;
-                const y = 150 + Math.sin(angle) * radius * 0.6 * shapeProgress;
+                        // End extends outward, but during converge moves to product positions
+                        const productX = [180, 300, 420][i % 3];
+                        const productY = 200;
 
-                return (
-                    <g key={`shape-${i}`} opacity={shapeProgress}>
-                        <polygon
-                            points={`${x},${y - 10} ${x + 8},${y + 5} ${x - 8},${y + 5}`}
-                            fill="none"
-                            stroke={i % 2 === 0 ? BRAND.primary : BRAND.secondary}
-                            strokeWidth="2"
-                            transform={`rotate(${frame * 2 + i * 60}, ${x}, ${y})`}
-                        />
+                        const x2 = interpolate(convergeProgress, [0, 1],
+                            [300 + Math.cos(angle) * (40 + rayLength), productX]);
+                        const y2 = interpolate(convergeProgress, [0, 1],
+                            [150 + Math.sin(angle) * (40 + rayLength), productY]);
+
+                        return (
+                            <line
+                                key={i}
+                                x1={x1} y1={y1} x2={x2} y2={y2}
+                                stroke={BRAND.primary}
+                                strokeWidth={2.5 - convergeProgress}
+                                strokeLinecap="round"
+                                opacity={rayExtend * contentVisibility * 0.7}
+                                filter="url(#burst-glow-3)"
+                            />
+                        );
+                    })}
+
+                    {/* Bridge forming */}
+                    <path
+                        d={`M 80 300 Q 180 ${250 - bridgeProgress * 40} 300 ${230 - bridgeProgress * 30}
+                            Q 420 ${250 - bridgeProgress * 40} 520 300`}
+                        fill="none"
+                        stroke="url(#bridge-grad-3)"
+                        strokeWidth="4"
+                        strokeLinecap="round"
+                        strokeDasharray={500}
+                        strokeDashoffset={500 * (1 - bridgeProgress)}
+                        opacity={contentVisibility}
+                        filter="url(#burst-glow-3)"
+                    />
+
+                    {/* Central S logo */}
+                    <g transform={`translate(300, 150) scale(${burstScale})`} opacity={contentVisibility}>
+                        <circle r="25" fill={BRAND.primary} opacity="0.4"/>
+                        <circle r="18" fill="none" stroke="#ffffff" strokeWidth="2"/>
+                        <text textAnchor="middle" dominantBaseline="central" fontSize="16"
+                              fill="#ffffff" fontWeight="bold" fontFamily={BRAND.fontHeading}>
+                            S
+                        </text>
                     </g>
-                );
-            })}
-
-            {/* Central logo placeholder */}
-            <g transform={`translate(300, 150) scale(${burstProgress})`} opacity={burstProgress}>
-                <circle r="25" fill={BRAND.primary} opacity="0.3"/>
-                <circle r="18" fill="none" stroke="#ffffff" strokeWidth="2"/>
-                <text textAnchor="middle" dominantBaseline="central" fontSize="16" fill="#ffffff" fontWeight="bold" fontFamily="'DM Sans', sans-serif">
-                    S
-                </text>
-            </g>
-        </svg>
+                </svg>
+            </div>
+        </div>
     );
 };
 
-// === SCENE 4: CONTENT CREATION - Brain morphing to products ===
-const ContentCreationSVG: React.FC<{ frame: number }> = ({ frame }) => {
-    const entryProgress = interpolate(frame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
-    const morphProgress = interpolate(frame, [30, 80], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+// ============================================================================
+// SCENE 4: CONTENT CREATION (Products form from converging rays)
+// ============================================================================
+const Scene4_ContentCreation: React.FC<{
+    frame: number;
+    phase: ReturnType<typeof getScenePhase>;
+}> = ({ frame, phase }) => {
+    const { localFrame, morphInProgress, morphOutProgress, contentVisibility } = phase;
 
     const products = [
         { type: 'course', x: 180, y: 180, icon: 'play' },
@@ -447,324 +710,460 @@ const ContentCreationSVG: React.FC<{ frame: number }> = ({ frame }) => {
         { type: 'toolkit', x: 520, y: 180, icon: 'tools' },
     ];
 
+    // Products materialize from converging energy
+    const materializeProgress = morphInProgress;
+
+    // During morph-out: products transform into website cards
+    const toCardsProgress = interpolate(morphOutProgress, [0, 1], [1, 0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    const textOpacity = contentVisibility;
+    const textY = interpolate(morphInProgress, [0, 1], [30, 0]);
+
     return (
-        <svg width="700" height="320" viewBox="0 0 700 320" style={{ margin: '0 auto' }}>
-            <defs>
-                <filter id="content-glow">
-                    <feGaussianBlur stdDeviation="4" result="blur"/>
-                    <feMerge>
-                        <feMergeNode in="blur"/>
-                        <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                </filter>
-                <linearGradient id="flow-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#ffffff"/>
-                    <stop offset="100%" stopColor={BRAND.primary}/>
-                </linearGradient>
-            </defs>
+        <div style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity: phase.isActive ? 1 : 0,
+            pointerEvents: phase.isActive ? 'auto' : 'none'
+        }}>
+            {/* Text */}
+            <div style={{
+                textAlign: 'center',
+                opacity: textOpacity,
+                transform: `translateY(${textY}px)`
+            }}>
+                <div style={{
+                    fontSize: 54,
+                    fontWeight: 700,
+                    fontFamily: BRAND.fontHeading,
+                    color: '#ffffff',
+                }}>
+                    Create Digital Products Instantly
+                </div>
+                <div style={{
+                    fontSize: 34,
+                    fontWeight: 400,
+                    fontFamily: BRAND.fontHeading,
+                    color: '#a0a0a0',
+                    marginTop: 14,
+                }}>
+                    AI transforms knowledge into courses, PDFs, toolkits
+                </div>
+            </div>
 
-            {/* Source brain (fading) */}
-            <g transform="translate(70, 160)" opacity={entryProgress * (1 - morphProgress * 0.8)}>
-                <ellipse cx="0" cy="0" rx="35" ry="30" fill="none" stroke="#ffffff" strokeWidth="2"/>
-                <ellipse cx="-12" cy="5" rx="16" ry="20" fill="none" stroke="#ffffff" strokeWidth="1.5" opacity="0.7"/>
-                <ellipse cx="12" cy="5" rx="16" ry="20" fill="none" stroke="#ffffff" strokeWidth="1.5" opacity="0.7"/>
-                <text textAnchor="middle" dominantBaseline="central" fontSize="11" fill="#888888" y="50" fontFamily="'DM Sans', sans-serif">Knowledge</text>
-            </g>
+            {/* SVG */}
+            <div style={{ marginTop: 50 }}>
+                <svg width="700" height="320" viewBox="0 0 700 320" style={{ display: 'block', margin: '0 auto' }}>
+                    <defs>
+                        <filter id="product-glow-4">
+                            <feGaussianBlur stdDeviation="4" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                        <linearGradient id="flow-grad-4" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stopColor="#ffffff"/>
+                            <stop offset="100%" stopColor={BRAND.primary}/>
+                        </linearGradient>
+                    </defs>
 
-            {/* Flowing streams to products */}
-            {products.map((product, i) => {
-                const streamProgress = interpolate(frame, [20 + i * 15, 60 + i * 15], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-                const streamPath = `M 120 160 Q ${150 + i * 40} ${120 + Math.sin(i) * 40} ${product.x - 35} ${product.y}`;
-
-                return (
-                    <g key={i}>
-                        <path
-                            d={streamPath}
-                            fill="none"
-                            stroke="url(#flow-grad)"
-                            strokeWidth="2"
-                            strokeDasharray="8 4"
-                            strokeDashoffset={-frame * 2}
-                            opacity={streamProgress * 0.6}
-                        />
-                        {Array.from({ length: 4 }, (_, j) => {
-                            const t = ((frame * 0.03 + j * 0.25) % 1) * streamProgress;
-                            const px = 120 + t * (product.x - 35 - 120);
-                            const py = 160 + Math.sin(t * Math.PI) * -40 + t * (product.y - 160);
-                            return (
-                                <circle key={`p-${i}-${j}`} cx={px} cy={py} r="3" fill={BRAND.primary} opacity={streamProgress * 0.8}/>
-                            );
-                        })}
-                    </g>
-                );
-            })}
-
-            {/* Product icons */}
-            {products.map((product, i) => {
-                const productProgress = interpolate(frame, [40 + i * 15, 70 + i * 15], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-                const bounce = Math.sin(frame * 0.08 + i) * 5;
-
-                return (
-                    <g key={`prod-${i}`} transform={`translate(${product.x}, ${product.y + bounce})`} opacity={productProgress}>
-                        <rect x="-40" y="-30" width="80" height="60" rx="8" fill="#1a1a2e" stroke={BRAND.primary} strokeWidth="2"/>
-
-                        {product.icon === 'play' && (
-                            <g>
-                                <circle r="16" fill="none" stroke={BRAND.primary} strokeWidth="2"/>
-                                <polygon points="-5,-8 -5,8 8,0" fill={BRAND.primary}/>
-                            </g>
-                        )}
-                        {product.icon === 'doc' && (
-                            <g>
-                                <rect x="-10" y="-15" width="20" height="28" rx="2" fill="none" stroke={BRAND.primary} strokeWidth="2"/>
-                                <line x1="-5" y1="-7" x2="5" y2="-7" stroke={BRAND.primary} strokeWidth="1.5"/>
-                                <line x1="-5" y1="0" x2="5" y2="0" stroke={BRAND.primary} strokeWidth="1.5"/>
-                                <line x1="-5" y1="7" x2="2" y2="7" stroke={BRAND.primary} strokeWidth="1.5"/>
-                            </g>
-                        )}
-                        {product.icon === 'tools' && (
-                            <g>
-                                <rect x="-12" y="-6" width="24" height="12" rx="3" fill="none" stroke={BRAND.primary} strokeWidth="2"/>
-                                <circle cx="-4" cy="0" r="3" fill="none" stroke={BRAND.primary} strokeWidth="1.5"/>
-                                <rect x="2" y="-2" width="6" height="4" rx="1" fill="none" stroke={BRAND.primary} strokeWidth="1.5"/>
-                            </g>
-                        )}
-
-                        <text y="45" textAnchor="middle" fontSize="12" fill="#888888" fontFamily="'DM Sans', sans-serif">
-                            {product.type === 'course' ? 'Courses' : product.type === 'pdf' ? 'PDFs' : 'Toolkits'}
+                    {/* Source brain (fading as products form) */}
+                    <g transform="translate(70, 160)" opacity={(1 - materializeProgress * 0.9) * contentVisibility}>
+                        <ellipse cx="0" cy="0" rx="35" ry="30" fill="none" stroke="#ffffff" strokeWidth="2"/>
+                        <text textAnchor="middle" fontSize="11" fill="#a0a0a0" y="50" fontFamily={BRAND.fontHeading}>
+                            Knowledge
                         </text>
                     </g>
-                );
-            })}
 
-            {/* AI sparkle */}
-            <g transform="translate(350, 70)" opacity={morphProgress}>
-                <polygon points="0,-12 3,-3 12,-3 5,2 8,12 0,6 -8,12 -5,2 -12,-3 -3,-3" fill={BRAND.secondary} opacity="0.8"/>
-            </g>
-        </svg>
-    );
-};
+                    {/* Flowing streams */}
+                    {products.map((product, i) => {
+                        const streamProgress = interpolate(localFrame, [10 + i * 12, 50 + i * 12], [0, 1], {
+                            extrapolateLeft: 'clamp',
+                            extrapolateRight: 'clamp'
+                        });
 
-// === SCENE 5: LINK BIO BUILDER - Website cards with analytics ===
-const LinkBioBuilderSVG: React.FC<{ frame: number }> = ({ frame }) => {
-    const entryProgress = interpolate(frame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
-
-    const cards = [
-        { x: 200, y: 140, delay: 0, rotation: -8 },
-        { x: 350, y: 120, delay: 10, rotation: 0 },
-        { x: 500, y: 140, delay: 20, rotation: 8 },
-    ];
-
-    return (
-        <svg width="700" height="320" viewBox="0 0 700 320" style={{ margin: '0 auto' }}>
-            <defs>
-                <filter id="card-shadow">
-                    <feDropShadow dx="0" dy="4" stdDeviation="8" floodColor="#000000" floodOpacity="0.3"/>
-                </filter>
-                <linearGradient id="analytics-grad" x1="0%" y1="100%" x2="0%" y2="0%">
-                    <stop offset="0%" stopColor={BRAND.primary} stopOpacity="0.3"/>
-                    <stop offset="100%" stopColor={BRAND.primary} stopOpacity="0.8"/>
-                </linearGradient>
-            </defs>
-
-            {/* Website cards */}
-            {cards.map((card, i) => {
-                const cardProgress = interpolate(frame, [card.delay, card.delay + 25], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-                const hover = Math.sin(frame * 0.06 + i) * 3;
-
-                return (
-                    <g key={i} transform={`translate(${card.x}, ${card.y + hover}) rotate(${card.rotation})`} opacity={cardProgress} filter="url(#card-shadow)">
-                        <rect x="-60" y="-75" width="120" height="150" rx="8" fill="#1a1a2e" stroke="#333333" strokeWidth="1"/>
-                        <rect x="-60" y="-75" width="120" height="18" rx="8" fill="#252530"/>
-                        <circle cx="-48" cy="-66" r="3" fill="#ff5f57"/>
-                        <circle cx="-38" cy="-66" r="3" fill="#ffbd2e"/>
-                        <circle cx="-28" cy="-66" r="3" fill="#28ca41"/>
-
-                        <rect x="-48" y="-45" width="60" height="7" rx="2" fill="#333333"/>
-                        <rect x="-48" y="-32" width="42" height="5" rx="2" fill="#2a2a35"/>
-                        <rect x="-48" y="-22" width="52" height="5" rx="2" fill="#2a2a35"/>
-
-                        <circle cx="30" cy="-32" r="15" fill="none" stroke={BRAND.primary} strokeWidth="2"/>
-
-                        {[0, 1, 2].map((j) => (
-                            <rect key={j} x="-48" y={-2 + j * 22} width="96" height="16" rx="4" fill={j === 0 ? BRAND.primary : '#2a2a35'} opacity={j === 0 ? 0.8 : 0.6}/>
-                        ))}
-                    </g>
-                );
-            })}
-
-            {/* Analytics */}
-            <g transform="translate(100, 240)" opacity={interpolate(frame, [40, 60], [0, 1], { extrapolateRight: 'clamp' })}>
-                <rect x="-22" y="-18" width="44" height="36" rx="4" fill="#1a1a2e" stroke={BRAND.primary} strokeWidth="1.5"/>
-                {[0, 1, 2, 3].map((i) => {
-                    const h = 8 + Math.sin(frame * 0.1 + i) * 6;
-                    return <rect key={i} x={-16 + i * 10} y={12 - h} width="5" height={h} rx="1" fill="url(#analytics-grad)"/>;
-                })}
-            </g>
-
-            {/* Eye icon */}
-            <g transform="translate(600, 240)" opacity={interpolate(frame, [50, 70], [0, 1], { extrapolateRight: 'clamp' })}>
-                <ellipse cx="0" cy="0" rx="18" ry="10" fill="none" stroke={BRAND.primary} strokeWidth="2"/>
-                <circle cx="0" cy="0" r="5" fill={BRAND.primary}/>
-                <circle cx="0" cy="0" r="2" fill="#ffffff"/>
-            </g>
-
-            {/* Connection lines */}
-            <g opacity={interpolate(frame, [60, 80], [0, 0.4], { extrapolateRight: 'clamp' })}>
-                <path d="M 122 240 Q 180 260 260 200" fill="none" stroke={BRAND.primary} strokeWidth="1" strokeDasharray="4 4"/>
-                <path d="M 440 200 Q 520 260 578 240" fill="none" stroke={BRAND.primary} strokeWidth="1" strokeDasharray="4 4"/>
-            </g>
-        </svg>
-    );
-};
-
-// === SCENE 6: EMAIL AUTOMATION - Envelope to money funnel ===
-const EmailAutomationSVG: React.FC<{ frame: number }> = ({ frame }) => {
-    const entryProgress = interpolate(frame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
-    const funnelProgress = interpolate(frame, [30, 70], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-
-    const emailCount = 5;
-
-    return (
-        <svg width="700" height="320" viewBox="0 0 700 320" style={{ margin: '0 auto' }}>
-            <defs>
-                <linearGradient id="funnel-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor={BRAND.primary} stopOpacity="0.6"/>
-                    <stop offset="100%" stopColor={BRAND.secondary} stopOpacity="0.9"/>
-                </linearGradient>
-                <filter id="email-glow">
-                    <feGaussianBlur stdDeviation="3" result="blur"/>
-                    <feMerge>
-                        <feMergeNode in="blur"/>
-                        <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                </filter>
-            </defs>
-
-            {/* Funnel shape */}
-            <g opacity={funnelProgress}>
-                <path
-                    d="M 250 50 L 450 50 L 400 140 L 400 220 L 300 220 L 300 140 Z"
-                    fill="none"
-                    stroke={BRAND.primary}
-                    strokeWidth="2"
-                    strokeDasharray={400}
-                    strokeDashoffset={400 * (1 - funnelProgress)}
-                />
-                <line x1="265" y1="85" x2="435" y2="85" stroke={BRAND.primary} strokeWidth="1" opacity="0.4"/>
-                <line x1="280" y1="120" x2="420" y2="120" stroke={BRAND.primary} strokeWidth="1" opacity="0.4"/>
-            </g>
-
-            {/* Emails entering funnel */}
-            {Array.from({ length: emailCount }, (_, i) => {
-                const emailProgress = ((frame * 0.025 + i * 0.2) % 1);
-                const x = 80 + emailProgress * 170;
-                const y = 30 + emailProgress * 30 + Math.sin(emailProgress * Math.PI) * -20;
-                const scale = 1 - emailProgress * 0.3;
-                const opacity = emailProgress < 0.9 ? entryProgress : entryProgress * (1 - (emailProgress - 0.9) * 10);
-
-                return (
-                    <g key={i} transform={`translate(${x}, ${y}) scale(${scale})`} opacity={opacity * 0.8}>
-                        <rect x="-18" y="-10" width="36" height="20" rx="2" fill="#1a1a2e" stroke="#ffffff" strokeWidth="1.5"/>
-                        <path d="M -18 -10 L 0 4 L 18 -10" fill="none" stroke="#ffffff" strokeWidth="1.5"/>
-                    </g>
-                );
-            })}
-
-            {/* Money coming out */}
-            {Array.from({ length: 4 }, (_, i) => {
-                const moneyProgress = interpolate(frame, [60 + i * 12, 90 + i * 12], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-                const y = 240 + moneyProgress * 50;
-                const spread = (i - 1.5) * 28;
-
-                return (
-                    <g key={`money-${i}`} transform={`translate(${350 + spread}, ${y})`} opacity={moneyProgress} filter="url(#email-glow)">
-                        <circle r="16" fill={BRAND.secondary} opacity="0.3"/>
-                        <circle r="12" fill="none" stroke={BRAND.secondary} strokeWidth="2"/>
-                        <text textAnchor="middle" dominantBaseline="central" fontSize="14" fill={BRAND.secondary} fontWeight="bold">$</text>
-                    </g>
-                );
-            })}
-
-            {/* Side flow lines */}
-            <g opacity={entryProgress * 0.5}>
-                <path d="M 30 100 Q 80 70 130 90" fill="none" stroke="#ffffff" strokeWidth="1" strokeDasharray="4 4" strokeDashoffset={-frame}/>
-                <path d="M 30 150 Q 100 130 160 120" fill="none" stroke="#ffffff" strokeWidth="1" strokeDasharray="4 4" strokeDashoffset={-frame}/>
-                <path d="M 500 100 Q 550 70 600 90" fill="none" stroke={BRAND.secondary} strokeWidth="1" strokeDasharray="4 4" strokeDashoffset={frame}/>
-                <path d="M 450 150 Q 530 130 600 150" fill="none" stroke={BRAND.secondary} strokeWidth="1" strokeDasharray="4 4" strokeDashoffset={frame}/>
-            </g>
-        </svg>
-    );
-};
-
-// === SCENE 7: PAYMENT INTEGRATION - Cards orbiting dashboard ===
-const PaymentIntegrationSVG: React.FC<{ frame: number }> = ({ frame }) => {
-    const entryProgress = interpolate(frame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
-    const dashboardProgress = interpolate(frame, [15, 45], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-
-    const revenueValue = Math.floor(interpolate(frame, [40, 100], [0, 12847], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
-
-    return (
-        <svg width="700" height="320" viewBox="0 0 700 320" style={{ margin: '0 auto' }}>
-            <defs>
-                <filter id="dashboard-glow">
-                    <feGaussianBlur stdDeviation="5" result="blur"/>
-                    <feMerge>
-                        <feMergeNode in="blur"/>
-                        <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                </filter>
-            </defs>
-
-            {/* Central dashboard */}
-            <g transform="translate(350, 160)" opacity={dashboardProgress}>
-                <rect x="-100" y="-70" width="200" height="140" rx="12" fill="#1a1a2e" stroke={BRAND.primary} strokeWidth="2" filter="url(#dashboard-glow)"/>
-
-                <text y="-35" textAnchor="middle" fontSize="13" fill="#666666" fontFamily="'DM Sans', sans-serif">Revenue</text>
-                <text y="0" textAnchor="middle" fontSize="36" fill="#ffffff" fontWeight="bold" fontFamily="'DM Sans', sans-serif">
-                    ${revenueValue.toLocaleString()}
-                </text>
-
-                <g transform="translate(0, 40)">
-                    {Array.from({ length: 7 }, (_, i) => {
-                        const barHeight = 16 + Math.sin(frame * 0.1 + i * 0.8) * 12;
                         return (
-                            <rect key={i} x={-66 + i * 20} y={-barHeight} width="14" height={barHeight} rx="2" fill={BRAND.primary} opacity={0.6 + i * 0.05}/>
+                            <g key={`stream-${i}`} opacity={streamProgress * contentVisibility * 0.6}>
+                                <path
+                                    d={`M 120 160 Q ${180 + i * 30} ${100 + i * 20} ${product.x - 40} ${product.y}`}
+                                    fill="none"
+                                    stroke="url(#flow-grad-4)"
+                                    strokeWidth="2"
+                                    strokeDasharray="8 4"
+                                    strokeDashoffset={-localFrame * 2}
+                                />
+                            </g>
                         );
                     })}
-                </g>
-            </g>
 
-            {/* Orbiting payment icons */}
-            {Array.from({ length: 5 }, (_, i) => {
-                const orbitAngle = (frame * 0.025) + (i / 5) * Math.PI * 2;
-                const orbitRadius = 150;
-                const x = 350 + Math.cos(orbitAngle) * orbitRadius;
-                const y = 160 + Math.sin(orbitAngle) * orbitRadius * 0.5;
-                const scale = 0.8 + Math.sin(orbitAngle) * 0.2;
-                const iconOpacity = entryProgress * (0.5 + Math.sin(orbitAngle) * 0.3);
+                    {/* Product cards - transform toward card shapes during morph-out */}
+                    {products.map((product, i) => {
+                        const delay = i * 0.2;
+                        const productForm = interpolate(materializeProgress, [delay, delay + 0.5], [0, 1], {
+                            extrapolateLeft: 'clamp',
+                            extrapolateRight: 'clamp'
+                        });
+                        const bounce = Math.sin(localFrame * 0.08 + i) * 5 * contentVisibility;
 
-                return (
-                    <g key={i} transform={`translate(${x}, ${y}) scale(${scale})`} opacity={iconOpacity}>
-                        <rect x="-24" y="-15" width="48" height="30" rx="4" fill="#252530" stroke={i % 2 === 0 ? BRAND.primary : BRAND.secondary} strokeWidth="1.5"/>
-                        <rect x="-18" y="-8" width="16" height="3" rx="1" fill={i % 2 === 0 ? BRAND.primary : BRAND.secondary} opacity="0.6"/>
-                        <rect x="-18" y="2" width="10" height="2" rx="1" fill="#444444"/>
-                        <rect x="-4" y="2" width="10" height="2" rx="1" fill="#444444"/>
-                        <rect x="10" y="2" width="10" height="2" rx="1" fill="#444444"/>
+                        // During morph to cards: reshape
+                        const cardWidth = interpolate(toCardsProgress, [0, 1], [80, 100]);
+                        const cardHeight = interpolate(toCardsProgress, [0, 1], [60, 130]);
+
+                        return (
+                            <g key={i}
+                               transform={`translate(${product.x}, ${product.y + bounce})`}
+                               opacity={productForm * contentVisibility}
+                               filter="url(#product-glow-4)">
+                                <rect
+                                    x={-cardWidth/2} y={-cardHeight/2}
+                                    width={cardWidth} height={cardHeight}
+                                    rx="8"
+                                    fill="#1a1a2e"
+                                    stroke={BRAND.primary}
+                                    strokeWidth="2"
+                                />
+
+                                {/* Icons */}
+                                {product.icon === 'play' && (
+                                    <g opacity={1 - toCardsProgress * 0.8}>
+                                        <circle r="16" fill="none" stroke={BRAND.primary} strokeWidth="2"/>
+                                        <polygon points="-5,-8 -5,8 8,0" fill={BRAND.primary}/>
+                                    </g>
+                                )}
+                                {product.icon === 'doc' && (
+                                    <g opacity={1 - toCardsProgress * 0.8}>
+                                        <rect x="-10" y="-15" width="20" height="28" rx="2"
+                                              fill="none" stroke={BRAND.primary} strokeWidth="2"/>
+                                        <line x1="-5" y1="-7" x2="5" y2="-7" stroke={BRAND.primary} strokeWidth="1.5"/>
+                                        <line x1="-5" y1="0" x2="5" y2="0" stroke={BRAND.primary} strokeWidth="1.5"/>
+                                    </g>
+                                )}
+                                {product.icon === 'tools' && (
+                                    <g opacity={1 - toCardsProgress * 0.8}>
+                                        <rect x="-12" y="-6" width="24" height="12" rx="3"
+                                              fill="none" stroke={BRAND.primary} strokeWidth="2"/>
+                                        <circle cx="-4" cy="0" r="3" fill="none" stroke={BRAND.primary} strokeWidth="1.5"/>
+                                    </g>
+                                )}
+
+                                <text y={cardHeight/2 + 20} textAnchor="middle" fontSize="12"
+                                      fill="#a0a0a0" fontFamily={BRAND.fontHeading}
+                                      opacity={1 - toCardsProgress * 0.5}>
+                                    {product.type === 'course' ? 'Courses' : product.type === 'pdf' ? 'PDFs' : 'Toolkits'}
+                                </text>
+                            </g>
+                        );
+                    })}
+
+                    {/* AI sparkle */}
+                    <g transform="translate(350, 70)" opacity={materializeProgress * contentVisibility}>
+                        <polygon points="0,-12 3,-3 12,-3 5,2 8,12 0,6 -8,12 -5,2 -12,-3 -3,-3"
+                                 fill={BRAND.secondary} opacity="0.9"/>
                     </g>
-                );
-            })}
-        </svg>
+                </svg>
+            </div>
+        </div>
     );
 };
 
-// === SCENE 8: LAUNCH WORKFLOWS - Rocket with milestones ===
-const LaunchWorkflowsSVG: React.FC<{ frame: number }> = ({ frame }) => {
-    const entryProgress = interpolate(frame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
-    const rocketProgress = interpolate(frame, [20, 100], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+// ============================================================================
+// SCENES 5-11: Continuing the pattern with morphing transitions
+// ============================================================================
 
+// Scene 5: Link Bio Builder
+const Scene5_LinkBioBuilder: React.FC<{ frame: number; phase: ReturnType<typeof getScenePhase> }> = ({ frame, phase }) => {
+    const { localFrame, morphInProgress, morphOutProgress, contentVisibility } = phase;
+
+    const cards = [
+        { x: 200, y: 140, rotation: -8 },
+        { x: 350, y: 120, rotation: 0 },
+        { x: 500, y: 140, rotation: 8 },
+    ];
+
+    const textOpacity = contentVisibility;
+    const textY = interpolate(morphInProgress, [0, 1], [30, 0]);
+
+    // Cards morph from product shapes
+    const cardForm = morphInProgress;
+
+    // During morph-out: cards stack and become envelopes
+    const toEnvelopeProgress = interpolate(morphOutProgress, [0, 1], [1, 0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    return (
+        <div style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity: phase.isActive ? 1 : 0,
+        }}>
+            <div style={{ textAlign: 'center', opacity: textOpacity, transform: `translateY(${textY}px)` }}>
+                <div style={{ fontSize: 52, fontWeight: 700, fontFamily: BRAND.fontHeading, color: '#ffffff' }}>
+                    Beautiful Link-In-Bio Pages
+                </div>
+                <div style={{ fontSize: 34, fontWeight: 400, fontFamily: BRAND.fontHeading, color: '#a0a0a0', marginTop: 14 }}>
+                    Custom landing pages with built-in analytics
+                </div>
+            </div>
+
+            <div style={{ marginTop: 50 }}>
+                <svg width="700" height="320" viewBox="0 0 700 320" style={{ display: 'block', margin: '0 auto' }}>
+                    <defs>
+                        <filter id="card-shadow-5">
+                            <feDropShadow dx="0" dy="4" stdDeviation="8" floodColor="#000000" floodOpacity="0.3"/>
+                        </filter>
+                    </defs>
+
+                    {cards.map((card, i) => {
+                        const delay = i * 0.15;
+                        const cardAppear = interpolate(cardForm, [delay, delay + 0.5], [0, 1], {
+                            extrapolateLeft: 'clamp', extrapolateRight: 'clamp'
+                        });
+                        const hover = Math.sin(localFrame * 0.06 + i) * 3;
+
+                        // During envelope morph: cards move together
+                        const envelopeX = interpolate(toEnvelopeProgress, [0, 1], [card.x, 350]);
+                        const envelopeY = interpolate(toEnvelopeProgress, [0, 1], [card.y, 150]);
+                        const envelopeRotation = interpolate(toEnvelopeProgress, [0, 1], [card.rotation, 0]);
+
+                        return (
+                            <g key={i}
+                               transform={`translate(${envelopeX}, ${envelopeY + hover}) rotate(${envelopeRotation})`}
+                               opacity={cardAppear * contentVisibility}
+                               filter="url(#card-shadow-5)">
+                                <rect x="-60" y="-75" width="120" height="150" rx="8"
+                                      fill="#1a1a2e" stroke="#444444" strokeWidth="1"/>
+                                <rect x="-60" y="-75" width="120" height="18" rx="8" fill="#252530"/>
+                                <circle cx="-48" cy="-66" r="3" fill="#ff5f57"/>
+                                <circle cx="-38" cy="-66" r="3" fill="#ffbd2e"/>
+                                <circle cx="-28" cy="-66" r="3" fill="#28ca41"/>
+
+                                {[0, 1, 2].map((j) => (
+                                    <rect key={j} x="-48" y={-2 + j * 22} width="96" height="16" rx="4"
+                                          fill={j === 0 ? BRAND.primary : '#2a2a35'} opacity={j === 0 ? 0.8 : 0.6}/>
+                                ))}
+                            </g>
+                        );
+                    })}
+                </svg>
+            </div>
+        </div>
+    );
+};
+
+// Scene 6: Email Automation
+const Scene6_EmailAutomation: React.FC<{ frame: number; phase: ReturnType<typeof getScenePhase> }> = ({ frame, phase }) => {
+    const { localFrame, morphInProgress, morphOutProgress, contentVisibility } = phase;
+
+    const textOpacity = contentVisibility;
+    const textY = interpolate(morphInProgress, [0, 1], [30, 0]);
+
+    const funnelForm = interpolate(localFrame, [20, 60], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+    // Morph-out: funnel transforms into dashboard shape
+    const toDashboardProgress = interpolate(morphOutProgress, [0, 1], [1, 0], {
+        extrapolateLeft: 'clamp', extrapolateRight: 'clamp'
+    });
+
+    return (
+        <div style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity: phase.isActive ? 1 : 0,
+        }}>
+            <div style={{ textAlign: 'center', opacity: textOpacity, transform: `translateY(${textY}px)` }}>
+                <div style={{ fontSize: 54, fontWeight: 700, fontFamily: BRAND.fontHeading, color: '#ffffff' }}>
+                    Smart Email Campaigns
+                </div>
+                <div style={{ fontSize: 34, fontWeight: 400, fontFamily: BRAND.fontHeading, color: '#a0a0a0', marginTop: 14 }}>
+                    Automated sequences that convert followers to customers
+                </div>
+            </div>
+
+            <div style={{ marginTop: 50 }}>
+                <svg width="700" height="320" viewBox="0 0 700 320" style={{ display: 'block', margin: '0 auto' }}>
+                    <defs>
+                        <filter id="email-glow-6">
+                            <feGaussianBlur stdDeviation="3" result="blur"/>
+                            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                    </defs>
+
+                    {/* Funnel - morphs toward dashboard rectangle */}
+                    <g opacity={funnelForm * contentVisibility}>
+                        <path d={toDashboardProgress < 0.5
+                            ? "M 250 50 L 450 50 L 400 140 L 400 220 L 300 220 L 300 140 Z"
+                            : `M ${250 + toDashboardProgress * 50} ${50 + toDashboardProgress * 40}
+                               L ${450 - toDashboardProgress * 50} ${50 + toDashboardProgress * 40}
+                               L ${400 - toDashboardProgress * 50} ${140 + toDashboardProgress * 20}
+                               L ${400 - toDashboardProgress * 50} ${220 - toDashboardProgress * 30}
+                               L ${300 + toDashboardProgress * 50} ${220 - toDashboardProgress * 30}
+                               L ${300 + toDashboardProgress * 50} ${140 + toDashboardProgress * 20} Z`}
+                              fill="none" stroke={BRAND.primary} strokeWidth="2"
+                              strokeDasharray={400} strokeDashoffset={400 * (1 - funnelForm)}/>
+                    </g>
+
+                    {/* Emails entering */}
+                    {Array.from({ length: 5 }, (_, i) => {
+                        const progress = ((localFrame * 0.025 + i * 0.2) % 1);
+                        const x = 80 + progress * 170;
+                        const y = 30 + progress * 30 + Math.sin(progress * Math.PI) * -20;
+
+                        return (
+                            <g key={i} transform={`translate(${x}, ${y}) scale(${1 - progress * 0.3})`}
+                               opacity={contentVisibility * (1 - toDashboardProgress * 0.8) * (progress < 0.9 ? 0.8 : (1 - progress) * 8)}>
+                                <rect x="-18" y="-10" width="36" height="20" rx="2"
+                                      fill="#1a1a2e" stroke="#ffffff" strokeWidth="1.5"/>
+                                <path d="M -18 -10 L 0 4 L 18 -10" fill="none" stroke="#ffffff" strokeWidth="1.5"/>
+                            </g>
+                        );
+                    })}
+
+                    {/* Money output - move toward center during morph */}
+                    {Array.from({ length: 4 }, (_, i) => {
+                        const moneyProgress = interpolate(localFrame, [60 + i * 12, 90 + i * 12], [0, 1], {
+                            extrapolateLeft: 'clamp', extrapolateRight: 'clamp'
+                        });
+                        const morphX = interpolate(toDashboardProgress, [0, 1], [350 + (i - 1.5) * 28, 350]);
+                        const morphY = interpolate(toDashboardProgress, [0, 1], [240 + moneyProgress * 40, 160]);
+
+                        return (
+                            <g key={`money-${i}`} transform={`translate(${morphX}, ${morphY})`}
+                               opacity={moneyProgress * contentVisibility} filter="url(#email-glow-6)">
+                                <circle r="16" fill={BRAND.secondary} opacity="0.3"/>
+                                <circle r="12" fill="none" stroke={BRAND.secondary} strokeWidth="2"/>
+                                <text textAnchor="middle" dominantBaseline="central" fontSize="14"
+                                      fill={BRAND.secondary} fontWeight="bold">$</text>
+                            </g>
+                        );
+                    })}
+                </svg>
+            </div>
+        </div>
+    );
+};
+
+// Scene 7: Payment Integration
+const Scene7_PaymentIntegration: React.FC<{ frame: number; phase: ReturnType<typeof getScenePhase> }> = ({ frame, phase }) => {
+    const { localFrame, morphInProgress, morphOutProgress, contentVisibility } = phase;
+
+    const textOpacity = contentVisibility;
+    const textY = interpolate(morphInProgress, [0, 1], [30, 0]);
+
+    const dashboardForm = interpolate(localFrame, [10, 40], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    const revenueValue = Math.floor(interpolate(localFrame, [40, 100], [0, 12847], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
+
+    // Morph-out: dashboard transforms into rocket shape
+    const toRocketProgress = interpolate(morphOutProgress, [0, 1], [1, 0], {
+        extrapolateLeft: 'clamp', extrapolateRight: 'clamp'
+    });
+
+    return (
+        <div style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity: phase.isActive ? 1 : 0,
+        }}>
+            <div style={{ textAlign: 'center', opacity: textOpacity, transform: `translateY(${textY}px)` }}>
+                <div style={{ fontSize: 52, fontWeight: 700, fontFamily: BRAND.fontHeading, color: '#ffffff' }}>
+                    Instant Payment Processing
+                </div>
+                <div style={{ fontSize: 34, fontWeight: 400, fontFamily: BRAND.fontHeading, color: '#a0a0a0', marginTop: 14 }}>
+                    Seamless transactions with real-time dashboards
+                </div>
+            </div>
+
+            <div style={{ marginTop: 50 }}>
+                <svg width="700" height="320" viewBox="0 0 700 320" style={{ display: 'block', margin: '0 auto' }}>
+                    <defs>
+                        <filter id="dash-glow-7">
+                            <feGaussianBlur stdDeviation="5" result="blur"/>
+                            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                    </defs>
+
+                    {/* Dashboard - morphs toward rocket starting position */}
+                    <g transform={`translate(${interpolate(toRocketProgress, [0, 1], [350, 120])}, ${interpolate(toRocketProgress, [0, 1], [160, 230])}) scale(${1 - toRocketProgress * 0.5})`}
+                       opacity={dashboardForm * contentVisibility}>
+                        <rect x="-100" y="-70" width="200" height="140" rx={12 + toRocketProgress * 60}
+                              fill="#1a1a2e" stroke={BRAND.primary} strokeWidth="2" filter="url(#dash-glow-7)"/>
+                        <text y="-35" textAnchor="middle" fontSize="13" fill="#888888" fontFamily={BRAND.fontHeading}
+                              opacity={1 - toRocketProgress}>
+                            Revenue
+                        </text>
+                        <text y="0" textAnchor="middle" fontSize="36" fill="#ffffff" fontWeight="bold" fontFamily={BRAND.fontHeading}
+                              opacity={1 - toRocketProgress}>
+                            ${revenueValue.toLocaleString()}
+                        </text>
+
+                        <g transform="translate(0, 40)" opacity={1 - toRocketProgress * 0.8}>
+                            {Array.from({ length: 7 }, (_, i) => {
+                                const h = 16 + Math.sin(localFrame * 0.1 + i * 0.8) * 12;
+                                return <rect key={i} x={-66 + i * 20} y={-h} width="14" height={h} rx="2"
+                                             fill={BRAND.primary} opacity={0.6 + i * 0.05}/>;
+                            })}
+                        </g>
+                    </g>
+
+                    {/* Orbiting cards - spiral inward and form trajectory path during morph */}
+                    {Array.from({ length: 5 }, (_, i) => {
+                        const angle = (localFrame * 0.025) + (i / 5) * Math.PI * 2;
+                        const baseRadius = 150 - toRocketProgress * 100;
+                        const x = interpolate(toRocketProgress, [0, 1],
+                            [350 + Math.cos(angle) * baseRadius, 160 + i * 110]);
+                        const y = interpolate(toRocketProgress, [0, 1],
+                            [160 + Math.sin(angle) * 75, 220]);
+
+                        return (
+                            <g key={i} transform={`translate(${x}, ${y}) scale(${0.8 + Math.sin(angle) * 0.2})`}
+                               opacity={contentVisibility * (0.5 + Math.sin(angle) * 0.3)}>
+                                <rect x="-24" y="-15" width="48" height="30" rx={4 + toRocketProgress * 14}
+                                      fill="#252530" stroke={i % 2 === 0 ? BRAND.primary : BRAND.secondary} strokeWidth="1.5"/>
+                            </g>
+                        );
+                    })}
+                </svg>
+            </div>
+        </div>
+    );
+};
+
+// Scene 8: Launch Workflows
+const Scene8_LaunchWorkflows: React.FC<{ frame: number; phase: ReturnType<typeof getScenePhase> }> = ({ frame, phase }) => {
+    const { localFrame, morphInProgress, morphOutProgress, contentVisibility } = phase;
+
+    const textOpacity = contentVisibility;
+    const textY = interpolate(morphInProgress, [0, 1], [30, 0]);
+
+    const rocketProgress = interpolate(localFrame, [20, 100], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
     const rocketX = interpolate(rocketProgress, [0, 1], [80, 580]);
     const rocketY = 230 - Math.sin(rocketProgress * Math.PI) * 120;
+
+    // Morph-out: rocket transforms into clock center, milestones become clock ticks
+    const toClockProgress = interpolate(morphOutProgress, [0, 1], [1, 0], {
+        extrapolateLeft: 'clamp', extrapolateRight: 'clamp'
+    });
 
     const milestones = [
         { x: 160, y: 220, label: 'Idea' },
@@ -773,144 +1172,214 @@ const LaunchWorkflowsSVG: React.FC<{ frame: number }> = ({ frame }) => {
     ];
 
     return (
-        <svg width="700" height="300" viewBox="0 0 700 300" style={{ margin: '0 auto' }}>
-            <defs>
-                <filter id="rocket-glow">
-                    <feGaussianBlur stdDeviation="4" result="blur"/>
-                    <feMerge>
-                        <feMergeNode in="blur"/>
-                        <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                </filter>
-                <linearGradient id="trail-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor={BRAND.primary} stopOpacity="0"/>
-                    <stop offset="100%" stopColor={BRAND.primary} stopOpacity="0.8"/>
-                </linearGradient>
-            </defs>
+        <div style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity: phase.isActive ? 1 : 0,
+        }}>
+            <div style={{ textAlign: 'center', opacity: textOpacity, transform: `translateY(${textY}px)` }}>
+                <div style={{ fontSize: 54, fontWeight: 700, fontFamily: BRAND.fontHeading, color: '#ffffff' }}>
+                    Smart Launch Playbooks
+                </div>
+                <div style={{ fontSize: 34, fontWeight: 400, fontFamily: BRAND.fontHeading, color: '#a0a0a0', marginTop: 14 }}>
+                    AI-guided workflows from idea to income
+                </div>
+            </div>
 
-            {/* Curved trajectory */}
-            <path
-                d="M 80 230 Q 200 80 350 130 Q 500 180 620 100"
-                fill="none"
-                stroke="#333333"
-                strokeWidth="2"
-                strokeDasharray="8 8"
-                opacity={entryProgress * 0.5}
-            />
+            <div style={{ marginTop: 50 }}>
+                <svg width="700" height="300" viewBox="0 0 700 300" style={{ display: 'block', margin: '0 auto' }}>
+                    <defs>
+                        <filter id="rocket-glow-8">
+                            <feGaussianBlur stdDeviation="4" result="blur"/>
+                            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                        <linearGradient id="trail-grad-8" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stopColor={BRAND.primary} stopOpacity="0"/>
+                            <stop offset="100%" stopColor={BRAND.primary} stopOpacity="0.8"/>
+                        </linearGradient>
+                    </defs>
 
-            {/* Rocket trail */}
-            <path
-                d={`M ${Math.max(80, rocketX - 120)} ${rocketY + 15} Q ${rocketX - 60} ${rocketY + 8} ${rocketX - 15} ${rocketY}`}
-                fill="none"
-                stroke="url(#trail-grad)"
-                strokeWidth="6"
-                strokeLinecap="round"
-                opacity={rocketProgress * 0.6}
-            />
+                    {/* Trajectory - morphs into circular clock outline */}
+                    <path d={toClockProgress < 0.5
+                        ? "M 80 230 Q 200 80 350 130 Q 500 180 620 100"
+                        : `M ${350 - 75 * toClockProgress * 2} 150
+                           A ${75 * toClockProgress * 2} ${75 * toClockProgress * 2} 0 1 1 ${350 + 75 * toClockProgress * 2} 150
+                           A ${75 * toClockProgress * 2} ${75 * toClockProgress * 2} 0 1 1 ${350 - 75 * toClockProgress * 2} 150`}
+                          fill="none" stroke={toClockProgress > 0.5 ? '#ffffff' : '#333333'}
+                          strokeWidth={2 + toClockProgress} strokeDasharray="8 8"
+                          opacity={contentVisibility * (0.5 + toClockProgress * 0.5)}/>
 
-            {/* Milestones */}
-            {milestones.map((milestone, i) => {
-                const milestoneProgress = interpolate(frame, [10 + i * 20, 30 + i * 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-                const isPassed = rocketX > milestone.x;
+                    {/* Trail - fades during morph */}
+                    <path d={`M ${Math.max(80, rocketX - 120)} ${rocketY + 15} Q ${rocketX - 60} ${rocketY + 8} ${rocketX - 15} ${rocketY}`}
+                          fill="none" stroke="url(#trail-grad-8)" strokeWidth="6" strokeLinecap="round"
+                          opacity={rocketProgress * contentVisibility * 0.6 * (1 - toClockProgress)}/>
 
-                return (
-                    <g key={i} transform={`translate(${milestone.x}, ${milestone.y})`} opacity={milestoneProgress}>
-                        <circle r="18" fill={isPassed ? BRAND.primary : '#1a1a2e'} stroke={BRAND.primary} strokeWidth="2"/>
-                        <circle r="7" fill={isPassed ? '#ffffff' : BRAND.primary} opacity={isPassed ? 1 : 0.5}/>
-                        <text y="32" textAnchor="middle" fontSize="13" fill={isPassed ? BRAND.primary : '#666666'} fontFamily="'DM Sans', sans-serif" fontWeight={isPassed ? '600' : '400'}>
-                            {milestone.label}
-                        </text>
-                        {isPassed && (
-                            <path d="M -5 0 L -2 3 L 5 -3" fill="none" stroke={BRAND.primary} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                        )}
+                    {/* Milestones - morph into clock tick positions */}
+                    {milestones.map((m, i) => {
+                        const mProgress = interpolate(localFrame, [10 + i * 20, 30 + i * 20], [0, 1], {
+                            extrapolateLeft: 'clamp', extrapolateRight: 'clamp'
+                        });
+                        const isPassed = rocketX > m.x;
+
+                        // Move toward clock positions
+                        const clockAngle = (i / 3) * Math.PI * 2 - Math.PI / 2;
+                        const clockX = 350 + Math.cos(clockAngle) * 60;
+                        const clockY = 150 + Math.sin(clockAngle) * 60;
+
+                        const morphX = interpolate(toClockProgress, [0, 1], [m.x, clockX]);
+                        const morphY = interpolate(toClockProgress, [0, 1], [m.y, clockY]);
+
+                        return (
+                            <g key={i} transform={`translate(${morphX}, ${morphY})`} opacity={mProgress * contentVisibility}>
+                                <circle r={18 - toClockProgress * 12} fill={isPassed ? BRAND.primary : '#1a1a2e'} stroke={BRAND.primary} strokeWidth="2"/>
+                                <circle r={7 - toClockProgress * 4} fill={isPassed ? '#ffffff' : BRAND.primary} opacity={isPassed ? 1 : 0.5}/>
+                                <text y="32" textAnchor="middle" fontSize="13"
+                                      fill={isPassed ? BRAND.primary : '#888888'} fontFamily={BRAND.fontHeading}
+                                      opacity={1 - toClockProgress}>
+                                    {m.label}
+                                </text>
+                            </g>
+                        );
+                    })}
+
+                    {/* Rocket - morphs toward clock center and becomes clock hand */}
+                    <g transform={`translate(${interpolate(toClockProgress, [0, 1], [rocketX, 350])}, ${interpolate(toClockProgress, [0, 1], [rocketY, 150])}) rotate(${interpolate(toClockProgress, [0, 1], [-30 + Math.sin(rocketProgress * Math.PI) * 20, 0])})`}
+                       opacity={contentVisibility} filter="url(#rocket-glow-8)">
+                        <ellipse cx="0" cy="0" rx={12 - toClockProgress * 7} ry={24 - toClockProgress * 19} fill="#ffffff"/>
+                        <path d="M -8 -20 Q 0 -36 8 -20" fill={BRAND.primary} opacity={1 - toClockProgress}/>
+                        <circle cy="-6" r={5 * (1 - toClockProgress * 0.5)} fill="#1a1a2e" stroke={BRAND.primary} strokeWidth="1.5"/>
+                        <path d="M -12 12 L -20 24 L -8 20 Z" fill={BRAND.primary} opacity={1 - toClockProgress}/>
+                        <path d="M 12 12 L 20 24 L 8 20 Z" fill={BRAND.primary} opacity={1 - toClockProgress}/>
+                        <ellipse cy="28" rx={6 * (1 - toClockProgress)} ry={12 * (1 - toClockProgress)} fill={BRAND.secondary} opacity={(0.8 + Math.sin(localFrame * 0.3) * 0.2) * (1 - toClockProgress)}/>
                     </g>
-                );
-            })}
-
-            {/* Rocket */}
-            <g transform={`translate(${rocketX}, ${rocketY}) rotate(${-30 + Math.sin(rocketProgress * Math.PI) * 20})`} opacity={entryProgress} filter="url(#rocket-glow)">
-                <ellipse cx="0" cy="0" rx="12" ry="24" fill="#ffffff"/>
-                <path d="M -8 -20 Q 0 -36 8 -20" fill={BRAND.primary}/>
-                <circle cy="-6" r="5" fill="#1a1a2e" stroke={BRAND.primary} strokeWidth="1.5"/>
-                <path d="M -12 12 L -20 24 L -8 20 Z" fill={BRAND.primary}/>
-                <path d="M 12 12 L 20 24 L 8 20 Z" fill={BRAND.primary}/>
-                <ellipse cy="28" rx="6" ry="12" fill={BRAND.secondary} opacity={0.8 + Math.sin(frame * 0.3) * 0.2}/>
-                <ellipse cy="26" rx="4" ry="8" fill="#ffffff" opacity="0.6"/>
-            </g>
-        </svg>
+                </svg>
+            </div>
+        </div>
     );
 };
 
-// === SCENE 9: SPEED PROMISE - Clock dissolving to money ===
-const SpeedPromiseSVG: React.FC<{ frame: number }> = ({ frame }) => {
-    const entryProgress = interpolate(frame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
-    const transformProgress = interpolate(frame, [40, 90], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+// Scene 9: Speed Promise
+const Scene9_SpeedPromise: React.FC<{ frame: number; phase: ReturnType<typeof getScenePhase> }> = ({ frame, phase }) => {
+    const { localFrame, morphInProgress, morphOutProgress, contentVisibility } = phase;
 
-    const handRotation = frame * 15;
+    const textOpacity = contentVisibility;
+    const textScale = spring({ frame: localFrame, fps: 30, config: { stiffness: 150, damping: 15 } });
+
+    const transformProgress = interpolate(localFrame, [40, 90], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    const handRotation = localFrame * 15;
+
+    // Morph-out: money coins transform into people figures
+    const toPeopleProgress = interpolate(morphOutProgress, [0, 1], [1, 0], {
+        extrapolateLeft: 'clamp', extrapolateRight: 'clamp'
+    });
+
+    // Target figure positions for next scene
+    const figurePositions = [
+        { x: 175, y: 170 },
+        { x: 300, y: 170 },
+        { x: 425, y: 170 },
+    ];
 
     return (
-        <svg width="600" height="320" viewBox="0 0 600 320" style={{ margin: '0 auto' }}>
-            <defs>
-                <filter id="time-glow">
-                    <feGaussianBlur stdDeviation="5" result="blur"/>
-                    <feMerge>
-                        <feMergeNode in="blur"/>
-                        <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                </filter>
-                <radialGradient id="dissolve-grad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor={BRAND.secondary} stopOpacity={transformProgress}/>
-                    <stop offset="100%" stopColor={BRAND.secondary} stopOpacity="0"/>
-                </radialGradient>
-            </defs>
+        <div style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity: phase.isActive ? 1 : 0,
+        }}>
+            <div style={{ textAlign: 'center', opacity: textOpacity, transform: `scale(${Math.min(textScale, 1)})` }}>
+                <div style={{ fontSize: 64, fontWeight: 800, fontFamily: BRAND.fontHeading, color: '#ffffff' }}>
+                    Idea To Income
+                </div>
+                <div style={{ fontSize: 38, fontWeight: 400, fontFamily: BRAND.fontHeading, color: BRAND.secondary, marginTop: 14 }}>
+                    In minutes, not months
+                </div>
+            </div>
 
-            {/* Clock (fading out) */}
-            <g transform="translate(300, 150)" opacity={entryProgress * (1 - transformProgress * 0.9)}>
-                <circle r="75" fill="none" stroke="#ffffff" strokeWidth="3"/>
-                <circle r="66" fill="none" stroke="#333333" strokeWidth="1"/>
+            <div style={{ marginTop: 50 }}>
+                <svg width="600" height="320" viewBox="0 0 600 320" style={{ display: 'block', margin: '0 auto' }}>
+                    <defs>
+                        <filter id="time-glow-9">
+                            <feGaussianBlur stdDeviation="5" result="blur"/>
+                            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                    </defs>
 
-                {Array.from({ length: 12 }, (_, i) => {
-                    const angle = (i / 12) * Math.PI * 2 - Math.PI / 2;
-                    const x1 = Math.cos(angle) * 56;
-                    const y1 = Math.sin(angle) * 56;
-                    const x2 = Math.cos(angle) * 66;
-                    const y2 = Math.sin(angle) * 66;
-                    return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#ffffff" strokeWidth="2"/>;
-                })}
-
-                <line x1="0" y1="0" x2={Math.cos((handRotation * Math.PI) / 180 - Math.PI / 2) * 40} y2={Math.sin((handRotation * Math.PI) / 180 - Math.PI / 2) * 40} stroke="#ffffff" strokeWidth="3" strokeLinecap="round"/>
-                <line x1="0" y1="0" x2={Math.cos((handRotation * 12 * Math.PI) / 180 - Math.PI / 2) * 28} y2={Math.sin((handRotation * 12 * Math.PI) / 180 - Math.PI / 2) * 28} stroke={BRAND.primary} strokeWidth="4" strokeLinecap="round"/>
-                <circle r="5" fill={BRAND.primary}/>
-            </g>
-
-            {/* Dissolve effect */}
-            <circle cx="300" cy="150" r={100 * transformProgress} fill="url(#dissolve-grad)"/>
-
-            {/* Money rain */}
-            {Array.from({ length: 10 }, (_, i) => {
-                const moneyDelay = 50 + i * 5;
-                const moneyProgress = interpolate(frame, [moneyDelay, moneyDelay + 40], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-                const startX = 150 + (i % 4) * 100 + Math.sin(i) * 25;
-                const x = startX + Math.sin(frame * 0.05 + i) * 15;
-                const y = 30 + moneyProgress * 260;
-                const rotation = frame * 3 + i * 30;
-
-                return (
-                    <g key={i} transform={`translate(${x}, ${y}) rotate(${rotation})`} opacity={moneyProgress * (1 - moneyProgress * 0.3)} filter="url(#time-glow)">
-                        <circle r="14" fill={BRAND.secondary} opacity="0.2"/>
-                        <circle r="10" fill="none" stroke={BRAND.secondary} strokeWidth="2"/>
-                        <text textAnchor="middle" dominantBaseline="central" fontSize="12" fill={BRAND.secondary} fontWeight="bold">$</text>
+                    {/* Clock (fading) - shrinks and moves during morph */}
+                    <g transform={`translate(${interpolate(toPeopleProgress, [0, 1], [300, 300])}, ${interpolate(toPeopleProgress, [0, 1], [150, 100])}) scale(${1 - toPeopleProgress * 0.7})`}
+                       opacity={contentVisibility * (1 - transformProgress * 0.9) * (1 - toPeopleProgress * 0.5)}>
+                        <circle r="75" fill="none" stroke="#ffffff" strokeWidth="3"/>
+                        {Array.from({ length: 12 }, (_, i) => {
+                            const angle = (i / 12) * Math.PI * 2 - Math.PI / 2;
+                            return <line key={i}
+                                         x1={Math.cos(angle) * 56} y1={Math.sin(angle) * 56}
+                                         x2={Math.cos(angle) * 66} y2={Math.sin(angle) * 66}
+                                         stroke="#ffffff" strokeWidth="2"/>;
+                        })}
+                        <line x1="0" y1="0"
+                              x2={Math.cos((handRotation * Math.PI) / 180 - Math.PI / 2) * 40}
+                              y2={Math.sin((handRotation * Math.PI) / 180 - Math.PI / 2) * 40}
+                              stroke="#ffffff" strokeWidth="3" strokeLinecap="round"/>
+                        <circle r="5" fill={BRAND.primary}/>
                     </g>
-                );
-            })}
-        </svg>
+
+                    {/* Money rain - morphs into people figure positions */}
+                    {Array.from({ length: 10 }, (_, i) => {
+                        const delay = 50 + i * 5;
+                        const progress = interpolate(localFrame, [delay, delay + 40], [0, 1], {
+                            extrapolateLeft: 'clamp', extrapolateRight: 'clamp'
+                        });
+
+                        // Normal rain position
+                        const baseX = 150 + (i % 4) * 100 + Math.sin(localFrame * 0.05 + i) * 15;
+                        const baseY = 30 + progress * 260;
+
+                        // Target figure position (group coins toward figure positions)
+                        const targetFigure = figurePositions[i % 3];
+
+                        // During morph, move toward figure positions
+                        const morphX = interpolate(toPeopleProgress, [0, 1], [baseX, targetFigure.x]);
+                        const morphY = interpolate(toPeopleProgress, [0, 1], [baseY, targetFigure.y - 42]); // -42 for head position
+
+                        return (
+                            <g key={i} transform={`translate(${morphX}, ${morphY}) rotate(${(localFrame * 3 + i * 30) * (1 - toPeopleProgress)})`}
+                               opacity={progress * contentVisibility * (1 - progress * 0.3)} filter="url(#time-glow-9)">
+                                <circle r={14 + toPeopleProgress * 4} fill={toPeopleProgress > 0.5 ? 'none' : BRAND.secondary} opacity="0.2"/>
+                                <circle r={10 + toPeopleProgress * 8}
+                                        fill={toPeopleProgress > 0.7 ? 'none' : 'none'}
+                                        stroke={toPeopleProgress > 0.5 ? '#ffffff' : BRAND.secondary}
+                                        strokeWidth="2"/>
+                                <text textAnchor="middle" dominantBaseline="central" fontSize="12"
+                                      fill={BRAND.secondary} fontWeight="bold" opacity={1 - toPeopleProgress}>$</text>
+                            </g>
+                        );
+                    })}
+                </svg>
+            </div>
+        </div>
     );
 };
 
-// === SCENE 10: TARGET AUDIENCE - Coach silhouettes transforming ===
-const TargetAudienceSVG: React.FC<{ frame: number }> = ({ frame }) => {
-    const entryProgress = interpolate(frame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
-    const transformProgress = interpolate(frame, [40, 80], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+// Scene 10: Target Audience
+const Scene10_TargetAudience: React.FC<{ frame: number; phase: ReturnType<typeof getScenePhase> }> = ({ frame, phase }) => {
+    const { localFrame, morphInProgress, morphOutProgress, contentVisibility } = phase;
+
+    const textOpacity = contentVisibility;
+    const textY = interpolate(morphInProgress, [0, 1], [30, 0]);
+
+    const transformProgress = interpolate(localFrame, [40, 80], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+    // Morph-out: figures converge into central logo
+    const toLogoProgress = interpolate(morphOutProgress, [0, 1], [1, 0], {
+        extrapolateLeft: 'clamp', extrapolateRight: 'clamp'
+    });
 
     const figures = [
         { x: 175, label: 'Life Coach' },
@@ -919,893 +1388,252 @@ const TargetAudienceSVG: React.FC<{ frame: number }> = ({ frame }) => {
     ];
 
     return (
-        <svg width="700" height="320" viewBox="0 0 700 320" style={{ margin: '0 auto' }}>
-            <defs>
-                <filter id="figure-glow">
-                    <feGaussianBlur stdDeviation="3" result="blur"/>
-                    <feMerge>
-                        <feMergeNode in="blur"/>
-                        <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                </filter>
-                <linearGradient id="growth-grad" x1="0%" y1="100%" x2="0%" y2="0%">
-                    <stop offset="0%" stopColor={BRAND.primary} stopOpacity="0.2"/>
-                    <stop offset="100%" stopColor={BRAND.primary} stopOpacity="0.8"/>
-                </linearGradient>
-            </defs>
+        <div style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity: phase.isActive ? 1 : 0,
+        }}>
+            <div style={{ textAlign: 'center', opacity: textOpacity, transform: `translateY(${textY}px)` }}>
+                <div style={{ fontSize: 56, fontWeight: 700, fontFamily: BRAND.fontHeading, color: '#ffffff' }}>
+                    Perfect For <span style={{ color: BRAND.primary }}>Coaches</span>
+                </div>
+                <div style={{ fontSize: 34, fontWeight: 400, fontFamily: BRAND.fontHeading, color: '#a0a0a0', marginTop: 14 }}>
+                    Life, business, career - turn expertise into profit
+                </div>
+            </div>
 
-            {/* Growth chart behind */}
-            <g opacity={transformProgress * 0.4}>
-                <path
-                    d={`M 80 280 L 175 ${280 - transformProgress * 80} L 350 ${280 - transformProgress * 140} L 525 ${280 - transformProgress * 110} L 620 ${280 - transformProgress * 180}`}
-                    fill="none"
-                    stroke={BRAND.primary}
-                    strokeWidth="3"
-                    strokeDasharray={700}
-                    strokeDashoffset={700 * (1 - transformProgress)}
-                />
-                <path
-                    d={`M 80 280 L 175 ${280 - transformProgress * 80} L 350 ${280 - transformProgress * 140} L 525 ${280 - transformProgress * 110} L 620 ${280 - transformProgress * 180} L 620 280 Z`}
-                    fill="url(#growth-grad)"
-                    opacity="0.3"
-                />
-            </g>
+            <div style={{ marginTop: 50 }}>
+                <svg width="700" height="320" viewBox="0 0 700 320" style={{ display: 'block', margin: '0 auto' }}>
+                    <defs>
+                        <filter id="figure-glow-10">
+                            <feGaussianBlur stdDeviation="3" result="blur"/>
+                            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                    </defs>
 
-            {/* Figures */}
-            {figures.map((figure, i) => {
-                const figureProgress = interpolate(frame, [10 + i * 12, 35 + i * 12], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-                const scaleUp = 1 + transformProgress * 0.12;
-                const yOffset = transformProgress * -15;
+                    {/* Growth chart - morphs into circular orbit path */}
+                    <g opacity={transformProgress * contentVisibility * 0.4}>
+                        <path d={toLogoProgress < 0.5
+                            ? `M 80 280 L 175 ${280 - transformProgress * 80} L 350 ${280 - transformProgress * 140}
+                               L 525 ${280 - transformProgress * 110} L 620 ${280 - transformProgress * 180}`
+                            : `M ${350 - 100 * toLogoProgress} 170
+                               A ${100 * toLogoProgress} ${60 * toLogoProgress} 0 1 1 ${350 + 100 * toLogoProgress} 170
+                               A ${100 * toLogoProgress} ${60 * toLogoProgress} 0 1 1 ${350 - 100 * toLogoProgress} 170`}
+                              fill="none" stroke={BRAND.primary} strokeWidth="3"
+                              strokeDasharray={700} strokeDashoffset={700 * (1 - transformProgress) * (1 - toLogoProgress * 0.7)}/>
+                    </g>
 
-                return (
-                    <g key={i} transform={`translate(${figure.x}, ${170 + yOffset}) scale(${scaleUp})`} opacity={figureProgress} filter="url(#figure-glow)">
-                        <circle cy="-42" r="18" fill="none" stroke={transformProgress > 0.5 ? BRAND.primary : '#ffffff'} strokeWidth="2"/>
-                        <path d="M 0 -24 L 0 25" stroke={transformProgress > 0.5 ? BRAND.primary : '#ffffff'} strokeWidth="2"/>
-                        <path d="M -25 -4 L 0 -12 L 25 -4" fill="none" stroke={transformProgress > 0.5 ? BRAND.primary : '#ffffff'} strokeWidth="2" strokeLinecap="round"/>
-                        <path d="M 0 25 L -16 58" stroke={transformProgress > 0.5 ? BRAND.primary : '#ffffff'} strokeWidth="2" strokeLinecap="round"/>
-                        <path d="M 0 25 L 16 58" stroke={transformProgress > 0.5 ? BRAND.primary : '#ffffff'} strokeWidth="2" strokeLinecap="round"/>
+                    {/* Figures - converge toward center and become orbiting particles */}
+                    {figures.map((f, i) => {
+                        const fProgress = interpolate(localFrame, [10 + i * 12, 35 + i * 12], [0, 1], {
+                            extrapolateLeft: 'clamp', extrapolateRight: 'clamp'
+                        });
+                        const scale = (1 + transformProgress * 0.12) * (1 - toLogoProgress * 0.7);
+                        const yOffset = transformProgress * -15;
+                        const isLit = transformProgress > 0.5;
 
-                        {transformProgress > 0.5 && (
-                            <g transform="translate(28, -46)" opacity={transformProgress}>
-                                <circle r="10" fill={BRAND.secondary}/>
-                                <text textAnchor="middle" dominantBaseline="central" fontSize="12" fill="#000000" fontWeight="bold">$</text>
+                        // Move figures toward center
+                        const morphX = interpolate(toLogoProgress, [0, 1], [f.x, 350]);
+                        const morphY = interpolate(toLogoProgress, [0, 1], [170 + yOffset, 170]);
+
+                        // During morph, figures become particles orbiting center
+                        const orbitAngle = (i / 3) * Math.PI * 2 + toLogoProgress * Math.PI;
+                        const orbitX = toLogoProgress > 0.6 ? 350 + Math.cos(orbitAngle) * 80 * toLogoProgress : morphX;
+                        const orbitY = toLogoProgress > 0.6 ? 170 + Math.sin(orbitAngle) * 50 * toLogoProgress : morphY;
+
+                        return (
+                            <g key={i} transform={`translate(${orbitX}, ${orbitY}) scale(${scale})`}
+                               opacity={fProgress * contentVisibility} filter="url(#figure-glow-10)">
+                                {/* Figure body - shrinks and becomes particle during morph */}
+                                <circle cy="-42" r={18 * (1 - toLogoProgress * 0.5)} fill={toLogoProgress > 0.7 ? BRAND.primary : 'none'}
+                                        stroke={isLit ? BRAND.primary : '#ffffff'} strokeWidth="2"
+                                        opacity={toLogoProgress > 0.7 ? 0.6 : 1}/>
+                                <path d="M 0 -24 L 0 25" stroke={isLit ? BRAND.primary : '#ffffff'} strokeWidth="2"
+                                      opacity={1 - toLogoProgress}/>
+                                <path d="M -25 -4 L 0 -12 L 25 -4" fill="none" stroke={isLit ? BRAND.primary : '#ffffff'} strokeWidth="2"
+                                      opacity={1 - toLogoProgress}/>
+                                <path d="M 0 25 L -16 58" stroke={isLit ? BRAND.primary : '#ffffff'} strokeWidth="2"
+                                      opacity={1 - toLogoProgress}/>
+                                <path d="M 0 25 L 16 58" stroke={isLit ? BRAND.primary : '#ffffff'} strokeWidth="2"
+                                      opacity={1 - toLogoProgress}/>
+
+                                {isLit && (
+                                    <g transform="translate(28, -46)" opacity={transformProgress * (1 - toLogoProgress)}>
+                                        <circle r="10" fill={BRAND.secondary}/>
+                                        <text textAnchor="middle" dominantBaseline="central" fontSize="12" fill="#000" fontWeight="bold">$</text>
+                                    </g>
+                                )}
+
+                                <text y="78" textAnchor="middle" fontSize="13"
+                                      fill={isLit ? BRAND.primary : '#a0a0a0'} fontFamily={BRAND.fontHeading}
+                                      opacity={1 - toLogoProgress}>
+                                    {f.label}
+                                </text>
                             </g>
-                        )}
+                        );
+                    })}
 
-                        <text y="78" textAnchor="middle" fontSize="13" fill={transformProgress > 0.5 ? BRAND.primary : '#888888'} fontFamily="'DM Sans', sans-serif" fontWeight={transformProgress > 0.5 ? '600' : '400'}>
-                            {figure.label}
-                        </text>
+                    {/* Central logo forming during morph-out */}
+                    {toLogoProgress > 0.3 && (
+                        <g transform="translate(350, 170)" opacity={(toLogoProgress - 0.3) * 1.5 * contentVisibility}>
+                            <circle r={30 * toLogoProgress} fill={BRAND.primary} opacity="0.2"/>
+                            <circle r={20 * toLogoProgress} fill="none" stroke={BRAND.primary} strokeWidth="2"/>
+                            <text textAnchor="middle" dominantBaseline="central"
+                                  fontSize={24 * toLogoProgress} fill="#ffffff" fontWeight="bold"
+                                  fontFamily={BRAND.fontHeading}>
+                                S
+                            </text>
+                        </g>
+                    )}
+                </svg>
+            </div>
+        </div>
+    );
+};
+
+// Scene 11: Brand Outro
+const Scene11_BrandOutro: React.FC<{ frame: number; phase: ReturnType<typeof getScenePhase> }> = ({ frame, phase }) => {
+    const { localFrame, morphInProgress, contentVisibility } = phase;
+
+    const logoScale = spring({ frame: localFrame, fps: 30, config: { damping: 15, stiffness: 150 } });
+    const textOpacity = interpolate(localFrame, [20, 45], [0, 1], { extrapolateRight: 'clamp' });
+    const urlOpacity = interpolate(localFrame, [60, 80], [0, 1], { extrapolateRight: 'clamp' });
+
+    const pulseScale = 1 + Math.sin(localFrame * 0.08) * 0.02;
+
+    return (
+        <div style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity: phase.isActive ? 1 : 0,
+        }}>
+            <div style={{ textAlign: 'center' }}>
+                <div style={{
+                    fontSize: 80,
+                    fontWeight: 900,
+                    fontFamily: BRAND.fontHeading,
+                    color: BRAND.primary,
+                    opacity: textOpacity,
+                    transform: `scale(${Math.min(logoScale, 1)})`
+                }}>
+                    Superlinks
+                </div>
+                <div style={{
+                    fontSize: 42,
+                    fontWeight: 400,
+                    fontFamily: BRAND.fontHeading,
+                    color: '#ffffff',
+                    marginTop: 16,
+                    opacity: interpolate(localFrame, [40, 60], [0, 1], { extrapolateRight: 'clamp' })
+                }}>
+                    Turn Your Knowledge Into Income
+                </div>
+            </div>
+
+            <div style={{ marginTop: 40 }}>
+                <svg width="400" height="300" viewBox="0 0 400 300" style={{ display: 'block', margin: '0 auto' }}>
+                    <defs>
+                        <filter id="logo-glow-11">
+                            <feGaussianBlur stdDeviation="8" result="blur"/>
+                            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                        <radialGradient id="logo-grad-11" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stopColor={BRAND.primary} stopOpacity="0.4"/>
+                            <stop offset="100%" stopColor={BRAND.primary} stopOpacity="0"/>
+                        </radialGradient>
+                    </defs>
+
+                    <circle cx="200" cy="150" r={120 * morphInProgress} fill="url(#logo-grad-11)"/>
+
+                    {/* Orbiting particles */}
+                    {Array.from({ length: 14 }, (_, i) => {
+                        const angle = (localFrame * 0.015) + (i / 14) * Math.PI * 2;
+                        const radius = 100 + Math.sin(i * 2) * 15;
+                        const x = 200 + Math.cos(angle) * radius;
+                        const y = 150 + Math.sin(angle) * radius * 0.6;
+
+                        return (
+                            <circle key={i} cx={x} cy={y} r={2 + (i % 3)}
+                                    fill={i % 2 === 0 ? BRAND.primary : BRAND.secondary}
+                                    opacity={morphInProgress * 0.6}/>
+                        );
+                    })}
+
+                    {/* Central logo */}
+                    <g transform={`translate(200, 150) scale(${morphInProgress * pulseScale})`} filter="url(#logo-glow-11)">
+                        <circle r="55" fill="none" stroke={BRAND.primary} strokeWidth="3" opacity="0.5"/>
+                        <circle r="42" fill="none" stroke={BRAND.primary} strokeWidth="2"/>
+                        <circle r="30" fill={BRAND.primary} opacity="0.2"/>
+                        <text textAnchor="middle" dominantBaseline="central" fontSize="40"
+                              fill="#ffffff" fontWeight="bold" fontFamily={BRAND.fontHeading}>S</text>
                     </g>
-                );
-            })}
+                </svg>
+            </div>
 
-            {/* Rising arrows */}
-            {figures.map((figure, i) => {
-                const arrowProgress = interpolate(frame, [60 + i * 8, 85 + i * 8], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-                return (
-                    <g key={`arrow-${i}`} transform={`translate(${figure.x}, ${70 - arrowProgress * 25})`} opacity={arrowProgress}>
-                        <polygon points="0,-16 -8,0 -3,0 -3,16 3,16 3,0 8,0" fill={BRAND.primary} opacity="0.7"/>
-                    </g>
-                );
-            })}
-        </svg>
-    );
-};
-
-// === SCENE 11: BRAND OUTRO - Logo with particles ===
-const BrandOutroSVG: React.FC<{ frame: number }> = ({ frame }) => {
-    const entryProgress = interpolate(frame, [0, 40], [0, 1], { extrapolateRight: 'clamp' });
-    const pulseScale = 1 + Math.sin(frame * 0.08) * 0.02;
-
-    return (
-        <svg width="400" height="300" viewBox="0 0 400 300" style={{ margin: '0 auto' }}>
-            <defs>
-                <filter id="logo-glow">
-                    <feGaussianBlur stdDeviation="8" result="blur"/>
-                    <feMerge>
-                        <feMergeNode in="blur"/>
-                        <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                </filter>
-                <radialGradient id="logo-gradient" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor={BRAND.primary} stopOpacity="0.4"/>
-                    <stop offset="100%" stopColor={BRAND.primary} stopOpacity="0"/>
-                </radialGradient>
-            </defs>
-
-            {/* Background glow */}
-            <circle cx="200" cy="150" r={120 * entryProgress} fill="url(#logo-gradient)"/>
-
-            {/* Orbiting particles */}
-            {Array.from({ length: 14 }, (_, i) => {
-                const angle = (frame * 0.015) + (i / 14) * Math.PI * 2;
-                const radius = 100 + Math.sin(i * 2) * 15;
-                const x = 200 + Math.cos(angle) * radius;
-                const y = 150 + Math.sin(angle) * radius * 0.6;
-                const size = 2 + (i % 3);
-
-                return (
-                    <circle
-                        key={i}
-                        cx={x}
-                        cy={y}
-                        r={size}
-                        fill={i % 2 === 0 ? BRAND.primary : BRAND.secondary}
-                        opacity={entryProgress * 0.6}
-                    />
-                );
-            })}
-
-            {/* Central logo ring */}
-            <g transform={`translate(200, 150) scale(${entryProgress * pulseScale})`} filter="url(#logo-glow)">
-                <circle r="55" fill="none" stroke={BRAND.primary} strokeWidth="3" opacity="0.5"/>
-                <circle r="42" fill="none" stroke={BRAND.primary} strokeWidth="2"/>
-                <circle r="30" fill={BRAND.primary} opacity="0.2"/>
-
-                <text textAnchor="middle" dominantBaseline="central" fontSize="40" fill="#ffffff" fontWeight="bold" fontFamily="'DM Sans', sans-serif">
-                    S
-                </text>
-            </g>
-
-            {/* Radiating lines */}
-            {Array.from({ length: 8 }, (_, i) => {
-                const lineAngle = (i / 8) * Math.PI * 2;
-                const lineProgress = interpolate(frame, [20 + i * 3, 50 + i * 3], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-                const x1 = 200 + Math.cos(lineAngle) * 65;
-                const y1 = 150 + Math.sin(lineAngle) * 65 * 0.6;
-                const x2 = 200 + Math.cos(lineAngle) * (65 + lineProgress * 40);
-                const y2 = 150 + Math.sin(lineAngle) * (65 + lineProgress * 40) * 0.6;
-
-                return (
-                    <line
-                        key={i}
-                        x1={x1} y1={y1} x2={x2} y2={y2}
-                        stroke={BRAND.primary}
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        opacity={lineProgress * 0.5}
-                    />
-                );
-            })}
-        </svg>
+            <div style={{ marginTop: 30, opacity: urlOpacity }}>
+                <div style={{
+                    fontSize: 28,
+                    fontWeight: 500,
+                    fontFamily: BRAND.fontHeading,
+                    color: BRAND.primary,
+                    padding: '14px 36px',
+                    border: `2px solid ${BRAND.primary}`,
+                    borderRadius: 8
+                }}>
+                    superlinks.ai
+                </div>
+            </div>
+        </div>
     );
 };
 
 // ============================================================================
-// SCENE COMPONENTS - STANDARD LAYOUT (Text Top, SVG Below)
-// ============================================================================
-
-// Scene 1: Knowledge Trapped (Hook)
-const Scene1_KnowledgeTrapped: React.FC = () => {
-    const frame = useCurrentFrame();
-    const textOpacity = interpolate(frame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-    const textY = interpolate(frame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
-
-    return (
-        <AbsoluteFill style={{ backgroundColor: BRAND.dark }}>
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                background: 'linear-gradient(135deg, rgba(26, 26, 46, 0.8) 0%, rgba(22, 33, 62, 0.6) 100%)'
-            }}/>
-
-            {/* Centered content container */}
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '60px 0',
-                zIndex: 10
-            }}>
-                {/* Text block */}
-                <div style={{ textAlign: 'center' }}>
-                    <div style={{
-                        fontSize: 56,
-                        fontWeight: 700,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#ffffff',
-                        opacity: textOpacity,
-                        transform: `translateY(${textY}px)`
-                    }}>
-                        Your Knowledge Stays Trapped
-                    </div>
-                    <div style={{
-                        fontSize: 38,
-                        fontWeight: 400,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#888888',
-                        marginTop: 16,
-                        opacity: interpolate(frame, [30, 50], [0, 1], { extrapolateRight: 'clamp' })
-                    }}>
-                        While others profit from theirs
-                    </div>
-                </div>
-
-                {/* Small gap + SVG */}
-                <div style={{ marginTop: 50 }}>
-                    <KnowledgeTrappedSVG frame={frame} />
-                </div>
-            </div>
-        </AbsoluteFill>
-    );
-};
-
-// Scene 2: Technical Barriers (Problem)
-const Scene2_TechnicalBarriers: React.FC = () => {
-    const frame = useCurrentFrame();
-    const textOpacity = interpolate(frame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-    const textY = interpolate(frame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
-
-    return (
-        <AbsoluteFill style={{ backgroundColor: BRAND.dark }}>
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                background: 'linear-gradient(135deg, rgba(45, 27, 105, 0.3) 0%, rgba(17, 153, 142, 0.2) 100%)'
-            }}/>
-
-            {/* Centered content container */}
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '60px 0',
-                zIndex: 10
-            }}>
-                {/* Text block */}
-                <div style={{ textAlign: 'center' }}>
-                    <div style={{
-                        fontSize: 52,
-                        fontWeight: 700,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#ffffff',
-                        opacity: textOpacity,
-                        transform: `translateY(${textY}px)`
-                    }}>
-                        Technical Barriers Block Success
-                    </div>
-                    <div style={{
-                        fontSize: 36,
-                        fontWeight: 400,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#888888',
-                        marginTop: 16,
-                        opacity: interpolate(frame, [30, 50], [0, 1], { extrapolateRight: 'clamp' })
-                    }}>
-                        Coding, hosting, payments, marketing...
-                    </div>
-                </div>
-
-                {/* Small gap + SVG */}
-                <div style={{ marginTop: 50 }}>
-                    <TechnicalBarriersSVG frame={frame} />
-                </div>
-            </div>
-        </AbsoluteFill>
-    );
-};
-
-// Scene 3: Solution Reveal (with background animation)
-const Scene3_SolutionReveal: React.FC = () => {
-    const frame = useCurrentFrame();
-    const textOpacity = interpolate(frame, [15, 40], [0, 1], { extrapolateRight: 'clamp' });
-    const textScale = interpolate(frame, [15, 40], [0.85, 1], { extrapolateRight: 'clamp' });
-
-    return (
-        <AbsoluteFill style={{ backgroundColor: BRAND.dark }}>
-            {/* Animated background - Floating particles */}
-            <FloatingParticlesBG frame={frame} color={BRAND.primary} />
-
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                background: `radial-gradient(circle at 50% 50%, ${BRAND.primary}18 0%, transparent 60%)`
-            }}/>
-
-            {/* Centered content container */}
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '60px 0',
-                zIndex: 10
-            }}>
-                {/* Text block */}
-                <div style={{ textAlign: 'center' }}>
-                    <div style={{
-                        fontSize: 60,
-                        fontWeight: 800,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#ffffff',
-                        opacity: textOpacity,
-                        transform: `scale(${textScale})`
-                    }}>
-                        <span style={{ color: BRAND.primary }}>Superlinks</span> Changes Everything
-                    </div>
-                    <div style={{
-                        fontSize: 36,
-                        fontWeight: 400,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#aaaaaa',
-                        marginTop: 16,
-                        opacity: interpolate(frame, [35, 55], [0, 1], { extrapolateRight: 'clamp' })
-                    }}>
-                        AI-powered. All-in-one. No code needed.
-                    </div>
-                </div>
-
-                {/* Small gap + SVG */}
-                <div style={{ marginTop: 50 }}>
-                    <SolutionRevealSVG frame={frame} />
-                </div>
-            </div>
-        </AbsoluteFill>
-    );
-};
-
-// Scene 4: Content Creation (Feature)
-const Scene4_ContentCreation: React.FC = () => {
-    const frame = useCurrentFrame();
-    const textOpacity = interpolate(frame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-    const textY = interpolate(frame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
-
-    return (
-        <AbsoluteFill style={{ backgroundColor: BRAND.dark }}>
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                background: 'linear-gradient(45deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.1) 100%)'
-            }}/>
-
-            {/* Centered content container */}
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '60px 0',
-                zIndex: 10
-            }}>
-                {/* Text block */}
-                <div style={{ textAlign: 'center' }}>
-                    <div style={{
-                        fontSize: 54,
-                        fontWeight: 700,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#ffffff',
-                        opacity: textOpacity,
-                        transform: `translateY(${textY}px)`
-                    }}>
-                        Create Digital Products Instantly
-                    </div>
-                    <div style={{
-                        fontSize: 34,
-                        fontWeight: 400,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#888888',
-                        marginTop: 14,
-                        opacity: interpolate(frame, [30, 50], [0, 1], { extrapolateRight: 'clamp' })
-                    }}>
-                        AI transforms knowledge into courses, PDFs, toolkits
-                    </div>
-                </div>
-
-                {/* Small gap + SVG */}
-                <div style={{ marginTop: 50 }}>
-                    <ContentCreationSVG frame={frame} />
-                </div>
-            </div>
-        </AbsoluteFill>
-    );
-};
-
-// Scene 5: Link Bio Builder (Feature)
-const Scene5_LinkBioBuilder: React.FC = () => {
-    const frame = useCurrentFrame();
-    const textOpacity = interpolate(frame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-    const textY = interpolate(frame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
-
-    return (
-        <AbsoluteFill style={{ backgroundColor: BRAND.dark }}>
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                background: `linear-gradient(135deg, ${BRAND.primary}15 0%, ${BRAND.secondary}10 100%)`
-            }}/>
-
-            {/* Centered content container */}
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '60px 0',
-                zIndex: 10
-            }}>
-                {/* Text block */}
-                <div style={{ textAlign: 'center' }}>
-                    <div style={{
-                        fontSize: 52,
-                        fontWeight: 700,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#ffffff',
-                        opacity: textOpacity,
-                        transform: `translateY(${textY}px)`
-                    }}>
-                        Beautiful Link-In-Bio Pages
-                    </div>
-                    <div style={{
-                        fontSize: 34,
-                        fontWeight: 400,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#888888',
-                        marginTop: 14,
-                        opacity: interpolate(frame, [30, 50], [0, 1], { extrapolateRight: 'clamp' })
-                    }}>
-                        Custom landing pages with built-in analytics
-                    </div>
-                </div>
-
-                {/* Small gap + SVG */}
-                <div style={{ marginTop: 50 }}>
-                    <LinkBioBuilderSVG frame={frame} />
-                </div>
-            </div>
-        </AbsoluteFill>
-    );
-};
-
-// Scene 6: Email Automation (Feature)
-const Scene6_EmailAutomation: React.FC = () => {
-    const frame = useCurrentFrame();
-    const textOpacity = interpolate(frame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-    const textY = interpolate(frame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
-
-    return (
-        <AbsoluteFill style={{ backgroundColor: BRAND.dark }}>
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                background: 'linear-gradient(225deg, rgba(131, 96, 195, 0.15) 0%, rgba(46, 191, 145, 0.1) 100%)'
-            }}/>
-
-            {/* Centered content container */}
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '60px 0',
-                zIndex: 10
-            }}>
-                {/* Text block */}
-                <div style={{ textAlign: 'center' }}>
-                    <div style={{
-                        fontSize: 54,
-                        fontWeight: 700,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#ffffff',
-                        opacity: textOpacity,
-                        transform: `translateY(${textY}px)`
-                    }}>
-                        Smart Email Campaigns
-                    </div>
-                    <div style={{
-                        fontSize: 34,
-                        fontWeight: 400,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#888888',
-                        marginTop: 14,
-                        opacity: interpolate(frame, [30, 50], [0, 1], { extrapolateRight: 'clamp' })
-                    }}>
-                        Automated sequences that convert followers to customers
-                    </div>
-                </div>
-
-                {/* Small gap + SVG */}
-                <div style={{ marginTop: 50 }}>
-                    <EmailAutomationSVG frame={frame} />
-                </div>
-            </div>
-        </AbsoluteFill>
-    );
-};
-
-// Scene 7: Payment Integration (Feature)
-const Scene7_PaymentIntegration: React.FC = () => {
-    const frame = useCurrentFrame();
-    const textOpacity = interpolate(frame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-    const textY = interpolate(frame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
-
-    return (
-        <AbsoluteFill style={{ backgroundColor: BRAND.dark }}>
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                background: `linear-gradient(45deg, rgba(240, 147, 251, 0.1) 0%, rgba(245, 87, 108, 0.1) 100%)`
-            }}/>
-
-            {/* Centered content container */}
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '60px 0',
-                zIndex: 10
-            }}>
-                {/* Text block */}
-                <div style={{ textAlign: 'center' }}>
-                    <div style={{
-                        fontSize: 52,
-                        fontWeight: 700,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#ffffff',
-                        opacity: textOpacity,
-                        transform: `translateY(${textY}px)`
-                    }}>
-                        Instant Payment Processing
-                    </div>
-                    <div style={{
-                        fontSize: 34,
-                        fontWeight: 400,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#888888',
-                        marginTop: 14,
-                        opacity: interpolate(frame, [30, 50], [0, 1], { extrapolateRight: 'clamp' })
-                    }}>
-                        Seamless transactions with real-time dashboards
-                    </div>
-                </div>
-
-                {/* Small gap + SVG */}
-                <div style={{ marginTop: 50 }}>
-                    <PaymentIntegrationSVG frame={frame} />
-                </div>
-            </div>
-        </AbsoluteFill>
-    );
-};
-
-// Scene 8: Launch Workflows (Feature)
-const Scene8_LaunchWorkflows: React.FC = () => {
-    const frame = useCurrentFrame();
-    const textOpacity = interpolate(frame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-    const textY = interpolate(frame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
-
-    return (
-        <AbsoluteFill style={{ backgroundColor: BRAND.dark }}>
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                background: 'linear-gradient(135deg, rgba(79, 172, 254, 0.12) 0%, rgba(0, 242, 254, 0.08) 100%)'
-            }}/>
-
-            {/* Centered content container */}
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '60px 0',
-                zIndex: 10
-            }}>
-                {/* Text block */}
-                <div style={{ textAlign: 'center' }}>
-                    <div style={{
-                        fontSize: 54,
-                        fontWeight: 700,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#ffffff',
-                        opacity: textOpacity,
-                        transform: `translateY(${textY}px)`
-                    }}>
-                        Smart Launch Playbooks
-                    </div>
-                    <div style={{
-                        fontSize: 34,
-                        fontWeight: 400,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#888888',
-                        marginTop: 14,
-                        opacity: interpolate(frame, [30, 50], [0, 1], { extrapolateRight: 'clamp' })
-                    }}>
-                        AI-guided workflows from idea to income
-                    </div>
-                </div>
-
-                {/* Small gap + SVG */}
-                <div style={{ marginTop: 50 }}>
-                    <LaunchWorkflowsSVG frame={frame} />
-                </div>
-            </div>
-        </AbsoluteFill>
-    );
-};
-
-// Scene 9: Speed Promise (Proof) - with background animation
-const Scene9_SpeedPromise: React.FC = () => {
-    const frame = useCurrentFrame();
-    const textOpacity = interpolate(frame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-    const textScale = spring({ frame, fps: 30, config: { stiffness: 150, damping: 15 } });
-
-    return (
-        <AbsoluteFill style={{ backgroundColor: BRAND.dark }}>
-            {/* Animated background - Flowing lines */}
-            <FlowingLinesBG frame={frame} />
-
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                background: `linear-gradient(45deg, ${BRAND.primary}15 0%, ${BRAND.secondary}10 100%)`
-            }}/>
-
-            {/* Centered content container */}
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '60px 0',
-                zIndex: 10
-            }}>
-                {/* Text block */}
-                <div style={{ textAlign: 'center' }}>
-                    <div style={{
-                        fontSize: 64,
-                        fontWeight: 800,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#ffffff',
-                        opacity: textOpacity,
-                        transform: `scale(${textScale})`
-                    }}>
-                        Idea To Income
-                    </div>
-                    <div style={{
-                        fontSize: 38,
-                        fontWeight: 400,
-                        fontFamily: BRAND.fontHeading,
-                        color: BRAND.secondary,
-                        marginTop: 14,
-                        opacity: interpolate(frame, [30, 50], [0, 1], { extrapolateRight: 'clamp' })
-                    }}>
-                        In minutes, not months
-                    </div>
-                </div>
-
-                {/* Small gap + SVG */}
-                <div style={{ marginTop: 50 }}>
-                    <SpeedPromiseSVG frame={frame} />
-                </div>
-            </div>
-        </AbsoluteFill>
-    );
-};
-
-// Scene 10: Target Audience (CTA)
-const Scene10_TargetAudience: React.FC = () => {
-    const frame = useCurrentFrame();
-    const textOpacity = interpolate(frame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-    const textY = interpolate(frame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
-
-    return (
-        <AbsoluteFill style={{ backgroundColor: BRAND.dark }}>
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                background: 'linear-gradient(135deg, rgba(102, 126, 234, 0.12) 0%, rgba(118, 75, 162, 0.08) 100%)'
-            }}/>
-
-            {/* Centered content container */}
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '60px 0',
-                zIndex: 10
-            }}>
-                {/* Text block */}
-                <div style={{ textAlign: 'center' }}>
-                    <div style={{
-                        fontSize: 56,
-                        fontWeight: 700,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#ffffff',
-                        opacity: textOpacity,
-                        transform: `translateY(${textY}px)`
-                    }}>
-                        Perfect For <span style={{ color: BRAND.primary }}>Coaches</span>
-                    </div>
-                    <div style={{
-                        fontSize: 34,
-                        fontWeight: 400,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#888888',
-                        marginTop: 14,
-                        opacity: interpolate(frame, [30, 50], [0, 1], { extrapolateRight: 'clamp' })
-                    }}>
-                        Life, business, career - turn expertise into profit
-                    </div>
-                </div>
-
-                {/* Small gap + SVG */}
-                <div style={{ marginTop: 50 }}>
-                    <TargetAudienceSVG frame={frame} />
-                </div>
-            </div>
-        </AbsoluteFill>
-    );
-};
-
-// Scene 11: Brand Outro - with background animation
-const Scene11_BrandOutro: React.FC = () => {
-    const frame = useCurrentFrame();
-    const logoScale = spring({ frame, fps: 30, config: { damping: 15, stiffness: 150 } });
-    const textOpacity = interpolate(frame, [30, 55], [0, 1], { extrapolateRight: 'clamp' });
-    const subtitleOpacity = interpolate(frame, [50, 75], [0, 1], { extrapolateRight: 'clamp' });
-    const urlOpacity = interpolate(frame, [70, 90], [0, 1], { extrapolateRight: 'clamp' });
-
-    return (
-        <AbsoluteFill style={{ backgroundColor: BRAND.dark }}>
-            {/* Animated background - Geometric grid */}
-            <GeometricGridBG frame={frame} />
-
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                background: `linear-gradient(135deg, rgba(26, 26, 46, 1) 0%, ${BRAND.primary}20 100%)`
-            }}/>
-
-            {/* Centered content container */}
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '60px 0',
-                zIndex: 10
-            }}>
-                {/* Text block */}
-                <div style={{ textAlign: 'center' }}>
-                    <div style={{
-                        fontSize: 80,
-                        fontWeight: 900,
-                        fontFamily: BRAND.fontHeading,
-                        color: BRAND.primary,
-                        opacity: textOpacity,
-                        transform: `scale(${logoScale})`
-                    }}>
-                        Superlinks
-                    </div>
-                    <div style={{
-                        fontSize: 42,
-                        fontWeight: 400,
-                        fontFamily: BRAND.fontHeading,
-                        color: '#ffffff',
-                        marginTop: 16,
-                        opacity: subtitleOpacity
-                    }}>
-                        Turn Your Knowledge Into Income
-                    </div>
-                </div>
-
-                {/* Small gap + SVG */}
-                <div style={{ marginTop: 40 }}>
-                    <BrandOutroSVG frame={frame} />
-                </div>
-
-                {/* URL below SVG */}
-                <div style={{ marginTop: 40, opacity: urlOpacity }}>
-                    <div style={{
-                        fontSize: 28,
-                        fontWeight: 500,
-                        fontFamily: BRAND.fontHeading,
-                        color: BRAND.primary,
-                        padding: '14px 36px',
-                        border: `2px solid ${BRAND.primary}`,
-                        borderRadius: 8
-                    }}>
-                        superlinks.ai
-                    </div>
-                </div>
-            </div>
-        </AbsoluteFill>
-    );
-};
-
-// ============================================================================
-// MAIN COMPOSITION
+// MAIN COMPOSITION - Continuous flow with morphing transitions
 // ============================================================================
 export const Superlinks_20260226: React.FC = () => {
-    const SCENE_DURATION = 136;
+    const frame = useCurrentFrame();
+
+    // Calculate phase for each scene
+    const phase1 = getScenePhase(frame, 0);
+    const phase2 = getScenePhase(frame, 1);
+    const phase3 = getScenePhase(frame, 2);
+    const phase4 = getScenePhase(frame, 3);
+    const phase5 = getScenePhase(frame, 4);
+    const phase6 = getScenePhase(frame, 5);
+    const phase7 = getScenePhase(frame, 6);
+    const phase8 = getScenePhase(frame, 7);
+    const phase9 = getScenePhase(frame, 8);
+    const phase10 = getScenePhase(frame, 9);
+    const phase11 = getScenePhase(frame, 10);
 
     return (
-        <AbsoluteFill style={{ background: BRAND.dark }}>
-            {/* Scene 1: Knowledge Trapped (Hook) - 0-136 */}
-            <Sequence from={0} durationInFrames={SCENE_DURATION}>
-                <Scene1_KnowledgeTrapped />
-            </Sequence>
+        <AbsoluteFill style={{ backgroundColor: BRAND.dark }}>
+            {/* Continuous flowing background - NEVER stops */}
+            <ContinuousBackground frame={frame} />
 
-            {/* Scene 2: Technical Barriers (Problem) - 136-272 */}
-            <Sequence from={SCENE_DURATION} durationInFrames={SCENE_DURATION}>
-                <Scene2_TechnicalBarriers />
-            </Sequence>
-
-            {/* Scene 3: Solution Reveal (with floating particles BG) - 272-408 */}
-            <Sequence from={SCENE_DURATION * 2} durationInFrames={SCENE_DURATION}>
-                <Scene3_SolutionReveal />
-            </Sequence>
-
-            {/* Scene 4: Content Creation (Feature) - 408-544 */}
-            <Sequence from={SCENE_DURATION * 3} durationInFrames={SCENE_DURATION}>
-                <Scene4_ContentCreation />
-            </Sequence>
-
-            {/* Scene 5: Link Bio Builder (Feature) - 544-680 */}
-            <Sequence from={SCENE_DURATION * 4} durationInFrames={SCENE_DURATION}>
-                <Scene5_LinkBioBuilder />
-            </Sequence>
-
-            {/* Scene 6: Email Automation (Feature) - 680-816 */}
-            <Sequence from={SCENE_DURATION * 5} durationInFrames={SCENE_DURATION}>
-                <Scene6_EmailAutomation />
-            </Sequence>
-
-            {/* Scene 7: Payment Integration (Feature) - 816-952 */}
-            <Sequence from={SCENE_DURATION * 6} durationInFrames={SCENE_DURATION}>
-                <Scene7_PaymentIntegration />
-            </Sequence>
-
-            {/* Scene 8: Launch Workflows (Feature) - 952-1088 */}
-            <Sequence from={SCENE_DURATION * 7} durationInFrames={SCENE_DURATION}>
-                <Scene8_LaunchWorkflows />
-            </Sequence>
-
-            {/* Scene 9: Speed Promise (with flowing lines BG) - 1088-1224 */}
-            <Sequence from={SCENE_DURATION * 8} durationInFrames={SCENE_DURATION}>
-                <Scene9_SpeedPromise />
-            </Sequence>
-
-            {/* Scene 10: Target Audience (CTA) - 1224-1360 */}
-            <Sequence from={SCENE_DURATION * 9} durationInFrames={SCENE_DURATION}>
-                <Scene10_TargetAudience />
-            </Sequence>
-
-            {/* Scene 11: Brand Outro (with geometric grid BG) - 1360-1500 */}
-            <Sequence from={SCENE_DURATION * 10} durationInFrames={140}>
-                <Scene11_BrandOutro />
-            </Sequence>
+            {/* All scenes render simultaneously - they control their own visibility */}
+            <Scene1_KnowledgeTrapped frame={frame} phase={phase1} nextPhase={phase2} />
+            <Scene2_TechnicalBarriers frame={frame} phase={phase2} prevPhase={phase1} nextPhase={phase3} />
+            <Scene3_SolutionReveal frame={frame} phase={phase3} />
+            <Scene4_ContentCreation frame={frame} phase={phase4} />
+            <Scene5_LinkBioBuilder frame={frame} phase={phase5} />
+            <Scene6_EmailAutomation frame={frame} phase={phase6} />
+            <Scene7_PaymentIntegration frame={frame} phase={phase7} />
+            <Scene8_LaunchWorkflows frame={frame} phase={phase8} />
+            <Scene9_SpeedPromise frame={frame} phase={phase9} />
+            <Scene10_TargetAudience frame={frame} phase={phase10} />
+            <Scene11_BrandOutro frame={frame} phase={phase11} />
         </AbsoluteFill>
     );
 };
 
-// Export duration constant
-export const SUPERLINKS_20260226_DURATION = 1500; // 50 seconds @ 30fps
-
+export const SUPERLINKS_20260226_DURATION = 1500;
 export default Superlinks_20260226;
