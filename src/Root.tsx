@@ -14,6 +14,7 @@ import InstantlyaiSalesEngagementLeadIntelligence, { INSTANTLYAISALESENGAGEMENTL
 import GoogleDeepMind_20260224_083738, { GOOGLEDEEPMIND_20260224_083738_DURATION } from "./GoogleDeepMind-20260224-083738";
 import Imagen_20260224, { IMAGEN_20260224_DURATION } from "./Imagen-20260224";
 import GeminiRobotics_20260225, { GEMINIROBOTICS_20260225_DURATION } from "./GeminiRobotics-20260225";
+import Superlinks_20260226, { SUPERLINKS_20260226_DURATION } from "./Superlinks-20260226";
 import { loadFont as loadOutfit } from "@remotion/google-fonts/Outfit";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import { loadFont as loadDMSans } from "@remotion/google-fonts/DMSans";
@@ -127,6 +128,14 @@ export const RemotionRoot: React.FC = () => {
         id="GeminiRobotics-20260225"
         component={GeminiRobotics_20260225}
         durationInFrames={GEMINIROBOTICS_20260225_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Superlinks-20260226"
+        component={Superlinks_20260226}
+        durationInFrames={SUPERLINKS_20260226_DURATION}
         fps={30}
         width={1920}
         height={1080}

@@ -2,7 +2,7 @@
 /******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
 
-/***/ 8827:
+/***/ 2971:
 /***/ ((__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) => {
 
 
@@ -100480,6 +100480,2106 @@ const Imagen_20260224 = () => {
 const IMAGEN_20260224_DURATION = 1500;
 /* harmony default export */ const src_Imagen_20260224 = (Imagen_20260224);
 
+;// ./src/GeminiRobotics-20260225.tsx
+
+
+
+const GeminiRobotics_20260225_BRAND = {
+  name: "Google DeepMind",
+  background: "#0a0a0f",
+  accent: "#4285f4",
+  // Google Blue
+  white: "#ffffff",
+  muted: "rgba(255,255,255,0.6)",
+  fontFamily: "'DM Sans', sans-serif"
+};
+const FrameLayout = ({ children, background }) => /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.AbsoluteFill, { style: {
+  background: background || GeminiRobotics_20260225_BRAND.background,
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+  padding: "15% 15%"
+}, children });
+const TextBlock = ({
+  headline,
+  subtitle,
+  frame,
+  delay = 0,
+  headlineColor = GeminiRobotics_20260225_BRAND.white
+}) => {
+  const headlineOpacity = (0,esm.interpolate)(frame, [delay, delay + 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const headlineY = (0,esm.interpolate)(frame, [delay, delay + 20], [20, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const subtitleOpacity = (0,esm.interpolate)(frame, [delay + 10, delay + 30], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: { textAlign: "center", marginBottom: "40px" }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("h1", { style: {
+      fontFamily: GeminiRobotics_20260225_BRAND.fontFamily,
+      fontSize: "64px",
+      fontWeight: 600,
+      color: headlineColor,
+      margin: 0,
+      opacity: headlineOpacity,
+      transform: `translateY(${headlineY}px)`,
+      lineHeight: 1.2
+    }, children: headline }),
+    subtitle && /* @__PURE__ */ (0,jsx_runtime.jsx)("p", { style: {
+      fontFamily: GeminiRobotics_20260225_BRAND.fontFamily,
+      fontSize: "24px",
+      fontWeight: 400,
+      color: GeminiRobotics_20260225_BRAND.muted,
+      margin: "16px 0 0 0",
+      opacity: subtitleOpacity
+    }, children: subtitle })
+  ] });
+};
+const NeuralNetworkSVG = ({ frame }) => {
+  const fps = 30;
+  const layers = [
+    [{ x: 150, y: 80 }, { x: 150, y: 160 }, { x: 150, y: 240 }],
+    [{ x: 280, y: 50 }, { x: 280, y: 120 }, { x: 280, y: 190 }, { x: 280, y: 260 }],
+    [{ x: 410, y: 80 }, { x: 410, y: 160 }, { x: 410, y: 240 }]
+  ];
+  const allConnections = [];
+  layers[0].forEach((fromNode, i) => {
+    layers[1].forEach((toNode, j) => {
+      allConnections.push({ from: fromNode, to: toNode, delay: i * 3 + j * 2 });
+    });
+  });
+  layers[1].forEach((fromNode, i) => {
+    layers[2].forEach((toNode, j) => {
+      allConnections.push({ from: fromNode, to: toNode, delay: 20 + i * 3 + j * 2 });
+    });
+  });
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "560", height: "320", viewBox: "0 0 560 320", children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0,jsx_runtime.jsxs)("filter", { id: "nodeGlow", children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("feGaussianBlur", { stdDeviation: "4", result: "blur" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("feMerge", { children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "blur" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "SourceGraphic" })
+      ] })
+    ] }) }),
+    allConnections.map((conn, i) => {
+      const lineProgress = (0,esm.interpolate)(frame, [conn.delay, conn.delay + 15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      return /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        "line",
+        {
+          x1: conn.from.x,
+          y1: conn.from.y,
+          x2: conn.from.x + (conn.to.x - conn.from.x) * lineProgress,
+          y2: conn.from.y + (conn.to.y - conn.from.y) * lineProgress,
+          stroke: GeminiRobotics_20260225_BRAND.accent,
+          strokeWidth: "1",
+          strokeDasharray: "4,4",
+          opacity: 0.4
+        },
+        i
+      );
+    }),
+    layers.flat().map((node, i) => {
+      const nodeScale = (0,esm.spring)({
+        frame: frame - i * 2,
+        fps,
+        config: { damping: 15 }
+      });
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(${node.x}, ${node.y})`, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: 12 * nodeScale, fill: "none", stroke: GeminiRobotics_20260225_BRAND.accent, strokeWidth: "2", opacity: 0.6 }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: 5 * nodeScale, fill: GeminiRobotics_20260225_BRAND.white, filter: "url(#nodeGlow)" })
+      ] }, i);
+    }),
+    frame > 40 && /* @__PURE__ */ (0,jsx_runtime.jsx)(
+      "circle",
+      {
+        cx: 150 + (frame - 40) * 4 % 260,
+        cy: 160,
+        r: "3",
+        fill: GeminiRobotics_20260225_BRAND.white,
+        filter: "url(#nodeGlow)"
+      }
+    )
+  ] });
+};
+const VisionIrisSVG = ({ frame }) => {
+  const irisOpen = (0,esm.interpolate)(frame, [0, 40], [0, 1], { extrapolateRight: "clamp" });
+  const scanLine = (0,esm.interpolate)(frame, [30, 100], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "400", height: "400", viewBox: "0 0 400 400", children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0,jsx_runtime.jsxs)("filter", { id: "irisGlow", children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("feGaussianBlur", { stdDeviation: "5", result: "blur" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("feMerge", { children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "blur" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "SourceGraphic" })
+      ] })
+    ] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "200", cy: "200", r: "150", fill: "none", stroke: GeminiRobotics_20260225_BRAND.accent, strokeWidth: "1", opacity: 0.3 }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "200", cy: "200", r: "120", fill: "none", stroke: GeminiRobotics_20260225_BRAND.accent, strokeWidth: "2", opacity: 0.5 * irisOpen }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(
+      "circle",
+      {
+        cx: "200",
+        cy: "200",
+        r: 80 * irisOpen,
+        fill: "none",
+        stroke: GeminiRobotics_20260225_BRAND.white,
+        strokeWidth: "2",
+        filter: "url(#irisGlow)"
+      }
+    ),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "200", cy: "200", r: 30 * irisOpen, fill: GeminiRobotics_20260225_BRAND.accent, opacity: 0.8 }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "200", cy: "200", r: 12 * irisOpen, fill: GeminiRobotics_20260225_BRAND.white }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(
+      "line",
+      {
+        x1: "80",
+        y1: 200 - 100 + scanLine * 200,
+        x2: "320",
+        y2: 200 - 100 + scanLine * 200,
+        stroke: GeminiRobotics_20260225_BRAND.white,
+        strokeWidth: "1",
+        opacity: 0.6 * irisOpen,
+        strokeDasharray: "8,4"
+      }
+    ),
+    [[80, 80], [320, 80], [80, 320], [320, 320]].map(([x, y], i) => {
+      const bracketOpacity = (0,esm.interpolate)(frame, [50 + i * 5, 70 + i * 5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      const isTop = y < 200;
+      const isLeft = x < 200;
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { opacity: bracketOpacity, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)(
+          "line",
+          {
+            x1: x,
+            y1: y,
+            x2: x + (isLeft ? 30 : -30),
+            y2: y,
+            stroke: GeminiRobotics_20260225_BRAND.white,
+            strokeWidth: "2"
+          }
+        ),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)(
+          "line",
+          {
+            x1: x,
+            y1: y,
+            x2: x,
+            y2: y + (isTop ? 30 : -30),
+            stroke: GeminiRobotics_20260225_BRAND.white,
+            strokeWidth: "2"
+          }
+        )
+      ] }, i);
+    })
+  ] });
+};
+const LanguagePipelineSVG = ({ frame }) => {
+  const stage1 = (0,esm.interpolate)(frame, [0, 30], [0, 1], { extrapolateRight: "clamp" });
+  const stage2 = (0,esm.interpolate)(frame, [25, 55], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const stage3 = (0,esm.interpolate)(frame, [50, 80], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const flowLine = (0,esm.interpolate)(frame, [20, 70], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "700", height: "200", viewBox: "0 0 700 200", children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0,jsx_runtime.jsxs)("filter", { id: "boxGlow", children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("feGaussianBlur", { stdDeviation: "4", result: "blur" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("feMerge", { children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "blur" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "SourceGraphic" })
+      ] })
+    ] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(
+      "line",
+      {
+        x1: "160",
+        y1: "100",
+        x2: 160 + 380 * flowLine,
+        y2: "100",
+        stroke: GeminiRobotics_20260225_BRAND.accent,
+        strokeWidth: "2",
+        strokeDasharray: "8,6",
+        opacity: 0.5
+      }
+    ),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { opacity: stage1, transform: `translate(70, 60) scale(${0.8 + stage1 * 0.2})`, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "0", y: "0", width: "140", height: "80", rx: "8", fill: "none", stroke: GeminiRobotics_20260225_BRAND.accent, strokeWidth: "2" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { x: "70", y: "35", textAnchor: "middle", fill: GeminiRobotics_20260225_BRAND.muted, fontSize: "12", fontFamily: GeminiRobotics_20260225_BRAND.fontFamily, children: "Text Prompt" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { x: "70", y: "55", textAnchor: "middle", fill: GeminiRobotics_20260225_BRAND.white, fontSize: "14", fontFamily: GeminiRobotics_20260225_BRAND.fontFamily, children: '"Pick up cube..."' })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { opacity: stage2, transform: "translate(280, 60)", children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "70", cy: "40", r: "40", fill: "none", stroke: GeminiRobotics_20260225_BRAND.white, strokeWidth: "2", filter: "url(#boxGlow)" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "70", cy: "40", r: "25", fill: "none", stroke: GeminiRobotics_20260225_BRAND.accent, strokeWidth: "1", strokeDasharray: "4,4", children: /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        "animateTransform",
+        {
+          attributeName: "transform",
+          type: "rotate",
+          from: "0 70 40",
+          to: "360 70 40",
+          dur: "3s",
+          repeatCount: "indefinite"
+        }
+      ) }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "70", cy: "40", r: "8", fill: GeminiRobotics_20260225_BRAND.accent })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { opacity: stage3, transform: `translate(490, 60) scale(${0.8 + stage3 * 0.2})`, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "0", y: "0", width: "140", height: "80", rx: "8", fill: "none", stroke: "#34a853", strokeWidth: "2" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { x: "70", y: "35", textAnchor: "middle", fill: GeminiRobotics_20260225_BRAND.muted, fontSize: "12", fontFamily: GeminiRobotics_20260225_BRAND.fontFamily, children: "Robot Action" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { x: "70", y: "55", textAnchor: "middle", fill: "#34a853", fontSize: "14", fontFamily: GeminiRobotics_20260225_BRAND.fontFamily, children: "EXECUTE" })
+    ] }),
+    [0.25, 0.5, 0.75].map((pos, i) => {
+      const dotOpacity = (0,esm.interpolate)(frame, [30 + i * 15, 40 + i * 15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      return /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        "circle",
+        {
+          cx: 160 + 380 * pos,
+          cy: "100",
+          r: "4",
+          fill: GeminiRobotics_20260225_BRAND.white,
+          opacity: dotOpacity
+        },
+        i
+      );
+    })
+  ] });
+};
+const GeminiRevealSVG = ({ frame }) => {
+  const fps = 30;
+  const burstProgress = (0,esm.interpolate)(frame, [0, 50], [0, 1], { extrapolateRight: "clamp" });
+  const logoScale = (0,esm.spring)({ frame: frame - 40, fps, config: { damping: 12 } });
+  const rayCount = 8;
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "400", height: "400", viewBox: "0 0 400 400", children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0,jsx_runtime.jsxs)("filter", { id: "starGlow", children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("feGaussianBlur", { stdDeviation: "6", result: "blur" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("feMerge", { children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "blur" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "SourceGraphic" })
+      ] })
+    ] }) }),
+    Array.from({ length: rayCount }, (_, i) => {
+      const angle = i / rayCount * Math.PI * 2 - Math.PI / 2;
+      const lineLength = 120 * burstProgress;
+      const delay = i * 3;
+      const lineOpacity = (0,esm.interpolate)(frame, [delay, delay + 20], [0, 0.6], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      return /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        "line",
+        {
+          x1: 200,
+          y1: 200,
+          x2: 200 + Math.cos(angle) * lineLength,
+          y2: 200 + Math.sin(angle) * lineLength,
+          stroke: GeminiRobotics_20260225_BRAND.accent,
+          strokeWidth: "2",
+          opacity: lineOpacity
+        },
+        i
+      );
+    }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(
+      "circle",
+      {
+        cx: "200",
+        cy: "200",
+        r: 80 * burstProgress,
+        fill: "none",
+        stroke: GeminiRobotics_20260225_BRAND.accent,
+        strokeWidth: "1",
+        opacity: 0.4
+      }
+    ),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(200, 200) scale(${logoScale})`, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "50", fill: GeminiRobotics_20260225_BRAND.background, stroke: GeminiRobotics_20260225_BRAND.accent, strokeWidth: "2", filter: "url(#starGlow)" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        "text",
+        {
+          textAnchor: "middle",
+          dominantBaseline: "central",
+          fill: GeminiRobotics_20260225_BRAND.white,
+          fontSize: "16",
+          fontFamily: GeminiRobotics_20260225_BRAND.fontFamily,
+          fontWeight: "600",
+          children: "Gemini"
+        }
+      )
+    ] }),
+    Array.from({ length: 6 }, (_, i) => {
+      const angle = i / 6 * Math.PI * 2;
+      const dotOpacity = (0,esm.interpolate)(frame, [30 + i * 5, 50 + i * 5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      return /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        "circle",
+        {
+          cx: 200 + Math.cos(angle) * 130,
+          cy: 200 + Math.sin(angle) * 130,
+          r: "3",
+          fill: GeminiRobotics_20260225_BRAND.white,
+          opacity: dotOpacity
+        },
+        i
+      );
+    })
+  ] });
+};
+const AdaptiveEnvironmentSVG = ({ frame }) => {
+  const fps = 30;
+  const environments = [
+    { label: "Kitchen", color: "#ea4335" },
+    { label: "Factory", color: "#fbbc04" },
+    { label: "Lab", color: "#34a853" }
+  ];
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "600", height: "200", viewBox: "0 0 600 200", children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0,jsx_runtime.jsxs)("filter", { id: "envGlow", children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("feGaussianBlur", { stdDeviation: "4", result: "blur" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("feMerge", { children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "blur" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "SourceGraphic" })
+      ] })
+    ] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(
+      "line",
+      {
+        x1: "120",
+        y1: "80",
+        x2: 120 + (0,esm.interpolate)(frame, [20, 60], [0, 360], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+        y2: "80",
+        stroke: GeminiRobotics_20260225_BRAND.white,
+        strokeWidth: "1",
+        strokeDasharray: "6,4",
+        opacity: 0.4
+      }
+    ),
+    environments.map((env, i) => {
+      const delay = i * 15;
+      const circleScale = (0,esm.spring)({
+        frame: frame - delay,
+        fps,
+        config: { damping: 12 }
+      });
+      const xPos = 120 + i * 180;
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(${xPos}, 80)`, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)(
+          "circle",
+          {
+            r: 50 * circleScale,
+            fill: "none",
+            stroke: env.color,
+            strokeWidth: "2",
+            opacity: 0.6
+          }
+        ),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)(
+          "circle",
+          {
+            r: 15 * circleScale,
+            fill: env.color,
+            filter: "url(#envGlow)"
+          }
+        ),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)(
+          "text",
+          {
+            y: "80",
+            textAnchor: "middle",
+            fill: GeminiRobotics_20260225_BRAND.white,
+            fontSize: "14",
+            fontFamily: GeminiRobotics_20260225_BRAND.fontFamily,
+            opacity: circleScale,
+            children: env.label
+          }
+        )
+      ] }, i);
+    })
+  ] });
+};
+const PrecisionArmSVG = ({ frame }) => {
+  const armRotation = (0,esm.interpolate)(frame, [0, 60], [0, -15], { extrapolateRight: "clamp" });
+  const gripClose = (0,esm.interpolate)(frame, [40, 80], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "500", height: "300", viewBox: "0 0 500 300", children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0,jsx_runtime.jsxs)("filter", { id: "armGlow", children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("feGaussianBlur", { stdDeviation: "3", result: "blur" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("feMerge", { children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "blur" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "SourceGraphic" })
+      ] })
+    ] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "80", y: "220", width: "80", height: "40", rx: "4", fill: "none", stroke: GeminiRobotics_20260225_BRAND.white, strokeWidth: "2", opacity: 0.6 }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `rotate(${armRotation}, 120, 220)`, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("line", { x1: "120", y1: "220", x2: "120", y2: "140", stroke: GeminiRobotics_20260225_BRAND.white, strokeWidth: "3" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "120", cy: "140", r: "8", fill: "none", stroke: GeminiRobotics_20260225_BRAND.accent, strokeWidth: "2" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `rotate(${armRotation * 0.5}, 120, 140)`, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("line", { x1: "120", y1: "140", x2: "200", y2: "100", stroke: GeminiRobotics_20260225_BRAND.white, strokeWidth: "3" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "200", cy: "100", r: "6", fill: "none", stroke: GeminiRobotics_20260225_BRAND.accent, strokeWidth: "2" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: "translate(200, 100)", children: [
+          /* @__PURE__ */ (0,jsx_runtime.jsx)(
+            "line",
+            {
+              x1: "0",
+              y1: "0",
+              x2: -15 + gripClose * 5,
+              y2: -25 + gripClose * 10,
+              stroke: GeminiRobotics_20260225_BRAND.white,
+              strokeWidth: "2"
+            }
+          ),
+          /* @__PURE__ */ (0,jsx_runtime.jsx)(
+            "line",
+            {
+              x1: "0",
+              y1: "0",
+              x2: 15 - gripClose * 5,
+              y2: -25 + gripClose * 10,
+              stroke: GeminiRobotics_20260225_BRAND.white,
+              strokeWidth: "2"
+            }
+          ),
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: -15 + gripClose * 5, cy: -25 + gripClose * 10, r: "4", fill: GeminiRobotics_20260225_BRAND.accent, filter: "url(#armGlow)" }),
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: 15 - gripClose * 5, cy: -25 + gripClose * 10, r: "4", fill: GeminiRobotics_20260225_BRAND.accent, filter: "url(#armGlow)" })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "280", y: "180", width: "40", height: "40", rx: "4", fill: "none", stroke: GeminiRobotics_20260225_BRAND.accent, strokeWidth: "2" }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "300", cy: "200", r: "8", fill: GeminiRobotics_20260225_BRAND.accent, opacity: 0.5 }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: "translate(380, 150)", opacity: (0,esm.interpolate)(frame, [50, 70], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }), children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { fill: GeminiRobotics_20260225_BRAND.muted, fontSize: "12", fontFamily: GeminiRobotics_20260225_BRAND.fontFamily, children: "Precision" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { y: "20", fill: GeminiRobotics_20260225_BRAND.white, fontSize: "18", fontFamily: GeminiRobotics_20260225_BRAND.fontFamily, fontWeight: "600", children: "\xB10.1mm" })
+    ] })
+  ] });
+};
+const ThinkingFlowSVG = ({ frame }) => {
+  const fps = 30;
+  const steps = ["Perceive", "Analyze", "Plan", "Execute"];
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "700", height: "150", viewBox: "0 0 700 150", children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0,jsx_runtime.jsxs)("filter", { id: "stepGlow", children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("feGaussianBlur", { stdDeviation: "4", result: "blur" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("feMerge", { children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "blur" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "SourceGraphic" })
+      ] })
+    ] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(
+      "line",
+      {
+        x1: "100",
+        y1: "60",
+        x2: 100 + (0,esm.interpolate)(frame, [10, 80], [0, 500], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+        y2: "60",
+        stroke: GeminiRobotics_20260225_BRAND.accent,
+        strokeWidth: "2",
+        strokeDasharray: "8,4",
+        opacity: 0.4
+      }
+    ),
+    steps.map((step, i) => {
+      const delay = i * 15;
+      const stepScale = (0,esm.spring)({
+        frame: frame - delay,
+        fps,
+        config: { damping: 12 }
+      });
+      const xPos = 100 + i * 170;
+      const isActive = frame > delay + 30;
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(${xPos}, 60)`, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)(
+          "circle",
+          {
+            r: 30 * stepScale,
+            fill: "none",
+            stroke: isActive ? GeminiRobotics_20260225_BRAND.white : GeminiRobotics_20260225_BRAND.accent,
+            strokeWidth: "2",
+            filter: isActive ? "url(#stepGlow)" : ""
+          }
+        ),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)(
+          "circle",
+          {
+            r: 10 * stepScale,
+            fill: isActive ? GeminiRobotics_20260225_BRAND.white : GeminiRobotics_20260225_BRAND.accent
+          }
+        ),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)(
+          "text",
+          {
+            y: "55",
+            textAnchor: "middle",
+            fill: GeminiRobotics_20260225_BRAND.white,
+            fontSize: "14",
+            fontFamily: GeminiRobotics_20260225_BRAND.fontFamily,
+            opacity: stepScale,
+            children: step
+          }
+        )
+      ] }, i);
+    })
+  ] });
+};
+const MultipleFormsSVG = ({ frame }) => {
+  const fps = 30;
+  const coreScale = (0,esm.spring)({ frame: frame - 20, fps, config: { damping: 12 } });
+  const robots = [
+    { x: 120, label: "Humanoid" },
+    { x: 300, label: "Industrial" },
+    { x: 480, label: "Mobile" }
+  ];
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "600", height: "280", viewBox: "0 0 600 280", children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0,jsx_runtime.jsxs)("filter", { id: "coreGlow", children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("feGaussianBlur", { stdDeviation: "6", result: "blur" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("feMerge", { children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "blur" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "SourceGraphic" })
+      ] })
+    ] }) }),
+    robots.map((robot, i) => {
+      const delay = i * 12;
+      const robotScale = (0,esm.spring)({
+        frame: frame - delay,
+        fps,
+        config: { damping: 12 }
+      });
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(${robot.x}, 80) scale(${robotScale})`, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-25", y: "-40", width: "50", height: "60", rx: "8", fill: "none", stroke: GeminiRobotics_20260225_BRAND.white, strokeWidth: "2" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cy: "-55", r: "15", fill: "none", stroke: GeminiRobotics_20260225_BRAND.white, strokeWidth: "2" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cy: "-55", r: "5", fill: GeminiRobotics_20260225_BRAND.accent }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { y: "45", textAnchor: "middle", fill: GeminiRobotics_20260225_BRAND.muted, fontSize: "12", fontFamily: GeminiRobotics_20260225_BRAND.fontFamily, children: robot.label })
+      ] }, i);
+    }),
+    robots.map((robot, i) => {
+      const lineProgress = (0,esm.interpolate)(frame, [40 + i * 10, 70 + i * 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      return /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        "line",
+        {
+          x1: robot.x,
+          y1: 140,
+          x2: robot.x + (300 - robot.x) * lineProgress,
+          y2: 140 + (220 - 140) * lineProgress,
+          stroke: GeminiRobotics_20260225_BRAND.accent,
+          strokeWidth: "1",
+          strokeDasharray: "4,4",
+          opacity: 0.5
+        },
+        i
+      );
+    }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(300, 220) scale(${coreScale})`, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "35", fill: "none", stroke: GeminiRobotics_20260225_BRAND.accent, strokeWidth: "2", filter: "url(#coreGlow)" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "15", fill: GeminiRobotics_20260225_BRAND.accent }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { y: "60", textAnchor: "middle", fill: GeminiRobotics_20260225_BRAND.white, fontSize: "14", fontFamily: GeminiRobotics_20260225_BRAND.fontFamily, fontWeight: "500", children: "One AI" })
+    ] })
+  ] });
+};
+const IndustryImpactSVG = ({ frame }) => {
+  const fps = 30;
+  const industries = [
+    { label: "Healthcare", stat: "40%", color: "#4285f4" },
+    { label: "Manufacturing", stat: "3x", color: "#fbbc04" },
+    { label: "Home", stat: "24/7", color: "#34a853" }
+  ];
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "650", height: "200", viewBox: "0 0 650 200", children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(
+      "path",
+      {
+        d: `M 100 120 Q 325 40 550 120`,
+        fill: "none",
+        stroke: GeminiRobotics_20260225_BRAND.white,
+        strokeWidth: "1",
+        strokeDasharray: "6,4",
+        opacity: 0.3
+      }
+    ),
+    industries.map((ind, i) => {
+      const delay = i * 15;
+      const cardScale = (0,esm.spring)({
+        frame: frame - delay,
+        fps,
+        config: { damping: 12 }
+      });
+      const xPos = 100 + i * 225;
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(${xPos}, 100) scale(${cardScale})`, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "40", fill: "none", stroke: ind.color, strokeWidth: "2" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "15", fill: ind.color, opacity: 0.6 }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { y: "-60", textAnchor: "middle", fill: ind.color, fontSize: "24", fontFamily: GeminiRobotics_20260225_BRAND.fontFamily, fontWeight: "700", children: ind.stat }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { y: "65", textAnchor: "middle", fill: GeminiRobotics_20260225_BRAND.white, fontSize: "14", fontFamily: GeminiRobotics_20260225_BRAND.fontFamily, children: ind.label })
+      ] }, i);
+    })
+  ] });
+};
+const TaglineSVG = ({ frame }) => {
+  const fps = 30;
+  const words = ["Learn", "Build", "Plan", "Anything"];
+  const colors = ["#4285f4", "#ea4335", "#fbbc04", "#34a853"];
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "700", height: "120", viewBox: "0 0 700 120", children: [
+    words.map((word, i) => {
+      const delay = i * 18;
+      const wordScale = (0,esm.spring)({
+        frame: frame - delay,
+        fps,
+        config: { damping: 12 }
+      });
+      const xPos = 90 + i * 155;
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(${xPos}, 60) scale(${wordScale})`, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cy: "-30", r: "4", fill: colors[i] }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)(
+          "text",
+          {
+            textAnchor: "middle",
+            dominantBaseline: "middle",
+            fill: GeminiRobotics_20260225_BRAND.white,
+            fontSize: "28",
+            fontFamily: GeminiRobotics_20260225_BRAND.fontFamily,
+            fontWeight: "600",
+            children: word
+          }
+        )
+      ] }, i);
+    }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(
+      "line",
+      {
+        x1: "50",
+        y1: "100",
+        x2: 50 + (0,esm.interpolate)(frame, [60, 100], [0, 600], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+        y2: "100",
+        stroke: GeminiRobotics_20260225_BRAND.white,
+        strokeWidth: "1",
+        opacity: 0.3
+      }
+    )
+  ] });
+};
+const BrandFinaleSVG = ({ frame }) => {
+  const fps = 30;
+  const logoScale = (0,esm.spring)({ frame, fps, config: { damping: 15 } });
+  const rayProgress = (0,esm.interpolate)(frame, [20, 60], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "300", height: "300", viewBox: "0 0 300 300", children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0,jsx_runtime.jsxs)("filter", { id: "logoGlow", children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("feGaussianBlur", { stdDeviation: "5", result: "blur" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("feMerge", { children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "blur" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "SourceGraphic" })
+      ] })
+    ] }) }),
+    Array.from({ length: 8 }, (_, i) => {
+      const angle = i / 8 * Math.PI * 2 - Math.PI / 2;
+      return /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        "line",
+        {
+          x1: 150,
+          y1: 150,
+          x2: 150 + Math.cos(angle) * 100 * rayProgress,
+          y2: 150 + Math.sin(angle) * 100 * rayProgress,
+          stroke: GeminiRobotics_20260225_BRAND.accent,
+          strokeWidth: "1",
+          opacity: 0.3
+        },
+        i
+      );
+    }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(
+      "circle",
+      {
+        cx: "150",
+        cy: "150",
+        r: 60 * logoScale,
+        fill: "none",
+        stroke: GeminiRobotics_20260225_BRAND.accent,
+        strokeWidth: "2",
+        opacity: 0.5
+      }
+    ),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(
+      "circle",
+      {
+        cx: "150",
+        cy: "150",
+        r: 40 * logoScale,
+        fill: GeminiRobotics_20260225_BRAND.background,
+        stroke: GeminiRobotics_20260225_BRAND.white,
+        strokeWidth: "2",
+        filter: "url(#logoGlow)"
+      }
+    ),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("g", { transform: `translate(150, 120) scale(${logoScale})`, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(
+      "polygon",
+      {
+        points: "0,-8 2,-2 8,-2 3,2 5,8 0,4 -5,8 -3,2 -8,-2 -2,-2",
+        fill: GeminiRobotics_20260225_BRAND.accent
+      }
+    ) }),
+    [0, 90, 180, 270].map((deg, i) => {
+      const rad = deg * Math.PI / 180;
+      const dotOpacity = (0,esm.interpolate)(frame, [40 + i * 5, 60 + i * 5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      return /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        "circle",
+        {
+          cx: 150 + Math.cos(rad) * 80,
+          cy: 150 + Math.sin(rad) * 80,
+          r: "3",
+          fill: GeminiRobotics_20260225_BRAND.white,
+          opacity: dotOpacity
+        },
+        i
+      );
+    })
+  ] });
+};
+const GeminiRobotics = () => {
+  const frame = (0,esm.useCurrentFrame)();
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { backgroundColor: GeminiRobotics_20260225_BRAND.background }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 0, durationInFrames: 136, children: /* @__PURE__ */ (0,jsx_runtime.jsxs)(FrameLayout, { background: "radial-gradient(circle at 50% 50%, #0f1419 0%, #0a0a0f 100%)", children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        TextBlock,
+        {
+          headline: "The Future Thinks",
+          frame
+        }
+      ),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(NeuralNetworkSVG, { frame })
+    ] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 136, durationInFrames: 136, children: /* @__PURE__ */ (0,jsx_runtime.jsxs)(FrameLayout, { background: "radial-gradient(circle at 50% 50%, #0f1825 0%, #0a0a0f 100%)", children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        TextBlock,
+        {
+          headline: "Robots See Everything",
+          subtitle: "Processing visual information like never before",
+          frame: frame - 136
+        }
+      ),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(VisionIrisSVG, { frame: frame - 136 })
+    ] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 272, durationInFrames: 136, children: /* @__PURE__ */ (0,jsx_runtime.jsxs)(FrameLayout, { background: "radial-gradient(circle at 50% 50%, #0f1919 0%, #0a0a0f 100%)", children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        TextBlock,
+        {
+          headline: "Understands Natural Language",
+          subtitle: "From words to actions seamlessly",
+          frame: frame - 272
+        }
+      ),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(LanguagePipelineSVG, { frame: frame - 272 })
+    ] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 408, durationInFrames: 160, children: /* @__PURE__ */ (0,jsx_runtime.jsxs)(FrameLayout, { children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(GeminiRevealSVG, { frame: frame - 408 }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { marginTop: "20px", textAlign: "center" }, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        TextBlock,
+        {
+          headline: "Gemini Robotics",
+          subtitle: "Google DeepMind",
+          frame: frame - 408,
+          delay: 40,
+          headlineColor: GeminiRobotics_20260225_BRAND.accent
+        }
+      ) })
+    ] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 568, durationInFrames: 136, children: /* @__PURE__ */ (0,jsx_runtime.jsxs)(FrameLayout, { children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        TextBlock,
+        {
+          headline: "Adapts To Any Environment",
+          subtitle: "Unprecedented generality across situations",
+          frame: frame - 568
+        }
+      ),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(AdaptiveEnvironmentSVG, { frame: frame - 568 })
+    ] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 704, durationInFrames: 136, children: /* @__PURE__ */ (0,jsx_runtime.jsxs)(FrameLayout, { children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        TextBlock,
+        {
+          headline: "Surgical Level Precision",
+          subtitle: "Fine motor skills for complex tasks",
+          frame: frame - 704
+        }
+      ),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(PrecisionArmSVG, { frame: frame - 704 })
+    ] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 840, durationInFrames: 136, children: /* @__PURE__ */ (0,jsx_runtime.jsxs)(FrameLayout, { children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        TextBlock,
+        {
+          headline: "Thinks Before Acting",
+          subtitle: "Reasoning through every decision",
+          frame: frame - 840
+        }
+      ),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(ThinkingFlowSVG, { frame: frame - 840 })
+    ] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 976, durationInFrames: 160, children: /* @__PURE__ */ (0,jsx_runtime.jsxs)(FrameLayout, { children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        TextBlock,
+        {
+          headline: "One Model Infinite Forms",
+          subtitle: "Works across any robotic embodiment",
+          frame: frame - 976
+        }
+      ),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(MultipleFormsSVG, { frame: frame - 976 })
+    ] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 1136, durationInFrames: 136, children: /* @__PURE__ */ (0,jsx_runtime.jsxs)(FrameLayout, { children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        TextBlock,
+        {
+          headline: "Transforms Every Industry",
+          frame: frame - 1136
+        }
+      ),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(IndustryImpactSVG, { frame: frame - 1136 })
+    ] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 1272, durationInFrames: 136, children: /* @__PURE__ */ (0,jsx_runtime.jsxs)(FrameLayout, { children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(TaglineSVG, { frame: frame - 1272 }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { marginTop: "40px" }, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        TextBlock,
+        {
+          headline: "The Future Of AI Is Here",
+          frame: frame - 1272,
+          delay: 70
+        }
+      ) })
+    ] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 1408, durationInFrames: 92, children: /* @__PURE__ */ (0,jsx_runtime.jsxs)(FrameLayout, { children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(BrandFinaleSVG, { frame: frame - 1408 }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { marginTop: "20px", textAlign: "center" }, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        TextBlock,
+        {
+          headline: "Google DeepMind",
+          subtitle: "deepmind.google/models/gemini-robotics",
+          frame: frame - 1408,
+          delay: 30
+        }
+      ) })
+    ] }) })
+  ] });
+};
+const GEMINIROBOTICS_20260225_DURATION = 1500;
+/* harmony default export */ const GeminiRobotics_20260225 = (GeminiRobotics);
+
+;// ./src/Superlinks-20260226.tsx
+
+
+
+const Superlinks_20260226_BRAND = {
+  name: "Superlinks",
+  primary: "#F56B3D",
+  // Orange
+  secondary: "#FFB84D",
+  // Gold
+  dark: "#0a0a0f",
+  accent: "#F56B3D",
+  url: "https://superlinks.ai",
+  fontHeading: "'DM Sans', sans-serif",
+  fontBody: "'DM Sans', sans-serif",
+  tagline: "Turn Your Knowledge Into Income"
+};
+const KnowledgeTrappedSVG = ({ frame }) => {
+  const entryProgress = (0,esm.interpolate)(frame, [0, 30], [0, 1], { extrapolateRight: "clamp" });
+  const chainPulse = 0.3 + Math.sin(frame * 0.1) * 0.15;
+  const brainRotation = Math.sin(frame * 0.02) * 3;
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "500", height: "400", viewBox: "0 0 500 400", style: { position: "absolute", left: "50%", top: "45%", transform: "translate(-50%, -50%)" }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("defs", { children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("filter", { id: "brain-glow", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feGaussianBlur", { stdDeviation: "4", result: "blur" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsxs)("feMerge", { children: [
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "blur" }),
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "SourceGraphic" })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("linearGradient", { id: "brain-grad", x1: "0%", y1: "0%", x2: "100%", y2: "100%", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "0%", stopColor: "#ffffff", stopOpacity: "0.9" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "100%", stopColor: "#aaaaaa", stopOpacity: "0.6" })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(250, 200) rotate(${brainRotation})`, opacity: entryProgress, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("ellipse", { cx: "0", cy: "-10", rx: "55", ry: "50", fill: "none", stroke: "url(#brain-grad)", strokeWidth: "2.5", filter: "url(#brain-glow)" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("ellipse", { cx: "-25", cy: "0", rx: "30", ry: "35", fill: "none", stroke: "url(#brain-grad)", strokeWidth: "2" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("ellipse", { cx: "25", cy: "0", rx: "30", ry: "35", fill: "none", stroke: "url(#brain-grad)", strokeWidth: "2" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("line", { x1: "0", y1: "-50", x2: "0", y2: "40", stroke: "url(#brain-grad)", strokeWidth: "1.5", strokeDasharray: "4 3" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M -40 -20 Q -20 -30 0 -20", fill: "none", stroke: "#ffffff", strokeWidth: "1", opacity: "0.5" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M 0 -20 Q 20 -30 40 -20", fill: "none", stroke: "#ffffff", strokeWidth: "1", opacity: "0.5" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M -35 10 Q -15 0 5 10", fill: "none", stroke: "#ffffff", strokeWidth: "1", opacity: "0.4" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M -5 10 Q 15 0 35 10", fill: "none", stroke: "#ffffff", strokeWidth: "1", opacity: "0.4" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("ellipse", { cx: "0", cy: "0", rx: "25", ry: "22", fill: "#ffffff", opacity: "0.08" })
+    ] }),
+    Array.from({ length: 6 }, (_, i) => {
+      const angle = i / 6 * Math.PI * 2 - Math.PI / 2;
+      const radius = 85 + Math.sin(frame * 0.08 + i) * 5;
+      const x1 = 250 + Math.cos(angle) * radius;
+      const y1 = 200 + Math.sin(angle) * radius * 0.7;
+      const x2 = 250 + Math.cos(angle + 0.5) * (radius + 30);
+      const y2 = 200 + Math.sin(angle + 0.5) * (radius + 30) * 0.7;
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { opacity: entryProgress * chainPulse, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)(
+          "path",
+          {
+            d: `M ${x1} ${y1} Q ${250 + Math.cos(angle + 0.25) * (radius + 15)} ${200 + Math.sin(angle + 0.25) * (radius + 15) * 0.7} ${x2} ${y2}`,
+            fill: "none",
+            stroke: "#555555",
+            strokeWidth: "4",
+            strokeLinecap: "round"
+          }
+        ),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: x1, cy: y1, r: "6", fill: "#444444", stroke: "#666666", strokeWidth: "2" })
+      ] }, i);
+    }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: "translate(250, 320)", opacity: entryProgress, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-20", y: "-15", width: "40", height: "30", rx: "4", fill: "#333333", stroke: "#555555", strokeWidth: "2" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M -12 -15 L -12 -28 Q -12 -40 0 -40 Q 12 -40 12 -28 L 12 -15", fill: "none", stroke: "#555555", strokeWidth: "3", strokeLinecap: "round" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "0", cy: "0", r: "5", fill: "#666666" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-2", y: "0", width: "4", height: "8", fill: "#666666" })
+    ] }),
+    Array.from({ length: 8 }, (_, i) => {
+      const particleAngle = frame * 0.02 + i / 8 * Math.PI * 2;
+      const particleRadius = 100 + Math.sin(i * 2) * 10;
+      const x = 250 + Math.cos(particleAngle) * particleRadius;
+      const y = 200 + Math.sin(particleAngle) * particleRadius * 0.6;
+      const particleOpacity = entryProgress * (0.2 + Math.sin(frame * 0.1 + i) * 0.1);
+      return /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: x, cy: y, r: "2", fill: "#ffffff", opacity: particleOpacity }, `p-${i}`);
+    })
+  ] });
+};
+const TechnicalBarriersSVG = ({ frame }) => {
+  const entryProgress = (0,esm.interpolate)(frame, [0, 30], [0, 1], { extrapolateRight: "clamp" });
+  const wall1X = (0,esm.interpolate)(frame, [0, 25], [-200, 150], { extrapolateRight: "clamp", easing: esm.Easing.out(esm.Easing.cubic) });
+  const wall2X = (0,esm.interpolate)(frame, [10, 35], [800, 500], { extrapolateRight: "clamp", easing: esm.Easing.out(esm.Easing.cubic) });
+  const wall3Y = (0,esm.interpolate)(frame, [20, 45], [-150, 150], { extrapolateRight: "clamp", easing: esm.Easing.out(esm.Easing.cubic) });
+  const barriers = [
+    { symbol: "</>", label: "Code", x: 200, y: 180, color: "#ff6b6b" },
+    { symbol: "$", label: "Payments", x: 400, y: 200, color: "#feca57" },
+    { symbol: "@", label: "Marketing", x: 600, y: 180, color: "#54a0ff" }
+  ];
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "800", height: "350", viewBox: "0 0 800 350", style: { position: "absolute", left: "50%", top: "45%", transform: "translate(-50%, -50%)" }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0,jsx_runtime.jsxs)("filter", { id: "barrier-glow", children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("feGaussianBlur", { stdDeviation: "3", result: "blur" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("feMerge", { children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "blur" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "SourceGraphic" })
+      ] })
+    ] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("g", { transform: `translate(${wall1X}, 0)`, opacity: entryProgress, children: Array.from({ length: 4 }, (_, row) => /* @__PURE__ */ (0,jsx_runtime.jsx)("g", { children: Array.from({ length: 3 }, (_2, col) => /* @__PURE__ */ (0,jsx_runtime.jsx)(
+      "rect",
+      {
+        x: col * 45 + row % 2 * 22,
+        y: row * 25 + 80,
+        width: "40",
+        height: "20",
+        rx: "2",
+        fill: "none",
+        stroke: "#444444",
+        strokeWidth: "1.5",
+        opacity: 0.6
+      },
+      `brick1-${row}-${col}`
+    )) }, `row1-${row}`)) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("g", { transform: `translate(${wall2X}, 50)`, opacity: entryProgress, children: Array.from({ length: 4 }, (_, row) => /* @__PURE__ */ (0,jsx_runtime.jsx)("g", { children: Array.from({ length: 3 }, (_2, col) => /* @__PURE__ */ (0,jsx_runtime.jsx)(
+      "rect",
+      {
+        x: col * 45 + row % 2 * 22,
+        y: row * 25 + 60,
+        width: "40",
+        height: "20",
+        rx: "2",
+        fill: "none",
+        stroke: "#444444",
+        strokeWidth: "1.5",
+        opacity: 0.6
+      },
+      `brick2-${row}-${col}`
+    )) }, `row2-${row}`)) }),
+    barriers.map((barrier, i) => {
+      const delay = i * 12;
+      const iconProgress = (0,esm.interpolate)(frame, [delay + 15, delay + 40], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      const shake = Math.sin(frame * 0.15 + i * 2) * 3;
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(${barrier.x + shake}, ${barrier.y})`, opacity: iconProgress, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "45", fill: barrier.color, opacity: "0.1" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "38", fill: "none", stroke: barrier.color, strokeWidth: "2", opacity: "0.8" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "30", fill: "#1a1a2e", opacity: "0.9" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)(
+          "text",
+          {
+            textAnchor: "middle",
+            dominantBaseline: "central",
+            fontSize: "22",
+            fill: barrier.color,
+            fontFamily: "monospace",
+            fontWeight: "bold",
+            children: barrier.symbol
+          }
+        ),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)(
+          "text",
+          {
+            y: "60",
+            textAnchor: "middle",
+            fontSize: "14",
+            fill: "#888888",
+            fontFamily: "'DM Sans', sans-serif",
+            children: barrier.label
+          }
+        )
+      ] }, i);
+    }),
+    barriers.map((barrier, i) => {
+      const xProgress = (0,esm.interpolate)(frame, [50 + i * 8, 65 + i * 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(${barrier.x}, ${barrier.y})`, opacity: xProgress * 0.7, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("line", { x1: "-15", y1: "-15", x2: "15", y2: "15", stroke: "#ff4444", strokeWidth: "3", strokeLinecap: "round" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("line", { x1: "15", y1: "-15", x2: "-15", y2: "15", stroke: "#ff4444", strokeWidth: "3", strokeLinecap: "round" })
+      ] }, `x-${i}`);
+    })
+  ] });
+};
+const SolutionRevealSVG = ({ frame }) => {
+  const burstProgress = (0,esm.interpolate)(frame, [0, 40], [0, 1], { extrapolateRight: "clamp" });
+  const bridgeProgress = (0,esm.interpolate)(frame, [30, 70], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const pulseScale = 1 + Math.sin(frame * 0.12) * 0.03;
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "700", height: "450", viewBox: "0 0 700 450", style: { position: "absolute", left: "50%", top: "42%", transform: "translate(-50%, -50%)" }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("defs", { children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("radialGradient", { id: "burst-gradient", cx: "50%", cy: "50%", r: "50%", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "0%", stopColor: Superlinks_20260226_BRAND.primary, stopOpacity: "0.8" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "50%", stopColor: Superlinks_20260226_BRAND.primary, stopOpacity: "0.3" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "100%", stopColor: Superlinks_20260226_BRAND.primary, stopOpacity: "0" })
+      ] }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("filter", { id: "burst-glow", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feGaussianBlur", { stdDeviation: "6", result: "blur" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsxs)("feMerge", { children: [
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "blur" }),
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "SourceGraphic" })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("linearGradient", { id: "bridge-gradient", x1: "0%", y1: "0%", x2: "100%", y2: "0%", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "0%", stopColor: Superlinks_20260226_BRAND.primary }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "50%", stopColor: Superlinks_20260226_BRAND.secondary }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "100%", stopColor: Superlinks_20260226_BRAND.primary })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(
+      "circle",
+      {
+        cx: "350",
+        cy: "225",
+        r: 100 * burstProgress * pulseScale,
+        fill: "url(#burst-gradient)"
+      }
+    ),
+    Array.from({ length: 16 }, (_, i) => {
+      const angle = i / 16 * Math.PI * 2;
+      const delay = i * 1.5;
+      const rayProgress = (0,esm.interpolate)(frame, [delay, delay + 25], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      const rayLength = 120 * rayProgress;
+      const x1 = 350 + Math.cos(angle) * 50;
+      const y1 = 225 + Math.sin(angle) * 50;
+      const x2 = 350 + Math.cos(angle) * (50 + rayLength);
+      const y2 = 225 + Math.sin(angle) * (50 + rayLength);
+      return /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        "line",
+        {
+          x1,
+          y1,
+          x2,
+          y2,
+          stroke: Superlinks_20260226_BRAND.primary,
+          strokeWidth: 2.5 - i * 0.1,
+          strokeLinecap: "round",
+          opacity: rayProgress * 0.7,
+          filter: "url(#burst-glow)"
+        },
+        i
+      );
+    }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { opacity: bridgeProgress, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        "path",
+        {
+          d: `M 100 350 Q 200 ${300 - bridgeProgress * 50} 350 ${280 - bridgeProgress * 30} Q 500 ${300 - bridgeProgress * 50} 600 350`,
+          fill: "none",
+          stroke: "url(#bridge-gradient)",
+          strokeWidth: "4",
+          strokeLinecap: "round",
+          filter: "url(#burst-glow)",
+          strokeDasharray: 600,
+          strokeDashoffset: 600 * (1 - bridgeProgress)
+        }
+      ),
+      [150, 350, 550].map((x, i) => {
+        const supportProgress = (0,esm.interpolate)(frame, [40 + i * 10, 60 + i * 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+        return /* @__PURE__ */ (0,jsx_runtime.jsx)(
+          "line",
+          {
+            x1: x,
+            y1: 350,
+            x2: x,
+            y2: 350 - supportProgress * 70,
+            stroke: Superlinks_20260226_BRAND.primary,
+            strokeWidth: "2",
+            opacity: supportProgress * 0.6
+          },
+          `support-${i}`
+        );
+      })
+    ] }),
+    Array.from({ length: 6 }, (_, i) => {
+      const shapeDelay = 20 + i * 8;
+      const shapeProgress = (0,esm.interpolate)(frame, [shapeDelay, shapeDelay + 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      const angle = i / 6 * Math.PI * 2;
+      const radius = 150;
+      const x = 350 + Math.cos(angle) * radius * shapeProgress;
+      const y = 225 + Math.sin(angle) * radius * 0.6 * shapeProgress;
+      return /* @__PURE__ */ (0,jsx_runtime.jsx)("g", { opacity: shapeProgress, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        "polygon",
+        {
+          points: `${x},${y - 12} ${x + 10},${y + 6} ${x - 10},${y + 6}`,
+          fill: "none",
+          stroke: i % 2 === 0 ? Superlinks_20260226_BRAND.primary : Superlinks_20260226_BRAND.secondary,
+          strokeWidth: "2",
+          transform: `rotate(${frame * 2 + i * 60}, ${x}, ${y})`
+        }
+      ) }, `shape-${i}`);
+    }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(350, 225) scale(${burstProgress})`, opacity: burstProgress, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "30", fill: Superlinks_20260226_BRAND.primary, opacity: "0.3" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "22", fill: "none", stroke: "#ffffff", strokeWidth: "2" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { textAnchor: "middle", dominantBaseline: "central", fontSize: "18", fill: "#ffffff", fontWeight: "bold", fontFamily: "'DM Sans', sans-serif", children: "S" })
+    ] })
+  ] });
+};
+const ContentCreationSVG = ({ frame }) => {
+  const entryProgress = (0,esm.interpolate)(frame, [0, 25], [0, 1], { extrapolateRight: "clamp" });
+  const morphProgress = (0,esm.interpolate)(frame, [30, 80], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const products = [
+    { type: "course", x: 220, y: 250, icon: "play" },
+    { type: "pdf", x: 400, y: 200, icon: "doc" },
+    { type: "toolkit", x: 580, y: 250, icon: "tools" }
+  ];
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "800", height: "400", viewBox: "0 0 800 400", style: { position: "absolute", left: "50%", top: "48%", transform: "translate(-50%, -50%)" }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("defs", { children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("filter", { id: "content-glow", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feGaussianBlur", { stdDeviation: "4", result: "blur" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsxs)("feMerge", { children: [
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "blur" }),
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "SourceGraphic" })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("linearGradient", { id: "flow-grad", x1: "0%", y1: "0%", x2: "100%", y2: "0%", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "0%", stopColor: "#ffffff" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "100%", stopColor: Superlinks_20260226_BRAND.primary })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: "translate(100, 200)", opacity: entryProgress * (1 - morphProgress * 0.8), children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("ellipse", { cx: "0", cy: "0", rx: "40", ry: "35", fill: "none", stroke: "#ffffff", strokeWidth: "2" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("ellipse", { cx: "-15", cy: "5", rx: "20", ry: "25", fill: "none", stroke: "#ffffff", strokeWidth: "1.5", opacity: "0.7" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("ellipse", { cx: "15", cy: "5", rx: "20", ry: "25", fill: "none", stroke: "#ffffff", strokeWidth: "1.5", opacity: "0.7" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { textAnchor: "middle", dominantBaseline: "central", fontSize: "12", fill: "#888888", y: "55", fontFamily: "'DM Sans', sans-serif", children: "Knowledge" })
+    ] }),
+    products.map((product, i) => {
+      const streamProgress = (0,esm.interpolate)(frame, [20 + i * 15, 60 + i * 15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      const streamPath = `M 150 200 Q ${175 + i * 50} ${150 + Math.sin(i) * 50} ${product.x - 40} ${product.y}`;
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)(
+          "path",
+          {
+            d: streamPath,
+            fill: "none",
+            stroke: "url(#flow-grad)",
+            strokeWidth: "2",
+            strokeDasharray: "8 4",
+            strokeDashoffset: -frame * 2,
+            opacity: streamProgress * 0.6
+          }
+        ),
+        Array.from({ length: 4 }, (_, j) => {
+          const t = (frame * 0.03 + j * 0.25) % 1 * streamProgress;
+          const px = 150 + t * (product.x - 40 - 150);
+          const py = 200 + Math.sin(t * Math.PI) * -50 + t * (product.y - 200);
+          return /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: px, cy: py, r: "3", fill: Superlinks_20260226_BRAND.primary, opacity: streamProgress * 0.8 }, `p-${i}-${j}`);
+        })
+      ] }, i);
+    }),
+    products.map((product, i) => {
+      const productProgress = (0,esm.interpolate)(frame, [40 + i * 15, 70 + i * 15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      const bounce = Math.sin(frame * 0.08 + i) * 5;
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(${product.x}, ${product.y + bounce})`, opacity: productProgress, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-45", y: "-35", width: "90", height: "70", rx: "8", fill: "#1a1a2e", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "2" }),
+        product.icon === "play" && /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { children: [
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "18", fill: "none", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "2" }),
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("polygon", { points: "-6,-10 -6,10 10,0", fill: Superlinks_20260226_BRAND.primary })
+        ] }),
+        product.icon === "doc" && /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { children: [
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-12", y: "-18", width: "24", height: "32", rx: "2", fill: "none", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "2" }),
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("line", { x1: "-6", y1: "-8", x2: "6", y2: "-8", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "1.5" }),
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("line", { x1: "-6", y1: "0", x2: "6", y2: "0", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "1.5" }),
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("line", { x1: "-6", y1: "8", x2: "3", y2: "8", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "1.5" })
+        ] }),
+        product.icon === "tools" && /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { children: [
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-15", y: "-8", width: "30", height: "16", rx: "3", fill: "none", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "2" }),
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "-6", cy: "0", r: "4", fill: "none", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "1.5" }),
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "2", y: "-3", width: "8", height: "6", rx: "1", fill: "none", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "1.5" })
+        ] }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { y: "50", textAnchor: "middle", fontSize: "13", fill: "#888888", fontFamily: "'DM Sans', sans-serif", children: product.type === "course" ? "Courses" : product.type === "pdf" ? "PDFs" : "Toolkits" })
+      ] }, `prod-${i}`);
+    }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("g", { transform: "translate(400, 120)", opacity: morphProgress, children: /* @__PURE__ */ (0,jsx_runtime.jsx)("polygon", { points: "0,-15 4,-4 15,-4 6,3 10,15 0,8 -10,15 -6,3 -15,-4 -4,-4", fill: Superlinks_20260226_BRAND.secondary, opacity: "0.8" }) })
+  ] });
+};
+const LinkBioBuilderSVG = ({ frame }) => {
+  const entryProgress = (0,esm.interpolate)(frame, [0, 25], [0, 1], { extrapolateRight: "clamp" });
+  const cards = [
+    { x: 250, y: 200, delay: 0, rotation: -8 },
+    { x: 400, y: 180, delay: 10, rotation: 0 },
+    { x: 550, y: 200, delay: 20, rotation: 8 }
+  ];
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "800", height: "400", viewBox: "0 0 800 400", style: { position: "absolute", left: "50%", top: "48%", transform: "translate(-50%, -50%)" }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("defs", { children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("filter", { id: "card-shadow", children: /* @__PURE__ */ (0,jsx_runtime.jsx)("feDropShadow", { dx: "0", dy: "4", stdDeviation: "8", floodColor: "#000000", floodOpacity: "0.3" }) }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("linearGradient", { id: "analytics-grad", x1: "0%", y1: "100%", x2: "0%", y2: "0%", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "0%", stopColor: Superlinks_20260226_BRAND.primary, stopOpacity: "0.3" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "100%", stopColor: Superlinks_20260226_BRAND.primary, stopOpacity: "0.8" })
+      ] })
+    ] }),
+    cards.map((card, i) => {
+      const cardProgress = (0,esm.interpolate)(frame, [card.delay, card.delay + 25], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      const flipY = (0,esm.interpolate)(cardProgress, [0, 1], [90, 0]);
+      const hover = Math.sin(frame * 0.06 + i) * 3;
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(${card.x}, ${card.y + hover}) rotate(${card.rotation})`, opacity: cardProgress, filter: "url(#card-shadow)", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-70", y: "-90", width: "140", height: "180", rx: "8", fill: "#1a1a2e", stroke: "#333333", strokeWidth: "1" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-70", y: "-90", width: "140", height: "20", rx: "8", fill: "#252530" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "-55", cy: "-80", r: "4", fill: "#ff5f57" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "-42", cy: "-80", r: "4", fill: "#ffbd2e" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "-29", cy: "-80", r: "4", fill: "#28ca41" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-55", y: "-55", width: "70", height: "8", rx: "2", fill: "#333333" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-55", y: "-40", width: "50", height: "6", rx: "2", fill: "#2a2a35" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-55", y: "-28", width: "60", height: "6", rx: "2", fill: "#2a2a35" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "35", cy: "-40", r: "18", fill: "none", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "2" }),
+        [0, 1, 2].map((j) => /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-55", y: -5 + j * 25, width: "110", height: "18", rx: "4", fill: j === 0 ? Superlinks_20260226_BRAND.primary : "#2a2a35", opacity: j === 0 ? 0.8 : 0.6 }, j))
+      ] }, i);
+    }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: "translate(150, 280)", opacity: (0,esm.interpolate)(frame, [40, 60], [0, 1], { extrapolateRight: "clamp" }), children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-25", y: "-20", width: "50", height: "40", rx: "4", fill: "#1a1a2e", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "1.5" }),
+      [0, 1, 2, 3].map((i) => {
+        const h = 10 + Math.sin(frame * 0.1 + i) * 8;
+        return /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: -18 + i * 11, y: 15 - h, width: "6", height: h, rx: "1", fill: "url(#analytics-grad)" }, i);
+      })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: "translate(650, 280)", opacity: (0,esm.interpolate)(frame, [50, 70], [0, 1], { extrapolateRight: "clamp" }), children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("ellipse", { cx: "0", cy: "0", rx: "20", ry: "12", fill: "none", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "2" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "0", cy: "0", r: "6", fill: Superlinks_20260226_BRAND.primary }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "0", cy: "0", r: "2", fill: "#ffffff" })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { opacity: (0,esm.interpolate)(frame, [60, 80], [0, 0.4], { extrapolateRight: "clamp" }), children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M 175 280 Q 250 320 330 270", fill: "none", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "1", strokeDasharray: "4 4" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M 470 270 Q 550 320 625 280", fill: "none", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "1", strokeDasharray: "4 4" })
+    ] })
+  ] });
+};
+const EmailAutomationSVG = ({ frame }) => {
+  const entryProgress = (0,esm.interpolate)(frame, [0, 25], [0, 1], { extrapolateRight: "clamp" });
+  const funnelProgress = (0,esm.interpolate)(frame, [30, 70], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const emailCount = 5;
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "800", height: "400", viewBox: "0 0 800 400", style: { position: "absolute", left: "50%", top: "48%", transform: "translate(-50%, -50%)" }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("defs", { children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("linearGradient", { id: "funnel-grad", x1: "0%", y1: "0%", x2: "0%", y2: "100%", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "0%", stopColor: Superlinks_20260226_BRAND.primary, stopOpacity: "0.6" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "100%", stopColor: Superlinks_20260226_BRAND.secondary, stopOpacity: "0.9" })
+      ] }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("filter", { id: "email-glow", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feGaussianBlur", { stdDeviation: "3", result: "blur" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsxs)("feMerge", { children: [
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "blur" }),
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "SourceGraphic" })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { opacity: funnelProgress, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        "path",
+        {
+          d: "M 300 100 L 500 100 L 450 200 L 450 280 L 350 280 L 350 200 Z",
+          fill: "none",
+          stroke: Superlinks_20260226_BRAND.primary,
+          strokeWidth: "2",
+          strokeDasharray: 500,
+          strokeDashoffset: 500 * (1 - funnelProgress)
+        }
+      ),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("line", { x1: "320", y1: "140", x2: "480", y2: "140", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "1", opacity: "0.4" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("line", { x1: "340", y1: "180", x2: "460", y2: "180", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "1", opacity: "0.4" })
+    ] }),
+    Array.from({ length: emailCount }, (_, i) => {
+      const emailProgress = (frame * 0.025 + i * 0.2) % 1;
+      const x = 100 + emailProgress * 200;
+      const y = 80 + emailProgress * 40 + Math.sin(emailProgress * Math.PI) * -30;
+      const scale = 1 - emailProgress * 0.3;
+      const opacity = emailProgress < 0.9 ? entryProgress : entryProgress * (1 - (emailProgress - 0.9) * 10);
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(${x}, ${y}) scale(${scale})`, opacity: opacity * 0.8, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-20", y: "-12", width: "40", height: "24", rx: "2", fill: "#1a1a2e", stroke: "#ffffff", strokeWidth: "1.5" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M -20 -12 L 0 4 L 20 -12", fill: "none", stroke: "#ffffff", strokeWidth: "1.5" })
+      ] }, i);
+    }),
+    Array.from({ length: 4 }, (_, i) => {
+      const moneyProgress = (0,esm.interpolate)(frame, [60 + i * 12, 90 + i * 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      const y = 300 + moneyProgress * 60;
+      const spread = (i - 1.5) * 30;
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(${400 + spread}, ${y})`, opacity: moneyProgress, filter: "url(#email-glow)", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "18", fill: Superlinks_20260226_BRAND.secondary, opacity: "0.3" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "14", fill: "none", stroke: Superlinks_20260226_BRAND.secondary, strokeWidth: "2" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { textAnchor: "middle", dominantBaseline: "central", fontSize: "16", fill: Superlinks_20260226_BRAND.secondary, fontWeight: "bold", children: "$" })
+      ] }, `money-${i}`);
+    }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { opacity: entryProgress * 0.5, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M 50 150 Q 100 120 150 140", fill: "none", stroke: "#ffffff", strokeWidth: "1", strokeDasharray: "4 4", strokeDashoffset: -frame }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M 50 200 Q 120 180 180 170", fill: "none", stroke: "#ffffff", strokeWidth: "1", strokeDasharray: "4 4", strokeDashoffset: -frame }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M 550 150 Q 600 120 650 140", fill: "none", stroke: Superlinks_20260226_BRAND.secondary, strokeWidth: "1", strokeDasharray: "4 4", strokeDashoffset: frame }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M 500 200 Q 580 180 650 200", fill: "none", stroke: Superlinks_20260226_BRAND.secondary, strokeWidth: "1", strokeDasharray: "4 4", strokeDashoffset: frame })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { x: "100", y: "60", textAnchor: "middle", fontSize: "14", fill: "#666666", fontFamily: "'DM Sans', sans-serif", opacity: entryProgress, children: "Followers" }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { x: "400", y: "380", textAnchor: "middle", fontSize: "14", fill: "#666666", fontFamily: "'DM Sans', sans-serif", opacity: funnelProgress, children: "Customers" })
+  ] });
+};
+const PaymentIntegrationSVG = ({ frame }) => {
+  const entryProgress = (0,esm.interpolate)(frame, [0, 25], [0, 1], { extrapolateRight: "clamp" });
+  const dashboardProgress = (0,esm.interpolate)(frame, [15, 45], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const revenueValue = Math.floor((0,esm.interpolate)(frame, [40, 100], [0, 12847], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "800", height: "400", viewBox: "0 0 800 400", style: { position: "absolute", left: "50%", top: "48%", transform: "translate(-50%, -50%)" }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0,jsx_runtime.jsxs)("filter", { id: "dashboard-glow", children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("feGaussianBlur", { stdDeviation: "5", result: "blur" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("feMerge", { children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "blur" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "SourceGraphic" })
+      ] })
+    ] }) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: "translate(400, 200)", opacity: dashboardProgress, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-120", y: "-80", width: "240", height: "160", rx: "12", fill: "#1a1a2e", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "2", filter: "url(#dashboard-glow)" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { y: "-40", textAnchor: "middle", fontSize: "14", fill: "#666666", fontFamily: "'DM Sans', sans-serif", children: "Revenue" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("text", { y: "-5", textAnchor: "middle", fontSize: "42", fill: "#ffffff", fontWeight: "bold", fontFamily: "'DM Sans', sans-serif", children: [
+        "$",
+        revenueValue.toLocaleString()
+      ] }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("g", { transform: "translate(0, 45)", children: Array.from({ length: 8 }, (_, i) => {
+        const barHeight = 20 + Math.sin(frame * 0.1 + i * 0.8) * 15;
+        return /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: -80 + i * 22, y: -barHeight, width: "16", height: barHeight, rx: "2", fill: Superlinks_20260226_BRAND.primary, opacity: 0.6 + i * 0.05 }, i);
+      }) })
+    ] }),
+    Array.from({ length: 5 }, (_, i) => {
+      const orbitAngle = frame * 0.025 + i / 5 * Math.PI * 2;
+      const orbitRadius = 180;
+      const x = 400 + Math.cos(orbitAngle) * orbitRadius;
+      const y = 200 + Math.sin(orbitAngle) * orbitRadius * 0.5;
+      const scale = 0.8 + Math.sin(orbitAngle) * 0.2;
+      const iconOpacity = entryProgress * (0.5 + Math.sin(orbitAngle) * 0.3);
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(${x}, ${y}) scale(${scale})`, opacity: iconOpacity, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-28", y: "-18", width: "56", height: "36", rx: "4", fill: "#252530", stroke: i % 2 === 0 ? Superlinks_20260226_BRAND.primary : Superlinks_20260226_BRAND.secondary, strokeWidth: "1.5" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-22", y: "-10", width: "20", height: "4", rx: "1", fill: i % 2 === 0 ? Superlinks_20260226_BRAND.primary : Superlinks_20260226_BRAND.secondary, opacity: "0.6" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-22", y: "2", width: "12", height: "3", rx: "1", fill: "#444444" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-6", y: "2", width: "12", height: "3", rx: "1", fill: "#444444" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "8", y: "2", width: "12", height: "3", rx: "1", fill: "#444444" })
+      ] }, i);
+    }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("g", { opacity: entryProgress * 0.4, children: Array.from({ length: 3 }, (_, i) => {
+      const spiralAngle = frame * 0.03 + i * 2;
+      const spiralRadius = 220 - spiralAngle % 6 * 25;
+      if (spiralRadius < 50) return null;
+      const sx = 400 + Math.cos(spiralAngle) * spiralRadius;
+      const sy = 200 + Math.sin(spiralAngle) * spiralRadius * 0.5;
+      return /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: sx, cy: sy, r: "4", fill: Superlinks_20260226_BRAND.secondary }, i);
+    }) })
+  ] });
+};
+const LaunchWorkflowsSVG = ({ frame }) => {
+  const entryProgress = (0,esm.interpolate)(frame, [0, 25], [0, 1], { extrapolateRight: "clamp" });
+  const rocketProgress = (0,esm.interpolate)(frame, [20, 100], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const rocketX = (0,esm.interpolate)(rocketProgress, [0, 1], [100, 650]);
+  const rocketY = 300 - Math.sin(rocketProgress * Math.PI) * 150;
+  const milestones = [
+    { x: 200, y: 280, label: "Idea" },
+    { x: 400, y: 180, label: "Create" },
+    { x: 600, y: 280, label: "Launch" }
+  ];
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "800", height: "400", viewBox: "0 0 800 400", style: { position: "absolute", left: "50%", top: "48%", transform: "translate(-50%, -50%)" }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("defs", { children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("filter", { id: "rocket-glow", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feGaussianBlur", { stdDeviation: "4", result: "blur" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsxs)("feMerge", { children: [
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "blur" }),
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "SourceGraphic" })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("linearGradient", { id: "trail-grad", x1: "0%", y1: "0%", x2: "100%", y2: "0%", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "0%", stopColor: Superlinks_20260226_BRAND.primary, stopOpacity: "0" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "100%", stopColor: Superlinks_20260226_BRAND.primary, stopOpacity: "0.8" })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(
+      "path",
+      {
+        d: "M 100 300 Q 250 100 400 180 Q 550 260 700 150",
+        fill: "none",
+        stroke: "#333333",
+        strokeWidth: "2",
+        strokeDasharray: "8 8",
+        opacity: entryProgress * 0.5
+      }
+    ),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(
+      "path",
+      {
+        d: `M ${Math.max(100, rocketX - 150)} ${rocketY + 20} Q ${rocketX - 75} ${rocketY + 10} ${rocketX - 20} ${rocketY}`,
+        fill: "none",
+        stroke: "url(#trail-grad)",
+        strokeWidth: "8",
+        strokeLinecap: "round",
+        opacity: rocketProgress * 0.6
+      }
+    ),
+    milestones.map((milestone, i) => {
+      const milestoneProgress = (0,esm.interpolate)(frame, [10 + i * 20, 30 + i * 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      const isPassed = rocketX > milestone.x;
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(${milestone.x}, ${milestone.y})`, opacity: milestoneProgress, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "20", fill: isPassed ? Superlinks_20260226_BRAND.primary : "#1a1a2e", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "2" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "8", fill: isPassed ? "#ffffff" : Superlinks_20260226_BRAND.primary, opacity: isPassed ? 1 : 0.5 }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { y: "38", textAnchor: "middle", fontSize: "14", fill: isPassed ? Superlinks_20260226_BRAND.primary : "#666666", fontFamily: "'DM Sans', sans-serif", fontWeight: isPassed ? "600" : "400", children: milestone.label }),
+        isPassed && /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M -6 0 L -2 4 L 6 -4", fill: "none", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round" })
+      ] }, i);
+    }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(${rocketX}, ${rocketY}) rotate(${-30 + Math.sin(rocketProgress * Math.PI) * 20})`, opacity: entryProgress, filter: "url(#rocket-glow)", children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("ellipse", { cx: "0", cy: "0", rx: "15", ry: "30", fill: "#ffffff" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M -10 -25 Q 0 -45 10 -25", fill: Superlinks_20260226_BRAND.primary }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cy: "-8", r: "6", fill: "#1a1a2e", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "1.5" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M -15 15 L -25 30 L -10 25 Z", fill: Superlinks_20260226_BRAND.primary }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M 15 15 L 25 30 L 10 25 Z", fill: Superlinks_20260226_BRAND.primary }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("ellipse", { cy: "35", rx: "8", ry: "15", fill: Superlinks_20260226_BRAND.secondary, opacity: 0.8 + Math.sin(frame * 0.3) * 0.2 }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("ellipse", { cy: "32", rx: "5", ry: "10", fill: "#ffffff", opacity: "0.6" })
+    ] }),
+    [0, 1, 2].map((i) => {
+      const pageProgress = (0,esm.interpolate)(frame, [50 + i * 15, 70 + i * 15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      const pageX = 700 - i * 25;
+      const pageY = 100 + i * 20;
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(${pageX}, ${pageY})`, opacity: pageProgress * 0.7, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("rect", { x: "-20", y: "-25", width: "40", height: "50", rx: "3", fill: "#1a1a2e", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "1" }),
+        [0, 1, 2].map((j) => /* @__PURE__ */ (0,jsx_runtime.jsx)("line", { x1: "-12", y1: -15 + j * 12, x2: "12", y2: -15 + j * 12, stroke: "#444444", strokeWidth: "2" }, j))
+      ] }, `page-${i}`);
+    })
+  ] });
+};
+const SpeedPromiseSVG = ({ frame }) => {
+  const entryProgress = (0,esm.interpolate)(frame, [0, 25], [0, 1], { extrapolateRight: "clamp" });
+  const transformProgress = (0,esm.interpolate)(frame, [40, 90], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const handRotation = frame * 15;
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "700", height: "400", viewBox: "0 0 700 400", style: { position: "absolute", left: "50%", top: "45%", transform: "translate(-50%, -50%)" }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("defs", { children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("filter", { id: "time-glow", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feGaussianBlur", { stdDeviation: "5", result: "blur" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsxs)("feMerge", { children: [
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "blur" }),
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "SourceGraphic" })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("radialGradient", { id: "dissolve-grad", cx: "50%", cy: "50%", r: "50%", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "0%", stopColor: Superlinks_20260226_BRAND.secondary, stopOpacity: transformProgress }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "100%", stopColor: Superlinks_20260226_BRAND.secondary, stopOpacity: "0" })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: "translate(350, 200)", opacity: entryProgress * (1 - transformProgress * 0.9), children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "90", fill: "none", stroke: "#ffffff", strokeWidth: "3" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "80", fill: "none", stroke: "#333333", strokeWidth: "1" }),
+      Array.from({ length: 12 }, (_, i) => {
+        const angle = i / 12 * Math.PI * 2 - Math.PI / 2;
+        const x1 = Math.cos(angle) * 70;
+        const y1 = Math.sin(angle) * 70;
+        const x2 = Math.cos(angle) * 80;
+        const y2 = Math.sin(angle) * 80;
+        return /* @__PURE__ */ (0,jsx_runtime.jsx)("line", { x1, y1, x2, y2, stroke: "#ffffff", strokeWidth: "2" }, i);
+      }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("line", { x1: "0", y1: "0", x2: Math.cos(handRotation * Math.PI / 180 - Math.PI / 2) * 50, y2: Math.sin(handRotation * Math.PI / 180 - Math.PI / 2) * 50, stroke: "#ffffff", strokeWidth: "3", strokeLinecap: "round" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("line", { x1: "0", y1: "0", x2: Math.cos(handRotation * 12 * Math.PI / 180 - Math.PI / 2) * 35, y2: Math.sin(handRotation * 12 * Math.PI / 180 - Math.PI / 2) * 35, stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "4", strokeLinecap: "round" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "6", fill: Superlinks_20260226_BRAND.primary })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "350", cy: "200", r: 120 * transformProgress, fill: "url(#dissolve-grad)" }),
+    Array.from({ length: 12 }, (_, i) => {
+      const moneyDelay = 50 + i * 5;
+      const moneyProgress = (0,esm.interpolate)(frame, [moneyDelay, moneyDelay + 40], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      const startX = 200 + i % 4 * 100 + Math.sin(i) * 30;
+      const x = startX + Math.sin(frame * 0.05 + i) * 20;
+      const y = 50 + moneyProgress * 300;
+      const rotation = frame * 3 + i * 30;
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(${x}, ${y}) rotate(${rotation})`, opacity: moneyProgress * (1 - moneyProgress * 0.3), filter: "url(#time-glow)", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "16", fill: Superlinks_20260226_BRAND.secondary, opacity: "0.2" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "12", fill: "none", stroke: Superlinks_20260226_BRAND.secondary, strokeWidth: "2" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { textAnchor: "middle", dominantBaseline: "central", fontSize: "14", fill: Superlinks_20260226_BRAND.secondary, fontWeight: "bold", children: "$" })
+      ] }, i);
+    }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: "translate(350, 340)", children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { textAnchor: "middle", fontSize: "20", fill: "#666666", fontFamily: "'DM Sans', sans-serif", opacity: 1 - transformProgress, children: "Minutes, not months" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { textAnchor: "middle", fontSize: "20", fill: Superlinks_20260226_BRAND.secondary, fontFamily: "'DM Sans', sans-serif", fontWeight: "600", opacity: transformProgress, children: "Ideas become income" })
+    ] })
+  ] });
+};
+const TargetAudienceSVG = ({ frame }) => {
+  const entryProgress = (0,esm.interpolate)(frame, [0, 25], [0, 1], { extrapolateRight: "clamp" });
+  const transformProgress = (0,esm.interpolate)(frame, [40, 80], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const figures = [
+    { x: 200, label: "Life Coach" },
+    { x: 400, label: "Creator" },
+    { x: 600, label: "Expert" }
+  ];
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "800", height: "400", viewBox: "0 0 800 400", style: { position: "absolute", left: "50%", top: "48%", transform: "translate(-50%, -50%)" }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("defs", { children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("filter", { id: "figure-glow", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feGaussianBlur", { stdDeviation: "3", result: "blur" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsxs)("feMerge", { children: [
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "blur" }),
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "SourceGraphic" })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("linearGradient", { id: "growth-grad", x1: "0%", y1: "100%", x2: "0%", y2: "0%", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "0%", stopColor: Superlinks_20260226_BRAND.primary, stopOpacity: "0.2" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "100%", stopColor: Superlinks_20260226_BRAND.primary, stopOpacity: "0.8" })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { opacity: transformProgress * 0.4, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        "path",
+        {
+          d: `M 100 350 L 200 ${350 - transformProgress * 100} L 400 ${350 - transformProgress * 180} L 600 ${350 - transformProgress * 140} L 700 ${350 - transformProgress * 220}`,
+          fill: "none",
+          stroke: Superlinks_20260226_BRAND.primary,
+          strokeWidth: "3",
+          strokeDasharray: 800,
+          strokeDashoffset: 800 * (1 - transformProgress)
+        }
+      ),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        "path",
+        {
+          d: `M 100 350 L 200 ${350 - transformProgress * 100} L 400 ${350 - transformProgress * 180} L 600 ${350 - transformProgress * 140} L 700 ${350 - transformProgress * 220} L 700 350 Z`,
+          fill: "url(#growth-grad)",
+          opacity: "0.3"
+        }
+      )
+    ] }),
+    figures.map((figure, i) => {
+      const figureProgress = (0,esm.interpolate)(frame, [10 + i * 12, 35 + i * 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      const scaleUp = 1 + transformProgress * 0.15;
+      const yOffset = transformProgress * -20;
+      return /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(${figure.x}, ${220 + yOffset}) scale(${scaleUp})`, opacity: figureProgress, filter: "url(#figure-glow)", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cy: "-50", r: "22", fill: "none", stroke: transformProgress > 0.5 ? Superlinks_20260226_BRAND.primary : "#ffffff", strokeWidth: "2" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M 0 -28 L 0 30", stroke: transformProgress > 0.5 ? Superlinks_20260226_BRAND.primary : "#ffffff", strokeWidth: "2" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M -30 -5 L 0 -15 L 30 -5", fill: "none", stroke: transformProgress > 0.5 ? Superlinks_20260226_BRAND.primary : "#ffffff", strokeWidth: "2", strokeLinecap: "round" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M 0 30 L -20 70", stroke: transformProgress > 0.5 ? Superlinks_20260226_BRAND.primary : "#ffffff", strokeWidth: "2", strokeLinecap: "round" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M 0 30 L 20 70", stroke: transformProgress > 0.5 ? Superlinks_20260226_BRAND.primary : "#ffffff", strokeWidth: "2", strokeLinecap: "round" }),
+        transformProgress > 0.5 && /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: "translate(35, -55)", opacity: transformProgress, children: [
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "12", fill: Superlinks_20260226_BRAND.secondary }),
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { textAnchor: "middle", dominantBaseline: "central", fontSize: "14", fill: "#000000", fontWeight: "bold", children: "$" })
+        ] }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { y: "95", textAnchor: "middle", fontSize: "14", fill: transformProgress > 0.5 ? Superlinks_20260226_BRAND.primary : "#888888", fontFamily: "'DM Sans', sans-serif", fontWeight: transformProgress > 0.5 ? "600" : "400", children: figure.label })
+      ] }, i);
+    }),
+    figures.map((figure, i) => {
+      const arrowProgress = (0,esm.interpolate)(frame, [60 + i * 8, 85 + i * 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      return /* @__PURE__ */ (0,jsx_runtime.jsx)("g", { transform: `translate(${figure.x}, ${100 - arrowProgress * 30})`, opacity: arrowProgress, children: /* @__PURE__ */ (0,jsx_runtime.jsx)("polygon", { points: "0,-20 -10,0 -4,0 -4,20 4,20 4,0 10,0", fill: Superlinks_20260226_BRAND.primary, opacity: "0.7" }) }, `arrow-${i}`);
+    })
+  ] });
+};
+const BrandOutroSVG = ({ frame }) => {
+  const entryProgress = (0,esm.interpolate)(frame, [0, 40], [0, 1], { extrapolateRight: "clamp" });
+  const pulseScale = 1 + Math.sin(frame * 0.08) * 0.02;
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { width: "500", height: "400", viewBox: "0 0 500 400", style: { position: "absolute", left: "50%", top: "40%", transform: "translate(-50%, -50%)" }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("defs", { children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("filter", { id: "logo-glow", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("feGaussianBlur", { stdDeviation: "8", result: "blur" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsxs)("feMerge", { children: [
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "blur" }),
+          /* @__PURE__ */ (0,jsx_runtime.jsx)("feMergeNode", { in: "SourceGraphic" })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("radialGradient", { id: "logo-gradient", cx: "50%", cy: "50%", r: "50%", children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "0%", stopColor: Superlinks_20260226_BRAND.primary, stopOpacity: "0.4" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("stop", { offset: "100%", stopColor: Superlinks_20260226_BRAND.primary, stopOpacity: "0" })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { cx: "250", cy: "200", r: 150 * entryProgress, fill: "url(#logo-gradient)" }),
+    Array.from({ length: 16 }, (_, i) => {
+      const angle = frame * 0.015 + i / 16 * Math.PI * 2;
+      const radius = 130 + Math.sin(i * 2) * 20;
+      const x = 250 + Math.cos(angle) * radius;
+      const y = 200 + Math.sin(angle) * radius * 0.6;
+      const size = 2 + i % 3;
+      return /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        "circle",
+        {
+          cx: x,
+          cy: y,
+          r: size,
+          fill: i % 2 === 0 ? Superlinks_20260226_BRAND.primary : Superlinks_20260226_BRAND.secondary,
+          opacity: entryProgress * 0.6
+        },
+        i
+      );
+    }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("g", { transform: `translate(250, 200) scale(${entryProgress * pulseScale})`, filter: "url(#logo-glow)", children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "70", fill: "none", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "3", opacity: "0.5" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "55", fill: "none", stroke: Superlinks_20260226_BRAND.primary, strokeWidth: "2" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: "40", fill: Superlinks_20260226_BRAND.primary, opacity: "0.2" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("text", { textAnchor: "middle", dominantBaseline: "central", fontSize: "50", fill: "#ffffff", fontWeight: "bold", fontFamily: "'DM Sans', sans-serif", children: "S" })
+    ] }),
+    Array.from({ length: 8 }, (_, i) => {
+      const lineAngle = i / 8 * Math.PI * 2;
+      const lineProgress = (0,esm.interpolate)(frame, [20 + i * 3, 50 + i * 3], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      const x1 = 250 + Math.cos(lineAngle) * 80;
+      const y1 = 200 + Math.sin(lineAngle) * 80 * 0.6;
+      const x2 = 250 + Math.cos(lineAngle) * (80 + lineProgress * 50);
+      const y2 = 200 + Math.sin(lineAngle) * (80 + lineProgress * 50) * 0.6;
+      return /* @__PURE__ */ (0,jsx_runtime.jsx)(
+        "line",
+        {
+          x1,
+          y1,
+          x2,
+          y2,
+          stroke: Superlinks_20260226_BRAND.primary,
+          strokeWidth: "2",
+          strokeLinecap: "round",
+          opacity: lineProgress * 0.5
+        },
+        i
+      );
+    })
+  ] });
+};
+const Scene1_KnowledgeTrapped = () => {
+  const frame = (0,esm.useCurrentFrame)();
+  const textOpacity = (0,esm.interpolate)(frame, [20, 45], [0, 1], { extrapolateRight: "clamp" });
+  const textY = (0,esm.interpolate)(frame, [20, 45], [30, 0], { extrapolateRight: "clamp" });
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { backgroundColor: Superlinks_20260226_BRAND.dark }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+      position: "absolute",
+      inset: 0,
+      background: "linear-gradient(135deg, rgba(26, 26, 46, 0.8) 0%, rgba(22, 33, 62, 0.6) 100%)"
+    } }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(KnowledgeTrappedSVG, { frame }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: {
+      position: "absolute",
+      left: "50%",
+      top: "78%",
+      transform: "translate(-50%, -50%)",
+      textAlign: "center"
+    }, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 56,
+        fontWeight: 700,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#ffffff",
+        opacity: textOpacity,
+        transform: `translateY(${textY}px)`
+      }, children: "Your Knowledge Stays Trapped" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 28,
+        fontWeight: 400,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#888888",
+        marginTop: 16,
+        opacity: (0,esm.interpolate)(frame, [40, 60], [0, 1], { extrapolateRight: "clamp" })
+      }, children: "While others profit from theirs" })
+    ] })
+  ] });
+};
+const Scene2_TechnicalBarriers = () => {
+  const frame = (0,esm.useCurrentFrame)();
+  const textOpacity = (0,esm.interpolate)(frame, [15, 40], [0, 1], { extrapolateRight: "clamp" });
+  const textY = (0,esm.interpolate)(frame, [15, 40], [30, 0], { extrapolateRight: "clamp" });
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { backgroundColor: Superlinks_20260226_BRAND.dark }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+      position: "absolute",
+      inset: 0,
+      background: "linear-gradient(135deg, rgba(45, 27, 105, 0.3) 0%, rgba(17, 153, 142, 0.2) 100%)"
+    } }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(TechnicalBarriersSVG, { frame }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: {
+      position: "absolute",
+      left: "50%",
+      top: "80%",
+      transform: "translate(-50%, -50%)",
+      textAlign: "center"
+    }, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 52,
+        fontWeight: 700,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#ffffff",
+        opacity: textOpacity,
+        transform: `translateY(${textY}px)`
+      }, children: "Technical Barriers Block Success" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 26,
+        fontWeight: 400,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#888888",
+        marginTop: 16,
+        opacity: (0,esm.interpolate)(frame, [35, 55], [0, 1], { extrapolateRight: "clamp" })
+      }, children: "Coding, hosting, payments, marketing..." })
+    ] })
+  ] });
+};
+const Scene3_SolutionReveal = () => {
+  const frame = (0,esm.useCurrentFrame)();
+  const textOpacity = (0,esm.interpolate)(frame, [25, 50], [0, 1], { extrapolateRight: "clamp" });
+  const textScale = (0,esm.interpolate)(frame, [25, 50], [0.8, 1], { extrapolateRight: "clamp" });
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { backgroundColor: Superlinks_20260226_BRAND.dark }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+      position: "absolute",
+      inset: 0,
+      background: `radial-gradient(circle at 50% 40%, ${Superlinks_20260226_BRAND.primary}22 0%, transparent 60%)`
+    } }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(SolutionRevealSVG, { frame }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: {
+      position: "absolute",
+      left: "50%",
+      top: "82%",
+      transform: "translate(-50%, -50%)",
+      textAlign: "center"
+    }, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: {
+        fontSize: 60,
+        fontWeight: 800,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#ffffff",
+        opacity: textOpacity,
+        transform: `scale(${textScale})`
+      }, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("span", { style: { color: Superlinks_20260226_BRAND.primary }, children: "Superlinks" }),
+        " Changes Everything"
+      ] }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 26,
+        fontWeight: 400,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#aaaaaa",
+        marginTop: 16,
+        opacity: (0,esm.interpolate)(frame, [45, 65], [0, 1], { extrapolateRight: "clamp" })
+      }, children: "AI-powered. All-in-one. No code needed." })
+    ] })
+  ] });
+};
+const Scene4_ContentCreation = () => {
+  const frame = (0,esm.useCurrentFrame)();
+  const textOpacity = (0,esm.interpolate)(frame, [10, 35], [0, 1], { extrapolateRight: "clamp" });
+  const textY = (0,esm.interpolate)(frame, [10, 35], [25, 0], { extrapolateRight: "clamp" });
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { backgroundColor: Superlinks_20260226_BRAND.dark }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+      position: "absolute",
+      inset: 0,
+      background: "linear-gradient(45deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.1) 100%)"
+    } }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: {
+      position: "absolute",
+      left: "50%",
+      top: "15%",
+      transform: "translate(-50%, -50%)",
+      textAlign: "center"
+    }, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 54,
+        fontWeight: 700,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#ffffff",
+        opacity: textOpacity,
+        transform: `translateY(${textY}px)`
+      }, children: "Create Digital Products Instantly" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 24,
+        fontWeight: 400,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#888888",
+        marginTop: 14,
+        opacity: (0,esm.interpolate)(frame, [30, 50], [0, 1], { extrapolateRight: "clamp" })
+      }, children: "AI transforms knowledge into courses, PDFs, toolkits" })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(ContentCreationSVG, { frame })
+  ] });
+};
+const Scene5_LinkBioBuilder = () => {
+  const frame = (0,esm.useCurrentFrame)();
+  const textOpacity = (0,esm.interpolate)(frame, [10, 35], [0, 1], { extrapolateRight: "clamp" });
+  const textY = (0,esm.interpolate)(frame, [10, 35], [25, 0], { extrapolateRight: "clamp" });
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { backgroundColor: Superlinks_20260226_BRAND.dark }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+      position: "absolute",
+      inset: 0,
+      background: `linear-gradient(135deg, ${Superlinks_20260226_BRAND.primary}15 0%, ${Superlinks_20260226_BRAND.secondary}10 100%)`
+    } }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: {
+      position: "absolute",
+      left: "50%",
+      top: "12%",
+      transform: "translate(-50%, -50%)",
+      textAlign: "center"
+    }, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 52,
+        fontWeight: 700,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#ffffff",
+        opacity: textOpacity,
+        transform: `translateY(${textY}px)`
+      }, children: "Beautiful Link-In-Bio Pages" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 24,
+        fontWeight: 400,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#888888",
+        marginTop: 14,
+        opacity: (0,esm.interpolate)(frame, [30, 50], [0, 1], { extrapolateRight: "clamp" })
+      }, children: "Custom landing pages with built-in analytics" })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(LinkBioBuilderSVG, { frame })
+  ] });
+};
+const Scene6_EmailAutomation = () => {
+  const frame = (0,esm.useCurrentFrame)();
+  const textOpacity = (0,esm.interpolate)(frame, [10, 35], [0, 1], { extrapolateRight: "clamp" });
+  const textY = (0,esm.interpolate)(frame, [10, 35], [25, 0], { extrapolateRight: "clamp" });
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { backgroundColor: Superlinks_20260226_BRAND.dark }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+      position: "absolute",
+      inset: 0,
+      background: "linear-gradient(225deg, rgba(131, 96, 195, 0.15) 0%, rgba(46, 191, 145, 0.1) 100%)"
+    } }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: {
+      position: "absolute",
+      left: "50%",
+      top: "12%",
+      transform: "translate(-50%, -50%)",
+      textAlign: "center"
+    }, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 54,
+        fontWeight: 700,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#ffffff",
+        opacity: textOpacity,
+        transform: `translateY(${textY}px)`
+      }, children: "Smart Email Campaigns" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 24,
+        fontWeight: 400,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#888888",
+        marginTop: 14,
+        opacity: (0,esm.interpolate)(frame, [30, 50], [0, 1], { extrapolateRight: "clamp" })
+      }, children: "Automated sequences that convert followers to customers" })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(EmailAutomationSVG, { frame })
+  ] });
+};
+const Scene7_PaymentIntegration = () => {
+  const frame = (0,esm.useCurrentFrame)();
+  const textOpacity = (0,esm.interpolate)(frame, [10, 35], [0, 1], { extrapolateRight: "clamp" });
+  const textY = (0,esm.interpolate)(frame, [10, 35], [25, 0], { extrapolateRight: "clamp" });
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { backgroundColor: Superlinks_20260226_BRAND.dark }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+      position: "absolute",
+      inset: 0,
+      background: `linear-gradient(45deg, rgba(240, 147, 251, 0.1) 0%, rgba(245, 87, 108, 0.1) 100%)`
+    } }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: {
+      position: "absolute",
+      left: "50%",
+      top: "12%",
+      transform: "translate(-50%, -50%)",
+      textAlign: "center"
+    }, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 52,
+        fontWeight: 700,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#ffffff",
+        opacity: textOpacity,
+        transform: `translateY(${textY}px)`
+      }, children: "Instant Payment Processing" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 24,
+        fontWeight: 400,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#888888",
+        marginTop: 14,
+        opacity: (0,esm.interpolate)(frame, [30, 50], [0, 1], { extrapolateRight: "clamp" })
+      }, children: "Seamless transactions with real-time dashboards" })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(PaymentIntegrationSVG, { frame })
+  ] });
+};
+const Scene8_LaunchWorkflows = () => {
+  const frame = (0,esm.useCurrentFrame)();
+  const textOpacity = (0,esm.interpolate)(frame, [10, 35], [0, 1], { extrapolateRight: "clamp" });
+  const textY = (0,esm.interpolate)(frame, [10, 35], [25, 0], { extrapolateRight: "clamp" });
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { backgroundColor: Superlinks_20260226_BRAND.dark }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+      position: "absolute",
+      inset: 0,
+      background: "linear-gradient(135deg, rgba(79, 172, 254, 0.12) 0%, rgba(0, 242, 254, 0.08) 100%)"
+    } }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: {
+      position: "absolute",
+      left: "50%",
+      top: "12%",
+      transform: "translate(-50%, -50%)",
+      textAlign: "center"
+    }, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 54,
+        fontWeight: 700,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#ffffff",
+        opacity: textOpacity,
+        transform: `translateY(${textY}px)`
+      }, children: "Smart Launch Playbooks" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 24,
+        fontWeight: 400,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#888888",
+        marginTop: 14,
+        opacity: (0,esm.interpolate)(frame, [30, 50], [0, 1], { extrapolateRight: "clamp" })
+      }, children: "AI-guided workflows from idea to income" })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(LaunchWorkflowsSVG, { frame })
+  ] });
+};
+const Scene9_SpeedPromise = () => {
+  const frame = (0,esm.useCurrentFrame)();
+  const textOpacity = (0,esm.interpolate)(frame, [10, 35], [0, 1], { extrapolateRight: "clamp" });
+  const textScale = (0,esm.spring)({ frame, fps: 30, config: { stiffness: 150, damping: 15 } });
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { backgroundColor: Superlinks_20260226_BRAND.dark }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+      position: "absolute",
+      inset: 0,
+      background: `linear-gradient(45deg, ${Superlinks_20260226_BRAND.primary}18 0%, ${Superlinks_20260226_BRAND.secondary}12 100%)`
+    } }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: {
+      position: "absolute",
+      left: "50%",
+      top: "15%",
+      transform: "translate(-50%, -50%)",
+      textAlign: "center"
+    }, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 64,
+        fontWeight: 800,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#ffffff",
+        opacity: textOpacity,
+        transform: `scale(${textScale})`
+      }, children: "Idea To Income" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 28,
+        fontWeight: 400,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: Superlinks_20260226_BRAND.secondary,
+        marginTop: 14,
+        opacity: (0,esm.interpolate)(frame, [30, 50], [0, 1], { extrapolateRight: "clamp" })
+      }, children: "In minutes, not months" })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(SpeedPromiseSVG, { frame })
+  ] });
+};
+const Scene10_TargetAudience = () => {
+  const frame = (0,esm.useCurrentFrame)();
+  const textOpacity = (0,esm.interpolate)(frame, [10, 35], [0, 1], { extrapolateRight: "clamp" });
+  const textY = (0,esm.interpolate)(frame, [10, 35], [25, 0], { extrapolateRight: "clamp" });
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { backgroundColor: Superlinks_20260226_BRAND.dark }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+      position: "absolute",
+      inset: 0,
+      background: "linear-gradient(135deg, rgba(102, 126, 234, 0.12) 0%, rgba(118, 75, 162, 0.08) 100%)"
+    } }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: {
+      position: "absolute",
+      left: "50%",
+      top: "12%",
+      transform: "translate(-50%, -50%)",
+      textAlign: "center"
+    }, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: {
+        fontSize: 56,
+        fontWeight: 700,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#ffffff",
+        opacity: textOpacity,
+        transform: `translateY(${textY}px)`
+      }, children: [
+        "Perfect For ",
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("span", { style: { color: Superlinks_20260226_BRAND.primary }, children: "Coaches" })
+      ] }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 24,
+        fontWeight: 400,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#888888",
+        marginTop: 14,
+        opacity: (0,esm.interpolate)(frame, [30, 50], [0, 1], { extrapolateRight: "clamp" })
+      }, children: "Life, business, career - turn expertise into profit" })
+    ] }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(TargetAudienceSVG, { frame })
+  ] });
+};
+const Scene11_BrandOutro = () => {
+  const frame = (0,esm.useCurrentFrame)();
+  const logoScale = (0,esm.spring)({ frame, fps: 30, config: { damping: 15, stiffness: 150 } });
+  const textOpacity = (0,esm.interpolate)(frame, [40, 65], [0, 1], { extrapolateRight: "clamp" });
+  const subtitleOpacity = (0,esm.interpolate)(frame, [60, 85], [0, 1], { extrapolateRight: "clamp" });
+  const urlOpacity = (0,esm.interpolate)(frame, [80, 100], [0, 1], { extrapolateRight: "clamp" });
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { backgroundColor: Superlinks_20260226_BRAND.dark }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+      position: "absolute",
+      inset: 0,
+      background: `linear-gradient(135deg, rgba(26, 26, 46, 1) 0%, ${Superlinks_20260226_BRAND.primary}25 100%)`
+    } }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(BrandOutroSVG, { frame }),
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: {
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      height: "100%",
+      textAlign: "center",
+      paddingTop: 80
+    }, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 80,
+        fontWeight: 900,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: Superlinks_20260226_BRAND.primary,
+        opacity: textOpacity,
+        transform: `scale(${logoScale})`,
+        marginTop: 120
+      }, children: "Superlinks" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 32,
+        fontWeight: 400,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: "#ffffff",
+        marginTop: 20,
+        opacity: subtitleOpacity
+      }, children: "Turn Your Knowledge Into Income" }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 24,
+        fontWeight: 500,
+        fontFamily: Superlinks_20260226_BRAND.fontHeading,
+        color: Superlinks_20260226_BRAND.primary,
+        marginTop: 40,
+        opacity: urlOpacity,
+        padding: "12px 30px",
+        border: `2px solid ${Superlinks_20260226_BRAND.primary}`,
+        borderRadius: 8
+      }, children: "superlinks.ai" })
+    ] })
+  ] });
+};
+const Superlinks_20260226 = () => {
+  const SCENE_DURATION = 136;
+  return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { background: Superlinks_20260226_BRAND.dark }, children: [
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 0, durationInFrames: SCENE_DURATION, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene1_KnowledgeTrapped, {}) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: SCENE_DURATION, durationInFrames: SCENE_DURATION, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene2_TechnicalBarriers, {}) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: SCENE_DURATION * 2, durationInFrames: SCENE_DURATION, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene3_SolutionReveal, {}) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: SCENE_DURATION * 3, durationInFrames: SCENE_DURATION, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene4_ContentCreation, {}) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: SCENE_DURATION * 4, durationInFrames: SCENE_DURATION, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene5_LinkBioBuilder, {}) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: SCENE_DURATION * 5, durationInFrames: SCENE_DURATION, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene6_EmailAutomation, {}) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: SCENE_DURATION * 6, durationInFrames: SCENE_DURATION, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene7_PaymentIntegration, {}) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: SCENE_DURATION * 7, durationInFrames: SCENE_DURATION, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene8_LaunchWorkflows, {}) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: SCENE_DURATION * 8, durationInFrames: SCENE_DURATION, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene9_SpeedPromise, {}) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: SCENE_DURATION * 9, durationInFrames: SCENE_DURATION, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene10_TargetAudience, {}) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: SCENE_DURATION * 10, durationInFrames: 140, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene11_BrandOutro, {}) })
+  ] });
+};
+const SUPERLINKS_20260226_DURATION = 1500;
+/* harmony default export */ const src_Superlinks_20260226 = (Superlinks_20260226);
+
 ;// ./node_modules/@remotion/google-fonts/dist/esm/Outfit.mjs
 // src/base.ts
 
@@ -101177,6 +103277,8 @@ var DMSans_loadFont = (style, options) => {
 
 
 
+
+
 loadFont("normal", {
   weights: ["400", "700", "900"]
 });
@@ -101285,6 +103387,28 @@ const RemotionRoot = () => {
         id: "Imagen-20260224",
         component: src_Imagen_20260224,
         durationInFrames: IMAGEN_20260224_DURATION,
+        fps: 30,
+        width: 1920,
+        height: 1080
+      }
+    ),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(
+      esm.Composition,
+      {
+        id: "GeminiRobotics-20260225",
+        component: GeminiRobotics_20260225,
+        durationInFrames: GEMINIROBOTICS_20260225_DURATION,
+        fps: 30,
+        width: 1920,
+        height: 1080
+      }
+    ),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(
+      esm.Composition,
+      {
+        id: "Superlinks-20260226",
+        component: src_Superlinks_20260226,
+        durationInFrames: SUPERLINKS_20260226_DURATION,
         fps: 30,
         width: 1920,
         height: 1080
@@ -128818,7 +130942,7 @@ var NoReactInternals = {
 /******/ 	// Load entry module and return exports
 /******/ 	// This entry module is referenced by other modules so it can't be inlined
 /******/ 	__webpack_require__(6507);
-/******/ 	__webpack_require__(8827);
+/******/ 	__webpack_require__(2971);
 /******/ 	__webpack_require__(3610);
 /******/ 	var __webpack_exports__ = __webpack_require__(3482);
 /******/ 	
