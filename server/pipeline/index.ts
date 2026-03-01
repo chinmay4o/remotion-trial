@@ -1,7 +1,7 @@
 /**
- * PIPELINE MODULE
- * ===============
- * Barrel export for video generation pipeline
+ * PIPELINE MODULE V2
+ * ==================
+ * Simplified exports for V2 video generation flow
  */
 
 // Types
@@ -16,20 +16,5 @@ export * from "./helpers";
 // Scraper
 export * from "./scraper";
 
-// Validation
-export * from "./validation";
-
 // Script Generation
 export * from "./scriptGenerator";
-
-// Code Generation
-export * from "./codeGenerator";
-
-// Persistence
-export * from "./persistence";
-
-// Frame Analysis
-export * from "./frameAnalysis";
-
-// Orchestrator (main pipelines)
-export * from "./orchestrator";

@@ -1,25 +1,31 @@
 /**
- * VIDEO GENERATION SERVER (Bun Native)
- * =====================================
- * Bun HTTP server that handles video generation and editing requests using Claude API.
+ * VIDEO GENERATION SERVER V2 (Bun Native)
+ * ========================================
+ * Simplified server for the new V2 flow where Claude Code generates video code directly.
+ * This server handles:
+ * - Website scraping for brand data
+ * - Prompt refinement with AI
+ * - 11-scene script generation
+ * - Serving the wizard UI
  *
  * Usage: bun run server
  */
 
-import { runPipeline, scrapeWebsite, editVideoPipeline, synthesizePrompt, generateScript } from "./pipeline/index";
-import { getPipelineManager, ProgressEvent } from "./pipelineManager";
-import { polishExistingProject } from "./framePolisher";
-import { serverLog, startTimer } from "./logger";
+import { scrapeWebsite, synthesizePrompt, generateScript } from "./pipeline/index";
+import { serverLog } from "./logger";
 import * as fs from "fs";
 import * as path from "path";
+import Anthropic from "@anthropic-ai/sdk";
+
+// Initialize Anthropic client
+const anthropic = new Anthropic({
+    apiKey: process.env.ANTHROPIC_API_KEY,
+});
+
+// Reference images folder path
+const REFERENCE_IMAGES_FOLDER = "reference-images-master-prompt";
 
 const PORT = process.env.PORT || 3001;
-
-// Initialize Pipeline Manager
-const pipelineManager = getPipelineManager();
-
-// Active SSE connections for pipeline progress
-const sseConnections: Map<string, Set<ReadableStreamDefaultController>> = new Map();
 
 // Helper function to parse Root.tsx and extract active compositions
 function getActiveCompositionsFromRoot(): Record<string, { name: string; filePath: string }> {
@@ -220,205 +226,6 @@ const server = Bun.serve({
             }
         }
 
-        // Edit video - FULL PIPELINE
-        if (pathname === "/api/edit-video" && req.method === "POST") {
-            const startTime = Date.now();
-
-            try {
-                const body = await req.json();
-                const { compositionId, prompt } = body;
-
-                if (!compositionId || !prompt) {
-                    return jsonResponse({ success: false, error: "Composition ID and prompt are required" }, 400);
-                }
-
-                const composition = COMPOSITIONS[compositionId];
-                if (!composition) {
-                    return jsonResponse({ success: false, error: `Composition "${compositionId}" not found` }, 404);
-                }
-
-                const filePath = path.join(process.cwd(), composition.filePath);
-
-                if (!fs.existsSync(filePath)) {
-                    return jsonResponse({ success: false, error: `File not found: ${composition.filePath}` }, 404);
-                }
-
-                const existingCode = fs.readFileSync(filePath, "utf-8");
-
-                serverLog.info({ compositionId, prompt: prompt.substring(0, 50) }, "Starting FULL EDIT PIPELINE");
-
-                // Run the full edit pipeline with:
-                // - Structure validation (2700-3200 frames, 20-30 scenes)
-                // - Frame capture & analysis
-                // - Iterative refinement
-                const result = await editVideoPipeline(
-                    compositionId,
-                    existingCode,
-                    prompt,
-                    filePath
-                );
-
-                const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
-                serverLog.info({ duration: elapsed, compositionId }, "Edit pipeline completed");
-
-                if (result.success) {
-                    return jsonResponse({
-                        success: true,
-                        message: `Updated ${composition.name} via full pipeline. Refresh Remotion Studio.`,
-                        iterations: result.iterations,
-                        totalFrames: result.script?.totalFrames,
-                        duration: result.script?.totalDuration,
-                        musicPath: result.musicPath,
-                        frameAnalysis: result.frameAnalysis ? {
-                            total: result.frameAnalysis.length,
-                            matching: result.frameAnalysis.filter(a => a.matchesSpec).length,
-                        } : undefined,
-                    });
-                } else {
-                    return jsonResponse({
-                        success: false,
-                        error: result.error || "Edit pipeline failed",
-                    }, 500);
-                }
-
-            } catch (error: any) {
-                serverLog.error({ err: error }, "Error editing video");
-                return jsonResponse({ success: false, error: error.message || "Failed to edit video" }, 500);
-            }
-        }
-
-        // Create video - FULL PIPELINE
-        // User provides: brief description
-        // Pipeline does: Script → Code → Validate → Capture → Analyze → Refine
-        if (pathname === "/api/create-video" && req.method === "POST") {
-            const startTime = Date.now();
-
-            try {
-                const body = await req.json();
-                const { projectName, prompt, url } = body;
-
-                if (!projectName || !prompt) {
-                    return jsonResponse({ success: false, error: "Project name and prompt are required" }, 400);
-                }
-
-                const sanitizedName = projectName
-                    .replace(/[^a-zA-Z0-9]/g, "")
-                    .replace(/^[a-z]/, (c: string) => c.toUpperCase());
-
-                if (!sanitizedName) {
-                    return jsonResponse({ success: false, error: "Invalid project name" }, 400);
-                }
-
-                serverLog.info({
-                    projectName: sanitizedName,
-                    prompt: prompt.substring(0, 80),
-                    url: url || "none"
-                }, "Starting FULL CREATE PIPELINE");
-
-                // Run the FULL pipeline
-                const result = await runPipeline({
-                    url: url || undefined,
-                    brandName: sanitizedName,
-                    prompt,
-                });
-
-                if (result.success && result.projectName) {
-                    // Add to compositions using unique project name
-                    COMPOSITIONS[result.projectName] = {
-                        name: result.projectName,
-                        filePath: `src/${result.projectName}/index.tsx`,
-                    };
-                }
-
-                const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
-                serverLog.info({
-                    duration: elapsed,
-                    projectName: result.projectName || sanitizedName,
-                    success: result.success
-                }, "Create pipeline completed");
-
-                if (result.success) {
-                    return jsonResponse({
-                        success: true,
-                        message: `Created ${result.projectName || sanitizedName} via full pipeline. Add to Root.tsx to preview.`,
-                        filePath: result.finalVideoPath,
-                        musicPath: result.musicPath,
-                        projectName: result.projectName,  // Unique project name
-                        script: {
-                            scenes: result.script?.frames.length,
-                            totalFrames: result.script?.totalFrames,
-                            duration: result.script?.totalDuration,
-                        },
-                        iterations: result.iterations,
-                        frameAnalysis: result.frameAnalysis ? {
-                            total: result.frameAnalysis.length,
-                            matching: result.frameAnalysis.filter(a => a.matchesSpec).length,
-                        } : undefined,
-                    });
-                } else {
-                    return jsonResponse({
-                        success: false,
-                        error: result.error || "Create pipeline failed",
-                    }, 500);
-                }
-
-            } catch (error: any) {
-                serverLog.error({ err: error }, "Error creating video");
-                return jsonResponse({ success: false, error: error.message || "Failed to create video" }, 500);
-            }
-        }
-
-        // Full Pipeline: Scrape → Script → Generate → Analyze → Refine
-        if (pathname === "/api/pipeline" && req.method === "POST") {
-            const startTime = Date.now();
-
-            try {
-                const body = await req.json();
-                const { url, brandName, prompt } = body;
-
-                if (!prompt) {
-                    return jsonResponse({ success: false, error: "Prompt is required" }, 400);
-                }
-
-                serverLog.info({ url: url || "none", brandName: brandName || "from scrape", prompt: prompt.substring(0, 50) }, "Starting full pipeline");
-
-                const result = await runPipeline({
-                    url,
-                    brandName,
-                    prompt,
-                });
-
-                if (result.success && result.projectName) {
-                    // Add to compositions using unique project name
-                    COMPOSITIONS[result.projectName] = {
-                        name: result.projectName,
-                        filePath: `src/${result.projectName}/index.tsx`,
-                    };
-                }
-
-                const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
-                serverLog.info({ duration: elapsed, projectName: result.projectName }, "Pipeline completed");
-
-                return jsonResponse({
-                    success: result.success,
-                    message: result.success
-                        ? `Created ${result.projectName || result.brandData?.name}. Add it to Root.tsx to see it in Remotion Studio.`
-                        : result.error,
-                    brandData: result.brandData,
-                    script: result.script,
-                    filePath: result.finalVideoPath,
-                    musicPath: result.musicPath,
-                    projectName: result.projectName,  // Unique project name for frontend
-                    iterations: result.iterations,
-                    error: result.error,
-                });
-
-            } catch (error: any) {
-                serverLog.error({ err: error }, "Pipeline failed");
-                return jsonResponse({ success: false, error: error.message || "Pipeline failed" }, 500);
-            }
-        }
-
         // Scrape website only
         if (pathname === "/api/scrape" && req.method === "POST") {
             try {
@@ -526,74 +333,66 @@ const server = Bun.serve({
             }
         }
 
-        // Generate music only (standalone) - ElevenLabs Eleven Music
-        if (pathname === "/api/generate-music" && req.method === "POST") {
-            const startTime = Date.now();
-
+        // Create project folder with assets and prompt.txt
+        // This is Step 7-8 of the V2 flow
+        if (pathname === "/api/create-project" && req.method === "POST") {
             try {
                 const body = await req.json();
-                const { compositionId, durationSeconds, description } = body;
+                const { projectName, brandData, script, refinedPrompt } = body;
 
-                if (!compositionId || !durationSeconds) {
-                    return jsonResponse({
-                        success: false,
-                        error: "compositionId and durationSeconds are required"
-                    }, 400);
+                if (!projectName || !script) {
+                    return jsonResponse({ success: false, error: "projectName and script are required" }, 400);
                 }
 
-                serverLog.info({ compositionId, durationSeconds, description: description || "default" }, "Generating music with ElevenLabs");
+                serverLog.info({ projectName }, "Creating project folder");
 
-                const { generateMusicForVideo } = await import("./elevenLabsMusic");
-
-                // Create basic scene structure
-                const scenes: Array<{ index: number; name: string; startFrame: number; durationInFrames: number }> = [];
-                const sceneDuration = 100; // ~3.3 seconds per scene
-                const totalFrames = durationSeconds * 30;
-                const numScenes = Math.ceil(totalFrames / sceneDuration);
-
-                for (let i = 0; i < numScenes; i++) {
-                    scenes.push({
-                        index: i,
-                        name: `Scene ${i + 1}`,
-                        startFrame: i * sceneDuration,
-                        durationInFrames: Math.min(sceneDuration, totalFrames - i * sceneDuration),
-                    });
+                // Create project folder
+                const projectFolder = path.join(process.cwd(), "src", projectName);
+                if (!fs.existsSync(projectFolder)) {
+                    fs.mkdirSync(projectFolder, { recursive: true });
                 }
 
-                const musicPath = await generateMusicForVideo(
-                    compositionId,
-                    compositionId,
-                    description || "Modern SaaS product video with energetic and professional feel",
-                    scenes,
-                    totalFrames,
-                    30
-                );
+                // 1. Copy hero.png if available
+                if (brandData?.screenshots?.hero) {
+                    const heroSource = brandData.screenshots.hero;
+                    // If it's a path, copy the file; if it's a URL, we skip for now
+                    if (heroSource.startsWith('/') || heroSource.startsWith('./')) {
+                        const heroSourcePath = path.join(process.cwd(), heroSource.replace(/^\//, ''));
+                        const heroDestPath = path.join(projectFolder, "hero.png");
+                        if (fs.existsSync(heroSourcePath)) {
+                            fs.copyFileSync(heroSourcePath, heroDestPath);
+                            serverLog.info({ heroDestPath }, "Copied hero.png");
+                        }
+                    }
+                }
 
-                const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
-                serverLog.info({ duration: elapsed, musicPath }, "Music generated");
+                // 2. Save script.json
+                const scriptPath = path.join(projectFolder, "script.json");
+                fs.writeFileSync(scriptPath, JSON.stringify(script, null, 2));
+                serverLog.info({ scriptPath }, "Saved script.json");
+
+                // 3. Build and save prompt.txt
+                const promptPath = path.join(projectFolder, "prompt.txt");
+                const promptContent = buildPromptTxt(brandData, script, refinedPrompt);
+                fs.writeFileSync(promptPath, promptContent);
+                serverLog.info({ promptPath }, "Saved prompt.txt");
 
                 return jsonResponse({
                     success: true,
-                    musicPath,
-                    duration: durationSeconds,
-                    message: `Music saved to ${musicPath}. Add <BackgroundMusic audioFile="${compositionId}.mp3" /> to your video.`,
+                    projectFolder: `src/${projectName}`,
+                    files: ["script.json", "prompt.txt", brandData?.screenshots?.hero ? "hero.png" : null].filter(Boolean),
+                    message: `Project folder created at src/${projectName}`,
                 });
 
             } catch (error: any) {
-                serverLog.error({ err: error }, "Music generation failed");
-                return jsonResponse({
-                    success: false,
-                    error: error.message || "Music generation failed"
-                }, 500);
+                serverLog.error({ err: error }, "Failed to create project");
+                return jsonResponse({ success: false, error: error.message || "Failed to create project" }, 500);
             }
         }
 
-        // ============================================
-        // FRAME VALIDATION / POLISH ENDPOINT
-        // Validates and fixes visual issues in existing projects
-        // Uses Puppeteer screenshots + Gemini Vision + Claude
-        // ============================================
-        if (pathname === "/api/validate-frames" && req.method === "POST") {
+        // Generate video using Claude SDK with reference images
+        // Step 9-10: Claude generates video code with reference images attached
+        if (pathname === "/api/generate-video" && req.method === "POST") {
             const startTime = Date.now();
 
             try {
@@ -604,230 +403,348 @@ const server = Bun.serve({
                     return jsonResponse({ success: false, error: "projectName is required" }, 400);
                 }
 
-                // Look up composition from COMPOSITIONS (parsed from Root.tsx)
-                // Refresh compositions first
-                COMPOSITIONS = getActiveCompositionsFromRoot();
-                const composition = COMPOSITIONS[projectName];
+                const projectFolder = path.join(process.cwd(), "src", projectName);
+                const promptPath = path.join(projectFolder, "prompt.txt");
 
-                // Check if project exists - try folder first, then direct file
-                let projectPath: string;
-                if (composition) {
-                    projectPath = path.join(process.cwd(), composition.filePath);
-                } else {
-                    // Fallback: try folder then direct file
-                    const folderPath = path.join(process.cwd(), "src", projectName, "index.tsx");
-                    const directPath = path.join(process.cwd(), "src", projectName + ".tsx");
-                    if (fs.existsSync(folderPath)) {
-                        projectPath = folderPath;
-                    } else if (fs.existsSync(directPath)) {
-                        projectPath = directPath;
-                    } else {
-                        return jsonResponse({
-                            success: false,
-                            error: `Project "${projectName}" not found. Checked: src/${projectName}/index.tsx and src/${projectName}.tsx`
-                        }, 404);
-                    }
+                if (!fs.existsSync(promptPath)) {
+                    return jsonResponse({ success: false, error: "prompt.txt not found. Create project first." }, 400);
                 }
 
-                if (!fs.existsSync(projectPath)) {
-                    return jsonResponse({
-                        success: false,
-                        error: `Project "${projectName}" file not found at ${projectPath}`
-                    }, 404);
-                }
+                serverLog.info({ projectName }, "Generating video with Claude SDK + reference images");
 
-                serverLog.info({ projectName, projectPath }, "Starting frame validation");
+                // 1. Read reference images from folder
+                const referenceImages = readReferenceImages();
+                serverLog.info({ imageCount: referenceImages.length }, "Loaded reference images");
 
-                const result = await polishExistingProject(projectName, undefined, projectPath);
+                // 2. Read prompt.txt (the complete master prompt with AI refined prompt + script)
+                const promptText = fs.readFileSync(promptPath, "utf-8");
 
-                const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
-                serverLog.info({ duration: elapsed, projectName, scenesFixed: result.scenesFixed.length }, "Frame validation completed");
+                // 3. Build multimodal content array (images BEFORE text as per best practices)
+                const contentArray: Anthropic.MessageCreateParams["messages"][0]["content"] = [];
 
-                return jsonResponse({
-                    success: true,
-                    message: `Validated and polished ${projectName}. ${result.scenesFixed.length} scenes fixed.`,
-                    result: {
-                        projectName: result.projectName,
-                        framesAnalyzed: result.framesAnalyzed,
-                        issuesFound: result.issuesFound,
-                        issuesFixed: result.issuesFixed,
-                        scenesFixed: result.scenesFixed,
-                        beforeScore: result.beforeScore,
-                        afterScore: result.afterScore,
-                    },
-                    duration: `${elapsed}s`,
-                });
-
-            } catch (error: any) {
-                serverLog.error({ err: error }, "Frame validation failed");
-                return jsonResponse({
-                    success: false,
-                    error: error.message || "Frame validation failed"
-                }, 500);
-            }
-        }
-
-        // ============================================
-        // MANAGED PIPELINE ENDPOINTS (with progress)
-        // ============================================
-
-        // Start a managed pipeline (returns immediately with pipeline ID)
-        if (pathname === "/api/pipeline/start" && req.method === "POST") {
-            try {
-                const body = await req.json();
-                const { url, brandName, prompt } = body;
-
-                if (!prompt) {
-                    return jsonResponse({ success: false, error: "Prompt is required" }, 400);
-                }
-
-                const pipelineId = await pipelineManager.start({ url, brandName, prompt });
-
-                serverLog.info({ pipelineId }, "Started managed pipeline");
-
-                return jsonResponse({
-                    success: true,
-                    pipelineId,
-                    message: "Pipeline started. Use /api/pipeline/progress/:id for real-time updates.",
-                });
-
-            } catch (error: any) {
-                serverLog.error({ err: error }, "Failed to start pipeline");
-                return jsonResponse({ success: false, error: error.message }, 500);
-            }
-        }
-
-        // Get pipeline status
-        if (pathname.startsWith("/api/pipeline/status/") && req.method === "GET") {
-            const pipelineId = pathname.replace("/api/pipeline/status/", "");
-            const status = pipelineManager.getStatus(pipelineId);
-
-            if (!status) {
-                return jsonResponse({ success: false, error: "Pipeline not found" }, 404);
-            }
-
-            return jsonResponse({
-                success: true,
-                pipeline: status,
-            });
-        }
-
-        // Resume a paused/failed pipeline
-        if (pathname.startsWith("/api/pipeline/resume/") && req.method === "POST") {
-            const pipelineId = pathname.replace("/api/pipeline/resume/", "");
-
-            const resumed = await pipelineManager.resume(pipelineId);
-
-            if (!resumed) {
-                return jsonResponse({ success: false, error: "Pipeline not found or not resumable" }, 400);
-            }
-
-            return jsonResponse({
-                success: true,
-                message: "Pipeline resumed",
-            });
-        }
-
-        // List all pipelines
-        if (pathname === "/api/pipeline/list" && req.method === "GET") {
-            const pipelines = pipelineManager.getAllPipelines();
-
-            return jsonResponse({
-                success: true,
-                pipelines: pipelines.map(p => ({
-                    id: p.id,
-                    status: p.status,
-                    currentStep: p.steps[p.currentStepIndex]?.name,
-                    progress: `${p.currentStepIndex}/${p.steps.length}`,
-                    createdAt: p.createdAt,
-                    brandName: p.brandData?.name,
-                })),
-            });
-        }
-
-        // SSE endpoint for real-time pipeline progress
-        if (pathname.startsWith("/api/pipeline/progress/") && req.method === "GET") {
-            const pipelineId = pathname.replace("/api/pipeline/progress/", "");
-
-            // Check if pipeline exists
-            const status = pipelineManager.getStatus(pipelineId);
-            if (!status) {
-                return jsonResponse({ success: false, error: "Pipeline not found" }, 404);
-            }
-
-            // Create SSE stream
-            const stream = new ReadableStream({
-                start(controller) {
-                    let heartbeatInterval: ReturnType<typeof setInterval> | null = null;
-                    let isStreamClosed = false;
-
-                    // Send initial status
-                    const initialEvent = `data: ${JSON.stringify({
-                        type: "connected",
-                        pipelineId,
-                        status: status.status,
-                        currentStep: status.steps[status.currentStepIndex]?.name,
-                        progress: `${status.currentStepIndex}/${status.steps.length}`,
-                    })}\n\n`;
-                    controller.enqueue(new TextEncoder().encode(initialEvent));
-
-                    // Start heartbeat to keep connection alive
-                    heartbeatInterval = setInterval(() => {
-                        if (isStreamClosed) return;
-                        try {
-                            const heartbeat = `: heartbeat\n\n`;
-                            controller.enqueue(new TextEncoder().encode(heartbeat));
-                        } catch (e) {
-                            if (heartbeatInterval) clearInterval(heartbeatInterval);
-                        }
-                    }, 15000);
-
-                    // Subscribe to pipeline events
-                    const unsubscribe = pipelineManager.subscribe(pipelineId, (event: ProgressEvent) => {
-                        if (isStreamClosed) return;
-                        try {
-                            const sseData = `data: ${JSON.stringify(event)}\n\n`;
-                            controller.enqueue(new TextEncoder().encode(sseData));
-
-                            if (event.type === "pipeline_complete" || event.type === "pipeline_error") {
-                                isStreamClosed = true;
-                                if (heartbeatInterval) clearInterval(heartbeatInterval);
-                                setTimeout(() => {
-                                    try { controller.close(); } catch (e) {}
-                                }, 1000);
-                            }
-                        } catch (e) {
-                            isStreamClosed = true;
-                            if (heartbeatInterval) clearInterval(heartbeatInterval);
+                // Add reference images first with labels
+                referenceImages.forEach((img, index) => {
+                    contentArray.push({
+                        type: "text",
+                        text: `Reference Frame ${index + 1} (${img.filename}):`
+                    });
+                    contentArray.push({
+                        type: "image",
+                        source: {
+                            type: "base64",
+                            media_type: img.mediaType as "image/png" | "image/jpeg" | "image/gif" | "image/webp",
+                            data: img.base64
                         }
                     });
+                });
 
-                    // Store connection for cleanup
-                    if (!sseConnections.has(pipelineId)) {
-                        sseConnections.set(pipelineId, new Set());
+                // Add instruction text after images
+                contentArray.push({
+                    type: "text",
+                    text: `The images above are REFERENCE FRAMES showing the ideal design style for video frames.
+Study them carefully for:
+- Layout patterns (centered flexbox)
+- Typography (DM Sans, Title Case headlines)
+- SVG animations style (thin strokes, subtle glows)
+- Color usage and spacing
+
+Now generate a Remotion video component based on the following master prompt:
+
+---
+
+${promptText}
+
+---
+
+OUTPUT REQUIREMENTS:
+1. Generate ONLY the TypeScript/React code for the Remotion component
+2. Export the main component as default AND export a DURATION constant
+3. Code must be complete and self-contained (all 11 scenes in one file)
+4. Match the visual style from the reference frames exactly
+5. Use the exact same layout pattern (centered flexbox), typography, and animation timing
+
+Return ONLY the code, no explanations or markdown.`
+                });
+
+                // 4. Call Claude SDK with streaming (required for long operations)
+                serverLog.info("Starting Claude SDK stream...");
+
+                let responseText = "";
+                const stream = await anthropic.messages.stream({
+                    model: "claude-sonnet-4-20250514",
+                    max_tokens: 32000,
+                    messages: [{
+                        role: "user",
+                        content: contentArray
+                    }]
+                });
+
+                // Collect streamed response
+                for await (const event of stream) {
+                    if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
+                        responseText += event.delta.text;
                     }
-                    sseConnections.get(pipelineId)!.add(controller);
+                }
 
-                    return () => {
-                        isStreamClosed = true;
-                        if (heartbeatInterval) clearInterval(heartbeatInterval);
-                        unsubscribe();
-                        sseConnections.get(pipelineId)?.delete(controller);
-                    };
-                },
-                cancel() {
-                    serverLog.debug({ pipelineId }, "SSE client disconnected");
-                },
-            });
+                serverLog.info({ responseLength: responseText.length }, "Claude SDK stream complete");
 
-            return new Response(stream, {
-                headers: {
-                    "Content-Type": "text/event-stream",
-                    "Cache-Control": "no-cache",
-                    "Connection": "keep-alive",
-                    ...corsHeaders,
-                },
-            });
+                // 5. Extract code from response
+                const code = extractCodeFromResponse(responseText);
+
+                if (!code) {
+                    throw new Error("Failed to extract valid code from Claude response");
+                }
+
+                // 6. Save generated code to project folder
+                const indexPath = path.join(projectFolder, "index.tsx");
+                fs.writeFileSync(indexPath, code);
+                serverLog.info({ indexPath }, "Saved generated video code");
+
+                const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
+                serverLog.info({ duration: elapsed, projectName }, "Video code generated");
+
+                return jsonResponse({
+                    success: true,
+                    projectFolder: `src/${projectName}`,
+                    filePath: `src/${projectName}/index.tsx`,
+                    message: `Video code generated at src/${projectName}/index.tsx`,
+                    duration: `${elapsed}s`,
+                    referenceImagesUsed: referenceImages.length
+                });
+
+            } catch (error: any) {
+                serverLog.error({ err: error }, "Video generation failed");
+                return jsonResponse({ success: false, error: error.message || "Video generation failed" }, 500);
+            }
+        }
+
+        // Validate video using Claude SDK with checklist
+        // Claude analyzes the code against Part 5 checklist and fixes issues
+        if (pathname === "/api/validate-video" && req.method === "POST") {
+            const startTime = Date.now();
+
+            try {
+                const body = await req.json();
+                const { projectName } = body;
+
+                if (!projectName) {
+                    return jsonResponse({ success: false, error: "projectName is required" }, 400);
+                }
+
+                const projectFolder = path.join(process.cwd(), "src", projectName);
+                const indexPath = path.join(projectFolder, "index.tsx");
+
+                if (!fs.existsSync(indexPath)) {
+                    return jsonResponse({ success: false, error: "index.tsx not found. Generate video first." }, 400);
+                }
+
+                serverLog.info({ projectName }, "Validating video with Claude SDK + checklist");
+
+                // Read the generated code
+                const generatedCode = fs.readFileSync(indexPath, "utf-8");
+
+                // The checklist from Part 5 of VideoGenPrompt2.txt
+                const checklist = `
+CHECKLIST TO VERIFY:
+[ ] All scenes use FLEXBOX CONTAINER layout (not separate absolute positioning)
+[ ] Top and bottom margins are visually EQUAL
+[ ] Gap between text and SVG is SMALL (~50px), not huge
+[ ] All frames flow continuously (no slide-like cuts)
+[ ] SVG animations relate to their frame's content
+[ ] Text animations complete quickly (20-30 frames)
+[ ] Font is DM Sans
+[ ] All headlines are in Title Case
+[ ] All subtitles are in title case as well with font size 20% lesser than headline font
+[ ] Video is 50s long (1500 frames at 30fps)
+[ ] Video has exactly 11 scenes
+[ ] Colors match brand palette
+[ ] All animations complete within frame duration
+[ ] NO EMOJI in SVGs - only actual drawn shapes
+[ ] All interpolate() calls have ASCENDING input ranges (e.g., [0, 1] not [1, 0])
+`;
+
+                // Call Claude SDK to validate and fix
+                serverLog.info("Starting Claude SDK validation stream...");
+
+                let responseText = "";
+                const stream = await anthropic.messages.stream({
+                    model: "claude-sonnet-4-20250514",
+                    max_tokens: 40000,
+                    messages: [{
+                        role: "user",
+                        content: `You are a code validator for Remotion video components.
+
+TASK: Analyze the following code against the checklist. For each item:
+1. Check if the code satisfies it
+2. Mark it as [PASS] or [FAIL]
+3. If FAIL, explain why and fix the issue
+
+${checklist}
+
+CODE TO VALIDATE:
+\`\`\`typescript
+${generatedCode}
+\`\`\`
+
+RESPONSE FORMAT:
+First, output the checklist results in this exact format:
+---CHECKLIST_START---
+[PASS/FAIL] Item description - explanation
+[PASS/FAIL] Item description - explanation
+... (all items)
+---CHECKLIST_END---
+
+Then, if ANY items failed, output the COMPLETE FIXED CODE:
+---FIXED_CODE_START---
+(complete fixed typescript code here)
+---FIXED_CODE_END---
+
+If all items passed, output:
+---ALL_PASSED---
+
+IMPORTANT:
+- Check interpolate() calls carefully - input ranges MUST be ascending like [0, 30] not [30, 0]
+- Verify there are exactly 11 Sequence components for 11 scenes
+- Verify total duration is 1500 frames (50 seconds at 30fps)
+- Look for emoji characters in SVG code and replace with actual SVG shapes
+- Ensure DM Sans font is imported and used`
+                    }]
+                });
+
+                // Collect streamed response
+                for await (const event of stream) {
+                    if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
+                        responseText += event.delta.text;
+                    }
+                }
+
+                serverLog.info({ responseLength: responseText.length }, "Claude SDK validation complete");
+
+                // Parse the response
+                const checklistMatch = responseText.match(/---CHECKLIST_START---([\s\S]*?)---CHECKLIST_END---/);
+                const fixedCodeMatch = responseText.match(/---FIXED_CODE_START---([\s\S]*?)---FIXED_CODE_END---/);
+                const allPassed = responseText.includes("---ALL_PASSED---");
+
+                const checklistResults = checklistMatch ? checklistMatch[1].trim() : "";
+                const passCount = (checklistResults.match(/\[PASS\]/g) || []).length;
+                const failCount = (checklistResults.match(/\[FAIL\]/g) || []).length;
+
+                // If there's fixed code, save it
+                let codeWasFixed = false;
+                if (fixedCodeMatch && fixedCodeMatch[1]) {
+                    const fixedCode = extractCodeFromResponse(fixedCodeMatch[1]) || fixedCodeMatch[1].trim();
+                    fs.writeFileSync(indexPath, fixedCode);
+                    serverLog.info({ indexPath }, "Saved fixed video code");
+                    codeWasFixed = true;
+                }
+
+                const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
+                serverLog.info({ duration: elapsed, passCount, failCount, codeWasFixed }, "Validation complete");
+
+                return jsonResponse({
+                    success: true,
+                    projectName,
+                    checklistResults,
+                    passCount,
+                    failCount,
+                    allPassed: allPassed || failCount === 0,
+                    codeWasFixed,
+                    duration: `${elapsed}s`,
+                    message: allPassed || failCount === 0
+                        ? "All checks passed!"
+                        : `${failCount} issues found and fixed. ${passCount} checks passed.`
+                });
+
+            } catch (error: any) {
+                serverLog.error({ err: error }, "Video validation failed");
+                return jsonResponse({ success: false, error: error.message || "Video validation failed" }, 500);
+            }
+        }
+
+        // Register video in Root.tsx
+        // Adds the composition to Root.tsx so it appears in Remotion Studio
+        if (pathname === "/api/register-video" && req.method === "POST") {
+            try {
+                const body = await req.json();
+                const { projectName } = body;
+
+                if (!projectName) {
+                    return jsonResponse({ success: false, error: "projectName is required" }, 400);
+                }
+
+                const projectFolder = path.join(process.cwd(), "src", projectName);
+                const indexPath = path.join(projectFolder, "index.tsx");
+
+                if (!fs.existsSync(indexPath)) {
+                    return jsonResponse({ success: false, error: "index.tsx not found." }, 400);
+                }
+
+                serverLog.info({ projectName }, "Registering video in Root.tsx");
+
+                // Read Root.tsx
+                const rootPath = path.join(process.cwd(), "src", "Root.tsx");
+                let rootContent = fs.readFileSync(rootPath, "utf-8");
+
+                // Check if already registered
+                if (rootContent.includes(`id="${projectName}"`)) {
+                    return jsonResponse({
+                        success: true,
+                        message: `${projectName} is already registered in Root.tsx`,
+                        alreadyRegistered: true
+                    });
+                }
+
+                // Read the generated code to find the DURATION constant
+                const generatedCode = fs.readFileSync(indexPath, "utf-8");
+                const durationMatch = generatedCode.match(/export\s+const\s+(\w*DURATION\w*)\s*=\s*(\d+)/);
+                const durationConstant = durationMatch ? durationMatch[1] : "DURATION";
+                const durationValue = durationMatch ? durationMatch[2] : "1500";
+
+                // Add import statement after the last import
+                const importStatement = `import ${projectName}, { ${durationConstant} as ${projectName}_DURATION } from "./${projectName}";`;
+
+                // Find the last import line
+                const importLines = rootContent.match(/^import .+ from .+;$/gm) || [];
+                const lastImport = importLines[importLines.length - 1];
+
+                if (lastImport) {
+                    rootContent = rootContent.replace(
+                        lastImport,
+                        `${lastImport}\n${importStatement}`
+                    );
+                }
+
+                // Add Composition before the closing </> or last Composition
+                const compositionCode = `
+      <Composition
+        id="${projectName}"
+        component={${projectName}}
+        durationInFrames={${projectName}_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />`;
+
+                // Find the closing fragment tag and insert before it
+                rootContent = rootContent.replace(
+                    /(\s*<\/>)/,
+                    `${compositionCode}\n    $1`
+                );
+
+                // Save Root.tsx
+                fs.writeFileSync(rootPath, rootContent);
+                serverLog.info({ projectName }, "Registered in Root.tsx");
+
+                return jsonResponse({
+                    success: true,
+                    message: `${projectName} added to Root.tsx. Refresh Remotion Studio to see it.`,
+                    projectName
+                });
+
+            } catch (error: any) {
+                serverLog.error({ err: error }, "Video registration failed");
+                return jsonResponse({ success: false, error: error.message || "Video registration failed" }, 500);
+            }
         }
 
         // Not found
@@ -835,28 +752,155 @@ const server = Bun.serve({
     },
 });
 
+// Read reference images from the master prompt folder
+function readReferenceImages(): Array<{ filename: string; base64: string; mediaType: string }> {
+    const folderPath = path.join(process.cwd(), REFERENCE_IMAGES_FOLDER);
+    const images: Array<{ filename: string; base64: string; mediaType: string }> = [];
+
+    if (!fs.existsSync(folderPath)) {
+        serverLog.warn({ folderPath }, "Reference images folder not found");
+        return images;
+    }
+
+    const files = fs.readdirSync(folderPath);
+    const imageExtensions = [".png", ".jpg", ".jpeg", ".gif", ".webp"];
+
+    for (const file of files) {
+        const ext = path.extname(file).toLowerCase();
+        if (imageExtensions.includes(ext)) {
+            const filePath = path.join(folderPath, file);
+            const fileBuffer = fs.readFileSync(filePath);
+            const base64 = fileBuffer.toString("base64");
+
+            const mediaTypeMap: Record<string, string> = {
+                ".png": "image/png",
+                ".jpg": "image/jpeg",
+                ".jpeg": "image/jpeg",
+                ".gif": "image/gif",
+                ".webp": "image/webp"
+            };
+
+            images.push({
+                filename: file,
+                base64: base64,
+                mediaType: mediaTypeMap[ext] || "image/png"
+            });
+        }
+    }
+
+    // Sort by filename to ensure consistent ordering
+    images.sort((a, b) => a.filename.localeCompare(b.filename));
+
+    return images;
+}
+
+// Extract code from Claude response
+function extractCodeFromResponse(response: string): string | null {
+    // Try to find code block
+    const codeBlockMatch = response.match(/```(?:tsx?|typescript|javascript)?\s*\n([\s\S]*?)```/);
+    if (codeBlockMatch && codeBlockMatch[1]) {
+        return codeBlockMatch[1].trim();
+    }
+
+    // If no code block, check if entire response is code (starts with import)
+    if (response.trim().startsWith("import") && response.includes("export")) {
+        return response.trim();
+    }
+
+    return null;
+}
+
+// Build prompt.txt from VideoGenPrompt2.txt template
+// Inserts: AI refined prompt after "Website for reference: [URL]"
+// Inserts: Script JSON after "### 5. TYPOGRAPHY" section
+function buildPromptTxt(brandData: any, script: any, refinedPrompt: string): string {
+    const templatePath = path.join(process.cwd(), "VideoGenPrompt2.txt");
+    let template = fs.readFileSync(templatePath, "utf-8");
+
+    // Calculate values for placeholders
+    const totalDuration = script.totalDuration || 50;
+    const totalFrames = script.totalFrames || 1500;
+    const brandName = brandData?.name || "Product";
+    const brandUrl = brandData?.url || "";
+
+    // Replace placeholders in PART 3
+    template = template.replace("[X]-second", `${Math.round(totalDuration)}-second`);
+    template = template.replace("[TOTAL_FRAMES]", String(totalFrames));
+    template = template.replace("[BRAND]", brandName);
+    template = template.replace("[PRODUCT]", brandData?.tagline || brandData?.headline || "Product");
+    template = template.replace("[URL]", brandUrl);
+
+    // Insert AI refined prompt after "Website for reference: [URL]" line
+    const websiteRefLine = `Website for reference: ${brandUrl}`;
+    const refinedPromptSection = `
+
+## AI REFINED PROMPT (Product Brief):
+${refinedPrompt}
+`;
+    template = template.replace(
+        websiteRefLine,
+        websiteRefLine + refinedPromptSection
+    );
+
+    // Build script JSON in the format specified in PART 4
+    const scriptJson = {
+        brand: {
+            name: brandName,
+            primary: brandData?.colors?.primary || "#9B5DE5",
+            secondary: brandData?.colors?.secondary || "#00D9FF",
+            dark: "#0a0a0f",
+            url: brandUrl,
+            tagline: brandData?.tagline || ""
+        },
+        video: {
+            duration: Math.round(totalDuration),
+            fps: 30,
+            totalFrames: totalFrames
+        },
+        scenes: script.frames.map((frame: any, i: number) => ({
+            id: i + 1,
+            name: frame.sceneName || `Scene ${i + 1}`,
+            type: frame.sceneType || "feature",
+            duration: frame.durationFrames || 136,
+            headline: frame.textContent || "",
+            subtitle: frame.subText || "",
+            svgConcept: frame.visualConcept || frame.motionConcept || "",
+            background: "default"
+        }))
+    };
+
+    // Insert script JSON after "### 5. TYPOGRAPHY" section (after "- ALL HEADLINES IN TITLE CASE")
+    const typographyEndMarker = "- ALL HEADLINES IN TITLE CASE";
+    const scriptSection = `
+
+## GENERATED SCRIPT (11 Scenes):
+\`\`\`json
+${JSON.stringify(scriptJson, null, 2)}
+\`\`\`
+`;
+    template = template.replace(
+        typographyEndMarker,
+        typographyEndMarker + scriptSection
+    );
+
+    return template;
+}
+
 serverLog.info({ port: server.port, url: `http://localhost:${server.port}` }, "Video Generation Server started");
 
-// Also print human-readable startup info
+// Print human-readable startup info
 console.log(`
 Video Generation Server running on http://localhost:${server.port}
 
 Endpoints:
   GET  /                        - Video Generator UI
   GET  /api/compositions        - List available compositions
-  POST /api/generate-script     - Generate 11-frame script only (preview)
-  POST /api/generate-music      - Generate music with Lyria
-  POST /api/edit-video          - Edit existing video
-  POST /api/create-video        - Create new video (simple)
-  POST /api/pipeline            - Full pipeline (sync, blocking)
   POST /api/scrape              - Scrape website only
-  POST /api/synthesize-prompt   - Synthesize detailed prompt
-  POST /api/validate-frames     - Validate & polish existing project frames
+  POST /api/synthesize-prompt   - Synthesize/refine prompt with AI
+  POST /api/generate-script     - Generate 11-scene script
+  POST /api/create-project      - Create project folder with assets
+  POST /api/generate-video      - Generate video code with Claude SDK + reference images
+  POST /api/validate-video      - Validate code with Claude SDK + checklist (fixes issues)
+  POST /api/register-video      - Add video to Root.tsx
   GET  /health                  - Health check
-  ---
-  POST /api/pipeline/start      - Start managed pipeline (async, with progress)
-  GET  /api/pipeline/status/:id - Get pipeline status
-  POST /api/pipeline/resume/:id - Resume paused pipeline
-  GET  /api/pipeline/list       - List all pipelines
-  GET  /api/pipeline/progress/:id - SSE progress stream
 `);

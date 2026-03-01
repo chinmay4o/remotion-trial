@@ -1,0 +1,220 @@
+{
+  "brandName": "Superlinks - Turn Your Knowledge Into Income",
+  "totalFrames": 330,
+  "totalDuration": 11,
+  "fps": 30,
+  "creativeDirection": "Dynamic knowledge-to-income transformation journey using organic spring animations, warm gradient transitions, and contextual SVG illustrations that visualize the conversion process",
+  "frames": [
+    {
+      "frameStart": 0,
+      "frameEnd": 30,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Hook - Knowledge Sitting Idle",
+      "sceneType": "hook",
+      "background": "linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%)",
+      "textContent": "Your Knowledge Is Sitting There",
+      "subText": "Untapped potential waiting to earn",
+      "visualConcept": "Animated brain icon with glowing synapses, surrounded by floating knowledge symbols (books, lightbulbs) that pulse gently",
+      "motionConcept": "Brain scales up with spring physics while knowledge symbols orbit slowly, creating anticipation",
+      "textStyle": {
+        "fontSize": 42,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 30,
+      "frameEnd": 60,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Problem - Missing Bridge",
+      "sceneType": "problem",
+      "background": "linear-gradient(135deg, #2d2d2d 0%, #3a3a3a 100%)",
+      "textContent": "But No Way To Monetize",
+      "subText": "Technical barriers blocking your income",
+      "visualConcept": "Split screen showing knowledge symbols on left, dollar signs on right, with a broken bridge between them",
+      "motionConcept": "Bridge pieces fall away while knowledge symbols bounce against an invisible wall, emphasizing the gap",
+      "textStyle": {
+        "fontSize": 42,
+        "fontWeight": 600,
+        "color": "#ff6b6b",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 60,
+      "frameEnd": 90,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Solution Entry",
+      "sceneType": "solution",
+      "background": "linear-gradient(135deg, #3a3a3a 0%, rgba(245, 107, 61, 0.1) 100%)",
+      "textContent": "Meet Superlinks",
+      "subText": "Turn knowledge into income",
+      "visualConcept": "Superlinks logo materializes with glowing orange particles, connecting the broken bridge from previous scene",
+      "motionConcept": "Logo emerges from center with elastic spring animation, particles flow outward creating connection lines",
+      "textStyle": {
+        "fontSize": 48,
+        "fontWeight": 700,
+        "color": "rgb(245, 107, 61)",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 90,
+      "frameEnd": 120,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "AI Power Reveal",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, rgba(245, 107, 61, 0.1) 0%, rgba(245, 107, 61, 0.2) 100%)",
+      "textContent": "AI Creates Your Products",
+      "subText": "Courses, PDFs, toolkits - instantly",
+      "visualConcept": "AI brain icon transforms knowledge symbols into product icons (course modules, PDF pages, toolkit grids)",
+      "motionConcept": "Knowledge symbols flow into AI processor, emerge as polished product icons with smooth morphing transitions",
+      "textStyle": {
+        "fontSize": 42,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 120,
+      "frameEnd": 150,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Landing Page Builder",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, rgba(245, 107, 61, 0.2) 0%, rgba(245, 107, 61, 0.3) 100%)",
+      "textContent": "Beautiful Landing Pages Built",
+      "subText": "Link-in-bio with analytics",
+      "visualConcept": "Smartphone mockup showing link-in-bio page building itself block by block with analytics charts appearing",
+      "motionConcept": "Page elements slide in from different directions, assembling like puzzle pieces with satisfying snap animations",
+      "textStyle": {
+        "fontSize": 42,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": "/screenshots/superlinks-hero.png"
+    },
+    {
+      "frameStart": 150,
+      "frameEnd": 180,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Email Automation",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, rgba(245, 107, 61, 0.3) 0%, rgba(245, 107, 61, 0.4) 100%)",
+      "textContent": "Smart Email Campaigns Launch",
+      "subText": "AI-powered, personalized outreach",
+      "visualConcept": "Email envelopes with AI symbols flow from central hub to multiple user avatars, each envelope customizing itself",
+      "motionConcept": "Envelopes travel along curved paths with trailing particles, morphing content as they reach each recipient",
+      "textStyle": {
+        "fontSize": 42,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 180,
+      "frameEnd": 210,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Payment Integration",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, rgba(245, 107, 61, 0.4) 0%, rgba(245, 107, 61, 0.5) 100%)",
+      "textContent": "Payments Flow Automatically",
+      "subText": "Razorpay integration, instant revenue",
+      "visualConcept": "Credit cards and payment icons flow into a revenue dashboard with numbers counting up rapidly",
+      "motionConcept": "Payment symbols cascade like a waterfall into dashboard, numbers tick up with satisfying counter animations",
+      "textStyle": {
+        "fontSize": 42,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 210,
+      "frameEnd": 240,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Launch Workflows",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, rgba(245, 107, 61, 0.5) 0%, rgba(245, 107, 61, 0.6) 100%)",
+      "textContent": "Launch Playbooks Guide You",
+      "subText": "From idea to profitable income",
+      "visualConcept": "Rocket ship following a guided path with checkpoints, each checkpoint lighting up as rocket passes",
+      "motionConcept": "Rocket follows curved trajectory with smooth acceleration, checkpoints pulse with achievement animations",
+      "textStyle": {
+        "fontSize": 42,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 240,
+      "frameEnd": 270,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Complete Transformation",
+      "sceneType": "proof",
+      "background": "linear-gradient(135deg, rgba(245, 107, 61, 0.6) 0%, rgba(245, 107, 61, 0.8) 100%)",
+      "textContent": "Everything In One Platform",
+      "subText": "No coding, no complexity",
+      "visualConcept": "All feature icons orbit around central Superlinks logo, then compress into a single powerful platform symbol",
+      "motionConcept": "Icons spiral inward with increasing speed, merging into unified platform with explosive reveal animation",
+      "textStyle": {
+        "fontSize": 42,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": "/screenshots/superlinks-full.png"
+    },
+    {
+      "frameStart": 270,
+      "frameEnd": 300,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Revenue Achievement",
+      "sceneType": "proof",
+      "background": "linear-gradient(135deg, rgba(245, 107, 61, 0.8) 0%, rgba(245, 107, 61, 1.0) 100%)",
+      "textContent": "Start Earning Within Minutes",
+      "subText": "Join successful knowledge creators",
+      "visualConcept": "Timer counting down to zero, then exploding into revenue symbols and success metrics",
+      "motionConcept": "Countdown creates tension, explosion reveals floating dollar signs and growth charts with celebration particles",
+      "textStyle": {
+        "fontSize": 42,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 300,
+      "frameEnd": 330,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Brand Finale",
+      "sceneType": "outro",
+      "background": "linear-gradient(135deg, rgb(245, 107, 61) 0%, rgba(245, 107, 61, 0.9) 100%)",
+      "textContent": "Superlinks",
+      "subText": "Turn Knowledge Into Income",
+      "visualConcept": "Clean brand presentation with subtle geometric patterns and the website URL prominently displayed",
+      "motionConcept": "Brand name scales in with confident spring animation, tagline follows with gentle fade-up, URL appears last",
+      "textStyle": {
+        "fontSize": 56,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    }
+  ]
+}

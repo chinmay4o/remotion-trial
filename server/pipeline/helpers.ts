@@ -6,7 +6,6 @@
 
 import * as fs from "fs";
 import * as path from "path";
-import { isReactBitsOnly } from "../systemPrompt";
 import { BrandData, DurationConfig, ContentTier } from "./types";
 import { DURATION_TIERS } from "./config";
 
@@ -33,19 +32,12 @@ export function getFrameByFrameSpec(): string {
 }
 
 /**
- * Get text animation instructions based on REACT_BITS_ONLY setting
+ * Get text animation instructions (V2: always use native Remotion animations)
  */
 export function getTextAnimationInstructions(): string {
-    if (isReactBitsOnly()) {
-        return `**TEXT ANIMATION REQUIREMENTS:**
-- Use ReactBits components (BlurText, RotatingText, CountingText)
-- All text must be animated with ReactBits components`;
-    } else {
-        return `**TEXT ANIMATION REQUIREMENTS:**
+    return `**TEXT ANIMATION REQUIREMENTS:**
 - Use native Remotion animations (interpolate, spring, Easing)
-- DO NOT use ReactBits components
 - Create polished animations with opacity, scale, and position`;
-    }
 }
 
 /**

@@ -9,7 +9,6 @@
 import { BrandData, DurationConfig, VideoScript } from "./types";
 import { claude } from "./config";
 import { calculateVideoDuration, getTextAnimationInstructions } from "./helpers";
-import { isReactBitsOnly } from "../systemPrompt";
 import { pipelineLog, startTimer } from "../logger";
 
 /**
@@ -63,24 +62,15 @@ Output ONLY the single paragraph. Do not use bullet points, headers, or multiple
 }
 
 /**
- * Get animation approach description based on settings
+ * Get animation approach description (V2: native Remotion animations)
  */
 function getAnimationApproach(): string {
-    if (isReactBitsOnly()) {
-        return `Use ReactBits components for text animations:
-- BlurText: Character-by-character blur reveal
-- RotatingText: Word cycling animations
-- CountingText: Animated number counters
-- GradientText: Gradient-filled animated text`;
-    } else {
-        return `Use ANY animation approach that creates visual impact:
+    return `Use ANY animation approach that creates visual impact:
 - Remotion interpolate() with custom easing
 - Spring physics for organic motion
 - Scale, opacity, position animations
 - Custom CSS transforms and effects
-- Whatever makes the video look premium and professional
-- DO NOT import ReactBits components`;
-    }
+- Whatever makes the video look premium and professional`;
 }
 
 /**
@@ -99,8 +89,7 @@ export async function generateScript(
     const timer = startTimer();
 
     log.info({
-        targetSec: `${(config.targetDuration/30).toFixed(0)}-${(config.maxDuration/30).toFixed(0)}`,
-        animationMode: isReactBitsOnly() ? 'ReactBits Only' : 'Flexible'
+        targetSec: `${(config.targetDuration/30).toFixed(0)}-${(config.maxDuration/30).toFixed(0)}`
     }, "Generating frame-by-frame script");
 
     const scriptPrompt = `You are a creative motion graphics director designing a video for "${brandData.name}".
