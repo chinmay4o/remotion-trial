@@ -729,6 +729,124 @@ IMPORTANT:
             }
         }
 
+        // Fix video based on user feedback
+        // Claude analyzes the user's description of the issue and fixes the code
+        if (pathname === "/api/fix-video" && req.method === "POST") {
+            const startTime = Date.now();
+
+            try {
+                const body = await req.json();
+                const { projectName, feedback } = body;
+
+                if (!projectName) {
+                    return jsonResponse({ success: false, error: "projectName is required" }, 400);
+                }
+
+                if (!feedback || feedback.trim().length === 0) {
+                    return jsonResponse({ success: false, error: "Please describe the issue or change you want" }, 400);
+                }
+
+                const projectFolder = path.join(process.cwd(), "src", projectName);
+                const indexPath = path.join(projectFolder, "index.tsx");
+
+                if (!fs.existsSync(indexPath)) {
+                    return jsonResponse({ success: false, error: "Video code not found. Generate video first." }, 400);
+                }
+
+                serverLog.info({ projectName, feedbackLength: feedback.length }, "Fixing video with Claude SDK based on user feedback");
+
+                // Read the current video code
+                const currentCode = fs.readFileSync(indexPath, "utf-8");
+
+                // Read the script.json for context
+                const scriptPath = path.join(projectFolder, "script.json");
+                let scriptContext = "";
+                if (fs.existsSync(scriptPath)) {
+                    const script = JSON.parse(fs.readFileSync(scriptPath, "utf-8"));
+                    scriptContext = `\n\nOriginal Script (for reference):\n${JSON.stringify(script, null, 2)}`;
+                }
+
+                // Build the fix prompt
+                const fixPrompt = `You are fixing a Remotion video component based on user feedback.
+
+## User's Feedback:
+${feedback}
+
+## Current Video Code:
+\`\`\`typescript
+${currentCode}
+\`\`\`
+${scriptContext}
+
+## CRITICAL RULES TO FOLLOW:
+1. Inside a <Sequence>, useCurrentFrame() ALREADY returns local frame (0 to duration).
+   NEVER do "frame - startFrame" - this causes negative values and breaks animations.
+2. interpolate() input range MUST be ascending: [0, 1] not [1, 0]
+3. Use FLEXBOX layout with justifyContent: 'center', not separate absolute positioning
+4. NO emoji in SVGs - use actual drawn shapes
+5. Scene components should only receive "duration" prop, not "startFrame"
+
+## Your Task:
+1. Analyze the user's feedback to understand the issue
+2. Fix the code to address the issue
+3. Ensure all critical rules are followed
+4. Return ONLY the complete fixed TypeScript code
+
+Return the complete fixed component code wrapped in \`\`\`typescript ... \`\`\``;
+
+                // Call Claude SDK
+                const response = await anthropic.messages.create({
+                    model: "claude-sonnet-4-20250514",
+                    max_tokens: 32000,
+                    messages: [
+                        {
+                            role: "user",
+                            content: fixPrompt
+                        }
+                    ]
+                });
+
+                // Extract the response text
+                let responseText = "";
+                for (const block of response.content) {
+                    if (block.type === "text") {
+                        responseText += block.text;
+                    }
+                }
+
+                // Extract code from response
+                const codeMatch = responseText.match(/```typescript\n([\s\S]*?)```/);
+                if (!codeMatch) {
+                    throw new Error("Claude did not return valid code");
+                }
+
+                const fixedCode = codeMatch[1].trim();
+
+                // Backup old code
+                const backupPath = path.join(projectFolder, `index.backup-${Date.now()}.tsx`);
+                fs.writeFileSync(backupPath, currentCode);
+
+                // Save fixed code
+                fs.writeFileSync(indexPath, fixedCode);
+                serverLog.info({ indexPath, backupPath }, "Saved fixed video code");
+
+                const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
+                serverLog.info({ duration: elapsed, projectName }, "Video fix complete");
+
+                return jsonResponse({
+                    success: true,
+                    projectName,
+                    message: `Video code fixed based on your feedback. Refresh Remotion Studio to see changes.`,
+                    duration: `${elapsed}s`,
+                    backupPath: `src/${projectName}/index.backup-${Date.now()}.tsx`
+                });
+
+            } catch (error: any) {
+                serverLog.error({ err: error }, "Video fix failed");
+                return jsonResponse({ success: false, error: error.message || "Video fix failed" }, 500);
+            }
+        }
+
         // Register video in Root.tsx
         // Adds the composition to Root.tsx so it appears in Remotion Studio
         if (pathname === "/api/register-video" && req.method === "POST") {
@@ -1167,6 +1285,7 @@ Endpoints:
   POST /api/create-project      - Create project folder with assets
   POST /api/generate-video      - Generate video code with Claude SDK + reference images
   POST /api/validate-video      - Validate code with Claude SDK + checklist (fixes issues)
+  POST /api/fix-video           - Fix video based on user feedback (Claude SDK)
   POST /api/register-video      - Add video to Root.tsx
   GET  /health                  - Health check
 `);

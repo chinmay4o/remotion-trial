@@ -1425,35 +1425,6 @@
                         </div>
                     </div>
 
-                    <!-- Manual Issue Report -->
-                    <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-gray);">
-                        <div style="font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">
-                            Report Issue (Optional)
-                        </div>
-                        <textarea
-                            id="issueDescription"
-                            placeholder="Describe what you see in the video that needs fixing...&#10;&#10;Examples:&#10;• All frames except first are empty/black&#10;• Text not animating in scene 3&#10;• Colors don't match brand&#10;• SVG animation looks wrong"
-                            style="
-                                width: 100%;
-                                min-height: 100px;
-                                padding: 12px;
-                                background: var(--bg-elevated);
-                                border: 1px solid var(--border-gray);
-                                border-radius: 8px;
-                                color: var(--text-gray);
-                                font-family: var(--font-mono);
-                                font-size: 12px;
-                                resize: vertical;
-                                outline: none;
-                            "
-                        ></textarea>
-                        <button class="submit-button" id="fixWithClaudeBtn" style="margin-top: 12px; width: 100%; background: linear-gradient(90deg, #6366f1, #8b5cf6);">
-                            FIX WITH CLAUDE
-                        </button>
-                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 8px; text-align: center;">
-                            Claude will read your feedback and fix the video code
-                        </div>
-                    </div>
                 </div>
 
                 <!-- DONE: Success Message -->
@@ -1461,7 +1432,7 @@
                     <div class="script-preview-header">
                         <div class="script-preview-title" style="color: #22c55e;">VIDEO READY</div>
                     </div>
-                    <div class="script-frames-container">
+                    <div class="script-frames-container" style="max-height: none;">
                         <div class="script-frame" style="text-align: center; padding: 40px;">
                             <div style="font-size: 48px; margin-bottom: 16px;">✓</div>
                             <div style="font-size: 18px; font-weight: 600; color: var(--text-white);" id="successProjectName">
@@ -1471,9 +1442,40 @@
                                 Added to Root.tsx • Open Remotion Studio to preview
                             </div>
                         </div>
+
+                        <!-- Fix/Modify Video Section -->
+                        <div style="padding: 20px; border-top: 1px solid var(--border-gray);">
+                            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--brand-color); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">
+                                Fix or Modify Video
+                            </div>
+                            <textarea
+                                id="issueDescription"
+                                placeholder="Describe what you see or want to change...&#10;&#10;Examples:&#10;• All frames except first are empty/black&#10;• Text not animating in scene 3&#10;• Change headline in scene 5 to 'New Text'&#10;• Make the SVG animations faster&#10;• Colors don't match brand"
+                                style="
+                                    width: 100%;
+                                    min-height: 120px;
+                                    padding: 12px;
+                                    background: var(--bg-dark);
+                                    border: 1px solid var(--border-gray);
+                                    border-radius: 8px;
+                                    color: var(--text-gray);
+                                    font-family: var(--font-mono);
+                                    font-size: 12px;
+                                    resize: vertical;
+                                    outline: none;
+                                    box-sizing: border-box;
+                                "
+                            ></textarea>
+                            <button class="submit-button" id="fixWithClaudeBtn" style="margin-top: 12px; width: 100%; background: linear-gradient(90deg, #6366f1, #8b5cf6);">
+                                FIX WITH CLAUDE
+                            </button>
+                            <div id="fixStatus" style="font-size: 11px; color: var(--text-muted); margin-top: 8px; text-align: center;">
+                                Claude will analyze your feedback and update the video code
+                            </div>
+                        </div>
                     </div>
                     <div style="margin-top: 16px;">
-                        <button class="submit-button" id="createNewVideoBtn">
+                        <button class="submit-button" id="createNewVideoBtn" style="background: var(--bg-elevated); border: 1px solid var(--border-gray);">
                             CREATE NEW VIDEO
                         </button>
                     </div>
@@ -1783,13 +1785,31 @@
                 updateUrlStep(11);
 
             } else if (currentStepSlug === 'done' || state.steps.validate.completed) {
-                // Show success panel
+                console.log('>>> Showing SUCCESS/DONE step');
+
+                // Update pipeline indicators
+                updateStepById('code', 'complete');
+                updateStepById('register', 'complete');
                 updateStepById('validate', 'complete');
                 updateStepById('done', 'complete');
+
+                // Hide all other panels
+                videoGenProgress.classList.add('hidden');
+                finalChecklist.classList.add('hidden');
+                scriptPreview.classList.remove('active');
+
+                // Remove any leftover button containers
+                const nextBtnContainer = document.getElementById('nextBtnContainer');
+                if (nextBtnContainer) nextBtnContainer.remove();
+
+                // Show success panel explicitly
                 successPanel.classList.remove('hidden');
+                successPanel.style.display = 'block';
                 successProjectName.textContent = projectName;
+
                 showStatus('success', `${projectName} is complete and ready in Remotion Studio`);
                 currentStep = 12;
+                updateUrlStep(12);
             }
 
             console.log('Project state restored:', state.currentStep, state.steps);
@@ -2253,6 +2273,69 @@
         // Create new video button
         createNewVideoBtn.addEventListener('click', () => {
             setMode('pipeline');
+        });
+
+        // Fix with Claude button handler
+        document.getElementById('fixWithClaudeBtn').addEventListener('click', async () => {
+            const feedback = document.getElementById('issueDescription').value.trim();
+            const fixStatus = document.getElementById('fixStatus');
+            const fixBtn = document.getElementById('fixWithClaudeBtn');
+
+            if (!feedback) {
+                fixStatus.style.color = 'var(--brand-color)';
+                fixStatus.textContent = 'Please describe the issue or change you want';
+                return;
+            }
+
+            if (!projectName) {
+                // Try to get project name from URL
+                const urlProjectName = getProjectNameFromUrl();
+                if (urlProjectName) {
+                    projectName = urlProjectName;
+                } else {
+                    fixStatus.style.color = 'var(--brand-color)';
+                    fixStatus.textContent = 'Could not determine project name';
+                    return;
+                }
+            }
+
+            fixBtn.disabled = true;
+            fixBtn.innerHTML = '⏳ CLAUDE IS FIXING...';
+            fixStatus.style.color = 'var(--text-muted)';
+            fixStatus.textContent = 'Analyzing your feedback and updating the video code...';
+
+            try {
+                const response = await fetch('/api/fix-video', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        projectName: projectName,
+                        feedback: feedback
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!result.success) {
+                    throw new Error(result.error || 'Fix failed');
+                }
+
+                fixStatus.style.color = '#22c55e';
+                fixStatus.textContent = `✓ ${result.message} (${result.duration})`;
+                fixBtn.innerHTML = 'FIX WITH CLAUDE';
+                fixBtn.disabled = false;
+
+                // Clear the textarea
+                document.getElementById('issueDescription').value = '';
+
+                showStatus('success', result.message);
+
+            } catch (error) {
+                fixStatus.style.color = 'var(--brand-color)';
+                fixStatus.textContent = `Error: ${error.message}`;
+                fixBtn.innerHTML = 'FIX WITH CLAUDE';
+                fixBtn.disabled = false;
+            }
         });
 
         // Validate Frames button handler
