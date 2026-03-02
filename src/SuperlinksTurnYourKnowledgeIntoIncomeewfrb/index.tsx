@@ -53,14 +53,14 @@ const ContinuousBackground: React.FC = () => {
 };
 
 const BrainKnowledgeIcon: React.FC<{ frame: number }> = ({ frame }) => {
-  const pathProgress = interpolate(frame, [20, 80], [0, 1], { extrapolateRight: 'clamp' });
-  const glowOpacity = interpolate(frame, [40, 100], [0, 0.8], { extrapolateRight: 'clamp' });
+  const pathProgress = interpolate(frame, [10, 40], [0, 1], { extrapolateRight: 'clamp' });
+  const glowOpacity = interpolate(frame, [20, 50], [0, 0.8], { extrapolateRight: 'clamp' });
   
   return (
-    <svg width="500" height="400" viewBox="0 0 500 400" style={{ filter: `drop-shadow(0 0 20px rgba(${BRAND.primaryRGB}, ${glowOpacity}))` }}>
+    <svg width="700" height="600" viewBox="0 0 700 600" style={{ filter: `drop-shadow(0 0 30px rgba(${BRAND.primaryRGB}, ${glowOpacity}))` }}>
       <defs>
         <filter id="glow">
-          <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+          <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
           <feMerge>
             <feMergeNode in="coloredBlur"/>
             <feMergeNode in="SourceGraphic"/>
@@ -68,25 +68,25 @@ const BrainKnowledgeIcon: React.FC<{ frame: number }> = ({ frame }) => {
         </filter>
       </defs>
       
-      {/* Central brain shape */}
+      {/* Central brain shape - larger */}
       <path
-        d="M150 150 C120 130, 180 120, 220 140 C260 130, 320 140, 350 160 C370 180, 360 220, 340 240 C320 260, 280 250, 250 240 C220 250, 180 240, 150 220 Z"
+        d="M200 200 C150 170, 250 160, 320 190 C390 170, 470 190, 500 230 C530 270, 510 330, 480 360 C450 390, 380 375, 350 360 C320 375, 250 360, 200 330 Z"
         fill="none"
         stroke="white"
-        strokeWidth="3"
-        strokeDasharray="300"
-        strokeDashoffset={300 * (1 - pathProgress)}
+        strokeWidth="5"
+        strokeDasharray="500"
+        strokeDashoffset={500 * (1 - pathProgress)}
         filter="url(#glow)"
       />
       
-      {/* Neural pathways */}
-      {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => {
-        const delay = i * 8;
-        const lineProgress = interpolate(frame, [30 + delay, 90 + delay], [0, 1], { extrapolateRight: 'clamp' });
-        const x = 250 + Math.cos(angle * Math.PI / 180) * 80;
-        const y = 200 + Math.sin(angle * Math.PI / 180) * 80;
-        const endX = 250 + Math.cos(angle * Math.PI / 180) * 150;
-        const endY = 200 + Math.sin(angle * Math.PI / 180) * 150;
+      {/* Neural pathways - more and larger */}
+      {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((angle, i) => {
+        const delay = i * 3;
+        const lineProgress = interpolate(frame, [15 + delay, 45 + delay], [0, 1], { extrapolateRight: 'clamp' });
+        const x = 350 + Math.cos(angle * Math.PI / 180) * 120;
+        const y = 300 + Math.sin(angle * Math.PI / 180) * 120;
+        const endX = 350 + Math.cos(angle * Math.PI / 180) * 220;
+        const endY = 300 + Math.sin(angle * Math.PI / 180) * 220;
         
         return (
           <g key={angle}>
@@ -96,13 +96,13 @@ const BrainKnowledgeIcon: React.FC<{ frame: number }> = ({ frame }) => {
               x2={x + (endX - x) * lineProgress}
               y2={y + (endY - y) * lineProgress}
               stroke={BRAND.primary}
-              strokeWidth="2"
-              opacity={0.7}
+              strokeWidth="4"
+              opacity={0.8}
             />
             <circle
               cx={endX}
               cy={endY}
-              r="4"
+              r="8"
               fill={BRAND.primary}
               opacity={lineProgress}
             />
@@ -111,98 +111,98 @@ const BrainKnowledgeIcon: React.FC<{ frame: number }> = ({ frame }) => {
       })}
       
       <circle
-        cx="250"
-        cy="200"
-        r="6"
+        cx="350"
+        cy="300"
+        r="12"
         fill="white"
-        opacity={interpolate(frame, [60, 90], [0, 1], { extrapolateRight: 'clamp' })}
+        opacity={interpolate(frame, [30, 50], [0, 1], { extrapolateRight: 'clamp' })}
       />
     </svg>
   );
 };
 
 const EmptyWalletIcon: React.FC<{ frame: number }> = ({ frame }) => {
-  const walletOpacity = interpolate(frame, [10, 40], [0, 1], { extrapolateRight: 'clamp' });
-  const dollarFloat = interpolate(frame, [50, 120], [0, -100], { extrapolateRight: 'clamp' });
-  const dollarOpacity = interpolate(frame, [50, 120], [0.8, 0], { extrapolateRight: 'clamp' });
+  const walletOpacity = interpolate(frame, [5, 20], [0, 1], { extrapolateRight: 'clamp' });
+  const dollarFloat = interpolate(frame, [25, 60], [0, -150], { extrapolateRight: 'clamp' });
+  const dollarOpacity = interpolate(frame, [25, 60], [0.8, 0], { extrapolateRight: 'clamp' });
   
   return (
-    <svg width="500" height="400" viewBox="0 0 500 400">
-      {/* Empty wallet */}
+    <svg width="700" height="600" viewBox="0 0 700 600">
+      {/* Empty wallet - larger */}
       <g opacity={walletOpacity}>
         <rect
-          x="150"
-          y="180"
-          width="200"
-          height="120"
+          x="200"
+          y="270"
+          width="300"
+          height="180"
+          rx="20"
+          fill="none"
+          stroke="white"
+          strokeWidth="5"
+        />
+        <rect
+          x="230"
+          y="240"
+          width="240"
+          height="30"
           rx="15"
           fill="none"
           stroke="white"
           strokeWidth="3"
         />
-        <rect
-          x="170"
-          y="160"
-          width="160"
-          height="20"
-          rx="10"
-          fill="none"
-          stroke="white"
-          strokeWidth="2"
-        />
         <line
-          x1="200"
-          y1="220"
-          x2="300"
-          y2="220"
+          x1="250"
+          y1="330"
+          x2="450"
+          y2="330"
           stroke="#666"
-          strokeWidth="2"
-          strokeDasharray="5,5"
+          strokeWidth="3"
+          strokeDasharray="8,8"
         />
         <text
-          x="250"
-          y="250"
+          x="350"
+          y="375"
           textAnchor="middle"
           fill="#666"
-          fontSize="16"
+          fontSize="24"
           fontFamily={BRAND.fontHeading}
         >
           Empty
         </text>
       </g>
       
-      {/* Floating away dollar symbols */}
-      {[0, 1, 2].map((i) => (
+      {/* Floating away dollar symbols - larger */}
+      {[0, 1, 2, 3, 4].map((i) => (
         <g key={i}>
           <circle
-            cx={200 + i * 50}
-            cy={140 + dollarFloat}
-            r="12"
+            cx={250 + i * 60}
+            cy={200 + dollarFloat}
+            r="18"
             fill="none"
             stroke={BRAND.primary}
-            strokeWidth="2"
+            strokeWidth="3"
             opacity={dollarOpacity}
-            transform={`rotate(${Math.sin(frame * 0.1 + i) * 10} ${200 + i * 50} ${140 + dollarFloat})`}
+            transform={`rotate(${Math.sin(frame * 0.1 + i) * 15} ${250 + i * 60} ${200 + dollarFloat})`}
           />
           <line
-            x1={200 + i * 50}
-            y1={132 + dollarFloat}
-            x2={200 + i * 50}
-            y2={148 + dollarFloat}
+            x1={250 + i * 60}
+            y1={188 + dollarFloat}
+            x2={250 + i * 60}
+            y2={212 + dollarFloat}
             stroke={BRAND.primary}
-            strokeWidth="2"
+            strokeWidth="3"
             opacity={dollarOpacity}
-            transform={`rotate(${Math.sin(frame * 0.1 + i) * 10} ${200 + i * 50} ${140 + dollarFloat})`}
+            transform={`rotate(${Math.sin(frame * 0.1 + i) * 15} ${250 + i * 60} ${200 + dollarFloat})`}
           />
           <line
-            x1={192 + i * 50}
-            y1={140 + dollarFloat}
-            x2={208 + i * 50}
-            y2={140 + dollarFloat}
+            x1={238 + i * 60}
+            y1={200 + dollarFloat}
+            x2={262 + i * 60}
+            y2={200 + dollarFloat}
             stroke={BRAND.primary}
-            strokeWidth="2"
+            strokeWidth="3"
             opacity={dollarOpacity}
-            transform={`rotate(${Math.sin(frame * 0.1 + i) * 10} ${200 + i * 50} ${140 + dollarFloat})`}
+            transform={`rotate(${Math.sin(frame * 0.1 + i) * 15} ${250 + i * 60} ${200 + dollarFloat})`}
           />
         </g>
       ))}
@@ -211,69 +211,69 @@ const EmptyWalletIcon: React.FC<{ frame: number }> = ({ frame }) => {
 };
 
 const TechnicalBarriersIcon: React.FC<{ frame: number }> = ({ frame }) => {
-  const wallProgress = interpolate(frame, [20, 80], [0, 1], { extrapolateRight: 'clamp' });
-  const lightbulbDim = interpolate(frame, [60, 120], [1, 0.2], { extrapolateRight: 'clamp' });
+  const wallProgress = interpolate(frame, [10, 40], [0, 1], { extrapolateRight: 'clamp' });
+  const lightbulbDim = interpolate(frame, [30, 60], [1, 0.2], { extrapolateRight: 'clamp' });
   
   return (
-    <svg width="600" height="400" viewBox="0 0 600 400">
-      {/* Code wall */}
+    <svg width="800" height="600" viewBox="0 0 800 600">
+      {/* Code wall - larger */}
       <g opacity={wallProgress}>
-        {[0, 1, 2, 3, 4].map((row) => (
+        {[0, 1, 2, 3, 4, 5].map((row) => (
           <g key={row}>
             {/* Code symbols */}
-            <text x="150" y={120 + row * 40} fill="#666" fontSize="20" fontFamily="monospace">{'<div>'}</text>
-            <text x="220" y={120 + row * 40} fill="#666" fontSize="20" fontFamily="monospace">{'{ }'}</text>
-            <text x="280" y={120 + row * 40} fill="#666" fontSize="20" fontFamily="monospace">{'</>'}</text>
-            <text x="340" y={120 + row * 40} fill="#666" fontSize="20" fontFamily="monospace">{'npm'}</text>
-            <text x="400" y={120 + row * 40} fill="#666" fontSize="20" fontFamily="monospace">{'git'}</text>
+            <text x="200" y={150 + row * 60} fill="#666" fontSize="28" fontFamily="monospace">{'<div>'}</text>
+            <text x="300" y={150 + row * 60} fill="#666" fontSize="28" fontFamily="monospace">{'{ }'}</text>
+            <text x="380" y={150 + row * 60} fill="#666" fontSize="28" fontFamily="monospace">{'</>'}</text>
+            <text x="460" y={150 + row * 60} fill="#666" fontSize="28" fontFamily="monospace">{'npm'}</text>
+            <text x="540" y={150 + row * 60} fill="#666" fontSize="28" fontFamily="monospace">{'git'}</text>
             
-            {/* Gears */}
+            {/* Gears - larger */}
             <circle
-              cx={480}
-              cy={120 + row * 40}
-              r="15"
+              cx={650}
+              cy={150 + row * 60}
+              r="25"
               fill="none"
               stroke="#666"
-              strokeWidth="2"
+              strokeWidth="3"
             />
-            <g transform={`translate(480, ${120 + row * 40}) rotate(${frame * 2})`}>
-              <line x1="-8" y1="0" x2="8" y2="0" stroke="#666" strokeWidth="2"/>
-              <line x1="0" y1="-8" x2="0" y2="8" stroke="#666" strokeWidth="2"/>
+            <g transform={`translate(650, ${150 + row * 60}) rotate(${frame * 2})`}>
+              <line x1="-15" y1="0" x2="15" y2="0" stroke="#666" strokeWidth="3"/>
+              <line x1="0" y1="-15" x2="0" y2="15" stroke="#666" strokeWidth="3"/>
             </g>
           </g>
         ))}
       </g>
       
-      {/* Dimming lightbulb behind wall */}
+      {/* Dimming lightbulb behind wall - larger */}
       <g opacity={lightbulbDim}>
         <circle
-          cx="80"
-          cy="200"
-          r="25"
+          cx="120"
+          cy="300"
+          r="40"
+          fill="none"
+          stroke={BRAND.primary}
+          strokeWidth="5"
+        />
+        <rect
+          x="100"
+          y="340"
+          width="40"
+          height="25"
           fill="none"
           stroke={BRAND.primary}
           strokeWidth="3"
         />
-        <rect
-          x="70"
-          y="225"
-          width="20"
-          height="15"
-          fill="none"
-          stroke={BRAND.primary}
-          strokeWidth="2"
-        />
         {/* Light rays */}
-        {[-45, -20, 0, 20, 45].map((angle) => (
+        {[-60, -30, 0, 30, 60].map((angle) => (
           <line
             key={angle}
-            x1="80"
-            y1="200"
-            x2={80 + Math.cos(angle * Math.PI / 180) * 40}
-            y2={200 + Math.sin(angle * Math.PI / 180) * 40}
+            x1="120"
+            y1="300"
+            x2={120 + Math.cos(angle * Math.PI / 180) * 60}
+            y2={300 + Math.sin(angle * Math.PI / 180) * 60}
             stroke={BRAND.primary}
-            strokeWidth="2"
-            opacity={0.5}
+            strokeWidth="3"
+            opacity={0.6}
           />
         ))}
       </g>
@@ -282,12 +282,12 @@ const TechnicalBarriersIcon: React.FC<{ frame: number }> = ({ frame }) => {
 };
 
 const SuperlinksBurstIcon: React.FC<{ frame: number }> = ({ frame }) => {
-  const burstScale = interpolate(frame, [10, 60], [0, 1], { extrapolateRight: 'clamp' });
-  const chainProgress = interpolate(frame, [40, 100], [0, 1], { extrapolateRight: 'clamp' });
-  const sparkles = interpolate(frame, [60, 120], [0, 1], { extrapolateRight: 'clamp' });
+  const burstScale = interpolate(frame, [5, 30], [0, 1], { extrapolateRight: 'clamp' });
+  const chainProgress = interpolate(frame, [20, 50], [0, 1], { extrapolateRight: 'clamp' });
+  const sparkles = interpolate(frame, [30, 60], [0, 1], { extrapolateRight: 'clamp' });
   
   return (
-    <svg width="500" height="400" viewBox="0 0 500 400" style={{ transform: `scale(${burstScale})` }}>
+    <svg width="700" height="600" viewBox="0 0 700 600" style={{ transform: `scale(${burstScale})` }}>
       <defs>
         <radialGradient id="orangeBurst" cx="50%" cy="50%">
           <stop offset="0%" stopColor={BRAND.primary} stopOpacity="0.8"/>
@@ -295,46 +295,46 @@ const SuperlinksBurstIcon: React.FC<{ frame: number }> = ({ frame }) => {
         </radialGradient>
       </defs>
       
-      {/* Energy burst */}
+      {/* Energy burst - larger */}
       <circle
-        cx="250"
-        cy="200"
-        r="80"
+        cx="350"
+        cy="300"
+        r="120"
         fill="url(#orangeBurst)"
         opacity={burstScale}
       />
       
-      {/* Chain links */}
+      {/* Chain links - larger */}
       <g opacity={chainProgress}>
-        {[0, 1, 2, 3, 4].map((i) => {
-          const x = 150 + i * 40;
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => {
+          const x = 200 + i * 50;
           return (
             <ellipse
               key={i}
               cx={x}
-              cy="200"
-              rx="15"
-              ry="25"
+              cy="300"
+              rx="20"
+              ry="35"
               fill="none"
               stroke="white"
-              strokeWidth="4"
-              transform={i % 2 === 0 ? '' : `rotate(90 ${x} 200)`}
+              strokeWidth="6"
+              transform={i % 2 === 0 ? '' : `rotate(90 ${x} 300)`}
             />
           );
         })}
       </g>
       
-      {/* AI Sparkles */}
-      {[...Array(12)].map((_, i) => {
-        const angle = (i * 30) * Math.PI / 180;
-        const distance = 120;
-        const x = 250 + Math.cos(angle) * distance;
-        const y = 200 + Math.sin(angle) * distance;
+      {/* AI Sparkles - larger */}
+      {[...Array(16)].map((_, i) => {
+        const angle = (i * 22.5) * Math.PI / 180;
+        const distance = 180;
+        const x = 350 + Math.cos(angle) * distance;
+        const y = 300 + Math.sin(angle) * distance;
         
         return (
           <g key={i} opacity={sparkles}>
             <path
-              d={`M${x},${y-6} L${x+2},${y-2} L${x+6},${y} L${x+2},${y+2} L${x},${y+6} L${x-2},${y+2} L${x-6},${y} L${x-2},${y-2} Z`}
+              d={`M${x},${y-10} L${x+3},${y-3} L${x+10},${y} L${x+3},${y+3} L${x},${y+10} L${x-3},${y+3} L${x-10},${y} L${x-3},${y-3} Z`}
               fill={BRAND.primary}
               opacity={0.8}
             />
@@ -343,11 +343,11 @@ const SuperlinksBurstIcon: React.FC<{ frame: number }> = ({ frame }) => {
       })}
       
       <text
-        x="250"
-        y="210"
+        x="350"
+        y="315"
         textAnchor="middle"
         fill="white"
-        fontSize="18"
+        fontSize="28"
         fontWeight="700"
         fontFamily={BRAND.fontHeading}
       >
@@ -358,14 +358,14 @@ const SuperlinksBurstIcon: React.FC<{ frame: number }> = ({ frame }) => {
 };
 
 const AICreationIcon: React.FC<{ frame: number }> = ({ frame }) => {
-  const brainGlow = interpolate(frame, [10, 40], [0, 1], { extrapolateRight: 'clamp' });
-  const productDelay = [60, 90, 120];
+  const brainGlow = interpolate(frame, [5, 20], [0, 1], { extrapolateRight: 'clamp' });
+  const productDelay = [30, 40, 50];
   
   return (
-    <svg width="600" height="400" viewBox="0 0 600 400">
+    <svg width="800" height="600" viewBox="0 0 800 600">
       <defs>
         <filter id="aiGlow">
-          <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+          <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
           <feMerge>
             <feMergeNode in="coloredBlur"/>
             <feMergeNode in="SourceGraphic"/>
@@ -373,23 +373,23 @@ const AICreationIcon: React.FC<{ frame: number }> = ({ frame }) => {
         </filter>
       </defs>
       
-      {/* AI Brain Center */}
+      {/* AI Brain Center - larger */}
       <g filter="url(#aiGlow)">
         <circle
-          cx="100"
-          cy="200"
-          r="30"
+          cx="150"
+          cy="300"
+          r="50"
           fill="none"
           stroke={BRAND.primary}
-          strokeWidth="3"
+          strokeWidth="5"
           opacity={brainGlow}
         />
         <text
-          x="100"
-          y="208"
+          x="150"
+          y="315"
           textAnchor="middle"
           fill={BRAND.primary}
-          fontSize="16"
+          fontSize="24"
           fontWeight="700"
           opacity={brainGlow}
         >
@@ -399,119 +399,119 @@ const AICreationIcon: React.FC<{ frame: number }> = ({ frame }) => {
       
       {/* Flow lines to products */}
       {[0, 1, 2].map((i) => {
-        const progress = interpolate(frame, [40 + i * 20, 80 + i * 20], [0, 1], { extrapolateRight: 'clamp' });
-        const y = 120 + i * 80;
+        const progress = interpolate(frame, [20 + i * 10, 40 + i * 10], [0, 1], { extrapolateRight: 'clamp' });
+        const y = 180 + i * 120;
         
         return (
           <line
             key={i}
-            x1="130"
-            y1="200"
-            x2={130 + (320 * progress)}
-            y2={200 + ((y - 200) * progress)}
+            x1="200"
+            y1="300"
+            x2={200 + (400 * progress)}
+            y2={300 + ((y - 300) * progress)}
             stroke={BRAND.primary}
-            strokeWidth="2"
-            strokeDasharray="5,5"
-            opacity={0.7}
+            strokeWidth="4"
+            strokeDasharray="8,8"
+            opacity={0.8}
           />
         );
       })}
       
-      {/* Course */}
-      <g opacity={interpolate(frame, [productDelay[0], productDelay[0] + 30], [0, 1], { extrapolateRight: 'clamp' })}>
-        <rect x="450" y="100" width="100" height="60" rx="8" fill="none" stroke="white" strokeWidth="2"/>
-        <circle cx="470" cy="120" r="8" fill="none" stroke="white" strokeWidth="1"/>
-        <line x1="485" y1="115" x2="530" y2="115" stroke="white" strokeWidth="1"/>
-        <line x1="485" y1="125" x2="520" y2="125" stroke="white" strokeWidth="1"/>
-        <text x="500" y="145" textAnchor="middle" fill="white" fontSize="10">Course</text>
+      {/* Course - larger */}
+      <g opacity={interpolate(frame, [productDelay[0], productDelay[0] + 15], [0, 1], { extrapolateRight: 'clamp' })}>
+        <rect x="600" y="150" width="150" height="90" rx="12" fill="none" stroke="white" strokeWidth="3"/>
+        <circle cx="630" cy="180" r="12" fill="none" stroke="white" strokeWidth="2"/>
+        <line x1="655" y1="170" x2="720" y2="170" stroke="white" strokeWidth="2"/>
+        <line x1="655" y1="185" x2="700" y2="185" stroke="white" strokeWidth="2"/>
+        <text x="675" y="215" textAnchor="middle" fill="white" fontSize="16">Course</text>
       </g>
       
-      {/* PDF */}
-      <g opacity={interpolate(frame, [productDelay[1], productDelay[1] + 30], [0, 1], { extrapolateRight: 'clamp' })}>
-        <rect x="450" y="180" width="100" height="60" rx="8" fill="none" stroke="white" strokeWidth="2"/>
-        <rect x="460" y="195" width="80" height="30" fill="none" stroke="white" strokeWidth="1"/>
-        <text x="500" y="225" textAnchor="middle" fill="white" fontSize="10">PDF</text>
+      {/* PDF - larger */}
+      <g opacity={interpolate(frame, [productDelay[1], productDelay[1] + 15], [0, 1], { extrapolateRight: 'clamp' })}>
+        <rect x="600" y="270" width="150" height="90" rx="12" fill="none" stroke="white" strokeWidth="3"/>
+        <rect x="620" y="295" width="110" height="40" fill="none" stroke="white" strokeWidth="2"/>
+        <text x="675" y="355" textAnchor="middle" fill="white" fontSize="16">PDF</text>
       </g>
       
-      {/* Toolkit */}
-      <g opacity={interpolate(frame, [productDelay[2], productDelay[2] + 30], [0, 1], { extrapolateRight: 'clamp' })}>
-        <rect x="450" y="260" width="100" height="60" rx="8" fill="none" stroke="white" strokeWidth="2"/>
-        <circle cx="480" cy="285" r="6" fill="none" stroke="white" strokeWidth="1"/>
-        <rect x="495" y="275" width="12" height="20" fill="none" stroke="white" strokeWidth="1"/>
-        <rect x="515" y="280" width="15" height="10" fill="none" stroke="white" strokeWidth="1"/>
-        <text x="500" y="305" textAnchor="middle" fill="white" fontSize="10">Toolkit</text>
+      {/* Toolkit - larger */}
+      <g opacity={interpolate(frame, [productDelay[2], productDelay[2] + 15], [0, 1], { extrapolateRight: 'clamp' })}>
+        <rect x="600" y="390" width="150" height="90" rx="12" fill="none" stroke="white" strokeWidth="3"/>
+        <circle cx="640" cy="420" r="10" fill="none" stroke="white" strokeWidth="2"/>
+        <rect x="665" y="410" width="18" height="30" fill="none" stroke="white" strokeWidth="2"/>
+        <rect x="695" y="420" width="20" height="15" fill="none" stroke="white" strokeWidth="2"/>
+        <text x="675" y="465" textAnchor="middle" fill="white" fontSize="16">Toolkit</text>
       </g>
     </svg>
   );
 };
 
 const WebsiteBuilderIcon: React.FC<{ frame: number }> = ({ frame }) => {
-  const buildProgress = interpolate(frame, [20, 100], [0, 1], { extrapolateRight: 'clamp' });
-  const chartDelay = interpolate(frame, [80, 120], [0, 1], { extrapolateRight: 'clamp' });
+  const buildProgress = interpolate(frame, [10, 50], [0, 1], { extrapolateRight: 'clamp' });
+  const chartDelay = interpolate(frame, [40, 60], [0, 1], { extrapolateRight: 'clamp' });
   
   return (
-    <svg width="500" height="400" viewBox="0 0 500 400">
-      {/* Website frame */}
+    <svg width="700" height="600" viewBox="0 0 700 600">
+      {/* Website frame - larger */}
       <rect
-        x="100"
-        y="80"
-        width="300"
-        height="200"
-        rx="12"
+        x="150"
+        y="120"
+        width="400"
+        height="300"
+        rx="16"
         fill="none"
         stroke="white"
-        strokeWidth="3"
+        strokeWidth="4"
         opacity={buildProgress}
       />
       
       {/* Browser bar */}
       <rect
-        x="100"
-        y="80"
-        width="300"
-        height="30"
-        rx="12"
+        x="150"
+        y="120"
+        width="400"
+        height="40"
+        rx="16"
         fill="rgba(255,255,255,0.1)"
         opacity={buildProgress}
       />
       
-      <circle cx="120" cy="95" r="4" fill="#ff5f57" opacity={buildProgress}/>
-      <circle cx="135" cy="95" r="4" fill="#ffbd2e" opacity={buildProgress}/>
-      <circle cx="150" cy="95" r="4" fill="#28ca42" opacity={buildProgress}/>
+      <circle cx="175" cy="140" r="6" fill="#ff5f57" opacity={buildProgress}/>
+      <circle cx="195" cy="140" r="6" fill="#ffbd2e" opacity={buildProgress}/>
+      <circle cx="215" cy="140" r="6" fill="#28ca42" opacity={buildProgress}/>
       
       {/* Building blocks appearing */}
-      {[0, 1, 2, 3].map((i) => {
-        const blockProgress = interpolate(frame, [30 + i * 15, 60 + i * 15], [0, 1], { extrapolateRight: 'clamp' });
-        const y = 130 + i * 25;
+      {[0, 1, 2, 3, 4, 5].map((i) => {
+        const blockProgress = interpolate(frame, [15 + i * 6, 35 + i * 6], [0, 1], { extrapolateRight: 'clamp' });
+        const y = 180 + i * 35;
         
         return (
           <g key={i} opacity={blockProgress}>
             <rect
-              x="120"
+              x="170"
               y={y}
-              width={200 * blockProgress}
-              height="15"
+              width={320 * blockProgress}
+              height="20"
               fill="rgba(255,255,255,0.3)"
             />
           </g>
         );
       })}
       
-      {/* Analytics chart */}
+      {/* Analytics chart - larger */}
       <g opacity={chartDelay}>
-        <rect x="320" y="180" width="60" height="80" fill="none" stroke={BRAND.primary} strokeWidth="2"/>
-        <text x="350" y="275" textAnchor="middle" fill={BRAND.primary} fontSize="10">Analytics</text>
+        <rect x="430" y="270" width="100" height="120" fill="none" stroke={BRAND.primary} strokeWidth="3"/>
+        <text x="480" y="410" textAnchor="middle" fill={BRAND.primary} fontSize="14">Analytics</text>
         
         {/* Chart bars */}
-        {[0, 1, 2, 3].map((i) => (
+        {[0, 1, 2, 3, 4].map((i) => (
           <rect
             key={i}
-            x={330 + i * 10}
-            y={240 - (i * 8 + 10)}
-            width="6"
-            height={i * 8 + 10}
+            x={445 + i * 15}
+            y={360 - (i * 12 + 15)}
+            width="10"
+            height={i * 12 + 15}
             fill={BRAND.primary}
-            opacity={0.7}
+            opacity={0.8}
           />
         ))}
       </g>
@@ -520,74 +520,74 @@ const WebsiteBuilderIcon: React.FC<{ frame: number }> = ({ frame }) => {
 };
 
 const EmailConversionIcon: React.FC<{ frame: number }> = ({ frame }) => {
-  const envelopeFloat = interpolate(frame, [20, 80], [0, -50], { extrapolateRight: 'clamp' });
-  const dollarTransform = interpolate(frame, [60, 120], [0, 1], { extrapolateRight: 'clamp' });
+  const envelopeFloat = interpolate(frame, [10, 40], [0, -80], { extrapolateRight: 'clamp' });
+  const dollarTransform = interpolate(frame, [30, 60], [0, 1], { extrapolateRight: 'clamp' });
   
   return (
-    <svg width="500" height="400" viewBox="0 0 500 400">
-      {/* Email envelopes */}
-      {[0, 1, 2].map((i) => {
-        const delay = i * 20;
-        const yPos = 200 + interpolate(frame, [20 + delay, 80 + delay], [0, envelopeFloat], { extrapolateRight: 'clamp' });
-        const opacity = interpolate(frame, [60 + delay, 100 + delay], [1, 0], { extrapolateRight: 'clamp' });
+    <svg width="700" height="600" viewBox="0 0 700 600">
+      {/* Email envelopes - larger */}
+      {[0, 1, 2, 3].map((i) => {
+        const delay = i * 8;
+        const yPos = 300 + interpolate(frame, [10 + delay, 40 + delay], [0, envelopeFloat], { extrapolateRight: 'clamp' });
+        const opacity = interpolate(frame, [30 + delay, 50 + delay], [1, 0], { extrapolateRight: 'clamp' });
         
         return (
           <g key={i} opacity={opacity}>
             <rect
-              x={80 + i * 60}
+              x={120 + i * 80}
               y={yPos}
-              width="50"
-              height="35"
+              width="70"
+              height="50"
               fill="none"
               stroke="white"
-              strokeWidth="2"
+              strokeWidth="3"
             />
             <path
-              d={`M${80 + i * 60},${yPos} L${105 + i * 60},${yPos + 17} L${130 + i * 60},${yPos}`}
+              d={`M${120 + i * 80},${yPos} L${155 + i * 80},${yPos + 25} L${190 + i * 80},${yPos}`}
               fill="none"
               stroke="white"
-              strokeWidth="2"
+              strokeWidth="3"
             />
           </g>
         );
       })}
       
-      {/* Dollar symbols appearing - using SVG shapes instead of text */}
-      {[0, 1, 2].map((i) => {
-        const yPos = 150 + interpolate(frame, [60 + i * 20, 120 + i * 20], [50, 0], { extrapolateRight: 'clamp' });
-        const opacity = interpolate(frame, [60 + i * 20, 120 + i * 20], [0, 1], { extrapolateRight: 'clamp' });
+      {/* Dollar symbols appearing - larger SVG shapes */}
+      {[0, 1, 2, 3].map((i) => {
+        const yPos = 225 + interpolate(frame, [30 + i * 8, 60 + i * 8], [80, 0], { extrapolateRight: 'clamp' });
+        const opacity = interpolate(frame, [30 + i * 8, 60 + i * 8], [0, 1], { extrapolateRight: 'clamp' });
         
         return (
           <g key={i} opacity={opacity * dollarTransform}>
             <rect
-              x={300 + i * 40}
+              x={420 + i * 50}
               y={yPos}
-              width="30"
-              height="60"
+              width="40"
+              height="80"
               fill="none"
               stroke={BRAND.primary}
-              strokeWidth="2"
+              strokeWidth="3"
             />
             {/* Dollar symbol made of SVG shapes */}
             <line
-              x1={315 + i * 40}
-              y1={yPos + 10}
-              x2={315 + i * 40}
-              y2={yPos + 50}
+              x1={440 + i * 50}
+              y1={yPos + 15}
+              x2={440 + i * 50}
+              y2={yPos + 65}
               stroke={BRAND.primary}
-              strokeWidth="2"
+              strokeWidth="3"
             />
             <path
-              d={`M${305 + i * 40},${yPos + 18} Q${320 + i * 40},${yPos + 15} ${320 + i * 40},${yPos + 25} Q${320 + i * 40},${yPos + 35} ${305 + i * 40},${yPos + 32}`}
+              d={`M${425 + i * 50},${yPos + 25} Q${445 + i * 50},${yPos + 20} ${445 + i * 50},${yPos + 35} Q${445 + i * 50},${yPos + 50} ${425 + i * 50},${yPos + 45}`}
               fill="none"
               stroke={BRAND.primary}
-              strokeWidth="2"
+              strokeWidth="3"
             />
             <path
-              d={`M${310 + i * 40},${yPos + 28} Q${325 + i * 40},${yPos + 25} ${325 + i * 40},${yPos + 35} Q${325 + i * 40},${yPos + 45} ${310 + i * 40},${yPos + 42}`}
+              d={`M${435 + i * 50},${yPos + 40} Q${455 + i * 50},${yPos + 35} ${455 + i * 50},${yPos + 50} Q${455 + i * 50},${yPos + 65} ${435 + i * 50},${yPos + 60}`}
               fill="none"
               stroke={BRAND.primary}
-              strokeWidth="2"
+              strokeWidth="3"
             />
           </g>
         );
@@ -595,16 +595,16 @@ const EmailConversionIcon: React.FC<{ frame: number }> = ({ frame }) => {
       
       {/* Conversion arrow */}
       <path
-        d="M240 180 L280 180"
+        d="M340 270 L400 270"
         stroke={BRAND.primary}
-        strokeWidth="3"
+        strokeWidth="5"
         markerEnd="url(#arrowhead)"
         opacity={dollarTransform}
       />
       
       <defs>
-        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-          <polygon points="0 0, 10 3.5, 0 7" fill={BRAND.primary}/>
+        <marker id="arrowhead" markerWidth="15" markerHeight="10" refX="13" refY="5" orient="auto">
+          <polygon points="0 0, 15 5, 0 10" fill={BRAND.primary}/>
         </marker>
       </defs>
     </svg>
@@ -612,35 +612,35 @@ const EmailConversionIcon: React.FC<{ frame: number }> = ({ frame }) => {
 };
 
 const PaymentProcessingIcon: React.FC<{ frame: number }> = ({ frame }) => {
-  const cardSlide = interpolate(frame, [20, 60], [0, 1], { extrapolateRight: 'clamp' });
-  const counterSpin = interpolate(frame, [70, 130], [0, 360], { extrapolateRight: 'clamp' });
-  const revenue = interpolate(frame, [80, 120], [0, 1], { extrapolateRight: 'clamp' });
+  const cardSlide = interpolate(frame, [10, 30], [0, 1], { extrapolateRight: 'clamp' });
+  const counterSpin = interpolate(frame, [35, 60], [0, 720], { extrapolateRight: 'clamp' });
+  const revenue = interpolate(frame, [40, 60], [0, 1], { extrapolateRight: 'clamp' });
   
   return (
-    <svg width="600" height="400" viewBox="0 0 600 400">
-      {/* Credit cards feeding in */}
-      {[0, 1, 2].map((i) => {
-        const delay = i * 15;
-        const slideProgress = interpolate(frame, [20 + delay, 80 + delay], [0, 1], { extrapolateRight: 'clamp' });
+    <svg width="800" height="600" viewBox="0 0 800 600">
+      {/* Credit cards feeding in - larger */}
+      {[0, 1, 2, 3].map((i) => {
+        const delay = i * 6;
+        const slideProgress = interpolate(frame, [10 + delay, 40 + delay], [0, 1], { extrapolateRight: 'clamp' });
         
         return (
           <g key={i}>
             <rect
-              x={50 + (150 * slideProgress)}
-              y={140 + i * 40}
-              width="80"
-              height="50"
-              rx="8"
+              x={70 + (200 * slideProgress)}
+              y={210 + i * 60}
+              width="120"
+              height="75"
+              rx="12"
               fill="none"
               stroke="white"
-              strokeWidth="2"
+              strokeWidth="3"
               opacity={slideProgress}
             />
             <rect
-              x={60 + (150 * slideProgress)}
-              y={155 + i * 40}
-              width="60"
-              height="4"
+              x={90 + (200 * slideProgress)}
+              y={235 + i * 60}
+              width="80"
+              height="6"
               fill="rgba(255,255,255,0.5)"
               opacity={slideProgress}
             />
@@ -648,84 +648,84 @@ const PaymentProcessingIcon: React.FC<{ frame: number }> = ({ frame }) => {
         );
       })}
       
-      {/* Money counter machine */}
+      {/* Money counter machine - larger */}
       <g>
         <rect
-          x="250"
-          y="150"
-          width="100"
-          height="80"
-          rx="10"
+          x="350"
+          y="225"
+          width="150"
+          height="120"
+          rx="15"
+          fill="none"
+          stroke={BRAND.primary}
+          strokeWidth="4"
+        />
+        <circle
+          cx="425"
+          cy="285"
+          r="30"
           fill="none"
           stroke={BRAND.primary}
           strokeWidth="3"
-        />
-        <circle
-          cx="300"
-          cy="190"
-          r="20"
-          fill="none"
-          stroke={BRAND.primary}
-          strokeWidth="2"
-          transform={`rotate(${counterSpin} 300 190)`}
+          transform={`rotate(${counterSpin} 425 285)`}
         />
         <line
-          x1="290"
-          y1="190"
-          x2="310"
-          y2="190"
+          x1="405"
+          y1="285"
+          x2="445"
+          y2="285"
           stroke={BRAND.primary}
-          strokeWidth="2"
-          transform={`rotate(${counterSpin} 300 190)`}
+          strokeWidth="3"
+          transform={`rotate(${counterSpin} 425 285)`}
         />
         <text
-          x="300"
-          y="245"
+          x="425"
+          y="370"
           textAnchor="middle"
           fill={BRAND.primary}
-          fontSize="12"
+          fontSize="16"
         >
           Processing
         </text>
       </g>
       
-      {/* Revenue dashboard */}
+      {/* Revenue dashboard - larger */}
       <g opacity={revenue}>
-        <rect x="400" y="120" width="150" height="100" fill="none" stroke="white" strokeWidth="2"/>
-        <text x="475" y="140" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">Revenue</text>
+        <rect x="550" y="180" width="200" height="150" fill="none" stroke="white" strokeWidth="3"/>
+        <text x="650" y="205" textAnchor="middle" fill="white" fontSize="18" fontWeight="bold">Revenue</text>
         
         {/* Dollar symbol using SVG shapes instead of text */}
-        <g transform={`translate(465, 155)`}>
+        <g transform={`translate(635, 220)`}>
           <line
-            x1="10"
-            y1="5"
-            x2="10"
-            y2="25"
+            x1="15"
+            y1="8"
+            x2="15"
+            y2="40"
             stroke={BRAND.primary}
-            strokeWidth="2"
+            strokeWidth="3"
           />
           <path
-            d="M5,8 Q15,6 15,12 Q15,18 5,16"
+            d="M8,15 Q23,12 23,20 Q23,28 8,25"
             fill="none"
             stroke={BRAND.primary}
-            strokeWidth="2"
+            strokeWidth="3"
           />
           <path
-            d="M8,14 Q18,12 18,18 Q18,24 8,22"
+            d="M12,25 Q27,22 27,30 Q27,38 12,35"
             fill="none"
             stroke={BRAND.primary}
-            strokeWidth="2"
+            strokeWidth="3"
           />
         </g>
-        <text x="490" y="170" textAnchor="middle" fill={BRAND.primary} fontSize="18" fontWeight="bold">
-          {Math.floor(revenue * 5420)}
+        <text x="650" y="280" textAnchor="middle" fill={BRAND.primary} fontSize="24" fontWeight="bold">
+          {Math.floor(revenue * 8750)}
         </text>
         
         {/* Chart line going up */}
         <path
-          d={`M420 200 L${420 + (revenue * 110)} ${200 - (revenue * 30)}`}
+          d={`M570 310 L${570 + (revenue * 160)} ${310 - (revenue * 50)}`}
           stroke={BRAND.primary}
-          strokeWidth="3"
+          strokeWidth="4"
           fill="none"
         />
       </g>
@@ -734,73 +734,73 @@ const PaymentProcessingIcon: React.FC<{ frame: number }> = ({ frame }) => {
 };
 
 const LaunchRocketIcon: React.FC<{ frame: number }> = ({ frame }) => {
-  const rocketLift = interpolate(frame, [30, 120], [0, -100], { extrapolateRight: 'clamp' });
-  const timerCount = interpolate(frame, [10, 60], [60, 0], { extrapolateRight: 'clamp' });
-  const celebration = interpolate(frame, [90, 130], [0, 1], { extrapolateRight: 'clamp' });
+  const rocketLift = interpolate(frame, [15, 60], [0, -150], { extrapolateRight: 'clamp' });
+  const timerCount = interpolate(frame, [5, 30], [60, 0], { extrapolateRight: 'clamp' });
+  const celebration = interpolate(frame, [45, 60], [0, 1], { extrapolateRight: 'clamp' });
   
   return (
-    <svg width="500" height="400" viewBox="0 0 500 400">
-      {/* Timer */}
+    <svg width="700" height="600" viewBox="0 0 700 600">
+      {/* Timer - larger */}
       <g>
-        <circle cx="150" cy="120" r="40" fill="none" stroke="white" strokeWidth="3"/>
+        <circle cx="200" cy="180" r="60" fill="none" stroke="white" strokeWidth="4"/>
         <text
-          x="150"
-          y="110"
+          x="200"
+          y="170"
           textAnchor="middle"
           fill="white"
-          fontSize="14"
+          fontSize="20"
           fontWeight="bold"
         >
           {Math.ceil(timerCount)}
         </text>
         <text
-          x="150"
-          y="130"
+          x="200"
+          y="195"
           textAnchor="middle"
           fill="white"
-          fontSize="10"
+          fontSize="14"
         >
           minutes
         </text>
       </g>
       
-      {/* Rocket */}
+      {/* Rocket - larger */}
       <g transform={`translate(0, ${rocketLift})`}>
         <path
-          d="M350 300 L340 260 L345 240 L355 240 L360 260 Z"
+          d="M500 450 L485 390 L495 360 L515 360 L525 390 Z"
           fill="none"
           stroke="white"
-          strokeWidth="3"
+          strokeWidth="4"
         />
-        <circle cx="350" cy="230" r="8" fill="none" stroke="white" strokeWidth="2"/>
+        <circle cx="500" cy="345" r="12" fill="none" stroke="white" strokeWidth="3"/>
         
         {/* Fins */}
-        <path d="M340 280 L330 290 L340 295" fill="none" stroke="white" strokeWidth="2"/>
-        <path d="M360 280 L370 290 L360 295" fill="none" stroke="white" strokeWidth="2"/>
+        <path d="M485 420 L465 435 L485 445" fill="none" stroke="white" strokeWidth="3"/>
+        <path d="M515 420 L535 435 L515 445" fill="none" stroke="white" strokeWidth="3"/>
         
         {/* Fire trail */}
         <path
-          d="M345 300 Q350 320 345 340 Q350 350 345 360"
+          d="M490 450 Q500 480 490 510 Q500 525 490 540"
           fill="none"
           stroke={BRAND.primary}
-          strokeWidth="4"
-          opacity={0.8}
+          strokeWidth="6"
+          opacity={0.9}
         />
       </g>
       
-      {/* Success celebration particles */}
-      {[...Array(8)].map((_, i) => {
-        const angle = (i * 45) * Math.PI / 180;
-        const distance = 60;
-        const x = 350 + Math.cos(angle) * distance;
-        const y = 200 + Math.sin(angle) * distance + rocketLift;
+      {/* Success celebration particles - larger */}
+      {[...Array(12)].map((_, i) => {
+        const angle = (i * 30) * Math.PI / 180;
+        const distance = 90;
+        const x = 500 + Math.cos(angle) * distance;
+        const y = 300 + Math.sin(angle) * distance + rocketLift;
         
         return (
           <circle
             key={i}
             cx={x}
             cy={y}
-            r="3"
+            r="5"
             fill={BRAND.primary}
             opacity={celebration * 0.8}
           />
@@ -811,79 +811,79 @@ const LaunchRocketIcon: React.FC<{ frame: number }> = ({ frame }) => {
 };
 
 const MoneyTreeIcon: React.FC<{ frame: number }> = ({ frame }) => {
-  const treeGrow = interpolate(frame, [20, 80], [0, 1], { extrapolateRight: 'clamp' });
-  const coinsFall = interpolate(frame, [60, 120], [0, 100], { extrapolateRight: 'clamp' });
+  const treeGrow = interpolate(frame, [10, 40], [0, 1], { extrapolateRight: 'clamp' });
+  const coinsFall = interpolate(frame, [30, 60], [0, 150], { extrapolateRight: 'clamp' });
   
   return (
-    <svg width="500" height="400" viewBox="0 0 500 400">
-      {/* Tree trunk */}
+    <svg width="700" height="600" viewBox="0 0 700 600">
+      {/* Tree trunk - larger */}
       <rect
-        x="240"
-        y={200 + (100 * (1 - treeGrow))}
-        width="20"
-        height={100 * treeGrow}
+        x="340"
+        y={300 + (150 * (1 - treeGrow))}
+        width="30"
+        height={150 * treeGrow}
         fill="none"
         stroke="white"
-        strokeWidth="3"
+        strokeWidth="4"
       />
       
-      {/* Tree foliage/crown */}
+      {/* Tree foliage/crown - larger */}
       <circle
-        cx="250"
-        cy={150 + (50 * (1 - treeGrow))}
-        r={40 * treeGrow}
+        cx="350"
+        cy={225 + (75 * (1 - treeGrow))}
+        r={60 * treeGrow}
         fill="none"
         stroke={BRAND.primary}
-        strokeWidth="3"
+        strokeWidth="4"
         opacity={treeGrow}
       />
       
-      {/* Knowledge icon at root */}
+      {/* Knowledge icon at root - larger */}
       <g opacity={treeGrow}>
-        <circle cx="210" cy="280" r="15" fill="none" stroke="white" strokeWidth="2"/>
+        <circle cx="300" cy="420" r="25" fill="none" stroke="white" strokeWidth="3"/>
         <path
-          d="M205 275 Q210 270 215 275 Q210 285 205 280"
+          d="M290 410 Q300 400 310 410 Q300 430 290 420"
           fill="white"
         />
       </g>
       
-      {/* Coins falling like leaves - using SVG shapes instead of dollar text */}
-      {[...Array(12)].map((_, i) => {
-        const delay = i * 8;
-        const coinY = 120 + interpolate(frame, [60 + delay, 130 + delay], [0, coinsFall], { extrapolateRight: 'clamp' });
-        const coinOpacity = interpolate(frame, [60 + delay, 130 + delay], [1, 0.3], { extrapolateRight: 'clamp' });
-        const x = 220 + (i % 4) * 20;
+      {/* Coins falling like leaves - larger SVG shapes */}
+      {[...Array(16)].map((_, i) => {
+        const delay = i * 3;
+        const coinY = 180 + interpolate(frame, [30 + delay, 60 + delay], [0, coinsFall], { extrapolateRight: 'clamp' });
+        const coinOpacity = interpolate(frame, [30 + delay, 60 + delay], [1, 0.3], { extrapolateRight: 'clamp' });
+        const x = 300 + (i % 5) * 25;
         
         return (
           <g key={i} opacity={coinOpacity}>
             <circle
               cx={x}
               cy={coinY}
-              r="8"
+              r="12"
               fill="none"
               stroke={BRAND.primary}
-              strokeWidth="2"
+              strokeWidth="3"
             />
             {/* Dollar symbol using SVG shapes */}
             <line
               x1={x}
-              y1={coinY - 4}
+              y1={coinY - 6}
               x2={x}
-              y2={coinY + 4}
+              y2={coinY + 6}
               stroke={BRAND.primary}
-              strokeWidth="1"
+              strokeWidth="2"
             />
             <path
-              d={`M${x-3},${coinY-2} Q${x+2},${coinY-3} ${x+2},${coinY-1} Q${x+2},${coinY+1} ${x-3},${coinY}`}
+              d={`M${x-4},${coinY-3} Q${x+3},${coinY-4} ${x+3},${coinY-1} Q${x+3},${coinY+1} ${x-4},${coinY}`}
               fill="none"
               stroke={BRAND.primary}
-              strokeWidth="1"
+              strokeWidth="1.5"
             />
             <path
-              d={`M${x-1},${coinY} Q${x+4},${coinY-1} ${x+4},${coinY+1} Q${x+4},${coinY+3} ${x-1},${coinY+2}`}
+              d={`M${x-1},${coinY} Q${x+6},${coinY-1} ${x+6},${coinY+1} Q${x+6},${coinY+4} ${x-1},${coinY+3}`}
               fill="none"
               stroke={BRAND.primary}
-              strokeWidth="1"
+              strokeWidth="1.5"
             />
           </g>
         );
@@ -893,11 +893,11 @@ const MoneyTreeIcon: React.FC<{ frame: number }> = ({ frame }) => {
 };
 
 const SuperlinksBrandLogo: React.FC<{ frame: number }> = ({ frame }) => {
-  const drawProgress = interpolate(frame, [20, 80], [0, 1], { extrapolateRight: 'clamp' });
-  const glowIntensity = interpolate(frame, [60, 100], [0, 0.8], { extrapolateRight: 'clamp' });
+  const drawProgress = interpolate(frame, [10, 40], [0, 1], { extrapolateRight: 'clamp' });
+  const glowIntensity = interpolate(frame, [30, 50], [0, 0.8], { extrapolateRight: 'clamp' });
   
   return (
-    <svg width="400" height="200" viewBox="0 0 400 200" style={{ filter: `drop-shadow(0 0 20px rgba(${BRAND.primaryRGB}, ${glowIntensity}))` }}>
+    <svg width="600" height="300" viewBox="0 0 600 300" style={{ filter: `drop-shadow(0 0 30px rgba(${BRAND.primaryRGB}, ${glowIntensity}))` }}>
       <defs>
         <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor={BRAND.primary}/>
@@ -905,628 +905,553 @@ const SuperlinksBrandLogo: React.FC<{ frame: number }> = ({ frame }) => {
         </linearGradient>
       </defs>
       
-      {/* Chain links forming "S" shape */}
+      {/* Chain links forming "S" shape - larger */}
       <g>
         {/* Top curve of S */}
         <ellipse
-          cx="120"
-          cy="60"
-          rx="25"
-          ry="35"
+          cx="180"
+          cy="90"
+          rx="40"
+          ry="55"
           fill="none"
           stroke="url(#logoGradient)"
-          strokeWidth="6"
-          strokeDasharray="200"
-          strokeDashoffset={200 * (1 - drawProgress)}
+          strokeWidth="8"
+          strokeDasharray="300"
+          strokeDashoffset={300 * (1 - drawProgress)}
         />
         
         {/* Middle link */}
         <ellipse
-          cx="160"
-          cy="100"
-          rx="15"
-          ry="25"
+          cx="240"
+          cy="150"
+          rx="25"
+          ry="40"
           fill="none"
           stroke="url(#logoGradient)"
-          strokeWidth="6"
-          strokeDasharray="150"
-          strokeDashoffset={150 * (1 - drawProgress)}
-          transform="rotate(45 160 100)"
+          strokeWidth="8"
+          strokeDasharray="225"
+          strokeDashoffset={225 * (1 - drawProgress)}
+          transform="rotate(45 240 150)"
         />
         
         {/* Bottom curve of S */}
         <ellipse
-          cx="200"
-          cy="140"
-          rx="25"
-          ry="35"
+          cx="300"
+          cy="210"
+          rx="40"
+          ry="55"
           fill="none"
           stroke="url(#logoGradient)"
-          strokeWidth="6"
-          strokeDasharray="200"
-          strokeDashoffset={200 * (1 - drawProgress)}
+          strokeWidth="8"
+          strokeDasharray="300"
+          strokeDashoffset={300 * (1 - drawProgress)}
         />
       </g>
       
-      {/* Connection points */}
+      {/* Connection points - larger */}
       {[
-        { x: 120, y: 60 },
-        { x: 160, y: 100 },
-        { x: 200, y: 140 }
+        { x: 180, y: 90 },
+        { x: 240, y: 150 },
+        { x: 300, y: 210 }
       ].map((point, i) => (
         <circle
           key={i}
           cx={point.x}
           cy={point.y}
-          r="4"
+          r="8"
           fill={BRAND.primary}
-          opacity={interpolate(frame, [40 + i * 10, 60 + i * 10], [0, 1], { extrapolateRight: 'clamp' })}
+          opacity={interpolate(frame, [20 + i * 5, 30 + i * 5], [0, 1], { extrapolateRight: 'clamp' })}
         />
       ))}
     </svg>
   );
 };
 
-const Scene1_KnowledgeHook: React.FC<{ startFrame: number; duration: number }> = ({ startFrame, duration }) => {
+const Scene1_KnowledgeHook: React.FC<{ duration: number }> = ({ duration }) => {
   const frame = useCurrentFrame();
-  const localFrame = frame; // useCurrentFrame() already returns local frame inside Sequence
   
-  const fadeIn = interpolate(localFrame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
-  const fadeOut = interpolate(localFrame, [duration - 25, duration], [1, 0], { extrapolateLeft: 'clamp' });
+  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
+  const fadeOut = interpolate(frame, [duration - 15, duration], [1, 0], { extrapolateLeft: 'clamp' });
   const opacity = Math.min(fadeIn, fadeOut);
   
-  const textOpacity = interpolate(localFrame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-  const textY = interpolate(localFrame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
+  const textOpacity = interpolate(frame, [5, 20], [0, 1], { extrapolateRight: 'clamp' });
+  const textY = interpolate(frame, [5, 20], [40, 0], { extrapolateRight: 'clamp' });
 
   return (
-    <div style={{ opacity }}>
+    <AbsoluteFill style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      alignItems: 'center', 
+      justifyContent: 'center',
+      opacity 
+    }}>
       <div style={{
-        position: 'absolute',
-        inset: 0,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '60px 0',
-        zIndex: 10
+        fontSize: 64,
+        fontWeight: 700,
+        fontFamily: BRAND.fontHeading,
+        color: '#ffffff',
+        opacity: textOpacity,
+        transform: `translateY(${textY}px)`,
+        textAlign: 'center'
       }}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{
-            fontSize: 56,
-            fontWeight: 700,
-            fontFamily: BRAND.fontHeading,
-            color: '#ffffff',
-            opacity: textOpacity,
-            transform: `translateY(${textY}px)`
-          }}>
-            Got Knowledge?
-          </div>
-        </div>
-        
-        <div style={{ marginTop: 50 }}>
-          <BrainKnowledgeIcon frame={localFrame} />
-        </div>
+        Got Knowledge?
       </div>
-    </div>
+      
+      <div style={{ marginTop: 60 }}>
+        <BrainKnowledgeIcon frame={frame} />
+      </div>
+    </AbsoluteFill>
   );
 };
 
-const Scene2_IncomeQuestion: React.FC<{ startFrame: number; duration: number }> = ({ startFrame, duration }) => {
+const Scene2_IncomeQuestion: React.FC<{ duration: number }> = ({ duration }) => {
   const frame = useCurrentFrame();
-  const localFrame = frame; // useCurrentFrame() already returns local frame inside Sequence
   
-  const fadeIn = interpolate(localFrame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
-  const fadeOut = interpolate(localFrame, [duration - 25, duration], [1, 0], { extrapolateLeft: 'clamp' });
+  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
+  const fadeOut = interpolate(frame, [duration - 15, duration], [1, 0], { extrapolateLeft: 'clamp' });
   const opacity = Math.min(fadeIn, fadeOut);
   
-  const textOpacity = interpolate(localFrame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-  const textY = interpolate(localFrame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
+  const textOpacity = interpolate(frame, [5, 20], [0, 1], { extrapolateRight: 'clamp' });
+  const textY = interpolate(frame, [5, 20], [40, 0], { extrapolateRight: 'clamp' });
 
   return (
-    <div style={{ opacity }}>
+    <AbsoluteFill style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      alignItems: 'center', 
+      justifyContent: 'center',
+      opacity 
+    }}>
       <div style={{
-        position: 'absolute',
-        inset: 0,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '60px 0',
-        zIndex: 10
+        fontSize: 64,
+        fontWeight: 700,
+        fontFamily: BRAND.fontHeading,
+        color: '#ffffff',
+        opacity: textOpacity,
+        transform: `translateY(${textY}px)`,
+        textAlign: 'center'
       }}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{
-            fontSize: 56,
-            fontWeight: 700,
-            fontFamily: BRAND.fontHeading,
-            color: '#ffffff',
-            opacity: textOpacity,
-            transform: `translateY(${textY}px)`
-          }}>
-            Where's The Money?
-          </div>
-        </div>
-        
-        <div style={{ marginTop: 50 }}>
-          <EmptyWalletIcon frame={localFrame} />
-        </div>
+        Where's The Money?
       </div>
-    </div>
+      
+      <div style={{ marginTop: 60 }}>
+        <EmptyWalletIcon frame={frame} />
+      </div>
+    </AbsoluteFill>
   );
 };
 
-const Scene3_ProblemIdentification: React.FC<{ startFrame: number; duration: number }> = ({ startFrame, duration }) => {
+const Scene3_ProblemIdentification: React.FC<{ duration: number }> = ({ duration }) => {
   const frame = useCurrentFrame();
-  const localFrame = frame; // useCurrentFrame() already returns local frame inside Sequence
   
-  const fadeIn = interpolate(localFrame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
-  const fadeOut = interpolate(localFrame, [duration - 25, duration], [1, 0], { extrapolateLeft: 'clamp' });
+  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
+  const fadeOut = interpolate(frame, [duration - 15, duration], [1, 0], { extrapolateLeft: 'clamp' });
   const opacity = Math.min(fadeIn, fadeOut);
   
-  const textOpacity = interpolate(localFrame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-  const textY = interpolate(localFrame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
+  const textOpacity = interpolate(frame, [5, 20], [0, 1], { extrapolateRight: 'clamp' });
+  const textY = interpolate(frame, [5, 20], [40, 0], { extrapolateRight: 'clamp' });
 
   return (
-    <div style={{ opacity }}>
+    <AbsoluteFill style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      alignItems: 'center', 
+      justifyContent: 'center',
+      opacity 
+    }}>
       <div style={{
-        position: 'absolute',
-        inset: 0,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '60px 0',
-        zIndex: 10
+        fontSize: 64,
+        fontWeight: 700,
+        fontFamily: BRAND.fontHeading,
+        color: '#ffffff',
+        opacity: textOpacity,
+        transform: `translateY(${textY}px)`,
+        textAlign: 'center'
       }}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{
-            fontSize: 56,
-            fontWeight: 700,
-            fontFamily: BRAND.fontHeading,
-            color: '#ffffff',
-            opacity: textOpacity,
-            transform: `translateY(${textY}px)`
-          }}>
-            Technical Barriers Kill Dreams
-          </div>
-        </div>
-        
-        <div style={{ marginTop: 50 }}>
-          <TechnicalBarriersIcon frame={localFrame} />
-        </div>
+        Technical Barriers Kill Dreams
       </div>
-    </div>
+      
+      <div style={{ marginTop: 60 }}>
+        <TechnicalBarriersIcon frame={frame} />
+      </div>
+    </AbsoluteFill>
   );
 };
 
-const Scene4_SolutionReveal: React.FC<{ startFrame: number; duration: number }> = ({ startFrame, duration }) => {
+const Scene4_SolutionReveal: React.FC<{ duration: number }> = ({ duration }) => {
   const frame = useCurrentFrame();
-  const localFrame = frame; // useCurrentFrame() already returns local frame inside Sequence
   
-  const fadeIn = interpolate(localFrame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
-  const fadeOut = interpolate(localFrame, [duration - 25, duration], [1, 0], { extrapolateLeft: 'clamp' });
+  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
+  const fadeOut = interpolate(frame, [duration - 15, duration], [1, 0], { extrapolateLeft: 'clamp' });
   const opacity = Math.min(fadeIn, fadeOut);
   
-  const textOpacity = interpolate(localFrame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-  const textY = interpolate(localFrame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
-  const heroScale = interpolate(localFrame, [40, 80], [0.8, 1], { extrapolateRight: 'clamp' });
-  const heroOpacity = interpolate(localFrame, [40, 70], [0, 1], { extrapolateRight: 'clamp' });
+  const textOpacity = interpolate(frame, [5, 20], [0, 1], { extrapolateRight: 'clamp' });
+  const textY = interpolate(frame, [5, 20], [40, 0], { extrapolateRight: 'clamp' });
+  const heroScale = interpolate(frame, [20, 40], [0.8, 1], { extrapolateRight: 'clamp' });
+  const heroOpacity = interpolate(frame, [20, 35], [0, 1], { extrapolateRight: 'clamp' });
 
   return (
-    <div style={{ opacity }}>
+    <AbsoluteFill style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      alignItems: 'center', 
+      justifyContent: 'center',
+      opacity 
+    }}>
       <div style={{
-        position: 'absolute',
-        inset: 0,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '60px 0',
-        zIndex: 10
+        fontSize: 64,
+        fontWeight: 700,
+        fontFamily: BRAND.fontHeading,
+        color: '#ffffff',
+        opacity: textOpacity,
+        transform: `translateY(${textY}px)`,
+        textAlign: 'center'
       }}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{
-            fontSize: 56,
-            fontWeight: 700,
-            fontFamily: BRAND.fontHeading,
-            color: '#ffffff',
-            opacity: textOpacity,
-            transform: `translateY(${textY}px)`
-          }}>
-            Superlinks Changes Everything
-          </div>
-        </div>
-        
-        <div style={{ marginTop: 50 }}>
-          <div style={{
-            transform: `scale(${heroScale}) perspective(1000px) rotateY(${interpolate(localFrame, [40, 80], [-10, 0])}deg)`,
-            opacity: heroOpacity,
-            filter: `drop-shadow(0 20px 60px rgba(${BRAND.primaryRGB}, 0.4))`
-          }}>
-            <Img
-              src={staticFile('SuperlinksTurnYourKnowledgeIntoIncomeewfrb/hero.png')}
-              style={{
-                width: 600,
-                borderRadius: 12,
-                border: `2px solid rgba(${BRAND.primaryRGB}, 0.3)`
-              }}
-            />
-          </div>
+        Superlinks Changes Everything
+      </div>
+      
+      <div style={{ marginTop: 60 }}>
+        <div style={{
+          transform: `scale(${heroScale}) perspective(1000px) rotateY(${interpolate(frame, [20, 40], [-10, 0])}deg)`,
+          opacity: heroOpacity,
+          filter: `drop-shadow(0 20px 60px rgba(${BRAND.primaryRGB}, 0.4))`
+        }}>
+          <Img
+            src={staticFile('SuperlinksTurnYourKnowledgeIntoIncomeewfrb/hero.png')}
+            style={{
+              width: 800,
+              borderRadius: 16,
+              border: `3px solid rgba(${BRAND.primaryRGB}, 0.3)`
+            }}
+          />
         </div>
       </div>
-    </div>
+    </AbsoluteFill>
   );
 };
 
-const Scene5_AIPower: React.FC<{ startFrame: number; duration: number }> = ({ startFrame, duration }) => {
+const Scene5_AIPower: React.FC<{ duration: number }> = ({ duration }) => {
   const frame = useCurrentFrame();
-  const localFrame = frame; // useCurrentFrame() already returns local frame inside Sequence
   
-  const fadeIn = interpolate(localFrame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
-  const fadeOut = interpolate(localFrame, [duration - 25, duration], [1, 0], { extrapolateLeft: 'clamp' });
+  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
+  const fadeOut = interpolate(frame, [duration - 15, duration], [1, 0], { extrapolateLeft: 'clamp' });
   const opacity = Math.min(fadeIn, fadeOut);
   
-  const textOpacity = interpolate(localFrame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-  const textY = interpolate(localFrame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
+  const textOpacity = interpolate(frame, [5, 20], [0, 1], { extrapolateRight: 'clamp' });
+  const textY = interpolate(frame, [5, 20], [40, 0], { extrapolateRight: 'clamp' });
 
   return (
-    <div style={{ opacity }}>
+    <AbsoluteFill style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      alignItems: 'center', 
+      justifyContent: 'center',
+      opacity 
+    }}>
       <div style={{
-        position: 'absolute',
-        inset: 0,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '60px 0',
-        zIndex: 10
+        fontSize: 64,
+        fontWeight: 700,
+        fontFamily: BRAND.fontHeading,
+        color: '#ffffff',
+        opacity: textOpacity,
+        transform: `translateY(${textY}px)`,
+        textAlign: 'center'
       }}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{
-            fontSize: 56,
-            fontWeight: 700,
-            fontFamily: BRAND.fontHeading,
-            color: '#ffffff',
-            opacity: textOpacity,
-            transform: `translateY(${textY}px)`
-          }}>
-            AI Creates Everything
-          </div>
-        </div>
-        
-        <div style={{ marginTop: 50 }}>
-          <AICreationIcon frame={localFrame} />
-        </div>
+        AI Creates Everything
       </div>
-    </div>
+      
+      <div style={{ marginTop: 60 }}>
+        <AICreationIcon frame={frame} />
+      </div>
+    </AbsoluteFill>
   );
 };
 
-const Scene6_LinkBuilder: React.FC<{ startFrame: number; duration: number }> = ({ startFrame, duration }) => {
+const Scene6_LinkBuilder: React.FC<{ duration: number }> = ({ duration }) => {
   const frame = useCurrentFrame();
-  const localFrame = frame; // useCurrentFrame() already returns local frame inside Sequence
   
-  const fadeIn = interpolate(localFrame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
-  const fadeOut = interpolate(localFrame, [duration - 25, duration], [1, 0], { extrapolateLeft: 'clamp' });
+  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
+  const fadeOut = interpolate(frame, [duration - 15, duration], [1, 0], { extrapolateLeft: 'clamp' });
   const opacity = Math.min(fadeIn, fadeOut);
   
-  const textOpacity = interpolate(localFrame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-  const textY = interpolate(localFrame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
+  const textOpacity = interpolate(frame, [5, 20], [0, 1], { extrapolateRight: 'clamp' });
+  const textY = interpolate(frame, [5, 20], [40, 0], { extrapolateRight: 'clamp' });
 
   return (
-    <div style={{ opacity }}>
+    <AbsoluteFill style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      alignItems: 'center', 
+      justifyContent: 'center',
+      opacity 
+    }}>
       <div style={{
-        position: 'absolute',
-        inset: 0,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '60px 0',
-        zIndex: 10
+        fontSize: 64,
+        fontWeight: 700,
+        fontFamily: BRAND.fontHeading,
+        color: '#ffffff',
+        opacity: textOpacity,
+        transform: `translateY(${textY}px)`,
+        textAlign: 'center'
       }}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{
-            fontSize: 56,
-            fontWeight: 700,
-            fontFamily: BRAND.fontHeading,
-            color: '#ffffff',
-            opacity: textOpacity,
-            transform: `translateY(${textY}px)`
-          }}>
-            Build Stunning Pages
-          </div>
-        </div>
-        
-        <div style={{ marginTop: 50 }}>
-          <WebsiteBuilderIcon frame={localFrame} />
-        </div>
+        Build Stunning Pages
       </div>
-    </div>
+      
+      <div style={{ marginTop: 60 }}>
+        <WebsiteBuilderIcon frame={frame} />
+      </div>
+    </AbsoluteFill>
   );
 };
 
-const Scene7_EmailPower: React.FC<{ startFrame: number; duration: number }> = ({ startFrame, duration }) => {
+const Scene7_EmailPower: React.FC<{ duration: number }> = ({ duration }) => {
   const frame = useCurrentFrame();
-  const localFrame = frame; // useCurrentFrame() already returns local frame inside Sequence
   
-  const fadeIn = interpolate(localFrame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
-  const fadeOut = interpolate(localFrame, [duration - 25, duration], [1, 0], { extrapolateLeft: 'clamp' });
+  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
+  const fadeOut = interpolate(frame, [duration - 15, duration], [1, 0], { extrapolateLeft: 'clamp' });
   const opacity = Math.min(fadeIn, fadeOut);
   
-  const textOpacity = interpolate(localFrame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-  const textY = interpolate(localFrame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
+  const textOpacity = interpolate(frame, [5, 20], [0, 1], { extrapolateRight: 'clamp' });
+  const textY = interpolate(frame, [5, 20], [40, 0], { extrapolateRight: 'clamp' });
 
   return (
-    <div style={{ opacity }}>
+    <AbsoluteFill style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      alignItems: 'center', 
+      justifyContent: 'center',
+      opacity 
+    }}>
       <div style={{
-        position: 'absolute',
-        inset: 0,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '60px 0',
-        zIndex: 10
+        fontSize: 64,
+        fontWeight: 700,
+        fontFamily: BRAND.fontHeading,
+        color: '#ffffff',
+        opacity: textOpacity,
+        transform: `translateY(${textY}px)`,
+        textAlign: 'center'
       }}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{
-            fontSize: 56,
-            fontWeight: 700,
-            fontFamily: BRAND.fontHeading,
-            color: '#ffffff',
-            opacity: textOpacity,
-            transform: `translateY(${textY}px)`
-          }}>
-            Convert With Email
-          </div>
-        </div>
-        
-        <div style={{ marginTop: 50 }}>
-          <EmailConversionIcon frame={localFrame} />
-        </div>
+        Convert With Email
       </div>
-    </div>
+      
+      <div style={{ marginTop: 60 }}>
+        <EmailConversionIcon frame={frame} />
+      </div>
+    </AbsoluteFill>
   );
 };
 
-const Scene8_PaymentIntegration: React.FC<{ startFrame: number; duration: number }> = ({ startFrame, duration }) => {
+const Scene8_PaymentIntegration: React.FC<{ duration: number }> = ({ duration }) => {
   const frame = useCurrentFrame();
-  const localFrame = frame; // useCurrentFrame() already returns local frame inside Sequence
   
-  const fadeIn = interpolate(localFrame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
-  const fadeOut = interpolate(localFrame, [duration - 25, duration], [1, 0], { extrapolateLeft: 'clamp' });
+  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
+  const fadeOut = interpolate(frame, [duration - 15, duration], [1, 0], { extrapolateLeft: 'clamp' });
   const opacity = Math.min(fadeIn, fadeOut);
   
-  const textOpacity = interpolate(localFrame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-  const textY = interpolate(localFrame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
+  const textOpacity = interpolate(frame, [5, 20], [0, 1], { extrapolateRight: 'clamp' });
+  const textY = interpolate(frame, [5, 20], [40, 0], { extrapolateRight: 'clamp' });
 
   return (
-    <div style={{ opacity }}>
+    <AbsoluteFill style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      alignItems: 'center', 
+      justifyContent: 'center',
+      opacity 
+    }}>
       <div style={{
-        position: 'absolute',
-        inset: 0,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '60px 0',
-        zIndex: 10
+        fontSize: 64,
+        fontWeight: 700,
+        fontFamily: BRAND.fontHeading,
+        color: '#ffffff',
+        opacity: textOpacity,
+        transform: `translateY(${textY}px)`,
+        textAlign: 'center'
       }}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{
-            fontSize: 56,
-            fontWeight: 700,
-            fontFamily: BRAND.fontHeading,
-            color: '#ffffff',
-            opacity: textOpacity,
-            transform: `translateY(${textY}px)`
-          }}>
-            Instant Payment Processing
-          </div>
-        </div>
-        
-        <div style={{ marginTop: 50 }}>
-          <PaymentProcessingIcon frame={localFrame} />
-        </div>
+        Instant Payment Processing
       </div>
-    </div>
+      
+      <div style={{ marginTop: 60 }}>
+        <PaymentProcessingIcon frame={frame} />
+      </div>
+    </AbsoluteFill>
   );
 };
 
-const Scene9_LaunchSuccess: React.FC<{ startFrame: number; duration: number }> = ({ startFrame, duration }) => {
+const Scene9_LaunchSuccess: React.FC<{ duration: number }> = ({ duration }) => {
   const frame = useCurrentFrame();
-  const localFrame = frame; // useCurrentFrame() already returns local frame inside Sequence
   
-  const fadeIn = interpolate(localFrame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
-  const fadeOut = interpolate(localFrame, [duration - 25, duration], [1, 0], { extrapolateLeft: 'clamp' });
+  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
+  const fadeOut = interpolate(frame, [duration - 15, duration], [1, 0], { extrapolateLeft: 'clamp' });
   const opacity = Math.min(fadeIn, fadeOut);
   
-  const textOpacity = interpolate(localFrame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-  const textY = interpolate(localFrame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
+  const textOpacity = interpolate(frame, [5, 20], [0, 1], { extrapolateRight: 'clamp' });
+  const textY = interpolate(frame, [5, 20], [40, 0], { extrapolateRight: 'clamp' });
 
   return (
-    <div style={{ opacity }}>
+    <AbsoluteFill style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      alignItems: 'center', 
+      justifyContent: 'center',
+      opacity 
+    }}>
       <div style={{
-        position: 'absolute',
-        inset: 0,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '60px 0',
-        zIndex: 10
+        fontSize: 64,
+        fontWeight: 700,
+        fontFamily: BRAND.fontHeading,
+        color: '#ffffff',
+        opacity: textOpacity,
+        transform: `translateY(${textY}px)`,
+        textAlign: 'center'
       }}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{
-            fontSize: 56,
-            fontWeight: 700,
-            fontFamily: BRAND.fontHeading,
-            color: '#ffffff',
-            opacity: textOpacity,
-            transform: `translateY(${textY}px)`
-          }}>
-            Launch In Minutes
-          </div>
-        </div>
-        
-        <div style={{ marginTop: 50 }}>
-          <LaunchRocketIcon frame={localFrame} />
-        </div>
+        Launch In Minutes
       </div>
-    </div>
+      
+      <div style={{ marginTop: 60 }}>
+        <LaunchRocketIcon frame={frame} />
+      </div>
+    </AbsoluteFill>
   );
 };
 
-const Scene10_IncomeTransformation: React.FC<{ startFrame: number; duration: number }> = ({ startFrame, duration }) => {
+const Scene10_IncomeTransformation: React.FC<{ duration: number }> = ({ duration }) => {
   const frame = useCurrentFrame();
-  const localFrame = frame; // useCurrentFrame() already returns local frame inside Sequence
   
-  const fadeIn = interpolate(localFrame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
-  const fadeOut = interpolate(localFrame, [duration - 25, duration], [1, 0], { extrapolateLeft: 'clamp' });
+  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
+  const fadeOut = interpolate(frame, [duration - 15, duration], [1, 0], { extrapolateLeft: 'clamp' });
   const opacity = Math.min(fadeIn, fadeOut);
   
-  const textOpacity = interpolate(localFrame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-  const textY = interpolate(localFrame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
+  const textOpacity = interpolate(frame, [5, 20], [0, 1], { extrapolateRight: 'clamp' });
+  const textY = interpolate(frame, [5, 20], [40, 0], { extrapolateRight: 'clamp' });
 
   return (
-    <div style={{ opacity }}>
+    <AbsoluteFill style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      alignItems: 'center', 
+      justifyContent: 'center',
+      opacity 
+    }}>
       <div style={{
-        position: 'absolute',
-        inset: 0,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '60px 0',
-        zIndex: 10
+        fontSize: 64,
+        fontWeight: 700,
+        fontFamily: BRAND.fontHeading,
+        color: '#ffffff',
+        opacity: textOpacity,
+        transform: `translateY(${textY}px)`,
+        textAlign: 'center'
       }}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{
-            fontSize: 56,
-            fontWeight: 700,
-            fontFamily: BRAND.fontHeading,
-            color: '#ffffff',
-            opacity: textOpacity,
-            transform: `translateY(${textY}px)`
-          }}>
-            Start Earning Today
-          </div>
-        </div>
-        
-        <div style={{ marginTop: 50 }}>
-          <MoneyTreeIcon frame={localFrame} />
-        </div>
+        Start Earning Today
       </div>
-    </div>
+      
+      <div style={{ marginTop: 60 }}>
+        <MoneyTreeIcon frame={frame} />
+      </div>
+    </AbsoluteFill>
   );
 };
 
-const Scene11_BrandFinale: React.FC<{ startFrame: number; duration: number }> = ({ startFrame, duration }) => {
+const Scene11_BrandFinale: React.FC<{ duration: number }> = ({ duration }) => {
   const frame = useCurrentFrame();
-  const localFrame = frame; // useCurrentFrame() already returns local frame inside Sequence
   
-  const fadeIn = interpolate(localFrame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
+  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
   const opacity = fadeIn;
   
-  const textOpacity = interpolate(localFrame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
-  const textY = interpolate(localFrame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
-  const subtitleOpacity = interpolate(localFrame, [40, 70], [0, 1], { extrapolateRight: 'clamp' });
+  const textOpacity = interpolate(frame, [5, 20], [0, 1], { extrapolateRight: 'clamp' });
+  const textY = interpolate(frame, [5, 20], [40, 0], { extrapolateRight: 'clamp' });
+  const subtitleOpacity = interpolate(frame, [20, 35], [0, 1], { extrapolateRight: 'clamp' });
 
   return (
-    <div style={{ opacity }}>
-      <div style={{
-        position: 'absolute',
-        inset: 0,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '60px 0',
-        zIndex: 10
-      }}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{
-            fontSize: 56,
-            fontWeight: 700,
-            fontFamily: BRAND.fontHeading,
-            color: '#ffffff',
-            opacity: textOpacity,
-            transform: `translateY(${textY}px)`
-          }}>
-            Superlinks.ai
-          </div>
-          <div style={{
-            fontSize: 45,
-            fontWeight: 400,
-            fontFamily: BRAND.fontHeading,
-            color: '#888888',
-            marginTop: 16,
-            opacity: subtitleOpacity
-          }}>
-            Turn Knowledge Into Income
-          </div>
+    <AbsoluteFill style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      alignItems: 'center', 
+      justifyContent: 'center',
+      opacity 
+    }}>
+      <div style={{ textAlign: 'center' }}>
+        <div style={{
+          fontSize: 64,
+          fontWeight: 700,
+          fontFamily: BRAND.fontHeading,
+          color: '#ffffff',
+          opacity: textOpacity,
+          transform: `translateY(${textY}px)`
+        }}>
+          Superlinks.ai
         </div>
-        
-        <div style={{ marginTop: 50 }}>
-          <SuperlinksBrandLogo frame={localFrame} />
+        <div style={{
+          fontSize: 50,
+          fontWeight: 400,
+          fontFamily: BRAND.fontHeading,
+          color: '#888888',
+          marginTop: 20,
+          opacity: subtitleOpacity
+        }}>
+          Turn Knowledge Into Income
         </div>
       </div>
-    </div>
+      
+      <div style={{ marginTop: 60 }}>
+        <SuperlinksBrandLogo frame={frame} />
+      </div>
+    </AbsoluteFill>
   );
 };
 
-export const DURATION = 50 * 30; // 50 seconds at 30fps = 1500 frames
+// Fixed duration: 50 seconds at 30fps = 1500 frames
+export const DURATION = 50 * 30; 
 
 const SuperlinksVideo: React.FC = () => {
-  const sceneDuration = Math.floor(DURATION / 11); // ~136 frames per scene
+  const sceneDuration = Math.floor(1500 / 11); // 136 frames per scene (approximately 4.5 seconds each)
   
   return (
     <AbsoluteFill>
       <ContinuousBackground />
       
       <Sequence from={0} durationInFrames={sceneDuration}>
-        <Scene1_KnowledgeHook startFrame={0} duration={sceneDuration} />
+        <Scene1_KnowledgeHook duration={sceneDuration} />
       </Sequence>
       
       <Sequence from={sceneDuration} durationInFrames={sceneDuration}>
-        <Scene2_IncomeQuestion startFrame={sceneDuration} duration={sceneDuration} />
+        <Scene2_IncomeQuestion duration={sceneDuration} />
       </Sequence>
       
       <Sequence from={sceneDuration * 2} durationInFrames={sceneDuration}>
-        <Scene3_ProblemIdentification startFrame={sceneDuration * 2} duration={sceneDuration} />
+        <Scene3_ProblemIdentification duration={sceneDuration} />
       </Sequence>
       
       <Sequence from={sceneDuration * 3} durationInFrames={sceneDuration}>
-        <Scene4_SolutionReveal startFrame={sceneDuration * 3} duration={sceneDuration} />
+        <Scene4_SolutionReveal duration={sceneDuration} />
       </Sequence>
       
       <Sequence from={sceneDuration * 4} durationInFrames={sceneDuration}>
-        <Scene5_AIPower startFrame={sceneDuration * 4} duration={sceneDuration} />
+        <Scene5_AIPower duration={sceneDuration} />
       </Sequence>
       
       <Sequence from={sceneDuration * 5} durationInFrames={sceneDuration}>
-        <Scene6_LinkBuilder startFrame={sceneDuration * 5} duration={sceneDuration} />
+        <Scene6_LinkBuilder duration={sceneDuration} />
       </Sequence>
       
       <Sequence from={sceneDuration * 6} durationInFrames={sceneDuration}>
-        <Scene7_EmailPower startFrame={sceneDuration * 6} duration={sceneDuration} />
+        <Scene7_EmailPower duration={sceneDuration} />
       </Sequence>
       
       <Sequence from={sceneDuration * 7} durationInFrames={sceneDuration}>
-        <Scene8_PaymentIntegration startFrame={sceneDuration * 7} duration={sceneDuration} />
+        <Scene8_PaymentIntegration duration={sceneDuration} />
       </Sequence>
       
       <Sequence from={sceneDuration * 8} durationInFrames={sceneDuration}>
-        <Scene9_LaunchSuccess startFrame={sceneDuration * 8} duration={sceneDuration} />
+        <Scene9_LaunchSuccess duration={sceneDuration} />
       </Sequence>
       
       <Sequence from={sceneDuration * 9} durationInFrames={sceneDuration}>
-        <Scene10_IncomeTransformation startFrame={sceneDuration * 9} duration={sceneDuration} />
+        <Scene10_IncomeTransformation duration={sceneDuration} />
       </Sequence>
       
-      <Sequence from={sceneDuration * 10} durationInFrames={DURATION - (sceneDuration * 10)}>
-        <Scene11_BrandFinale startFrame={sceneDuration * 10} duration={DURATION - (sceneDuration * 10)} />
+      <Sequence from={sceneDuration * 10} durationInFrames={1500 - (sceneDuration * 10)}>
+        <Scene11_BrandFinale duration={1500 - (sceneDuration * 10)} />
       </Sequence>
     </AbsoluteFill>
   );

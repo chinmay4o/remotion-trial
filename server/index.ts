@@ -794,8 +794,8 @@ ${scriptContext}
 
 Return the complete fixed component code wrapped in \`\`\`typescript ... \`\`\``;
 
-                // Call Claude SDK
-                const response = await anthropic.messages.create({
+                // Call Claude SDK with streaming for long operations
+                const stream = await anthropic.messages.stream({
                     model: "claude-sonnet-4-20250514",
                     max_tokens: 32000,
                     messages: [
@@ -806,11 +806,11 @@ Return the complete fixed component code wrapped in \`\`\`typescript ... \`\`\``
                     ]
                 });
 
-                // Extract the response text
+                // Collect streamed response
                 let responseText = "";
-                for (const block of response.content) {
-                    if (block.type === "text") {
-                        responseText += block.text;
+                for await (const event of stream) {
+                    if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
+                        responseText += event.delta.text;
                     }
                 }
 
