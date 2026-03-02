@@ -1,0 +1,439 @@
+# Video Generation Prompt Template V3
+# Premium Motion Graphics with Seamless Transitions & Creative SVG Animations
+# Version: 3.0 - Enhanced Visual Continuity
+
+================================================================================
+PROJECT INFO
+================================================================================
+
+Brand: ShipFast
+Product: Ship your startup in days,not weeks
+Website for reference: https://shipfa.st
+
+## AI REFINED PROMPT (Product Brief):
+ShipFast is the NextJS boilerplate solution that transforms the grueling 22+ hour startup launch process into a streamlined days-not-weeks experience, specifically engineered for ambitious entrepreneurs, SaaS builders, and AI tool creators who refuse to waste precious development time on repetitive infrastructure setup. This comprehensive boilerplate eliminates the traditional headaches of integrating user authentication systems, Stripe payment processing, email delivery mechanisms, database configurations with both MongoDB and Supabase options, SEO optimization, and API route protection by providing pre-built, production-ready code modules that allow makers to focus exclusively on building their core business logic rather than wrestling with DNS records, webhook handlers, and OAuth applications. The platform serves as the ultimate catalyst for serial entrepreneurs like its creator Marc who transformed from zero users to $45,000 monthly revenue by shipping 16 startups in 2 years, proving that velocity and iteration trump perfectionism in the startup ecosystem, while the signature warm golden accent color (rgb(255, 190, 26)) should pulse through video transitions and UI highlights to reinforce the brand's promise of speed, profitability, and entrepreneurial success for the 8,000+ makers who have already chosen to ship faster and earn their first dollars online.
+
+
+<!-- AI_REFINED_PROMPT_MARKER -->
+
+<!-- SCRIPT_JSON_MARKER -->
+
+================================================================================
+CRITICAL: 11-FRAME RULE
+================================================================================
+
+ALL VIDEOS MUST HAVE EXACTLY 11 SCENES.
+- Total duration: 50 seconds (1500 frames @ 30fps)
+- Each scene: ~136 frames (~4.5 seconds average)
+- Condense or expand content to fit 11 scenes exactly
+
+================================================================================
+CRITICAL: LAYOUT - CENTERED FLEXBOX CONTAINER
+================================================================================
+
+EVERY SCENE must use this pattern:
+
+```typescript
+<div style={{
+    position: 'absolute',
+    inset: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: '60px 0',
+    zIndex: 10
+}}>
+    <div style={{ textAlign: 'center' }}>
+        {/* Headline */}
+        {/* Subtitle */}
+    </div>
+    <div style={{ marginTop: 50 }}>
+        {/* SVG Animation */}
+    </div>
+</div>
+```
+
+NEVER use separate absolute positioning for text and SVG.
+This ensures equal top/bottom margins automatically.
+
+================================================================================
+CRITICAL: SEAMLESS SCENE TRANSITIONS (NO HARD CUTS)
+================================================================================
+
+## The Goal
+Each scene must MORPH into the next. The video should feel continuous like watching
+a story unfold, NOT like clicking through slides.
+
+## How to Achieve This
+
+1. **CONTINUOUS BACKGROUND**
+   - Use a persistent animated background that flows through ALL scenes
+   - Subtle floating particles, gentle gradient shifts, or flowing lines
+   - This creates visual continuity even when content changes
+
+2. **SCENE TRANSITIONS**
+   - Last 20-30 frames of scene: fade out current content
+   - First 20-30 frames of next scene: fade in new content
+   - Shared background continues uninterrupted
+
+3. **SHARED VISUAL ELEMENTS**
+   - If a circle exists in Scene 3, morph it into Scene 4's element
+   - Colors should shift gradually, not jump
+   - Position elements to flow naturally to next scene
+
+4. **TRANSITION CODE PATTERN**
+```typescript
+const Scene: React.FC<{ startFrame: number; duration: number }> = ({ startFrame, duration }) => {
+    const frame = useCurrentFrame();
+    const localFrame = frame - startFrame;
+
+    // Fade in first 25 frames
+    const fadeIn = interpolate(localFrame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
+
+    // Fade out last 25 frames
+    const fadeOut = interpolate(localFrame, [duration - 25, duration], [1, 0], { extrapolateLeft: 'clamp' });
+
+    // Combined opacity for smooth transition
+    const opacity = Math.min(fadeIn, fadeOut);
+
+    return (
+        <div style={{ opacity }}>
+            {/* Scene content */}
+        </div>
+    );
+};
+```
+
+================================================================================
+CRITICAL: CREATIVE SVG ANIMATIONS (NOT MINIMAL)
+================================================================================
+
+## The Goal
+SVGs should be creative, illustrative, and contextual. They visually EXPLAIN
+what the scene is about. A viewer with the video MUTED should understand
+the story from visuals alone.
+
+## SVG Requirements
+
+1. **CONTEXTUAL & ILLUSTRATIVE**
+   - "AI-powered" → Show neural network nodes connecting, data flowing
+   - "Fast performance" → Speed lines, accelerating particles
+   - "Secure" → Shield forming, lock clicking shut
+   - "Integration" → Puzzle pieces connecting, APIs linking
+
+2. **CREATIVE COMPLEXITY IS GOOD**
+   - Complex SVGs that tell a story are WELCOME
+   - Multiple animated elements working together
+   - Visual metaphors that make concepts tangible
+
+3. **TECHNICAL SPECS**
+   - Strokes: 2-4px width
+   - Glow filters: stdDeviation 3-8 for premium feel
+   - Colors: Brand primary + secondary + white accents
+   - **Size: 400-600px (larger is better for visibility), centered below text**
+
+4. **NO EMOJI**
+   - Use actual SVG paths, circles, rects, lines
+   - Draw icons geometrically, don't use emoji characters
+
+## SVG Complexity Levels
+
+**Scene 1 (Hook):** Medium - Attention-grabbing, sets the tone (500px)
+**Scenes 2-3 (Problem/Solution):** Medium-Complex - Illustrate the transformation (500-600px)
+**Scenes 4-8 (Features):** Complex - Show how features work visually (500-600px)
+**Scene 9 (Social Proof):** Medium - Testimonial visual or stats (500px)
+**Scene 10 (CTA):** Simple-Medium - Clear action visual (400px)
+**Scene 11 (Brand Reveal):** Special - Logo animation only, WHITE/BRAND color on dark bg (400px)
+
+================================================================================
+CRITICAL: BRAND ASSETS IN SPECIFIC SCENES
+================================================================================
+
+## SCENE 3: Brand Introduction ("Meet [Brand]")
+- Use hero.png screenshot with glowing background effect
+- 3D perspective frame with subtle glow/shadow
+- This introduces the product visually
+- Script svgConcept should mention: "Hero screenshot with glowing effect"
+
+```typescript
+// IMPORTANT: Use the project-specific path provided in ASSET PATHS section above
+<Img
+    src={staticFile('{PROJECT_NAME}/hero.png')}  // Replace {PROJECT_NAME} with actual project folder
+    style={{
+        width: 800,
+        transform: `perspective(1000px) rotateY(${interpolate(frame, [0, 60], [-10, 0])}deg)`,
+        boxShadow: `0 20px 60px rgba(${BRAND.primaryRGB}, 0.4)`
+    }}
+/>
+```
+
+## SCENE 11: Brand Finale (LOGO SVG ANIMATION ONLY)
+- NO hero.png in this scene
+- Create the brand's actual logo as SVG paths
+- Animate the logo drawing/assembling itself
+- Use stroke-dasharray for line drawing effect
+- Script svgConcept should mention: "Animated logo SVG drawing itself"
+
+**CRITICAL: LOGO CONTRAST**
+- Background is dark (#0a0a0f), so logo SVG MUST use light colors
+- Use WHITE or BRAND PRIMARY color for logo strokes/fills
+- If original logo is black, INVERT it to white for visibility
+- Add glow filter to make logo pop against dark background
+
+```typescript
+const LogoSVG: React.FC<{ frame: number }> = ({ frame }) => {
+    const drawProgress = interpolate(frame, [0, 60], [0, 1], { extrapolateRight: 'clamp' });
+
+    return (
+        <svg width="300" height="100">
+            <path
+                d="..."  // Actual logo paths
+                fill="none"
+                stroke={BRAND.primary}
+                strokeWidth="3"
+                strokeDasharray="200"
+                strokeDashoffset={200 * (1 - drawProgress)}
+            />
+        </svg>
+    );
+};
+```
+
+## ASSETS LOCATION
+Assets are stored in `public/{PROJECT_NAME}/` folder:
+1. **hero.png** - Product screenshot (used in Scene 3)
+2. **logo.png** - Brand logo (reference for Scene 11 SVG)
+
+Access via: `staticFile('{PROJECT_NAME}/hero.png')` - see ASSET PATHS section at top
+
+================================================================================
+BACKGROUND: BRAND COLOR DEPTH (NOT PLAIN BLACK)
+================================================================================
+
+## The Problem with Plain Black
+Plain #000000 backgrounds look flat and lack brand identity. The video needs DEPTH with BRAND PRESENCE.
+
+## CRITICAL: Use Primary Brand Color in Background
+The brand's primary color MUST be subtly present throughout the video as:
+- Gradient glows emanating from corners/center
+- Subtle radial gradients behind content
+- Particle accents and glow spots
+- This creates brand identity without overpowering contrast
+
+## Required: Animated Background Layer
+
+Every video must have a persistent background with:
+
+1. **BASE GRADIENT**
+```typescript
+background: `radial-gradient(ellipse at 30% 30%,
+    rgba(${BRAND.primaryRGB}, 0.08) 0%,
+    rgba(${BRAND.secondaryRGB}, 0.04) 30%,
+    #0a0a0f 70%)`
+```
+
+2. **FLOATING PARTICLES** (5-10 subtle dots)
+```typescript
+const Particles: React.FC = () => {
+    const frame = useCurrentFrame();
+    return (
+        <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
+            {[...Array(8)].map((_, i) => (
+                <div key={i} style={{
+                    position: 'absolute',
+                    width: 4,
+                    height: 4,
+                    borderRadius: '50%',
+                    background: BRAND.primary,
+                    opacity: 0.15,
+                    left: `${10 + i * 12}%`,
+                    top: `${20 + Math.sin(frame / 50 + i) * 10}%`,
+                }} />
+            ))}
+        </div>
+    );
+};
+```
+
+3. **SUBTLE GLOW SPOTS**
+```typescript
+// Slowly moving gradient spots in corners
+background: `
+    radial-gradient(circle at ${30 + Math.sin(frame/100) * 5}% 20%,
+        rgba(${BRAND.primaryRGB}, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at ${70 + Math.cos(frame/80) * 5}% 80%,
+        rgba(${BRAND.secondaryRGB}, 0.08) 0%, transparent 40%)
+`
+```
+
+## Background Component Pattern
+```typescript
+const ContinuousBackground: React.FC = () => {
+    const frame = useCurrentFrame();
+
+    return (
+        <AbsoluteFill style={{ backgroundColor: '#0a0a0f' }}>
+            {/* Base gradient with brand colors */}
+            <div style={{
+                position: 'absolute',
+                inset: 0,
+                background: `radial-gradient(ellipse at 30% 30%,
+                    rgba(155, 93, 229, 0.08) 0%,
+                    rgba(0, 217, 255, 0.04) 40%,
+                    transparent 70%)`
+            }} />
+
+            {/* Floating particles */}
+            <Particles />
+
+            {/* Moving glow spots */}
+            <GlowSpots frame={frame} />
+        </AbsoluteFill>
+    );
+};
+```
+
+This background persists through ALL scenes, creating visual continuity.
+
+================================================================================
+COLOR GUIDANCE
+================================================================================
+
+## Get Colors from Scraping
+When scraping the brand website:
+- Extract PRIMARY color (main accent)
+- Extract SECONDARY color (complementary)
+- Use these throughout the video
+
+## Color Usage
+1. **Primary:** Key elements, headlines accent, main SVG strokes
+2. **Secondary:** Supporting elements, gradients, particle accents
+3. **White:** Text, clean lines, contrast elements
+4. **Dark base:** #0a0a0f (not pure black)
+
+## Background Gradient Formula
+```typescript
+const BRAND = {
+    primary: '#9B5DE5',      // From scraping
+    secondary: '#00D9FF',    // From scraping
+    dark: '#0a0a0f',
+    primaryRGB: '155, 93, 229',
+    secondaryRGB: '0, 217, 255'
+};
+```
+
+================================================================================
+TYPOGRAPHY
+================================================================================
+
+- **Font:** DM Sans (via @remotion/google-fonts/DMSans)
+- **Headlines:** 48-72px, weight 700, white, Title Case
+- **Subtitles:** 28-38px, weight 400, opacity 0.6-0.7, Title Case
+- **Subtitle size:** ~20% smaller than headline
+
+```typescript
+// Title Case example
+"The Future Of AI Video" // Correct
+"The future of ai video" // Wrong
+```
+
+================================================================================
+VISUAL STORYTELLING (MUTED TEST)
+================================================================================
+
+Design each scene so that a viewer watching WITH AUDIO MUTED can understand:
+- What problem exists (Scenes 2-3)
+- What solution is offered (Scene 3-4)
+- How features work (Scenes 5-8)
+- Why they should act (Scene 9-10)
+- Who the brand is (Scene 11)
+
+The SVG animations carry the narrative. Text supports it.
+
+================================================================================
+TIMING
+================================================================================
+
+- **Text fade in:** 20-25 frames
+- **SVG animation:** 40-80 frames (complete main animation)
+- **Hold time:** Last 30% of scene (let viewers read)
+- **Transition overlap:** 20-30 frames fade out/in
+
+================================================================================
+TECHNICAL: INTERPOLATE CONSTRAINT
+================================================================================
+
+Input range MUST be ascending:
+```typescript
+// CORRECT
+interpolate(frame, [0, 30], [0, 1])
+interpolate(frame, [50, 100], [1, 0])  // Output can be any order
+
+// WRONG - Will crash
+interpolate(frame, [30, 0], [1, 0])    // Input descending = ERROR
+```
+
+================================================================================
+CHECKLIST BEFORE FINALIZING
+================================================================================
+
+[ ] All 11 scenes use FLEXBOX CONTAINER layout
+[ ] Continuous animated background flows through entire video
+[ ] NO hard cuts - scenes fade/morph into each other
+[ ] SVG animations are creative and illustrate the content
+[ ] Scene 3 uses hero.png with glowing background effect
+[ ] Scene 11 has logo SVG animation (NO hero.png) - WHITE/BRAND color for contrast
+[ ] Brand PRIMARY color visible as subtle background gradient/glow throughout
+[ ] All headlines in Title Case
+[ ] Video is exactly 50 seconds (1500 frames @ 30fps)
+[ ] No emoji in SVGs - only drawn shapes
+[ ] All interpolate() calls have ascending input ranges
+[ ] Muted test: Story is understandable from visuals alone
+
+================================================================================
+SCRIPT FORMAT
+================================================================================
+
+```json
+{
+  "brand": {
+    "name": "Brand Name",
+    "primary": "#HexColor",
+    "secondary": "#HexColor",
+    "primaryRGB": "R, G, B",
+    "secondaryRGB": "R, G, B",
+    "dark": "#0a0a0f",
+    "url": "https://website.com",
+    "tagline": "Brand Tagline"
+  },
+  "video": {
+    "duration": 50,
+    "fps": 30,
+    "totalFrames": 1500
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Hook",
+      "type": "hook",
+      "duration": 136,
+      "headline": "Headline In Title Case",
+      "subtitle": "Supporting text here",
+      "svgConcept": "Creative SVG description that illustrates the concept",
+      "transition": "fadeIn"
+    },
+    // ... scenes 2-10 ...
+    {
+      "id": 11,
+      "name": "Brand Reveal",
+      "type": "outro",
+      "duration": 136,
+      "headline": "Brand Name",
+      "subtitle": "Tagline Here",
+      "svgConcept": "Logo SVG animation + hero screenshot reveal",
+      "transition": "fadeOut"
+    }
+  ]
+}
+```

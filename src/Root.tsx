@@ -16,6 +16,8 @@ import Imagen_20260224, { IMAGEN_20260224_DURATION } from "./Imagen-20260224";
 import GeminiRobotics_20260225, { GEMINIROBOTICS_20260225_DURATION } from "./GeminiRobotics-20260225";
 import Superlinks_20260226, { SUPERLINKS_20260226_DURATION } from "./Superlinks-20260226";
 import SuperlinksVideo_20260301, { DURATION as SUPERLINKSVIDEO_20260301_DURATION } from "./SuperlinksTurnYourKnowledgeIntoIncome-20260301";
+import Runway_20260301, { DURATION as RUNWAY_20260301_DURATION } from "./Runway-20260301";
+import ShipFast_20260301, { DURATION as SHIPFAST_20260301_DURATION } from "./ShipFast-20260301";
 import { loadFont as loadOutfit } from "@remotion/google-fonts/Outfit";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import { loadFont as loadDMSans } from "@remotion/google-fonts/DMSans";
@@ -145,6 +147,22 @@ export const RemotionRoot: React.FC = () => {
         id="SuperlinksTurnYourKnowledgeIntoIncome-20260301"
         component={SuperlinksVideo_20260301}
         durationInFrames={SUPERLINKSVIDEO_20260301_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Runway-20260301"
+        component={Runway_20260301}
+        durationInFrames={RUNWAY_20260301_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="ShipFast-20260301"
+        component={ShipFast_20260301}
+        durationInFrames={SHIPFAST_20260301_DURATION}
         fps={30}
         width={1920}
         height={1080}

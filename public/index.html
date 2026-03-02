@@ -1728,12 +1728,25 @@
 
                 showStatus('success', `Video generated at ${videoResult.filePath} (${videoResult.duration})`);
 
-                // Show final checklist after a moment
-                setTimeout(() => {
-                    videoGenProgress.classList.add('hidden');
-                    finalChecklist.classList.remove('hidden');
-                    currentStep = 11;
-                }, 1500);
+                // Update progress to show completion
+                updateGenStep(5, 'done', '✓ Validation checks passed');
+                updateGenStep(6, 'done', '✓ Video ready');
+
+                // Add NEXT button below the status box (visible area)
+                const statusBox = document.getElementById('statusBox');
+                let nextBtnContainer = document.getElementById('nextBtnContainer');
+                if (!nextBtnContainer) {
+                    nextBtnContainer = document.createElement('div');
+                    nextBtnContainer.id = 'nextBtnContainer';
+                    nextBtnContainer.style.cssText = 'margin-top: 16px; width: 100%;';
+                    statusBox.parentElement.insertBefore(nextBtnContainer, statusBox.nextSibling);
+                }
+                nextBtnContainer.innerHTML = `<button class="submit-button" id="registerNextBtn" style="width: 100%;">NEXT → REGISTER & VALIDATE</button>`;
+
+                // Bind click handler
+                document.getElementById('registerNextBtn').addEventListener('click', async () => {
+                    await registerAndValidate();
+                });
 
             } catch (error) {
                 showStatus('error', error.message);
@@ -1748,6 +1761,50 @@
                 stepEl.className = `gen-step ${status}`;
                 stepEl.style.opacity = status === 'pending' ? '0.5' : '1';
                 if (text) stepEl.textContent = text;
+            }
+        }
+
+        // Register video in Root.tsx and then show validation checklist
+        async function registerAndValidate() {
+            if (!projectName) {
+                showStatus('error', 'No project to register');
+                return;
+            }
+
+            const registerBtn = document.getElementById('registerNextBtn');
+            if (registerBtn) {
+                registerBtn.disabled = true;
+                registerBtn.innerHTML = '⏳ REGISTERING IN ROOT.TSX...';
+            }
+            showStatus('loading', 'Adding video to Root.tsx...');
+
+            try {
+                // Step 1: Register in Root.tsx
+                const regResponse = await fetch('/api/register-video', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ projectName: projectName })
+                });
+
+                const regResult = await regResponse.json();
+
+                if (!regResult.success) {
+                    throw new Error(regResult.error || 'Registration failed');
+                }
+
+                showStatus('success', regResult.message);
+
+                // Step 2: Show validation checklist
+                videoGenProgress.classList.add('hidden');
+                finalChecklist.classList.remove('hidden');
+                currentStep = 11;
+
+            } catch (error) {
+                showStatus('error', error.message);
+                if (registerBtn) {
+                    registerBtn.disabled = false;
+                    registerBtn.innerHTML = 'NEXT → REGISTER & VALIDATE';
+                }
             }
         }
 
@@ -1801,40 +1858,16 @@
                     showStatus('info', `${result.passCount} passed, ${result.failCount} fixed. Code updated. (${result.duration})`);
                 }
 
-                // Show register button
-                runFinalChecksBtn.innerHTML = 'ADD TO ROOT.TSX →';
+                // Show success panel (video already registered in Root.tsx)
+                runFinalChecksBtn.innerHTML = 'DONE → VIEW IN STUDIO';
                 runFinalChecksBtn.disabled = false;
 
-                // Change button behavior to register
-                runFinalChecksBtn.onclick = async () => {
-                    runFinalChecksBtn.disabled = true;
-                    runFinalChecksBtn.innerHTML = '⏳ REGISTERING...';
-                    showStatus('loading', 'Adding to Root.tsx...');
-
-                    try {
-                        const regResponse = await fetch('/api/register-video', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ projectName: projectName })
-                        });
-
-                        const regResult = await regResponse.json();
-
-                        if (!regResult.success) {
-                            throw new Error(regResult.error || 'Registration failed');
-                        }
-
-                        // Show success panel
-                        finalChecklist.classList.add('hidden');
-                        successPanel.classList.remove('hidden');
-                        successProjectName.textContent = projectName;
-                        showStatus('success', regResult.message);
-
-                    } catch (error) {
-                        showStatus('error', error.message);
-                        runFinalChecksBtn.disabled = false;
-                        runFinalChecksBtn.innerHTML = 'ADD TO ROOT.TSX →';
-                    }
+                // Change button behavior to show success
+                runFinalChecksBtn.onclick = () => {
+                    finalChecklist.classList.add('hidden');
+                    successPanel.classList.remove('hidden');
+                    successProjectName.textContent = projectName;
+                    showStatus('success', `${projectName} ready in Remotion Studio`);
                 };
 
             } catch (error) {

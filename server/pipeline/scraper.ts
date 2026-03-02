@@ -37,10 +37,14 @@ export async function scrapeWebsite(url: string): Promise<BrandData> {
     // Wait for dynamic content
     await new Promise(resolve => setTimeout(resolve, 3000));
 
-    // Create screenshots directory
+    // Create screenshots directories
     const screenshotsDir = path.join(process.cwd(), "temp", "scrape");
+    const publicScreenshotsDir = path.join(process.cwd(), "public", "screenshots");
     if (!fs.existsSync(screenshotsDir)) {
         fs.mkdirSync(screenshotsDir, { recursive: true });
+    }
+    if (!fs.existsSync(publicScreenshotsDir)) {
+        fs.mkdirSync(publicScreenshotsDir, { recursive: true });
     }
 
     const domain = new URL(url).hostname.replace("www.", "").split(".")[0];

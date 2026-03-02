@@ -45,6 +45,7 @@ The paragraph MUST weave together the following elements into a cohesive narrati
 3. **Capability**: Integrate all key features (${brandData.features.map(f => f.title).join(", ")}) and briefly explain the value they provide.
 4. **Purpose**: Define the core problem being solved and the specific solution ${brandData.name} offers.
 5. **Audience**: Identify the typical customers and target market who benefit most from this.
+6. **Visual Identity**: The brand's primary color (${brandData.colors.primary}) should be subtly woven into the video backgrounds as gradient glows and depth effects to maintain brand presence throughout.
 
 Output ONLY the single paragraph. Do not use bullet points, headers, or multiple paragraphs. Ensure the tone is sleek, energetic, and marketing-focused.`;
 

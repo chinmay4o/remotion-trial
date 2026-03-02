@@ -1,0 +1,297 @@
+
+================================================================================
+ASSET PATHS (IMPORTANT)
+================================================================================
+This project's assets are located at: public/Runway-20260301/
+Use staticFile() with the project folder prefix:
+
+- Hero screenshot: staticFile('Runway-20260301/hero.png')
+- Logo: staticFile('Runway-20260301/logo.png')
+
+Example usage in Scene 3:
+<Img src={staticFile('Runway-20260301/hero.png')} style={{ width: 800 }} />
+
+# Video Generation Prompt Template V3
+# Premium Motion Graphics with Seamless Transitions & Creative SVG Animations
+# Version: 3.0 - Enhanced Visual Continuity
+
+================================================================================
+PROJECT INFO
+================================================================================
+
+Brand: Runway
+Product: AI Video Generation Platform
+Website for reference: https://runwayml.com
+
+## AI REFINED PROMPT (Product Brief):
+Runway is an AI-powered creative platform that revolutionizes video production by enabling users to generate, edit, and transform video content using cutting-edge artificial intelligence. With features like Gen-4.5 for text-to-video generation, advanced world simulation capabilities, and intuitive creative tools, Runway empowers filmmakers, content creators, and creative professionals to bring their visions to life without traditional production constraints. The platform solves the core challenges of expensive, complex, and time-consuming video creation by making professional-quality output accessible through simple text prompts and AI-assisted workflows. The brand's primary color (#9B5DE5 purple) should be subtly woven into video backgrounds as gradient glows and depth effects to maintain the distinctive Runway visual identity throughout.
+
+## GENERATED SCRIPT (11 Scenes):
+```json
+{
+  "brand": {
+    "name": "Runway",
+    "primary": "#9B5DE5",
+    "secondary": "#06B6D4",
+    "dark": "#0a0a0f",
+    "url": "https://runwayml.com",
+    "tagline": "Advancing Creativity With AI"
+  },
+  "video": {
+    "duration": 50,
+    "fps": 30,
+    "totalFrames": 1500
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Hook - Creative Spark",
+      "type": "hook",
+      "duration": 136,
+      "headline": "The Future Of Video Creation",
+      "subtitle": "Begins With A Single Spark",
+      "svgConcept": "Glowing spark radiating energy rays, symbolizing creative potential"
+    },
+    {
+      "id": 2,
+      "name": "Problem - Traditional Barriers",
+      "type": "problem",
+      "duration": 136,
+      "headline": "Video Production Is Complex",
+      "subtitle": "Traditional Methods Are Slow, Expensive, And Limited",
+      "svgConcept": "Tangled complex lines representing production bottlenecks"
+    },
+    {
+      "id": 3,
+      "name": "Brand Introduction",
+      "type": "solution",
+      "duration": 136,
+      "headline": "Introducing Runway",
+      "subtitle": "AI-Powered Video Generation",
+      "svgConcept": "Hero screenshot with glowing purple frame effect"
+    },
+    {
+      "id": 4,
+      "name": "Text to Video",
+      "type": "feature",
+      "duration": 136,
+      "headline": "From Text To Cinematic Reality",
+      "subtitle": "Simply Describe Your Vision — Runway Brings It To Life",
+      "svgConcept": "Text transforming into video frames with particle flow"
+    },
+    {
+      "id": 5,
+      "name": "Audio Generation",
+      "type": "feature",
+      "duration": 136,
+      "headline": "Native Audio Generation",
+      "subtitle": "Complete Multimedia Experiences",
+      "svgConcept": "Sound waves emanating from multiple sources"
+    },
+    {
+      "id": 6,
+      "name": "Physics Simulation",
+      "type": "feature",
+      "duration": 136,
+      "headline": "Real-World Physics Simulation",
+      "subtitle": "Authentic Movement And Behavior",
+      "svgConcept": "Physics equations with bouncing objects demonstrating motion"
+    },
+    {
+      "id": 7,
+      "name": "AI Features",
+      "type": "feature",
+      "duration": 136,
+      "headline": "Advanced AI Features",
+      "subtitle": "Neural Networks That Understand Your Creative Intent",
+      "svgConcept": "Connected neural network nodes with flowing data"
+    },
+    {
+      "id": 8,
+      "name": "Customization",
+      "type": "feature",
+      "duration": 136,
+      "headline": "Infinite Customization",
+      "subtitle": "Tailor Every Aspect To Match Your Vision",
+      "svgConcept": "Interactive sliders and control panel visualization"
+    },
+    {
+      "id": 9,
+      "name": "Social Proof",
+      "type": "proof",
+      "duration": 136,
+      "headline": "Trusted By Creative Teams",
+      "subtitle": "Join Millions Creating Amazing Content",
+      "svgConcept": "User avatars with stats bar growing"
+    },
+    {
+      "id": 10,
+      "name": "CTA",
+      "type": "cta",
+      "duration": 136,
+      "headline": "Start Creating Today",
+      "subtitle": "Transform Ideas Into Reality In Minutes",
+      "svgConcept": "Glowing button with radiating particles"
+    },
+    {
+      "id": 11,
+      "name": "Brand Finale",
+      "type": "outro",
+      "duration": 140,
+      "headline": "Runway",
+      "subtitle": "Advancing Creativity With AI",
+      "svgConcept": "Animated logo SVG drawing itself with glow ring"
+    }
+  ]
+}
+```
+
+================================================================================
+CRITICAL: 11-FRAME RULE
+================================================================================
+
+ALL VIDEOS MUST HAVE EXACTLY 11 SCENES.
+- Total duration: 50 seconds (1500 frames @ 30fps)
+- Each scene: ~136 frames (~4.5 seconds average)
+- Condense or expand content to fit 11 scenes exactly
+
+================================================================================
+CRITICAL: LAYOUT - CENTERED FLEXBOX CONTAINER
+================================================================================
+
+EVERY SCENE must use this pattern:
+
+```typescript
+<div style={{
+    position: 'absolute',
+    inset: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: '60px 0',
+    zIndex: 10
+}}>
+    <div style={{ textAlign: 'center' }}>
+        {/* Headline */}
+        {/* Subtitle */}
+    </div>
+    <div style={{ marginTop: 50 }}>
+        {/* SVG Animation */}
+    </div>
+</div>
+```
+
+NEVER use separate absolute positioning for text and SVG.
+This ensures equal top/bottom margins automatically.
+
+================================================================================
+CRITICAL: SEAMLESS SCENE TRANSITIONS (NO HARD CUTS)
+================================================================================
+
+## The Goal
+Each scene must MORPH into the next. The video should feel continuous like watching
+a story unfold, NOT like clicking through slides.
+
+## Transition Code Pattern
+```typescript
+const Scene: React.FC<{ startFrame: number; duration: number }> = ({ startFrame, duration }) => {
+    const frame = useCurrentFrame();
+    const localFrame = frame - startFrame;
+
+    // Fade in first 25 frames
+    const fadeIn = interpolate(localFrame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
+
+    // Fade out last 25 frames
+    const fadeOut = interpolate(localFrame, [duration - 25, duration], [1, 0], { extrapolateLeft: 'clamp' });
+
+    // Combined opacity for smooth transition
+    const opacity = Math.min(fadeIn, fadeOut);
+
+    return (
+        <div style={{ opacity }}>
+            {/* Scene content */}
+        </div>
+    );
+};
+```
+
+================================================================================
+CRITICAL: BRAND ASSETS IN SPECIFIC SCENES
+================================================================================
+
+## SCENE 3: Brand Introduction
+- Use hero.png screenshot with glowing background effect
+- 3D perspective frame with subtle glow/shadow
+
+```typescript
+<Img
+    src={staticFile('Runway-20260301/hero.png')}
+    style={{
+        width: 800,
+        transform: `perspective(1000px) rotateY(${interpolate(frame, [0, 60], [-10, 0])}deg)`,
+        boxShadow: `0 20px 60px rgba(${BRAND.primaryRGB}, 0.4)`
+    }}
+/>
+```
+
+## SCENE 11: Brand Finale (LOGO ANIMATION ONLY)
+- NO hero.png in this scene
+- Display logo with animated glow ring
+- Use stroke-dasharray for drawing effects
+
+================================================================================
+BACKGROUND: BRAND COLOR DEPTH (NOT PLAIN BLACK)
+================================================================================
+
+CRITICAL: Primary brand color (#9B5DE5) MUST be subtly present throughout as:
+- Gradient glows emanating from corners/center
+- Subtle radial gradients behind content
+- Particle accents and glow spots
+
+```typescript
+const BRAND = {
+    primary: '#9B5DE5',
+    secondary: '#06B6D4',
+    dark: '#0a0a0f',
+    primaryRGB: '79, 70, 229',
+    secondaryRGB: '6, 182, 212'
+};
+```
+
+================================================================================
+TYPOGRAPHY
+================================================================================
+
+- **Font:** DM Sans (via @remotion/google-fonts/DMSans)
+- **Headlines:** 48-72px, weight 700, white, Title Case
+- **Subtitles:** 28-38px, weight 400, opacity 0.6-0.7, Title Case
+
+================================================================================
+TECHNICAL: INTERPOLATE CONSTRAINT
+================================================================================
+
+Input range MUST be ascending:
+```typescript
+// CORRECT
+interpolate(frame, [0, 30], [0, 1])
+interpolate(frame, [50, 100], [1, 0])  // Output can be any order
+
+// WRONG - Will crash
+interpolate(frame, [30, 0], [1, 0])    // Input descending = ERROR
+```
+
+================================================================================
+CHECKLIST
+================================================================================
+
+[ ] All 11 scenes use FLEXBOX CONTAINER layout
+[ ] Must use font DM Sans (@remotion/google-fonts/DMSans)
+[ ] Brand PRIMARY color (#9B5DE5) visible as subtle background gradient/glow throughout
+[ ] Scenes fade/morph (no hard cuts)
+[ ] SVG animations illustrate content (no emoji)
+[ ] Scene 3: hero.png with glow effect using staticFile('Runway-20260301/hero.png')
+[ ] Scene 11: logo animation only (WHITE/BRAND color for contrast, not black)
+[ ] Headlines in Title Case
+[ ] 1500 frames @ 30fps
+[ ] All interpolate() inputs ascending

@@ -352,35 +352,66 @@ const server = Bun.serve({
                     fs.mkdirSync(projectFolder, { recursive: true });
                 }
 
-                // 1. Copy hero.png if available
+                // Create public/{projectName}/ folder for Remotion staticFile() access
+                const publicProjectDir = path.join(process.cwd(), "public", projectName);
+                if (!fs.existsSync(publicProjectDir)) {
+                    fs.mkdirSync(publicProjectDir, { recursive: true });
+                }
+
+                // 1. Copy hero.png to public/{projectName}/hero.png
+                // Scraper saves to public/screenshots/{domain}-hero.png
                 if (brandData?.screenshots?.hero) {
                     const heroSource = brandData.screenshots.hero;
-                    // If it's a path, copy the file; if it's a URL, we skip for now
                     if (heroSource.startsWith('/') || heroSource.startsWith('./')) {
-                        const heroSourcePath = path.join(process.cwd(), heroSource.replace(/^\//, ''));
-                        const heroDestPath = path.join(projectFolder, "hero.png");
+                        const heroSourcePath = path.join(process.cwd(), "public", heroSource.replace(/^\//, ''));
+                        const heroDestPath = path.join(publicProjectDir, "hero.png");
                         if (fs.existsSync(heroSourcePath)) {
                             fs.copyFileSync(heroSourcePath, heroDestPath);
-                            serverLog.info({ heroDestPath }, "Copied hero.png");
+                            serverLog.info({ heroSourcePath, heroDestPath }, "Copied hero.png to public project folder");
+                        } else {
+                            serverLog.warn({ heroSourcePath }, "hero.png not found - scraper may have failed");
                         }
                     }
                 }
 
-                // 2. Save script.json
+                // 2. Copy logo.png to public/{projectName}/logo.png
+                // Scraper saves to public/screenshots/{domain}-logo.{ext}
+                if (brandData?.logo) {
+                    const logoSource = brandData.logo;
+                    if (logoSource.startsWith('/') || logoSource.startsWith('./')) {
+                        const logoSourcePath = path.join(process.cwd(), "public", logoSource.replace(/^\//, ''));
+                        const logoDestPath = path.join(publicProjectDir, "logo.png");
+                        if (fs.existsSync(logoSourcePath)) {
+                            fs.copyFileSync(logoSourcePath, logoDestPath);
+                            serverLog.info({ logoSourcePath, logoDestPath }, "Copied logo.png to public project folder");
+                        } else {
+                            serverLog.warn({ logoSourcePath }, "logo.png not found - scraper may have failed");
+                        }
+                    }
+                } else {
+                    serverLog.warn("No logo found in brandData");
+                }
+
+                // 3. Save script.json
                 const scriptPath = path.join(projectFolder, "script.json");
                 fs.writeFileSync(scriptPath, JSON.stringify(script, null, 2));
                 serverLog.info({ scriptPath }, "Saved script.json");
 
-                // 3. Build and save prompt.txt
+                // 4. Build and save prompt.txt
                 const promptPath = path.join(projectFolder, "prompt.txt");
-                const promptContent = buildPromptTxt(brandData, script, refinedPrompt);
+                const promptContent = buildPromptTxt(brandData, script, refinedPrompt, projectName);
                 fs.writeFileSync(promptPath, promptContent);
                 serverLog.info({ promptPath }, "Saved prompt.txt");
 
                 return jsonResponse({
                     success: true,
                     projectFolder: `src/${projectName}`,
-                    files: ["script.json", "prompt.txt", brandData?.screenshots?.hero ? "hero.png" : null].filter(Boolean),
+                    files: [
+                        "script.json",
+                        "prompt.txt",
+                        brandData?.screenshots?.hero ? "hero.png" : null,
+                        brandData?.logo ? "logo.png" : null
+                    ].filter(Boolean),
                     message: `Project folder created at src/${projectName}`,
                 });
 
@@ -543,25 +574,34 @@ Return ONLY the code, no explanations or markdown.`
                 // Read the generated code
                 const generatedCode = fs.readFileSync(indexPath, "utf-8");
 
-                // The checklist from Part 5 of VideoGenPrompt2.txt
-                const checklist = `
-CHECKLIST TO VERIFY:
-[ ] All scenes use FLEXBOX CONTAINER layout (not separate absolute positioning)
-[ ] Top and bottom margins are visually EQUAL
-[ ] Gap between text and SVG is SMALL (~50px), not huge
-[ ] All frames flow continuously (no slide-like cuts)
-[ ] SVG animations relate to their frame's content
-[ ] Text animations complete quickly (20-30 frames)
-[ ] Font is DM Sans
-[ ] All headlines are in Title Case
-[ ] All subtitles are in title case as well with font size 20% lesser than headline font
-[ ] Video is 50s long (1500 frames at 30fps)
-[ ] Video has exactly 11 scenes
-[ ] Colors match brand palette
-[ ] All animations complete within frame duration
-[ ] NO EMOJI in SVGs - only actual drawn shapes
-[ ] All interpolate() calls have ASCENDING input ranges (e.g., [0, 1] not [1, 0])
-`;
+                // Read checklist dynamically from prompt.txt
+                const promptPath = path.join(projectFolder, "prompt.txt");
+                let checklist = "";
+
+                if (fs.existsSync(promptPath)) {
+                    const promptContent = fs.readFileSync(promptPath, "utf-8");
+                    // Extract CHECKLIST section from prompt.txt
+                    const checklistMatch = promptContent.match(/CHECKLIST[\s\S]*?(\[\s*\][\s\S]*?)(?:={10,}|$)/i);
+                    if (checklistMatch) {
+                        checklist = "CHECKLIST TO VERIFY:\n" + checklistMatch[1].trim();
+                        serverLog.info("Loaded checklist dynamically from prompt.txt");
+                    }
+                }
+
+                // Fallback if prompt.txt missing or checklist not found
+                if (!checklist) {
+                    checklist = `CHECKLIST TO VERIFY:
+[ ] All 11 scenes use FLEXBOX CONTAINER layout
+[ ] Brand PRIMARY color visible as subtle background gradient/glow throughout
+[ ] Scenes fade/morph (no hard cuts)
+[ ] SVG animations illustrate content (no emoji)
+[ ] Scene 3 uses hero.png with glow effect
+[ ] Scene 11 has logo SVG animation only
+[ ] All headlines in Title Case
+[ ] 1500 frames @ 30fps
+[ ] All interpolate() inputs ascending`;
+                    serverLog.warn("Using fallback checklist - prompt.txt not found or no checklist section");
+                }
 
                 // Call Claude SDK to validate and fix
                 serverLog.info("Starting Claude SDK validation stream...");
@@ -813,7 +853,8 @@ function extractCodeFromResponse(response: string): string | null {
 // Build prompt.txt from VideoGenPrompt2.txt template
 // Inserts: AI refined prompt after "Website for reference: [URL]"
 // Inserts: Script JSON after "### 5. TYPOGRAPHY" section
-function buildPromptTxt(brandData: any, script: any, refinedPrompt: string): string {
+// Inserts: Asset paths for staticFile() usage
+function buildPromptTxt(brandData: any, script: any, refinedPrompt: string, projectName: string): string {
     const templatePath = path.join(process.cwd(), "VideoGenPrompt2.txt");
     let template = fs.readFileSync(templatePath, "utf-8");
 
@@ -823,6 +864,25 @@ function buildPromptTxt(brandData: any, script: any, refinedPrompt: string): str
     const brandName = brandData?.name || "Product";
     const brandUrl = brandData?.url || "";
 
+    // Add asset paths section at the beginning
+    const assetPathsSection = `
+================================================================================
+ASSET PATHS (IMPORTANT)
+================================================================================
+This project's assets are located at: public/${projectName}/
+Use staticFile() with the project folder prefix:
+
+- Hero screenshot: staticFile('${projectName}/hero.png')
+- Logo: staticFile('${projectName}/logo.png')
+
+Example usage in Scene 3:
+<Img src={staticFile('${projectName}/hero.png')} style={{ width: 800 }} />
+
+`;
+
+    // Prepend asset paths section to template
+    template = assetPathsSection + template;
+
     // Replace placeholders in PART 3
     template = template.replace("[X]-second", `${Math.round(totalDuration)}-second`);
     template = template.replace("[TOTAL_FRAMES]", String(totalFrames));
@@ -830,19 +890,15 @@ function buildPromptTxt(brandData: any, script: any, refinedPrompt: string): str
     template = template.replace("[PRODUCT]", brandData?.tagline || brandData?.headline || "Product");
     template = template.replace("[URL]", brandUrl);
 
-    // Insert AI refined prompt after "Website for reference: [URL]" line
-    const websiteRefLine = `Website for reference: ${brandUrl}`;
-    const refinedPromptSection = `
-
-## AI REFINED PROMPT (Product Brief):
-${refinedPrompt}
-`;
+    // Insert AI refined prompt at marker
+    const refinedPromptSection = `## AI REFINED PROMPT (Product Brief):
+${refinedPrompt}`;
     template = template.replace(
-        websiteRefLine,
-        websiteRefLine + refinedPromptSection
+        "<!-- AI_REFINED_PROMPT_MARKER -->",
+        refinedPromptSection
     );
 
-    // Build script JSON in the format specified in PART 4
+    // Build script JSON
     const scriptJson = {
         brand: {
             name: brandName,
@@ -869,18 +925,14 @@ ${refinedPrompt}
         }))
     };
 
-    // Insert script JSON after "### 5. TYPOGRAPHY" section (after "- ALL HEADLINES IN TITLE CASE")
-    const typographyEndMarker = "- ALL HEADLINES IN TITLE CASE";
-    const scriptSection = `
-
-## GENERATED SCRIPT (11 Scenes):
+    // Insert script JSON at marker
+    const scriptSection = `## GENERATED SCRIPT (11 Scenes):
 \`\`\`json
 ${JSON.stringify(scriptJson, null, 2)}
-\`\`\`
-`;
+\`\`\``;
     template = template.replace(
-        typographyEndMarker,
-        typographyEndMarker + scriptSection
+        "<!-- SCRIPT_JSON_MARKER -->",
+        scriptSection
     );
 
     return template;

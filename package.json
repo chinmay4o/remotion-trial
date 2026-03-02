@@ -82,8 +82,7 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
-    "server": "bun run server/index.ts",
-    "server:watch": "bun --watch server/index.ts"
+    "server": "bun --watch server/index.ts"
   },
   "sideEffects": [
     "*.css"

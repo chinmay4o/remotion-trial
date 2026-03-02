@@ -1,0 +1,221 @@
+{
+  "brandName": "ShipFast",
+  "totalFrames": 330,
+  "totalDuration": 11,
+  "fps": 30,
+  "creativeDirection": "Fast-paced startup energy with golden acceleration theme - explosive opens, smooth product reveals, and velocity-focused transitions",
+  "frames": [
+    {
+      "frameStart": 0,
+      "frameEnd": 24,
+      "durationFrames": 24,
+      "durationSeconds": 0.8,
+      "sceneName": "Time Explosion Hook",
+      "sceneType": "hook",
+      "background": "linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%)",
+      "textContent": "22+ Hours To Launch?",
+      "subText": "",
+      "visualConcept": "Large countdown numbers rapidly spinning down, explosive golden particles burst outward",
+      "motionConcept": "Numbers scale and rotate wildly, particles explode from center with physics-based motion",
+      "textStyle": {
+        "fontSize": 72,
+        "fontWeight": 900,
+        "color": "#FFFFFF",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 24,
+      "frameEnd": 54,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Startup Pain Point",
+      "sceneType": "problem",
+      "background": "linear-gradient(45deg, #8B0000 0%, #DC143C 50%, #FF6347 100%)",
+      "textContent": "Endless Infrastructure Nightmare",
+      "subText": "Auth • Payments • Emails • Database",
+      "visualConcept": "Code blocks and server icons scattered chaotically, tangled connection lines",
+      "motionConcept": "Elements fly in from all directions, lines draw frantically connecting components",
+      "textStyle": {
+        "fontSize": 48,
+        "fontWeight": 800,
+        "color": "#FFFFFF",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 54,
+      "frameEnd": 84,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Speed Solution Reveal",
+      "sceneType": "solution",
+      "background": "linear-gradient(180deg, #2d1810 0%, #1a1a1a 100%)",
+      "textContent": "Ship In Days",
+      "subText": "Not Weeks",
+      "visualConcept": "Golden rocket ship trajectory path, speed lines radiating outward",
+      "motionConcept": "Text shoots across screen with rocket trail, speed lines animate in sequence",
+      "textStyle": {
+        "fontSize": 84,
+        "fontWeight": 900,
+        "color": "#FFBE1A",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 84,
+      "frameEnd": 114,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Brand Logo Entrance",
+      "sceneType": "solution",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1a1a 100%)",
+      "textContent": "ShipFast",
+      "subText": "NextJS Boilerplate Revolution",
+      "visualConcept": "Logo materializes with golden glow, geometric shapes form around it",
+      "motionConcept": "Logo scales up with elastic bounce, geometric elements animate in staggered sequence",
+      "textStyle": {
+        "fontSize": 96,
+        "fontWeight": 900,
+        "color": "#FFBE1A",
+        "position": "center"
+      },
+      "logoUrl": "/screenshots/shipfa-logo.png"
+    },
+    {
+      "frameStart": 114,
+      "frameEnd": 144,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Pre-Built Components",
+      "sceneType": "feature",
+      "background": "linear-gradient(90deg, #0f1419 0%, #1a1f2e 100%)",
+      "textContent": "Battle-Tested Code Modules",
+      "subText": "Authentication • Stripe • Email • Database",
+      "visualConcept": "Modular code blocks snap together like puzzle pieces, golden connecting lines",
+      "motionConcept": "Modules slide in from corners, snap together with satisfying lock animations",
+      "textStyle": {
+        "fontSize": 52,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 144,
+      "frameEnd": 174,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Focus Benefits",
+      "sceneType": "feature",
+      "background": "linear-gradient(225deg, #1a0f1a 0%, #2d1a2d 100%)",
+      "textContent": "Focus On Revenue",
+      "subText": "Not Technical Setup",
+      "visualConcept": "Dollar signs and growth charts emerge, technical icons fade to background",
+      "motionConcept": "Revenue elements scale up and glow, tech elements blur and fade out",
+      "textStyle": {
+        "fontSize": 64,
+        "fontWeight": 800,
+        "color": "#FFBE1A",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 174,
+      "frameEnd": 204,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Success Story",
+      "sceneType": "proof",
+      "background": "linear-gradient(135deg, #0d1421 0%, #1a2332 100%)",
+      "textContent": "16 Startups Launched",
+      "subText": "$45K Monthly Revenue",
+      "visualConcept": "Ascending rocket trajectory with milestone markers, golden success badges",
+      "motionConcept": "Numbers count up rapidly, trajectory line draws with trailing sparkles",
+      "textStyle": {
+        "fontSize": 58,
+        "fontWeight": 800,
+        "color": "#FFFFFF",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 204,
+      "frameEnd": 234,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Community Proof",
+      "sceneType": "proof",
+      "background": "linear-gradient(180deg, #1a1a0f 0%, #2d2d1a 100%)",
+      "textContent": "8,000+ Makers Shipped",
+      "subText": "Join The Movement",
+      "visualConcept": "Crowd of developer avatars with golden connections forming network",
+      "motionConcept": "Avatars appear in waves, connection lines draw creating web pattern",
+      "textStyle": {
+        "fontSize": 62,
+        "fontWeight": 800,
+        "color": "#FFBE1A",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 234,
+      "frameEnd": 264,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Product Showcase",
+      "sceneType": "feature",
+      "background": "linear-gradient(45deg, #0a0a0a 0%, #1f1f1f 100%)",
+      "textContent": "Production-Ready Boilerplate",
+      "subText": "",
+      "visualConcept": "Hero screenshot floats in 3D space with golden frame and subtle shadows",
+      "motionConcept": "Screenshot slides in from right, rotates slightly, golden frame animates around edges",
+      "textStyle": {
+        "fontSize": 54,
+        "fontWeight": 700,
+        "color": "#FFFFFF",
+        "position": "center"
+      },
+      "mediaUrl": "/screenshots/shipfa-hero.png"
+    },
+    {
+      "frameStart": 264,
+      "frameEnd": 294,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Philosophy Statement",
+      "sceneType": "feature",
+      "background": "linear-gradient(270deg, #1a1200 0%, #2d2400 100%)",
+      "textContent": "Velocity Beats Perfection",
+      "subText": "Ship Fast, Iterate Faster",
+      "visualConcept": "Racing speedometer with needle in red zone, motion blur effects",
+      "motionConcept": "Speedometer needle sweeps rapidly to max, blur streaks animate across frame",
+      "textStyle": {
+        "fontSize": 68,
+        "fontWeight": 900,
+        "color": "#FFBE1A",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 294,
+      "frameEnd": 330,
+      "durationFrames": 36,
+      "durationSeconds": 1.2,
+      "sceneName": "Call To Action",
+      "sceneType": "cta",
+      "background": "linear-gradient(135deg, #000000 0%, #1a1300 50%, #2d2600 100%)",
+      "textContent": "Start Shipping Today",
+      "subText": "shipfa.st",
+      "visualConcept": "Golden button pulses with energy waves, logo subtly animated in corner",
+      "motionConcept": "Button scales with heartbeat rhythm, energy waves expand outward, URL fades in elegantly",
+      "textStyle": {
+        "fontSize": 76,
+        "fontWeight": 900,
+        "color": "#FFBE1A",
+        "position": "center"
+      },
+      "logoUrl": "/screenshots/shipfa-logo.png"
+    }
+  ]
+}

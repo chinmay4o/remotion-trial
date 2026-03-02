@@ -1,0 +1,219 @@
+{
+  "brandName": "Runway",
+  "totalFrames": 270,
+  "totalDuration": 9,
+  "fps": 30,
+  "creativeDirection": "A journey from creative limitation to infinite possibility, using Runway's signature purple glow effects and world simulation metaphors. Each scene builds momentum toward the revelation of AI-powered world creation.",
+  "frames": [
+    {
+      "frameStart": 0,
+      "frameEnd": 30,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Hook - Creative Frustration",
+      "sceneType": "hook",
+      "background": "linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%)",
+      "textContent": "Video Creation Is Hard",
+      "subText": "",
+      "visualConcept": "Dark, constrained space with fragmented video frame elements scattered and broken",
+      "motionConcept": "Broken video frames glitch and fall apart, creating tension and frustration",
+      "textStyle": {
+        "fontSize": 48,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 30,
+      "frameEnd": 55,
+      "durationFrames": 25,
+      "durationSeconds": 0.83,
+      "sceneName": "Problem - Traditional Barriers",
+      "sceneType": "problem",
+      "background": "linear-gradient(180deg, #2d2d2d 0%, #1a1a1a 100%)",
+      "textContent": "Expensive, Complex, Slow",
+      "subText": "",
+      "visualConcept": "Heavy chains and barriers dissolving into particles, representing traditional video production obstacles",
+      "motionConcept": "Chains break apart and fade away, transitioning from constraint to freedom",
+      "textStyle": {
+        "fontSize": 44,
+        "fontWeight": 600,
+        "color": "#cccccc",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 55,
+      "frameEnd": 85,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Solution Tease - Purple Glow",
+      "sceneType": "solution",
+      "background": "radial-gradient(circle at center, #9B5DE5 0%, #1a1a1a 70%)",
+      "textContent": "Until Now",
+      "subText": "",
+      "visualConcept": "Runway's signature purple glow begins to emanate from the center, pushing away the darkness",
+      "motionConcept": "Purple energy pulses and expands outward, creating anticipation and transformation",
+      "textStyle": {
+        "fontSize": 52,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 85,
+      "frameEnd": 110,
+      "durationFrames": 25,
+      "durationSeconds": 0.83,
+      "sceneName": "Brand Reveal",
+      "sceneType": "solution",
+      "background": "linear-gradient(45deg, #9B5DE5 0%, #6A4C93 50%, #9B5DE5 100%)",
+      "textContent": "Runway",
+      "subText": "",
+      "visualConcept": "Bold Runway wordmark materializes with depth effects and purple gradient glow",
+      "motionConcept": "Brand name scales up from center with elastic spring animation and glowing particles",
+      "textStyle": {
+        "fontSize": 72,
+        "fontWeight": 800,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 110,
+      "frameEnd": 140,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Core Promise",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #4C2C85 0%, #9B5DE5 50%, #2D1B69 100%)",
+      "textContent": "AI Video Generation",
+      "subText": "",
+      "visualConcept": "Multiple video frames generate and arrange themselves in 3D space, each showing different AI-created content",
+      "motionConcept": "Video frames materialize from particles and arrange in a dynamic grid with depth and rotation",
+      "textStyle": {
+        "fontSize": 48,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 140,
+      "frameEnd": 165,
+      "durationFrames": 25,
+      "durationSeconds": 0.83,
+      "sceneName": "Transformation Process",
+      "sceneType": "feature",
+      "background": "linear-gradient(90deg, #1a1a1a 0%, #9B5DE5 50%, #1a1a1a 100%)",
+      "textContent": "Text Becomes Reality",
+      "subText": "",
+      "visualConcept": "Text characters transform into visual elements - letters morph into cinematic scenes",
+      "motionConcept": "Typography dissolves and reconstructs as video content with fluid morphing animation",
+      "textStyle": {
+        "fontSize": 42,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 165,
+      "frameEnd": 190,
+      "durationFrames": 25,
+      "durationSeconds": 0.83,
+      "sceneName": "Technology Power",
+      "sceneType": "feature",
+      "background": "radial-gradient(ellipse at top, #9B5DE5 0%, #2D1B69 40%, #000000 100%)",
+      "textContent": "Powered By Gen-4.5",
+      "subText": "",
+      "visualConcept": "Neural network visualization with nodes connecting in purple energy streams",
+      "motionConcept": "Network nodes pulse and connect with electrical energy, showing AI processing power",
+      "textStyle": {
+        "fontSize": 40,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 190,
+      "frameEnd": 215,
+      "durationFrames": 25,
+      "durationSeconds": 0.83,
+      "sceneName": "World Simulation",
+      "sceneType": "feature",
+      "background": "linear-gradient(180deg, #000000 0%, #9B5DE5 30%, #4C2C85 70%, #000000 100%)",
+      "textContent": "Simulate Any World",
+      "subText": "",
+      "visualConcept": "Multiple world bubbles floating in space - each containing different simulated environments",
+      "motionConcept": "Spherical worlds rotate and orbit around the center, each with internal motion and life",
+      "textStyle": {
+        "fontSize": 44,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 215,
+      "frameEnd": 235,
+      "durationFrames": 20,
+      "durationSeconds": 0.67,
+      "sceneName": "Instant Creation",
+      "sceneType": "feature",
+      "background": "linear-gradient(45deg, #9B5DE5 0%, #ffffff 50%, #9B5DE5 100%)",
+      "textContent": "Create Instantly",
+      "subText": "",
+      "visualConcept": "Rapid-fire generation of video thumbnails appearing in a dynamic cascade",
+      "motionConcept": "Video thumbnails materialize rapidly in a waterfall effect with scale and opacity animations",
+      "textStyle": {
+        "fontSize": 48,
+        "fontWeight": 700,
+        "color": "#2D1B69",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 235,
+      "frameEnd": 255,
+      "durationFrames": 20,
+      "durationSeconds": 0.67,
+      "sceneName": "Product Demo",
+      "sceneType": "proof",
+      "background": "linear-gradient(135deg, #2D1B69 0%, #000000 100%)",
+      "textContent": "",
+      "subText": "",
+      "visualConcept": "Runway interface screenshot showing the clean, intuitive design with purple accents",
+      "motionConcept": "Screenshot fades in with subtle scale and glow effects, highlighting the user interface",
+      "textStyle": {
+        "fontSize": 36,
+        "fontWeight": 500,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": "/screenshots/runwayml-hero.png"
+    },
+    {
+      "frameStart": 255,
+      "frameEnd": 270,
+      "durationFrames": 15,
+      "durationSeconds": 0.5,
+      "sceneName": "Final Brand",
+      "sceneType": "outro",
+      "background": "radial-gradient(circle at center, #9B5DE5 0%, #000000 100%)",
+      "textContent": "Runway",
+      "subText": "Building AI to Simulate the World",
+      "visualConcept": "Final brand presentation with subtle particle effects and depth glow",
+      "motionConcept": "Brand name pulses gently with tagline appearing below in elegant fade-in",
+      "textStyle": {
+        "fontSize": 56,
+        "fontWeight": 800,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    }
+  ]
+}

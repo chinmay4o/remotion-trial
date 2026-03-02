@@ -1,0 +1,117 @@
+CRITICAL RULES FOR VIDEO GENERATION
+
+================================================================================
+11-SCENE RULE
+================================================================================
+- Exactly 11 scenes, 1500 frames total @ 30fps (50 seconds)
+- Each scene ~136 frames (~4.5 seconds)
+
+================================================================================
+LAYOUT: CENTERED FLEXBOX (MANDATORY)
+================================================================================
+```typescript
+<div style={{
+    position: 'absolute',
+    inset: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: '60px 0',
+    zIndex: 10
+}}>
+    <div style={{ textAlign: 'center' }}>{/* Text */}</div>
+    <div style={{ marginTop: 50 }}>{/* SVG */}</div>
+</div>
+```
+NEVER use separate absolute positioning for text and SVG.
+
+================================================================================
+SEAMLESS TRANSITIONS (NO HARD CUTS)
+================================================================================
+```typescript
+const fadeIn = interpolate(localFrame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
+const fadeOut = interpolate(localFrame, [duration - 25, duration], [1, 0], { extrapolateLeft: 'clamp' });
+const opacity = Math.min(fadeIn, fadeOut);
+```
+- Continuous animated background flows through ALL scenes
+- Content fades in/out while background persists
+
+================================================================================
+SVG ANIMATIONS
+================================================================================
+- CONTEXTUAL: Visually explain the scene concept (not decorative)
+- NO EMOJI: Use actual SVG shapes (path, circle, rect, line)
+- Strokes: 2-4px, with glow filters (stdDeviation 3-8)
+- **Size: 400-600px (LARGER for visibility), centered below text**
+- Colors: Brand primary + secondary + white
+
+================================================================================
+BRAND ASSETS
+================================================================================
+**Scene 3 (Brand Introduction):**
+- Use hero.png with glowing background effect
+- 3D perspective with boxShadow using brand color
+
+**Scene 11 (Brand Finale):**
+- Logo SVG animation ONLY (NO hero.png)
+- Animate logo drawing itself using stroke-dasharray/dashoffset
+- **CONTRAST: Background is dark, so use WHITE or BRAND PRIMARY for logo (not black)**
+- Add glow filter to make logo pop
+
+================================================================================
+BACKGROUND: BRAND COLOR DEPTH (NOT PLAIN BLACK)
+================================================================================
+CRITICAL: Primary brand color MUST be subtly present throughout as gradient glows.
+This creates brand identity without overpowering contrast.
+
+```typescript
+const ContinuousBackground: React.FC = () => {
+    const frame = useCurrentFrame();
+    return (
+        <AbsoluteFill style={{ backgroundColor: '#0a0a0f' }}>
+            <div style={{
+                position: 'absolute', inset: 0,
+                background: `radial-gradient(ellipse at 30% 30%,
+                    rgba(${BRAND.primaryRGB}, 0.08) 0%,
+                    rgba(${BRAND.secondaryRGB}, 0.04) 40%,
+                    transparent 70%)`
+            }} />
+            {/* Add floating particles and moving glow spots using BRAND.primary */}
+        </AbsoluteFill>
+    );
+};
+```
+
+================================================================================
+TYPOGRAPHY
+================================================================================
+- Font: DM Sans (@remotion/google-fonts/DMSans)
+- Headlines: 48-72px, weight 700, white, Title Case
+- Subtitles: 28-38px, weight 400, opacity 0.6-0.7, ~20% smaller than headline
+
+================================================================================
+INTERPOLATE CONSTRAINT
+================================================================================
+```typescript
+// CORRECT - input range ascending
+interpolate(frame, [0, 30], [0, 1])
+interpolate(frame, [50, 100], [1, 0])  // output can be any order
+
+// WRONG - will crash
+interpolate(frame, [30, 0], [1, 0])    // input descending = ERROR
+```
+
+================================================================================
+CHECKLIST
+================================================================================
+[ ] 11 scenes with FLEXBOX CONTAINER layout
+[ ] Must use font DM Sans (@remotion/google-fonts/DMSans)
+[ ] Brand PRIMARY color visible as subtle background gradient/glow throughout
+[ ] Scenes fade/morph (no hard cuts)
+[ ] SVG animations illustrate content (no emoji)
+[ ] Scene 3: hero.png with glow effect
+[ ] Scene 11: logo SVG animation only (WHITE/BRAND color, not black)
+[ ] Headlines in Title Case
+[ ] 1500 frames @ 30fps
+[ ] All interpolate() inputs ascending
