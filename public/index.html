@@ -90,9 +90,10 @@
             flex: 1.2;
             background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-black) 100%);
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
             padding: 60px;
+            padding-top: 40px;
             overflow-y: auto;
             position: relative;
             border-left: 1px solid var(--border-gray);
@@ -1169,6 +1170,53 @@
             display: none !important;
         }
 
+        /* Post-generation action buttons - more prominent styling */
+        .action-btn-container {
+            margin-top: 20px;
+            padding: 16px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .action-btn-container .submit-button {
+            margin-top: 0;
+            background: linear-gradient(90deg, var(--brand-color), #FF8C60);
+            animation: pulse-btn 2s infinite;
+        }
+
+        @keyframes pulse-btn {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 92, 53, 0.4); }
+            50% { box-shadow: 0 0 20px 5px rgba(255, 92, 53, 0.2); }
+        }
+
+        .action-btn-hint {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-btn-hint::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--brand-color);
+            border-radius: 50%;
+            animation: pulse-dot 1.5s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
         @media (max-width: 1024px) {
             .app-container {
                 flex-direction: column;
@@ -1347,7 +1395,8 @@
                 <!-- STEP 11: Final Checklist -->
                 <div id="finalChecklist" class="script-preview hidden">
                     <div class="script-preview-header">
-                        <div class="script-preview-title">FINAL VALIDATION</div>
+                        <div class="script-preview-title">FINAL VALIDATION CHECKLIST</div>
+                        <div class="script-preview-meta">Step 2 of 2</div>
                     </div>
                     <div class="script-frames-container" id="checklistContainer" style="max-height: none;">
                         <div class="script-frame" style="padding: 20px;">
@@ -1363,12 +1412,47 @@
                             <div class="checklist-item" data-check="colors">☐ Brand colors match</div>
                             <div class="checklist-item" data-check="noEmoji">☐ No emoji in SVGs</div>
                             <div class="checklist-item" data-check="interpolate">☐ Ascending interpolate() ranges</div>
+                            <div class="checklist-item" data-check="localFrame">☐ No "frame - startFrame" (useCurrentFrame is already local)</div>
                         </div>
                     </div>
-                    <div style="margin-top: 16px;">
+                    <div class="action-btn-container" style="margin-top: 16px; background: transparent; border: none; padding: 0;">
+                        <div class="action-btn-hint">Action Required</div>
                         <button class="submit-button" id="runFinalChecksBtn">
-                            RUN FINAL CHECKS
+                            RUN CLAUDE VALIDATION
                         </button>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 10px; text-align: center;">
+                            Claude will analyze code and auto-fix any issues
+                        </div>
+                    </div>
+
+                    <!-- Manual Issue Report -->
+                    <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-gray);">
+                        <div style="font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">
+                            Report Issue (Optional)
+                        </div>
+                        <textarea
+                            id="issueDescription"
+                            placeholder="Describe what you see in the video that needs fixing...&#10;&#10;Examples:&#10;• All frames except first are empty/black&#10;• Text not animating in scene 3&#10;• Colors don't match brand&#10;• SVG animation looks wrong"
+                            style="
+                                width: 100%;
+                                min-height: 100px;
+                                padding: 12px;
+                                background: var(--bg-elevated);
+                                border: 1px solid var(--border-gray);
+                                border-radius: 8px;
+                                color: var(--text-gray);
+                                font-family: var(--font-mono);
+                                font-size: 12px;
+                                resize: vertical;
+                                outline: none;
+                            "
+                        ></textarea>
+                        <button class="submit-button" id="fixWithClaudeBtn" style="margin-top: 12px; width: 100%; background: linear-gradient(90deg, #6366f1, #8b5cf6);">
+                            FIX WITH CLAUDE
+                        </button>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 8px; text-align: center;">
+                            Claude will read your feedback and fix the video code
+                        </div>
                     </div>
                 </div>
 
@@ -1406,7 +1490,7 @@
                         <div class="progress-bar" id="progressBar"></div>
                     </div>
 
-                    <div class="pipeline-steps">
+                    <div class="pipeline-steps" style="grid-template-columns: repeat(6, 1fr);">
                         <div class="pipeline-step" id="step-scrape">
                             <div class="step-indicator">01</div>
                             <div class="step-label">SCRAPE</div>
@@ -1419,13 +1503,17 @@
                             <div class="step-indicator">03</div>
                             <div class="step-label">CODE</div>
                         </div>
-                        <div class="pipeline-step" id="step-validate">
+                        <div class="pipeline-step" id="step-register">
                             <div class="step-indicator">04</div>
+                            <div class="step-label">REGISTER</div>
+                        </div>
+                        <div class="pipeline-step" id="step-validate">
+                            <div class="step-indicator">05</div>
                             <div class="step-label">VALIDATE</div>
                         </div>
-                        <div class="pipeline-step" id="step-save">
-                            <div class="step-indicator">05</div>
-                            <div class="step-label">EXPORT</div>
+                        <div class="pipeline-step" id="step-done">
+                            <div class="step-indicator">06</div>
+                            <div class="step-label">DONE</div>
                         </div>
                     </div>
 
@@ -1494,7 +1582,243 @@
         let generatedScript = null;
         let projectName = null;
         let currentEventSource = null;
-        const stepIds = ['scrape', 'script', 'code', 'validate', 'save'];
+        const stepIds = ['scrape', 'script', 'code', 'register', 'validate', 'done'];
+
+        // URL Query Parameter Management
+        const STEP_SLUGS = {
+            1: 'input',
+            4: 'prompt',
+            6: 'script',
+            7: 'video',
+            8: 'register',
+            11: 'validate',
+            12: 'done'
+        };
+
+        function updateUrlStep(step) {
+            const slug = STEP_SLUGS[step] || 'input';
+            let path = '/';
+
+            // Include project name in path once it exists (after step 6)
+            if (projectName && step >= 7) {
+                path = `/${projectName}`;
+            }
+
+            const url = new URL(window.location.origin + path);
+            url.searchParams.set('step', slug);
+            window.history.pushState({ step, projectName }, '', url);
+        }
+
+        function getStepFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const slug = params.get('step');
+            if (!slug) return 1;
+
+            // Reverse lookup from slug to step number
+            for (const [stepNum, stepSlug] of Object.entries(STEP_SLUGS)) {
+                if (stepSlug === slug) return parseInt(stepNum);
+            }
+            return 1;
+        }
+
+        // Handle browser back/forward navigation
+        window.addEventListener('popstate', (event) => {
+            if (event.state && event.state.step) {
+                console.log('Navigation to step:', event.state.step);
+            }
+        });
+
+        // Get project name from URL path (e.g., /Superlinksx7k2m -> Superlinksx7k2m)
+        function getProjectNameFromUrl() {
+            const pathname = window.location.pathname;
+            const match = pathname.match(/^\/([a-zA-Z0-9]+)$/);
+            return match ? match[1] : null;
+        }
+
+        // Load project state from server
+        async function loadProjectFromServer(projectNameToLoad) {
+            try {
+                const response = await fetch(`/api/project/${projectNameToLoad}`);
+                const data = await response.json();
+
+                if (!data.success || !data.exists) {
+                    console.log('Project not found:', projectNameToLoad);
+                    return null;
+                }
+
+                return data;
+            } catch (error) {
+                console.error('Failed to load project:', error);
+                return null;
+            }
+        }
+
+        // Restore UI state from loaded project data
+        async function restoreProjectState(projectData) {
+            const { state, files, isRegistered } = projectData;
+
+            console.log('Restoring project state:', state.projectName, 'currentStep:', state.currentStep);
+            console.log('Steps:', JSON.stringify(state.steps, null, 2));
+
+            // Restore data
+            projectName = state.projectName;
+            brandData = state.brandData;
+            generatedScript = state.script;
+
+            // Set hidden inputs
+            if (state.brandData) {
+                websiteUrl.value = state.brandData.url || '';
+                brandName.value = state.brandData.name || '';
+            }
+            if (state.refinedPrompt) {
+                refinedPromptInput.value = state.refinedPrompt;
+            }
+
+            // Hide all containers initially
+            step1Container.classList.add('hidden');
+            step4Container.classList.add('hidden');
+            scriptPreview.classList.remove('active');
+            videoGenProgress.classList.add('hidden');
+            finalChecklist.classList.add('hidden');
+            successPanel.classList.add('hidden');
+
+            // Hide the form container (contains step1, step4, hidden inputs)
+            const formContainer = document.getElementById('formContainer');
+            if (formContainer) formContainer.classList.add('hidden');
+
+            // Show pipeline progress
+            pipelineWrapper.classList.add('active');
+
+            // Update pipeline step indicators based on completed steps
+            const stepMapping = {
+                scrape: 'scrape',
+                prompt: 'scrape', // prompt is part of scrape in pipeline
+                script: 'script',
+                video: 'code',
+                register: 'register',
+                validate: 'validate'
+            };
+
+            for (const [step, completed] of Object.entries(state.steps)) {
+                if (completed.completed) {
+                    const pipelineId = stepMapping[step];
+                    if (pipelineId) {
+                        updateStepById(pipelineId, 'complete');
+                    }
+                }
+            }
+
+            // Determine which UI to show based on current step
+            const currentStepSlug = state.currentStep;
+
+            if (currentStepSlug === 'video' || (!state.steps.video.completed && state.steps.script.completed)) {
+                // Show video generation progress - waiting for video gen
+                videoGenProgress.classList.remove('hidden');
+                showStatus('info', `Project "${projectName}" loaded. Continue with video generation.`);
+
+                // Show generate video button
+                scriptPreview.classList.add('active');
+                if (generatedScript) {
+                    displayScript(generatedScript);
+                }
+                currentStep = 6;
+
+            } else if (currentStepSlug === 'register' || (state.steps.video.completed && !state.steps.register.completed)) {
+                // Show register button
+                videoGenProgress.classList.remove('hidden');
+                updateGenStep(1, 'done', '✓ Project folder created');
+                updateGenStep(2, 'done', '✓ Assets saved');
+                updateGenStep(3, 'done', '✓ Video code generated');
+                updateGenStep(4, 'done', '✓ Reference images used');
+                updateGenStep(5, 'done', '✓ Ready for registration');
+                updateGenStep(6, 'done', '✓ Video ready');
+                updateStepById('code', 'complete');
+
+                // Add register button
+                let nextBtnContainer = document.getElementById('nextBtnContainer');
+                if (!nextBtnContainer) {
+                    nextBtnContainer = document.createElement('div');
+                    nextBtnContainer.id = 'nextBtnContainer';
+                    nextBtnContainer.className = 'action-btn-container';
+                    videoGenProgress.parentElement.insertBefore(nextBtnContainer, videoGenProgress.nextSibling);
+                }
+                nextBtnContainer.innerHTML = `
+                    <div class="action-btn-hint">Action Required</div>
+                    <button class="submit-button" id="registerNextBtn" style="width: 100%;">
+                        NEXT → REGISTER IN ROOT.TSX
+                    </button>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-top: 10px; text-align: center;">
+                        This will add your video to the composition registry
+                    </div>
+                `;
+                document.getElementById('registerNextBtn').addEventListener('click', registerAndValidate);
+
+                showStatus('info', `Project "${projectName}" loaded. Click to register in Root.tsx.`);
+                currentStep = 8;
+
+            } else if (currentStepSlug === 'validate' || (state.steps.register.completed && !state.steps.validate.completed)) {
+                console.log('>>> Showing VALIDATE step UI');
+
+                // Show validation checklist
+                updateStepById('code', 'complete');
+                updateStepById('register', 'complete');
+                updateStepById('validate', 'active');
+
+                // Hide other panels explicitly
+                videoGenProgress.classList.add('hidden');
+                scriptPreview.classList.remove('active');
+                successPanel.classList.add('hidden');
+
+                // Remove any leftover button containers
+                const nextBtnContainer = document.getElementById('nextBtnContainer');
+                if (nextBtnContainer) nextBtnContainer.remove();
+
+                // Show validation checklist - use style directly to ensure visibility
+                finalChecklist.classList.remove('hidden');
+                finalChecklist.style.display = 'block';
+                console.log('finalChecklist display:', finalChecklist.style.display, 'classList:', finalChecklist.className);
+
+                showStatus('info', `Project "${projectName}" loaded. Run validation checks.`);
+                currentStep = 11;
+                updateUrlStep(11);
+
+            } else if (currentStepSlug === 'done' || state.steps.validate.completed) {
+                // Show success panel
+                updateStepById('validate', 'complete');
+                updateStepById('done', 'complete');
+                successPanel.classList.remove('hidden');
+                successProjectName.textContent = projectName;
+                showStatus('success', `${projectName} is complete and ready in Remotion Studio`);
+                currentStep = 12;
+            }
+
+            console.log('Project state restored:', state.currentStep, state.steps);
+        }
+
+        // Check for project in URL and restore state on page load
+        async function initFromUrl() {
+            const urlProjectName = getProjectNameFromUrl();
+            const urlStep = new URLSearchParams(window.location.search).get('step');
+
+            if (urlProjectName) {
+                showStatus('loading', `Loading project "${urlProjectName}"...`);
+
+                const projectData = await loadProjectFromServer(urlProjectName);
+
+                if (projectData) {
+                    await restoreProjectState(projectData);
+                } else {
+                    // Project not found, redirect to home
+                    showStatus('error', `Project "${urlProjectName}" not found. Starting fresh.`);
+                    setTimeout(() => {
+                        window.location.href = '/?step=input';
+                    }, 2000);
+                }
+            } else {
+                // No project in URL, show normal start screen
+                updateUrlStep(1);
+            }
+        }
 
         // Mode toggle
         function setMode(mode) {
@@ -1534,6 +1858,9 @@
             finalChecklist.classList.add('hidden');
             successPanel.classList.add('hidden');
             resetStatus();
+
+            // Update URL
+            updateUrlStep(1);
         }
 
         // Extract URL from user input (e.g., "generate video for superlinks.io")
@@ -1608,6 +1935,7 @@
                 `;
                 showStatus('success', 'Prompt refined! Review and click NEXT to generate script.');
                 currentStep = 4;
+                updateUrlStep(4);
 
             } catch (error) {
                 showStatus('error', error.message);
@@ -1647,6 +1975,7 @@
                 displayScript(data.script);
                 showStatus('success', `Script generated: ${data.script.frames.length} frames, ${data.script.totalDuration.toFixed(1)}s`);
                 currentStep = 6;
+                updateUrlStep(6);
 
             } catch (error) {
                 showStatus('error', error.message);
@@ -1666,9 +1995,16 @@
             step6NextBtn.disabled = true;
             step6NextBtn.innerHTML = '⏳ CREATING PROJECT...';
 
-            // Create project name with timestamp
-            const timestamp = new Date().toISOString().slice(0,10).replace(/-/g, '');
-            projectName = `${brandData.name.replace(/[^a-zA-Z0-9]/g, '')}-${timestamp}`;
+            // Create project name with 5-digit nanoid
+            const nanoid = () => {
+                const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+                let id = '';
+                for (let i = 0; i < 5; i++) {
+                    id += chars[Math.floor(Math.random() * chars.length)];
+                }
+                return id;
+            };
+            projectName = `${brandData.name.replace(/[^a-zA-Z0-9]/g, '')}${nanoid()}`;
 
             showStatus('loading', 'Creating project folder with assets...');
 
@@ -1697,6 +2033,8 @@
                 // Hide script preview, show video generation progress
                 scriptPreview.classList.remove('active');
                 videoGenProgress.classList.remove('hidden');
+                currentStep = 7;
+                updateUrlStep(7);
 
                 // Update progress steps
                 updateGenStep(1, 'done', '✓ Project folder created');
@@ -1732,16 +2070,30 @@
                 updateGenStep(5, 'done', '✓ Validation checks passed');
                 updateGenStep(6, 'done', '✓ Video ready');
 
-                // Add NEXT button below the status box (visible area)
-                const statusBox = document.getElementById('statusBox');
+                // Mark code step complete in pipeline
+                updateStepById('code', 'complete');
+
+                // Update URL to register step
+                currentStep = 8;
+                updateUrlStep(8);
+
+                // Add NEXT button below the video gen progress panel (visible area)
                 let nextBtnContainer = document.getElementById('nextBtnContainer');
                 if (!nextBtnContainer) {
                     nextBtnContainer = document.createElement('div');
                     nextBtnContainer.id = 'nextBtnContainer';
-                    nextBtnContainer.style.cssText = 'margin-top: 16px; width: 100%;';
-                    statusBox.parentElement.insertBefore(nextBtnContainer, statusBox.nextSibling);
+                    nextBtnContainer.className = 'action-btn-container';
+                    videoGenProgress.parentElement.insertBefore(nextBtnContainer, videoGenProgress.nextSibling);
                 }
-                nextBtnContainer.innerHTML = `<button class="submit-button" id="registerNextBtn" style="width: 100%;">NEXT → REGISTER & VALIDATE</button>`;
+                nextBtnContainer.innerHTML = `
+                    <div class="action-btn-hint">Action Required</div>
+                    <button class="submit-button" id="registerNextBtn" style="width: 100%;">
+                        NEXT → REGISTER IN ROOT.TSX
+                    </button>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-top: 10px; text-align: center;">
+                        This will add your video to the composition registry
+                    </div>
+                `;
 
                 // Bind click handler
                 document.getElementById('registerNextBtn').addEventListener('click', async () => {
@@ -1778,6 +2130,9 @@
             }
             showStatus('loading', 'Adding video to Root.tsx...');
 
+            // Update pipeline indicator
+            updateStepById('register', 'active');
+
             try {
                 // Step 1: Register in Root.tsx
                 const regResponse = await fetch('/api/register-video', {
@@ -1792,18 +2147,30 @@
                     throw new Error(regResult.error || 'Registration failed');
                 }
 
+                // Mark register step complete
+                updateStepById('register', 'complete');
+                updateStepById('validate', 'active');
+
                 showStatus('success', regResult.message);
 
                 // Step 2: Show validation checklist
                 videoGenProgress.classList.add('hidden');
                 finalChecklist.classList.remove('hidden');
                 currentStep = 11;
+                updateUrlStep(11);
+
+                // Remove the register button container
+                const nextBtnContainer = document.getElementById('nextBtnContainer');
+                if (nextBtnContainer) {
+                    nextBtnContainer.remove();
+                }
 
             } catch (error) {
+                updateStepById('register', 'error');
                 showStatus('error', error.message);
                 if (registerBtn) {
                     registerBtn.disabled = false;
-                    registerBtn.innerHTML = 'NEXT → REGISTER & VALIDATE';
+                    registerBtn.innerHTML = 'NEXT → REGISTER IN ROOT.TSX';
                 }
             }
         }
@@ -1851,11 +2218,14 @@
                     }
                 });
 
+                // Mark validate step complete
+                updateStepById('validate', 'complete');
+
                 // Show results
                 if (result.allPassed) {
                     showStatus('success', `All ${result.passCount} checks passed! (${result.duration})`);
                 } else {
-                    showStatus('info', `${result.passCount} passed, ${result.failCount} fixed. Code updated. (${result.duration})`);
+                    showStatus('success', `${result.passCount} passed, ${result.failCount} fixed. Code updated. (${result.duration})`);
                 }
 
                 // Show success panel (video already registered in Root.tsx)
@@ -1864,10 +2234,13 @@
 
                 // Change button behavior to show success
                 runFinalChecksBtn.onclick = () => {
+                    updateStepById('done', 'complete');
                     finalChecklist.classList.add('hidden');
                     successPanel.classList.remove('hidden');
                     successProjectName.textContent = projectName;
                     showStatus('success', `${projectName} ready in Remotion Studio`);
+                    currentStep = 12;
+                    updateUrlStep(12);
                 };
 
             } catch (error) {
@@ -2183,8 +2556,20 @@
             goToSlide((currentSlide + 1) % slides.length);
         }, 6000);
 
-        // Init
-        setMode('pipeline');
+        // Init - check if we're restoring a project first
+        const hasProjectInUrl = getProjectNameFromUrl();
+        if (hasProjectInUrl) {
+            // Don't reset, just restore
+            currentMode = 'pipeline';
+            editModeBtn.classList.remove('active');
+            pipelineModeBtn.classList.add('active');
+            editSection.classList.add('hidden');
+            initFromUrl();
+        } else {
+            // Normal init
+            setMode('pipeline');
+            updateUrlStep(1);
+        }
     </script>
 </body>
 

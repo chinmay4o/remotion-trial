@@ -1,0 +1,219 @@
+{
+  "brandName": "Superlinks - Turn Your Knowledge Into Income",
+  "totalFrames": 330,
+  "totalDuration": 11,
+  "fps": 30,
+  "creativeDirection": "Dynamic transformation narrative using vibrant orange energy flows and knowledge-to-income visual metaphors with kinetic typography and contextual SVG animations",
+  "frames": [
+    {
+      "frameStart": 0,
+      "frameEnd": 30,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Knowledge Hook",
+      "sceneType": "hook",
+      "background": "linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%)",
+      "textContent": "Got Knowledge?",
+      "subText": "",
+      "visualConcept": "Brain icon with glowing neural pathways, pulsing softly in center",
+      "motionConcept": "Brain materializes with scale spring animation, neural pathways illuminate sequentially",
+      "textStyle": {
+        "fontSize": 72,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 30,
+      "frameEnd": 60,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Income Question",
+      "sceneType": "problem",
+      "background": "linear-gradient(135deg, #2d2d2d 0%, #f56b3d 100%)",
+      "textContent": "Where's The Money?",
+      "subText": "",
+      "visualConcept": "Dollar signs floating and fading away like smoke, empty wallet icon",
+      "motionConcept": "Dollar signs drift upward with opacity fade, wallet opens to show emptiness",
+      "textStyle": {
+        "fontSize": 64,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 60,
+      "frameEnd": 90,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Problem Identification",
+      "sceneType": "problem",
+      "background": "linear-gradient(135deg, #f56b3d 0%, #ff8c42 100%)",
+      "textContent": "Technical Barriers Kill Dreams",
+      "subText": "",
+      "visualConcept": "Code symbols and gears forming a wall, lightbulb dimming behind it",
+      "motionConcept": "Wall elements slide up from bottom, lightbulb flickers and dims dramatically",
+      "textStyle": {
+        "fontSize": 48,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 90,
+      "frameEnd": 120,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Solution Reveal",
+      "sceneType": "solution",
+      "background": "linear-gradient(135deg, #ff8c42 0%, #f56b3d 100%)",
+      "textContent": "Superlinks Changes Everything",
+      "subText": "",
+      "visualConcept": "Orange energy burst revealing connected chain links, AI sparkles",
+      "motionConcept": "Energy radiates from center, chain links animate connecting, sparkles cascade",
+      "textStyle": {
+        "fontSize": 56,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 120,
+      "frameEnd": 150,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "AI Power",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #f56b3d 0%, #1a1a1a 100%)",
+      "textContent": "AI Creates Everything",
+      "subText": "",
+      "visualConcept": "Digital products materializing from AI brain - courses, PDFs, toolkits",
+      "motionConcept": "Products spawn from central AI core with elastic bounce, orbiting gently",
+      "textStyle": {
+        "fontSize": 58,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 150,
+      "frameEnd": 180,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Link Builder",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #1a1a1a 0%, #f56b3d 50%, #1a1a1a 100%)",
+      "textContent": "Build Stunning Pages",
+      "subText": "",
+      "visualConcept": "Website mockup building itself block by block, analytics charts appearing",
+      "motionConcept": "Page elements slide in from sides, charts animate with growing bars and lines",
+      "textStyle": {
+        "fontSize": 54,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 180,
+      "frameEnd": 210,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Email Power",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #f56b3d 0%, #ff6b35 100%)",
+      "textContent": "Convert With Email",
+      "subText": "",
+      "visualConcept": "Email envelopes transforming into dollar bills, conversion funnel visual",
+      "motionConcept": "Envelopes flip and morph into currency, funnel narrows with flowing animation",
+      "textStyle": {
+        "fontSize": 56,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 210,
+      "frameEnd": 240,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Payment Integration",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #ff6b35 0%, #2d2d2d 100%)",
+      "textContent": "Instant Payment Processing",
+      "subText": "",
+      "visualConcept": "Credit cards feeding into money counter, revenue dashboard with climbing numbers",
+      "motionConcept": "Cards slide through processor, numbers tick upward rapidly, dashboard glows",
+      "textStyle": {
+        "fontSize": 48,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 240,
+      "frameEnd": 270,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Launch Success",
+      "sceneType": "proof",
+      "background": "linear-gradient(135deg, #2d2d2d 0%, #f56b3d 100%)",
+      "textContent": "Launch In Minutes",
+      "subText": "",
+      "visualConcept": "Rocket launching with timer showing minutes, success celebration particles",
+      "motionConcept": "Rocket blasts off with trail effects, timer counts down rapidly, particles explode",
+      "textStyle": {
+        "fontSize": 60,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 270,
+      "frameEnd": 300,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Income Transformation",
+      "sceneType": "cta",
+      "background": "linear-gradient(135deg, #f56b3d 0%, #ff8c42 100%)",
+      "textContent": "Start Earning Today",
+      "subText": "",
+      "visualConcept": "Knowledge icon transforming into money tree, coins falling like leaves",
+      "motionConcept": "Icon morphs smoothly into tree, coins drop with gravity physics and bounce",
+      "textStyle": {
+        "fontSize": 58,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 300,
+      "frameEnd": 330,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Brand Finale",
+      "sceneType": "outro",
+      "background": "linear-gradient(135deg, #ff8c42 0%, #f56b3d 100%)",
+      "textContent": "Superlinks.ai",
+      "subText": "Turn Knowledge Into Income",
+      "visualConcept": "Clean brand presentation with subtle chain link animation, website URL",
+      "motionConcept": "Text scales in with spring physics, chain links gently connect and disconnect",
+      "textStyle": {
+        "fontSize": 64,
+        "fontWeight": 800,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": "/screenshots/superlinks-hero.png"
+    }
+  ]
+}

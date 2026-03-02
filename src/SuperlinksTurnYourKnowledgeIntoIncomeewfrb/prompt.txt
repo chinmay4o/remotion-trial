@@ -1,0 +1,988 @@
+
+================================================================================
+ASSET PATHS (IMPORTANT)
+================================================================================
+This project's assets are located at: public/SuperlinksTurnYourKnowledgeIntoIncomeewfrb/
+Use staticFile() with the project folder prefix:
+
+- Hero screenshot: staticFile('SuperlinksTurnYourKnowledgeIntoIncomeewfrb/hero.png')
+- Logo: staticFile('SuperlinksTurnYourKnowledgeIntoIncomeewfrb/logo.png')
+
+Example usage in Scene 3:
+<Img src={staticFile('SuperlinksTurnYourKnowledgeIntoIncomeewfrb/hero.png')} style={{ width: 800 }} />
+
+# Video Generation Prompt Template V2
+# For Creating Premium Motion Graphics Videos with Contextual SVG Animations
+# By: Chinmai
+# Version: 2.1 - With V3 Enhancements
+
+================================================================================
+PROJECT INFO
+================================================================================
+
+Brand: Superlinks - Turn Your Knowledge Into Income
+Product: Turn Knowledge Into Income.
+Website for reference: https://www.superlinks.ai
+
+## AI REFINED PROMPT (Product Brief):
+Superlinks - Turn Your Knowledge Into Income is the revolutionary all-in-one AI platform that transforms creators, coaches, entrepreneurs, and knowledge experts into profitable digital business owners by providing a complete ecosystem where users can effortlessly create digital products like courses, PDFs, and toolkits using AI-powered content generation, build stunning customizable landing pages with their Link-in-Bio Builder featuring built-in analytics, deploy intelligent AI-Powered Email Campaigns with automated sequences that convert followers into customers through personalization, grow and maintain 100% ownership of their email lists with powerful lead magnets, accept instant payments through integrated Razorpay with real-time revenue dashboards, and follow Smart Launch Workflows with pre-built AI-assisted playbooks that guide successful product launches—all designed to solve the core problem of knowledge holders struggling to monetize their expertise without technical skills, coding knowledge, or complex marketing systems, while the platform's signature vibrant orange gradient backdrop (rgb(245, 107, 61)) visually reinforces the energetic transformation from idea to income that life coaches, business coaches, career coaches, content creators, and digital entrepreneurs experience as they build, launch, and scale their online businesses in minutes rather than months, creating their first dollar online with nothing more than an idea and the comprehensive suite of tools that Superlinks provides to ensure every user has everything they need to succeed in the digital economy.
+## GENERATED SCRIPT (11 Scenes):
+```json
+{
+  "brand": {
+    "name": "Superlinks - Turn Your Knowledge Into Income",
+    "primary": "rgb(245, 107, 61)",
+    "secondary": "rgb(9, 9, 11)",
+    "dark": "#0a0a0f",
+    "url": "https://www.superlinks.ai",
+    "tagline": ""
+  },
+  "video": {
+    "duration": 11,
+    "fps": 30,
+    "totalFrames": 330
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Knowledge Hook",
+      "type": "hook",
+      "duration": 30,
+      "headline": "Got Knowledge?",
+      "subtitle": "",
+      "svgConcept": "Brain icon with glowing neural pathways, pulsing softly in center",
+      "background": "default"
+    },
+    {
+      "id": 2,
+      "name": "Income Question",
+      "type": "problem",
+      "duration": 30,
+      "headline": "Where's The Money?",
+      "subtitle": "",
+      "svgConcept": "Dollar signs floating and fading away like smoke, empty wallet icon",
+      "background": "default"
+    },
+    {
+      "id": 3,
+      "name": "Problem Identification",
+      "type": "problem",
+      "duration": 30,
+      "headline": "Technical Barriers Kill Dreams",
+      "subtitle": "",
+      "svgConcept": "Code symbols and gears forming a wall, lightbulb dimming behind it",
+      "background": "default"
+    },
+    {
+      "id": 4,
+      "name": "Solution Reveal",
+      "type": "solution",
+      "duration": 30,
+      "headline": "Superlinks Changes Everything",
+      "subtitle": "",
+      "svgConcept": "Orange energy burst revealing connected chain links, AI sparkles",
+      "background": "default"
+    },
+    {
+      "id": 5,
+      "name": "AI Power",
+      "type": "feature",
+      "duration": 30,
+      "headline": "AI Creates Everything",
+      "subtitle": "",
+      "svgConcept": "Digital products materializing from AI brain - courses, PDFs, toolkits",
+      "background": "default"
+    },
+    {
+      "id": 6,
+      "name": "Link Builder",
+      "type": "feature",
+      "duration": 30,
+      "headline": "Build Stunning Pages",
+      "subtitle": "",
+      "svgConcept": "Website mockup building itself block by block, analytics charts appearing",
+      "background": "default"
+    },
+    {
+      "id": 7,
+      "name": "Email Power",
+      "type": "feature",
+      "duration": 30,
+      "headline": "Convert With Email",
+      "subtitle": "",
+      "svgConcept": "Email envelopes transforming into dollar bills, conversion funnel visual",
+      "background": "default"
+    },
+    {
+      "id": 8,
+      "name": "Payment Integration",
+      "type": "feature",
+      "duration": 30,
+      "headline": "Instant Payment Processing",
+      "subtitle": "",
+      "svgConcept": "Credit cards feeding into money counter, revenue dashboard with climbing numbers",
+      "background": "default"
+    },
+    {
+      "id": 9,
+      "name": "Launch Success",
+      "type": "proof",
+      "duration": 30,
+      "headline": "Launch In Minutes",
+      "subtitle": "",
+      "svgConcept": "Rocket launching with timer showing minutes, success celebration particles",
+      "background": "default"
+    },
+    {
+      "id": 10,
+      "name": "Income Transformation",
+      "type": "cta",
+      "duration": 30,
+      "headline": "Start Earning Today",
+      "subtitle": "",
+      "svgConcept": "Knowledge icon transforming into money tree, coins falling like leaves",
+      "background": "default"
+    },
+    {
+      "id": 11,
+      "name": "Brand Finale",
+      "type": "outro",
+      "duration": 30,
+      "headline": "Superlinks.ai",
+      "subtitle": "Turn Knowledge Into Income",
+      "svgConcept": "Clean brand presentation with subtle chain link animation, website URL",
+      "background": "default"
+    }
+  ]
+}
+```
+
+================================================================================
+CRITICAL: 11-FRAME RULE
+================================================================================
+
+ALL VIDEO SCRIPTS MUST BE WRITTEN FOR EXACTLY 11 FRAMES.
+
+When scripting a video:
+- If the content has 30 points, condense into 11 frames
+- If the content has 5 points, expand into 11 frames
+- Never generate a script with more or fewer than 11 frames
+
+This ensures the video completes its full narrative without ending abruptly
+or dragging on. The specific content, structure, and SVG animations for each
+frame should be determined by the video's unique narrative - not a fixed template.
+
+================================================================================
+CRITICAL: LAYOUT POSITIONING (MUST READ - COMMON MISTAKE)
+================================================================================
+
+## THE PROBLEM: Absolute Positioning with Percentages
+
+A common mistake that creates BAD layouts: 
+
+```typescript
+// WRONG APPROACH - Creates unequal margins and large gaps
+<div style={{
+    position: 'absolute',
+    left: '50%',
+    top: '18%',
+    transform: 'translate(-50%, -50%)'  // Centers element AT 18%
+}}>
+    {/* Text content */}
+</div>
+
+<div style={{
+    position: 'absolute',
+    left: '50%',
+    top: '58%',
+    transform: 'translate(-50%, -50%)'  // Centers element AT 58%
+}}>
+    {/* SVG content */}
+</div>
+```
+
+### Why This Fails:
+
+1. `transform: translate(-50%, -50%)` means the element's CENTER is at that position
+   - Text center at 18% → text top edge ~13%, text bottom ~23%
+   - SVG center at 58% → SVG top edge ~42-45%
+
+2. The gap between text and SVG becomes:
+   - Text ends at ~23%
+   - SVG starts at ~42%
+   - That's a 19% gap = ~205 pixels of empty space!
+
+3. Margins become unequal:
+   - Top margin: ~13% (~140px)
+   - Bottom margin: ~26% (~280px)
+   - This violates the standard layout specification
+
+### Visual Result of Wrong Approach:
+```
+┌─────────────────────────────────────────┐
+│        ← Small top margin (~13%)        │
+│         Headline Text                   │
+│         Subtitle text                   │
+│                                         │
+│                                         │
+│         ← HUGE GAP (~19% = 205px)       │
+│                                         │
+│                                         │
+│            ┌─────────────┐              │
+│            │   SVG       │              │
+│            └─────────────┘              │
+│                                         │
+│                                         │
+│        ← Large bottom margin (~26%)     │
+└─────────────────────────────────────────┘
+```
+
+## THE SOLUTION: Centered Flexbox Container
+
+```typescript
+// CORRECT APPROACH - Guarantees equal margins automatically
+<div style={{
+    position: 'absolute',
+    inset: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',  // Centers the ENTIRE content block
+    padding: '60px 0',
+    zIndex: 10
+}}>
+    {/* Text block */}
+    <div style={{ textAlign: 'center' }}>
+        <div style={{ fontSize: 56, fontWeight: 700 }}>
+            Headline Text
+        </div>
+        <div style={{ fontSize: 36, marginTop: 16 }}>
+            Subtitle text
+        </div>
+    </div>
+
+    {/* Small gap + SVG */}
+    <div style={{ marginTop: 50 }}>
+        <YourSVGComponent frame={frame} />
+    </div>
+</div>
+```
+
+### Why This Works:
+
+1. `justifyContent: 'center'` centers the ENTIRE content block (text + gap + SVG)
+2. The flexbox automatically calculates equal space above and below
+3. `marginTop: 50` creates a SMALL, CONTROLLED gap between text and SVG
+4. The math is done by the browser, not manual percentage guessing
+
+### Visual Result of Correct Approach:
+```
+┌─────────────────────────────────────────┐
+│                                         │
+│        ← Equal top margin (~15%)        │
+│                                         │
+│         Headline Text                   │
+│         Subtitle text                   │
+│              ↕ 50px gap                 │
+│            ┌─────────────┐              │
+│            │   SVG       │              │
+│            │  Animation  │              │
+│            └─────────────┘              │
+│                                         │
+│        ← Equal bottom margin (~15%)     │
+│                                         │
+└─────────────────────────────────────────┘
+```
+
+## SCENE TEMPLATE (Copy This Pattern)
+
+```typescript
+const Scene_YourSceneName: React.FC = () => {
+    const frame = useCurrentFrame();
+    const textOpacity = interpolate(frame, [10, 35], [0, 1], { extrapolateRight: 'clamp' });
+    const textY = interpolate(frame, [10, 35], [25, 0], { extrapolateRight: 'clamp' });
+
+    return (
+        <AbsoluteFill style={{ backgroundColor: BRAND.dark }}>
+            {/* Background gradient (optional) */}
+            <div style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'linear-gradient(135deg, rgba(26, 26, 46, 0.8) 0%, rgba(22, 33, 62, 0.6) 100%)'
+            }}/>
+
+            {/* CENTERED CONTENT CONTAINER - This is the key! */}
+            <div style={{
+                position: 'absolute',
+                inset: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '60px 0',
+                zIndex: 10
+            }}>
+                {/* Text block */}
+                <div style={{ textAlign: 'center' }}>
+                    <div style={{
+                        fontSize: 56,
+                        fontWeight: 700,
+                        fontFamily: BRAND.fontHeading,
+                        color: '#ffffff',
+                        opacity: textOpacity,
+                        transform: `translateY(${textY}px)`
+                    }}>
+                        Your Headline In Title Case
+                    </div>
+                    <div style={{
+                        fontSize: 36,
+                        fontWeight: 400,
+                        fontFamily: BRAND.fontHeading,
+                        color: '#888888',
+                        marginTop: 16,
+                        opacity: interpolate(frame, [30, 50], [0, 1], { extrapolateRight: 'clamp' })
+                    }}>
+                        Your subtitle goes here
+                    </div>
+                </div>
+
+                {/* Small gap + SVG */}
+                <div style={{ marginTop: 50 }}>
+                    <YourSVGComponent frame={frame} />
+                </div>
+            </div>
+        </AbsoluteFill>
+    );
+};
+```
+
+## KEY RULES FOR LAYOUT
+
+1. NEVER use separate absolute positioning for text and SVG
+2. ALWAYS wrap text + SVG in a single flexbox container
+3. Use `justifyContent: 'center'` to auto-balance margins
+4. Use `marginTop: 40-60` for the gap between text and SVG
+5. The padding (60px) provides breathing room from edges
+
+================================================================================
+CRITICAL: SEAMLESS SCENE TRANSITIONS (NO HARD CUTS)
+================================================================================
+
+## The Goal
+Each scene must MORPH into the next. The video should feel continuous like watching
+a story unfold, NOT like clicking through slides.
+
+## How to Achieve This
+
+1. **CONTINUOUS BACKGROUND**
+   - Use a persistent animated background that flows through ALL scenes
+   - Subtle floating particles, gentle gradient shifts, or flowing lines
+   - This creates visual continuity even when content changes
+
+2. **SCENE TRANSITIONS**
+   - Last 20-30 frames of scene: fade out current content
+   - First 20-30 frames of next scene: fade in new content
+   - Shared background continues uninterrupted
+
+3. **SHARED VISUAL ELEMENTS**
+   - If a circle exists in Scene 3, morph it into Scene 4's element
+   - Colors should shift gradually, not jump
+   - Position elements to flow naturally to next scene
+
+4. **TRANSITION CODE PATTERN**
+```typescript
+const Scene: React.FC<{ startFrame: number; duration: number }> = ({ startFrame, duration }) => {
+    const frame = useCurrentFrame();
+    const localFrame = frame - startFrame;
+
+    // Fade in first 25 frames
+    const fadeIn = interpolate(localFrame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
+
+    // Fade out last 25 frames
+    const fadeOut = interpolate(localFrame, [duration - 25, duration], [1, 0], { extrapolateLeft: 'clamp' });
+
+    // Combined opacity for smooth transition
+    const opacity = Math.min(fadeIn, fadeOut);
+
+    return (
+        <div style={{ opacity }}>
+            {/* Scene content */}
+        </div>
+    );
+};
+```
+
+================================================================================
+CRITICAL: BRAND ASSETS IN SPECIFIC SCENES
+================================================================================
+
+## SCENE 3: Brand Introduction ("Meet [Brand]")
+- Use hero.png screenshot with glowing background effect
+- 3D perspective frame with subtle glow/shadow
+- This introduces the product visually
+- Script svgConcept should mention: "Hero screenshot with glowing effect"
+
+```typescript
+// IMPORTANT: Use the project-specific path provided in ASSET PATHS section above
+<Img
+    src={staticFile('{PROJECT_NAME}/hero.png')}
+    style={{
+        width: 800,
+        transform: `perspective(1000px) rotateY(${interpolate(frame, [0, 60], [-10, 0])}deg)`,
+        boxShadow: `0 20px 60px rgba(${BRAND.primaryRGB}, 0.4)`
+    }}
+/>
+```
+
+## SCENE 11: Brand Finale (LOGO SVG ANIMATION ONLY)
+- NO hero.png in this scene
+- Create the brand's actual logo as SVG paths
+- Animate the logo drawing/assembling itself
+- Use stroke-dasharray for line drawing effect
+- Script svgConcept should mention: "Animated logo SVG drawing itself"
+
+**CRITICAL: LOGO CONTRAST**
+- Background is dark (#0a0a0f), so logo SVG MUST use light colors
+- Use WHITE or BRAND PRIMARY color for logo strokes/fills
+- If original logo is black, INVERT it to white for visibility
+- Add glow filter to make logo pop against dark background
+
+```typescript
+const LogoSVG: React.FC<{ frame: number }> = ({ frame }) => {
+    const drawProgress = interpolate(frame, [0, 60], [0, 1], { extrapolateRight: 'clamp' });
+
+    return (
+        <svg width="300" height="100">
+            <path
+                d="..."  // Actual logo paths
+                fill="none"
+                stroke={BRAND.primary}
+                strokeWidth="3"
+                strokeDasharray="200"
+                strokeDashoffset={200 * (1 - drawProgress)}
+            />
+        </svg>
+    );
+};
+```
+
+## ASSETS LOCATION
+Assets are stored in `public/{PROJECT_NAME}/` folder:
+1. **hero.png** - Product screenshot (used in Scene 3)
+2. **logo.png** - Brand logo (reference for Scene 11 SVG)
+
+Access via: `staticFile('{PROJECT_NAME}/hero.png')`
+
+================================================================================
+CRITICAL: BACKGROUND WITH BRAND COLOR DEPTH
+================================================================================
+
+## The Problem with Plain Black
+Plain #000000 backgrounds look flat and lack brand identity. The video needs DEPTH with BRAND PRESENCE.
+
+## Required: Brand Color Must Be Present Throughout
+The brand's primary color MUST be subtly present throughout the video as:
+- Gradient glows emanating from corners/center
+- Subtle radial gradients behind content
+- Particle accents and glow spots
+
+## Required: Animated Background Layer
+
+Every video must have a persistent background with:
+
+1. **BASE GRADIENT**
+```typescript
+background: `radial-gradient(ellipse at 30% 30%,
+    rgba(${BRAND.primaryRGB}, 0.08) 0%,
+    rgba(${BRAND.secondaryRGB}, 0.04) 30%,
+    #0a0a0f 70%)`
+```
+
+2. **FLOATING PARTICLES** (5-10 subtle dots)
+```typescript
+const Particles: React.FC = () => {
+    const frame = useCurrentFrame();
+    return (
+        <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
+            {[...Array(8)].map((_, i) => (
+                <div key={i} style={{
+                    position: 'absolute',
+                    width: 4,
+                    height: 4,
+                    borderRadius: '50%',
+                    background: BRAND.primary,
+                    opacity: 0.15,
+                    left: `${10 + i * 12}%`,
+                    top: `${20 + Math.sin(frame / 50 + i) * 10}%`,
+                }} />
+            ))}
+        </div>
+    );
+};
+```
+
+3. **CONTINUOUS BACKGROUND COMPONENT**
+```typescript
+const ContinuousBackground: React.FC = () => {
+    const frame = useCurrentFrame();
+
+    return (
+        <AbsoluteFill style={{ backgroundColor: '#0a0a0f' }}>
+            {/* Base gradient with brand colors */}
+            <div style={{
+                position: 'absolute',
+                inset: 0,
+                background: `radial-gradient(ellipse at 30% 30%,
+                    rgba(${BRAND.primaryRGB}, 0.08) 0%,
+                    rgba(${BRAND.secondaryRGB}, 0.04) 40%,
+                    transparent 70%)`
+            }} />
+
+            {/* Floating particles */}
+            <Particles />
+        </AbsoluteFill>
+    );
+};
+```
+
+This background persists through ALL scenes, creating visual continuity.
+
+================================================================================
+VISUAL STORYTELLING (MUTED TEST)
+================================================================================
+
+Design each scene so that a viewer watching WITH AUDIO MUTED can understand:
+- What problem exists (Scenes 2-3)
+- What solution is offered (Scene 3-4)
+- How features work (Scenes 5-8)
+- Why they should act (Scene 9-10)
+- Who the brand is (Scene 11)
+
+The SVG animations carry the narrative. Text supports it.
+
+================================================================================
+PART 1: HOW SVG ANIMATIONS ARE GENERATED
+================================================================================
+
+## Mental Process:
+
+1. UNDERSTAND THE NARRATIVE
+   - What story is each frame telling?
+   - What emotion should viewers feel?
+   - What action should they take?
+
+2. VISUAL METAPHOR MAPPING
+   - "Innovation/Vision" → Spark burst, radiating light
+   - "Problem/Complexity" → Tangled lines, chaotic elements
+   - "Solution" → Convergence, order emerging from chaos
+   - "How it works" → Pipeline diagram (input → process → output)
+   - "Features" → Contextual icons with relevant animations
+   - "Audience" → Connected icons representing user types
+   - "CTA" → Pulsing button, directional arrows
+   - "Closing" → Infinity loop, expanding particles
+
+3. MOTION DESIGN PRINCIPLES
+   - Elements should MORPH, not appear/disappear
+   - Animations must COMPLETE within frame duration
+   - Each frame's END STATE sets up the NEXT frame's START
+   - Movement should REINFORCE the message
+
+4. TECHNICAL EXECUTION
+   - SVG paths with animated properties
+   - Interpolation for smooth transitions
+   - Spring physics for natural motion
+   - Glow filters for premium feel
+
+================================================================================
+PART 2: KEY PRINCIPLES (NON-NEGOTIABLE)
+================================================================================
+
+0. TYPOGRAPHY (MANDATORY)
+   - Font: DM Sans (Google DeepMind's official font)
+   - Load via: @remotion/google-fonts/DMSans
+   - Headline weight: 700-800
+   - Body weight: 400-500
+   - TEXT FORMATTING: Title Case For All Headlines
+     * Correct: "The Future Of Video Creation"
+     * Wrong: "The future of video creation"
+   - This gives the premium, polished Google look
+
+1. NO SLIDES
+   - Frames must flow continuously
+   - Shared visual elements that transform
+   - Cross-fade transitions, not hard cuts each frame shall merge into each other showing a continuous video and should look like slides
+
+2. CONTEXTUAL SVG ANIMATIONS
+   - Every SVG must RELATE to the content
+   - "Text to Video" = actual pipeline animation
+   - "Audio Feature" = waveform visualization
+   - "Physics" = bouncing ball simulation
+   - NOT just decorative particles
+
+3. TIMING
+   - Text reveals: 20-30 frames (fast, punchy)
+   - SVG animations: complete in 60-70% of frame duration
+   - Leave 30% for "hold" time (let viewers read)
+
+4. LAYOUT (USE FLEXBOX!)
+   - Text and SVG must be in a SINGLE centered flexbox container
+   - Gap between text and SVG: 40-60px (use marginTop)
+   - NEVER use separate absolute positioning for text and SVG
+   - This guarantees equal top/bottom margins automatically
+
+5. CONSISTENCY
+   - Same font sizes across similar frames
+   - Same animation easing throughout
+   - Same color palette (brand colors)
+
+================================================================================
+PART 3: MASTER PROMPT TEMPLATE
+================================================================================
+
+Create a 11-second (330 frames @ 30fps) motion graphics video for [BRAND] promoting [PRODUCT].
+
+Website for reference: [URL]
+
+## CRITICAL REQUIREMENTS:
+
+### 1. SVG ANIMATIONS - ACTUAL DRAWINGS, NO EMOJI
+- ABSOLUTELY NO EMOJI - Icons like brain, eye, clipboard, lightning are FORBIDDEN
+- Draw actual SVG shapes using <path>, <circle>, <rect>, <line>, <polygon>
+- Create clean, minimal geometric illustrations
+- Think: How would Apple or Google illustrate this concept with simple shapes?
+
+### 2. LAYOUT - CENTERED FLEXBOX CONTAINER (MANDATORY)
+
+USE THIS PATTERN FOR EVERY SCENE:
+
+```typescript
+<div style={{
+    position: 'absolute',
+    inset: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',  // This auto-balances top/bottom margins
+    padding: '60px 0',
+    zIndex: 10
+}}>
+    <div style={{ textAlign: 'center' }}>
+        {/* Headline */}
+        {/* Subtitle */}
+    </div>
+    <div style={{ marginTop: 50 }}>  {/* Small controlled gap */}
+        {/* SVG Animation */}
+    </div>
+</div>
+```
+
+DO NOT use separate absolute positioning like:
+```typescript
+// WRONG - Creates unequal margins
+<div style={{ position: 'absolute', top: '18%' }}>{/* text */}</div>
+<div style={{ position: 'absolute', top: '58%' }}>{/* svg */}</div>
+```
+
+**Standard Layout Result:**
+```
+┌─────────────────────────────────────────┐
+│                                         │  ← Equal top margin
+│         Headline In Title Case          │
+│         Subtitle goes here              │
+│              ↕ 50px gap                 │
+│            ┌─────────────┐              │
+│            │   SVG       │              │
+│            │  Animation  │              │
+│            └─────────────┘              │
+│                                         │  ← Equal bottom margin
+└─────────────────────────────────────────┘
+```
+
+### 3. SVG STYLE - MINIMAL, CLEAN, PREMIUM
+
+**SIZE: 400-600px (LARGER for visibility), centered below text**
+
+**DO:**
+- Thin strokes (2-4px strokeWidth)
+- Simple geometric shapes (circles, lines, rectangles)
+- Dashed lines for flow/connection paths
+- Small dots as accent points
+- Subtle glow filters (stdDeviation 3-8)
+- Clean negative space within the SVG itself
+
+**DON'T:**
+- Heavy filled shapes
+- Complex detailed illustrations
+- Busy/cluttered compositions
+- SVGs that stretch edge to edge
+- Pulse/breathing animations (looks cheap)
+- Overcrowded elements
+
+### 4. COLOR GUIDANCE
+
+**Color Hierarchy:**
+1. **Primary:** Use the brand's main accent color for key focal elements
+2. **White:** Use pure white for clean lines, text, minimal strokes
+3. **Muted accents:** Desaturated versions of complementary colors
+
+**Color Rules:**
+- Dark background (near-black, not pure #000000)
+- Maximum 2-3 accent colors per SVG
+- When unsure, default to WHITE strokes on dark background
+- Avoid garish/neon colors (hot pink, lime green, etc.)
+- Use opacity (0.3-0.7) to create depth layers
+
+**Contrast Principle (Important but Flexible):**
+Colors should have sufficient contrast against the dark background to create visual impact.
+A color that blends into the background defeats its purpose - if an element exists, it should
+be visible and intentional.
+
+Think of it this way:
+- If you're using a color, make sure it "pops" enough to be noticed
+- Low contrast colors can work for subtle background elements, but focal elements need presence
+- The eye should be naturally drawn to the important parts of each frame
+- Test mentally: "Would this color be clearly visible on a dark theater screen?"
+
+This isn't about making everything bright and loud - it's about being intentional.
+A muted teal at 0.3 opacity for a background particle is fine. That same muted teal
+for a key icon the viewer needs to see? Probably needs more presence.
+
+When in doubt: White and brand primary colors on dark backgrounds almost always work.
+
+### 5. TYPOGRAPHY
+- **Headline:** Large (48-72px), white, fontWeight 500-700
+- **Subtitle:** Medium (28-38px), gray/muted (opacity 0.6-0.7), fontWeight 400
+- Subtitle should be clearly readable, not too faint
+- Headlines should be concise (3-6 words ideally)
+- ALL HEADLINES IN TITLE CASE
+
+### 6. SVG COMPLEXITY LEVELS
+
+**Simple (Logo reveals, brand moments):** 400px
+- Central shape with radiating lines
+- Orbiting dots
+- Example: Spark burst, glowing orb
+
+**Medium (Feature explanations):** 500px
+- 3-5 connected elements
+- Flow paths between nodes
+- Example: Waveform, physics balls, network nodes
+
+**Complex (How-it-works, pipelines):** 500-600px
+- Left-to-right flow diagram
+- Input → Process → Output structure
+- Multiple stages with connecting paths
+
+**Per-Scene Size Guide:**
+- Scene 1 (Hook): 500px
+- Scenes 2-3 (Problem/Solution): 500-600px
+- Scenes 4-8 (Features): 500-600px
+- Scene 9 (Social Proof): 500px
+- Scene 10 (CTA): 400px
+- Scene 11 (Brand Finale): 400px
+
+### 7. BACKGROUND VARIATIONS (PREVENT MONOTONY)
+
+**Color Gradient Backgrounds (use for 2-3 frames):**
+- Subtle radial gradients from corners or center
+- Very low opacity (10-15%)
+- Example: `radial-gradient(ellipse at 30% 20%, rgba(66,133,244,0.15) 0%, #0a0a0f 60%)`
+
+**Animated Background Elements (use for 2 frames max):**
+1. **Floating Particles:** 5-8 tiny dots, slow movement, opacity 0.1-0.2
+2. **Flowing Lines:** 3-5 horizontal dashed lines, slow lateral movement
+
+**Rules:**
+- Never more than 3 gradient backgrounds per video
+- Never more than 2 animated backgrounds per video
+- Background elements must NOT compete with main SVG content
+
+================================================================================
+PART 4: SCRIPT FORMAT
+================================================================================
+
+Provide your script in this JSON format:
+
+```json
+{
+  "brand": {
+    "name": "Brand Name",
+    "primary": "#HexColor",
+    "secondary": "#HexColor",
+    "primaryRGB": "R, G, B",
+    "secondaryRGB": "R, G, B",
+    "dark": "#0a0a0f",
+    "url": "https://website.com",
+    "tagline": "Brand Tagline"
+  },
+  "video": {
+    "duration": 50,
+    "fps": 30,
+    "totalFrames": 1500
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Scene Name",
+      "type": "hook|problem|solution|feature|cta|outro",
+      "duration": 136,
+      "headline": "Headline In Title Case",
+      "subtitle": "Supporting text here",
+      "svgConcept": "Description of what the SVG should visually represent",
+      "background": "default|gradient|particles|flowingLines",
+      "transition": "fadeIn|fadeOut|morph"
+    }
+  ]
+}
+```
+
+================================================================================
+PART 5: CHECKLIST BEFORE FINALIZING
+================================================================================
+
+[ ] All scenes use FLEXBOX CONTAINER layout (not separate absolute positioning)
+[ ] Top and bottom margins are visually EQUAL
+[ ] Gap between text and SVG is SMALL (~50px), not huge
+[ ] All frames flow continuously (no slide-like cuts)
+[ ] Continuous animated background flows through entire video
+[ ] NO hard cuts - scenes fade/morph into each other (20-30 frame transitions)
+[ ] SVG animations relate to their frame's content
+[ ] Text animations complete quickly (20-30 frames)
+[ ] Font is DM Sans
+[ ] All headlines are in Title Case
+[ ] All subtitles are in the title case as well with font size 20% lesser than headline font
+[ ] video is 50s long
+[ ] video has 11 scenes with 1500 frames @30fps
+[ ] video is 50 seconds long and not 10 or 11 seconds long
+[ ] Scene 3 uses hero.png with glowing background effect
+[ ] Scene 11 has logo SVG animation (NO hero.png)
+[ ] Brand PRIMARY color visible as subtle background gradient/glow throughout
+[ ] Colors match brand palette
+[ ] All animations complete within frame duration
+[ ] NO EMOJI in SVGs - only actual drawn shapes
+[ ] All interpolate() calls have ASCENDING input ranges (e.g., [0, 1] not [1, 0])
+[ ] Muted test: Story is understandable from visuals alone
+
+================================================================================
+PART 6: TECHNICAL REFERENCE
+================================================================================
+
+### Remotion Imports:
+```typescript
+import {
+  AbsoluteFill,
+  Sequence,
+  useCurrentFrame,
+  interpolate,
+  spring,
+  Easing
+} from "remotion";
+```
+### Font Loading (Root.tsx):
+```typescript
+import { loadFont as loadDMSans } from "@remotion/google-fonts/DMSans";
+
+loadDMSans("normal", {
+  weights: ["400", "500", "600", "700", "800"],
+});
+```
+
+### Recommended Timing Values:
+- Text fade in: 20-25 frames
+- SVG main animation: 40-60 frames
+- Cross-fade between phases: 15-20 frames
+- Spring config: { stiffness: 150, damping: 15 }
+
+### Gap Values:
+- Between headline and subtitle: marginTop: 14-16px
+- Between text block and SVG: marginTop: 40-60px
+- Container padding: 60px 0
+
+================================================================================
+CRITICAL: REMOTION INTERPOLATE CONSTRAINT
+================================================================================
+
+Remotion's `interpolate()` function has a strict requirement that causes runtime errors
+if not followed:
+
+**INPUT RANGE MUST BE MONOTONICALLY INCREASING (ascending order)**
+
+The first array (input range) MUST go from low to high. The second array (output range)
+can be in any order.
+
+```typescript
+// WRONG - Will throw error!
+interpolate(progress, [1, 0], [100, 0])     // Input [1, 0] is DECREASING - ERROR!
+interpolate(frame, [100, 50], [0, 1])       // Input [100, 50] is DECREASING - ERROR!
+
+// CORRECT - Input range is always increasing
+interpolate(progress, [0, 1], [100, 0])     // Input [0, 1] increasing, output [100, 0] fine
+interpolate(frame, [50, 100], [1, 0])       // Input [50, 100] increasing, output reversed fine
+```
+
+**Common Scenarios and Fixes:**
+
+1. **Reverse animation (high to low output):**
+   ```typescript
+   // Want: as progress goes 0→1, output goes 100→0
+   interpolate(progress, [0, 1], [100, 0])  // CORRECT - just reverse output array
+   ```
+
+2. **Exit animations (fade out as scene ends):**
+   ```typescript
+   // Want: fade out in last 25 frames of a 136-frame scene
+   // Exit progress should go from 1 (visible) to 0 (invisible)
+
+   // WRONG approach:
+   const exitProgress = interpolate(localFrame, [sceneDuration, sceneDuration - 25], [0, 1])
+
+   // CORRECT approach:
+   const exitProgress = interpolate(localFrame, [sceneDuration - 25, sceneDuration], [1, 0], {
+       extrapolateLeft: 'clamp',
+       extrapolateRight: 'clamp'
+   })
+   ```
+
+3. **Working with a value that decreases:**
+   ```typescript
+   // If you have a value that goes from 1 to 0 and need to interpolate it:
+   const decreasingValue = 1 - progress;  // goes 1→0 as progress goes 0→1
+
+   // DON'T try to use [1, 0] as input:
+   interpolate(decreasingValue, [1, 0], [start, end])  // ERROR!
+
+   // DO invert it first or restructure:
+   interpolate(progress, [0, 1], [end, start])  // Achieves same result
+   ```
+
+**Why This Matters:**
+This error will crash the video render with a cryptic message about "input range must be
+monotonically increasing". Always verify your interpolate calls have ascending input ranges.
+
+**Quick Self-Check:**
+Before using interpolate, ask: "Is my first array (input range) going from smaller to larger?"
+- [0, 1] ✓
+- [10, 50] ✓
+- [0, 30, 60, 90] ✓
+- [1, 0] ✗
+- [50, 10] ✗
+
+================================================================================
+END OF TEMPLATE V2.1
+================================================================================
+
+Key improvements in V2:
+1. CRITICAL layout fix using flexbox instead of absolute positioning
+2. Guarantees equal top/bottom margins automatically
+3. Controlled small gap between text and SVG
+4. Complete scene template to copy-paste
+
+V2.1 Enhancements (from V3):
+5. Seamless scene transitions with fade in/out code pattern
+6. Brand assets rules: Scene 3 = hero.png, Scene 11 = logo SVG animation
+7. Continuous animated background with brand color depth
+8. Visual storytelling (muted test) requirement
+9. Enhanced script JSON with primaryRGB, secondaryRGB, transition fields
+
+The flexbox approach eliminates the guesswork of percentage positioning
+and ensures mathematically balanced layouts every time.

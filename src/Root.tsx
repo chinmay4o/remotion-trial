@@ -21,6 +21,7 @@ import ShipFast_20260301, { DURATION as SHIPFAST_20260301_DURATION } from "./Shi
 import { loadFont as loadOutfit } from "@remotion/google-fonts/Outfit";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import { loadFont as loadDMSans } from "@remotion/google-fonts/DMSans";
+import SuperlinksTurnYourKnowledgeIntoIncomeewfrb, { DURATION as SuperlinksTurnYourKnowledgeIntoIncomeewfrb_DURATION } from "./SuperlinksTurnYourKnowledgeIntoIncomeewfrb";
 // import InstantlyaiSalesEngagementLeadInt/elligence from "./InstantlyaiSalesEngagementLeadIntelligence-20260223-163036";
 
 loadOutfit("normal", {
@@ -167,6 +168,15 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+      <Composition
+        id="SuperlinksTurnYourKnowledgeIntoIncomeewfrb"
+        component={SuperlinksTurnYourKnowledgeIntoIncomeewfrb}
+        durationInFrames={SuperlinksTurnYourKnowledgeIntoIncomeewfrb_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+    
     </>
   );
 };

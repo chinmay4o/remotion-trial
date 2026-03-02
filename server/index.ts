@@ -403,12 +403,34 @@ const server = Bun.serve({
                 fs.writeFileSync(promptPath, promptContent);
                 serverLog.info({ promptPath }, "Saved prompt.txt");
 
+                // 5. Create initial state.json with scrape, prompt, script completed
+                const now = new Date().toISOString();
+                const initialState: ProjectState = {
+                    projectName,
+                    createdAt: now,
+                    updatedAt: now,
+                    currentStep: "video",
+                    steps: {
+                        scrape: { completed: true, completedAt: now },
+                        prompt: { completed: true, completedAt: now },
+                        script: { completed: true, completedAt: now },
+                        video: { completed: false },
+                        register: { completed: false },
+                        validate: { completed: false }
+                    },
+                    brandData,
+                    refinedPrompt,
+                    script
+                };
+                saveProjectState(projectName, initialState);
+
                 return jsonResponse({
                     success: true,
                     projectFolder: `src/${projectName}`,
                     files: [
                         "script.json",
                         "prompt.txt",
+                        "state.json",
                         brandData?.screenshots?.hero ? "hero.png" : null,
                         brandData?.logo ? "logo.png" : null
                     ].filter(Boolean),
@@ -530,6 +552,9 @@ Return ONLY the code, no explanations or markdown.`
                 const indexPath = path.join(projectFolder, "index.tsx");
                 fs.writeFileSync(indexPath, code);
                 serverLog.info({ indexPath }, "Saved generated video code");
+
+                // 7. Update project state - mark video step completed
+                updateProjectStep(projectName, "video");
 
                 const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
                 serverLog.info({ duration: elapsed, projectName }, "Video code generated");
@@ -681,6 +706,9 @@ IMPORTANT:
                 const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
                 serverLog.info({ duration: elapsed, passCount, failCount, codeWasFixed }, "Validation complete");
 
+                // Update project state - mark validate step completed
+                updateProjectStep(projectName, "validate");
+
                 return jsonResponse({
                     success: true,
                     projectName,
@@ -775,6 +803,9 @@ IMPORTANT:
                 fs.writeFileSync(rootPath, rootContent);
                 serverLog.info({ projectName }, "Registered in Root.tsx");
 
+                // Update project state - mark register step completed
+                updateProjectStep(projectName, "register");
+
                 return jsonResponse({
                     success: true,
                     message: `${projectName} added to Root.tsx. Refresh Remotion Studio to see it.`,
@@ -784,6 +815,82 @@ IMPORTANT:
             } catch (error: any) {
                 serverLog.error({ err: error }, "Video registration failed");
                 return jsonResponse({ success: false, error: error.message || "Video registration failed" }, 500);
+            }
+        }
+
+        // Get project state - load state.json for a project
+        // GET /api/project/:projectName
+        const projectMatch = pathname.match(/^\/api\/project\/([a-zA-Z0-9]+)$/);
+        if (projectMatch && req.method === "GET") {
+            const projectName = projectMatch[1];
+            serverLog.info({ projectName }, "Loading project state");
+
+            try {
+                const state = loadProjectState(projectName);
+
+                if (!state) {
+                    return jsonResponse({
+                        success: false,
+                        error: "Project not found",
+                        exists: false
+                    }, 404);
+                }
+
+                // Also check what files exist to verify state
+                const projectFolder = path.join(process.cwd(), "src", projectName);
+                const publicFolder = path.join(process.cwd(), "public", projectName);
+
+                const files = {
+                    scriptJson: fs.existsSync(path.join(projectFolder, "script.json")),
+                    promptTxt: fs.existsSync(path.join(projectFolder, "prompt.txt")),
+                    indexTsx: fs.existsSync(path.join(projectFolder, "index.tsx")),
+                    heroPng: fs.existsSync(path.join(publicFolder, "hero.png")),
+                    logoPng: fs.existsSync(path.join(publicFolder, "logo.png"))
+                };
+
+                // Check if registered in Root.tsx
+                const rootPath = path.join(process.cwd(), "src", "Root.tsx");
+                const rootContent = fs.readFileSync(rootPath, "utf-8");
+                const isRegistered = rootContent.includes(`id="${projectName}"`);
+
+                // Load script.json if exists
+                let script = state.script;
+                if (!script && files.scriptJson) {
+                    try {
+                        script = JSON.parse(fs.readFileSync(path.join(projectFolder, "script.json"), "utf-8"));
+                    } catch (e) {
+                        // Ignore
+                    }
+                }
+
+                return jsonResponse({
+                    success: true,
+                    exists: true,
+                    state: {
+                        ...state,
+                        script
+                    },
+                    files,
+                    isRegistered
+                });
+            } catch (error: any) {
+                serverLog.error({ projectName, error }, "Failed to load project state");
+                return jsonResponse({
+                    success: false,
+                    error: error.message || "Failed to load project"
+                }, 500);
+            }
+        }
+
+        // SPA fallback: serve index.html for project name routes (e.g., /Superlinksx7k2m?step=register)
+        // Only if pathname is alphanumeric (project name) and not an API route
+        if (!pathname.startsWith("/api/") && /^\/[a-zA-Z0-9]+$/.test(pathname)) {
+            const indexPath = path.join(process.cwd(), "public", "index.html");
+            const file = Bun.file(indexPath);
+            if (await file.exists()) {
+                return new Response(file, {
+                    headers: { "Content-Type": "text/html", ...corsHeaders },
+                });
             }
         }
 
@@ -938,6 +1045,111 @@ ${JSON.stringify(scriptJson, null, 2)}
     return template;
 }
 
+// ============================================================================
+// PROJECT STATE MANAGEMENT
+// ============================================================================
+
+interface ProjectStep {
+    completed: boolean;
+    completedAt?: string;
+}
+
+interface ProjectState {
+    projectName: string;
+    createdAt: string;
+    updatedAt: string;
+    currentStep: string;
+    steps: {
+        scrape: ProjectStep;
+        prompt: ProjectStep;
+        script: ProjectStep;
+        video: ProjectStep;
+        register: ProjectStep;
+        validate: ProjectStep;
+    };
+    brandData?: any;
+    refinedPrompt?: string;
+    script?: any;
+}
+
+function getStatePath(projectName: string): string {
+    return path.join(process.cwd(), "src", projectName, "state.json");
+}
+
+function loadProjectState(projectName: string): ProjectState | null {
+    const statePath = getStatePath(projectName);
+    if (fs.existsSync(statePath)) {
+        try {
+            return JSON.parse(fs.readFileSync(statePath, "utf-8"));
+        } catch (e) {
+            serverLog.error({ projectName, error: e }, "Failed to load project state");
+            return null;
+        }
+    }
+    return null;
+}
+
+function saveProjectState(projectName: string, state: ProjectState): void {
+    const projectFolder = path.join(process.cwd(), "src", projectName);
+    if (!fs.existsSync(projectFolder)) {
+        fs.mkdirSync(projectFolder, { recursive: true });
+    }
+    const statePath = getStatePath(projectName);
+    state.updatedAt = new Date().toISOString();
+    fs.writeFileSync(statePath, JSON.stringify(state, null, 2));
+    serverLog.info({ projectName, currentStep: state.currentStep }, "Project state saved");
+}
+
+function createInitialState(projectName: string): ProjectState {
+    return {
+        projectName,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        currentStep: "scrape",
+        steps: {
+            scrape: { completed: false },
+            prompt: { completed: false },
+            script: { completed: false },
+            video: { completed: false },
+            register: { completed: false },
+            validate: { completed: false }
+        }
+    };
+}
+
+function updateProjectStep(
+    projectName: string,
+    step: keyof ProjectState["steps"],
+    data?: Partial<Pick<ProjectState, "brandData" | "refinedPrompt" | "script">>
+): ProjectState {
+    let state = loadProjectState(projectName) || createInitialState(projectName);
+
+    // Mark step as completed
+    state.steps[step] = {
+        completed: true,
+        completedAt: new Date().toISOString()
+    };
+
+    // Update current step to next pending step
+    const stepOrder: Array<keyof ProjectState["steps"]> = ["scrape", "prompt", "script", "video", "register", "validate"];
+    const currentIndex = stepOrder.indexOf(step);
+    if (currentIndex < stepOrder.length - 1) {
+        state.currentStep = stepOrder[currentIndex + 1];
+    } else {
+        state.currentStep = "done";
+    }
+
+    // Merge additional data
+    if (data) {
+        if (data.brandData) state.brandData = data.brandData;
+        if (data.refinedPrompt) state.refinedPrompt = data.refinedPrompt;
+        if (data.script) state.script = data.script;
+    }
+
+    saveProjectState(projectName, state);
+    return state;
+}
+
 serverLog.info({ port: server.port, url: `http://localhost:${server.port}` }, "Video Generation Server started");
 
 // Print human-readable startup info
@@ -946,7 +1158,9 @@ Video Generation Server running on http://localhost:${server.port}
 
 Endpoints:
   GET  /                        - Video Generator UI
+  GET  /:projectName            - Resume project (SPA route)
   GET  /api/compositions        - List available compositions
+  GET  /api/project/:name       - Get project state (for resuming)
   POST /api/scrape              - Scrape website only
   POST /api/synthesize-prompt   - Synthesize/refine prompt with AI
   POST /api/generate-script     - Generate 11-scene script

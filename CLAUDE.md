@@ -110,6 +110,22 @@ interpolate(progress, [1, 0], [100, 0])
 interpolate(progress, [0, 1], [100, 0])
 ```
 
+### useCurrentFrame() Inside Sequence
+Inside a `<Sequence>`, `useCurrentFrame()` ALREADY returns the local frame (starting from 0). Do NOT subtract startFrame:
+
+```typescript
+// WRONG - gives negative values, breaks animations
+const Scene: React.FC<{ startFrame: number }> = ({ startFrame }) => {
+    const frame = useCurrentFrame();
+    const localFrame = frame - startFrame;  // BUG! -136 when startFrame=136
+};
+
+// CORRECT - use frame directly
+const Scene: React.FC<{ duration: number }> = ({ duration }) => {
+    const frame = useCurrentFrame();  // Already 0 to duration inside Sequence
+};
+```
+
 ### SVG Animations
 - NO emoji - use actual SVG shapes (`<path>`, `<circle>`, `<rect>`)
 - Contextual animations that explain content, not just decorative
