@@ -1,0 +1,240 @@
+{
+  "brandName": "Kommodo",
+  "totalFrames": 1500,
+  "totalDuration": 50,
+  "fps": 30,
+  "creativeDirection": "Dynamic tech showcase using Kommodo's signature vibrant green with pulsing energy effects, smooth spring animations, and contextual SVG graphics that visualize AI processing and screen recording workflows",
+  "frames": [
+    {
+      "frameStart": 0,
+      "frameEnd": 136,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "Hook Opening",
+      "sceneType": "hook",
+      "background": "radial-gradient(circle at center, rgba(57, 190, 50, 0.1), #000000)",
+      "textContent": "Still Using Multiple Tools?",
+      "subText": "",
+      "visualConcept": "Split screen showing fragmented tool icons (Loom, Scribe, Fireflies) scattered and disconnected",
+      "motionConcept": "Icons scatter and fade with elastic bounce, green glow pulses from center",
+      "textStyle": {
+        "fontSize": 72,
+        "fontWeight": 800,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": "",
+      "logoUrl": ""
+    },
+    {
+      "frameStart": 136,
+      "frameEnd": 272,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "Problem Statement",
+      "sceneType": "problem",
+      "background": "linear-gradient(135deg, #1a1a1a, #2d2d2d)",
+      "textContent": "Knowledge Gets Lost Forever",
+      "subText": "In endless calls and screen shares",
+      "visualConcept": "Abstract visualization of information disappearing - documents and screen elements dissolving into particles",
+      "motionConcept": "Text slides in from left with spring physics, particles drift and fade with opacity animation",
+      "textStyle": {
+        "fontSize": 64,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": "",
+      "logoUrl": ""
+    },
+    {
+      "frameStart": 272,
+      "frameEnd": 408,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "Solution Reveal",
+      "sceneType": "solution",
+      "background": "radial-gradient(ellipse at center, rgba(57, 190, 50, 0.2), #000000)",
+      "textContent": "Meet Kommodo",
+      "subText": "The AI Screen Recorder",
+      "visualConcept": "Kommodo logo materializes with energy rings expanding outward, AI brain network pattern in background",
+      "motionConcept": "Logo scales from 0 with elastic spring, green energy pulses radiate outward in waves",
+      "textStyle": {
+        "fontSize": 56,
+        "fontWeight": 700,
+        "color": "#39be32",
+        "position": "center"
+      },
+      "mediaUrl": "staticFile('Komodo1ii1r/hero.png')",
+      "logoUrl": ""
+    },
+    {
+      "frameStart": 408,
+      "frameEnd": 544,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "Core Value",
+      "sceneType": "solution",
+      "background": "linear-gradient(45deg, #0a0a0a, rgba(57, 190, 50, 0.05))",
+      "textContent": "One Tool For Everything",
+      "subText": "Screen recording, transcription, and documentation",
+      "visualConcept": "Hero interface screenshot slides in with depth shadow effects, glowing green accent lines frame the content",
+      "motionConcept": "Screenshot slides up from bottom with smooth easing, text fades in with stagger delay",
+      "textStyle": {
+        "fontSize": 64,
+        "fontWeight": 800,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": "",
+      "logoUrl": ""
+    },
+    {
+      "frameStart": 544,
+      "frameEnd": 680,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "Core Feature 1",
+      "sceneType": "feature",
+      "background": "conic-gradient(from 180deg, #000000, rgba(57, 190, 50, 0.1), #000000)",
+      "textContent": "Record Everything Unlimited",
+      "subText": "No watermarks, no time limits",
+      "visualConcept": "Circular recording interface with pulsing record button, infinite symbol morphing with screen capture frames",
+      "motionConcept": "Record button pulses with scale animation, frames cascade in sequence with spring physics",
+      "textStyle": {
+        "fontSize": 64,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": "",
+      "logoUrl": ""
+    },
+    {
+      "frameStart": 680,
+      "frameEnd": 816,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "Core Feature 2",
+      "sceneType": "feature",
+      "background": "radial-gradient(circle at 30% 70%, rgba(57, 190, 50, 0.15), #000000)",
+      "textContent": "AI Transcribes Everything",
+      "subText": "Fully searchable across all videos",
+      "visualConcept": "Waveform visualization transforming into text lines, search magnifying glass scanning through transcript",
+      "motionConcept": "Waveforms animate with audio visualization effect, text materializes with typewriter effect",
+      "textStyle": {
+        "fontSize": 64,
+        "fontWeight": 700,
+        "color": "#39be32",
+        "position": "center"
+      },
+      "mediaUrl": "",
+      "logoUrl": ""
+    },
+    {
+      "frameStart": 816,
+      "frameEnd": 952,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "Core Feature 3",
+      "sceneType": "feature",
+      "background": "linear-gradient(225deg, #0d0d0d, rgba(57, 190, 50, 0.08))",
+      "textContent": "Auto Generate SOPs",
+      "subText": "From recordings to documentation",
+      "visualConcept": "Screen recording morphing into step-by-step document pages, AI processing nodes connecting workflow",
+      "motionConcept": "Pages flip and stack with 3D rotation, connecting lines draw with stroke animation",
+      "textStyle": {
+        "fontSize": 64,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": "",
+      "logoUrl": ""
+    },
+    {
+      "frameStart": 952,
+      "frameEnd": 1088,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "How It Works",
+      "sceneType": "feature",
+      "background": "radial-gradient(ellipse at center, rgba(57, 190, 50, 0.12), #000000)",
+      "textContent": "Three Simple Steps",
+      "subText": "Record • Transcribe • Share",
+      "visualConcept": "Three numbered steps appearing sequentially with connecting lines",
+      "motionConcept": "Steps appear with stagger delay, connection lines draw outward with path animation",
+      "textStyle": {
+        "fontSize": 64,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": "",
+      "logoUrl": ""
+    },
+    {
+      "frameStart": 1088,
+      "frameEnd": 1224,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "Benefit Statement",
+      "sceneType": "proof",
+      "background": "conic-gradient(from 90deg, rgba(57, 190, 50, 0.2), #000000, rgba(57, 190, 50, 0.1))",
+      "textContent": "Save 2+ Hours Weekly",
+      "subText": "Per team member",
+      "visualConcept": "Clock interface with time savings visualization, productivity metrics rising in animated charts",
+      "motionConcept": "Clock hands spin rapidly then slow, chart bars grow with elastic bounce animation",
+      "textStyle": {
+        "fontSize": 72,
+        "fontWeight": 800,
+        "color": "#39be32",
+        "position": "center"
+      },
+      "mediaUrl": "",
+      "logoUrl": ""
+    },
+    {
+      "frameStart": 1224,
+      "frameEnd": 1360,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "Call to Action",
+      "sceneType": "cta",
+      "background": "linear-gradient(45deg, rgba(57, 190, 50, 0.3), #000000)",
+      "textContent": "Start Recording Smarter",
+      "subText": "kommodo.ai",
+      "visualConcept": "Pulsing CTA button with energy particles, cursor hover effect simulation",
+      "motionConcept": "Button scales with pulse animation, particles emit from edges with random motion",
+      "textStyle": {
+        "fontSize": 64,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": "",
+      "logoUrl": ""
+    },
+    {
+      "frameStart": 1360,
+      "frameEnd": 1500,
+      "durationFrames": 140,
+      "durationSeconds": 4.67,
+      "sceneName": "Brand Outro",
+      "sceneType": "outro",
+      "background": "radial-gradient(circle at center, rgba(57, 190, 50, 0.4), #000000)",
+      "textContent": "kommodo.ai",
+      "subText": "",
+      "visualConcept": "Logo with domain URL, final green energy pulse that fills entire frame",
+      "motionConcept": "Logo appears with final scale animation, energy wave expands to screen edges",
+      "textStyle": {
+        "fontSize": 56,
+        "fontWeight": 700,
+        "color": "#39be32",
+        "position": "center"
+      },
+      "mediaUrl": "",
+      "logoUrl": ""
+    }
+  ]
+}

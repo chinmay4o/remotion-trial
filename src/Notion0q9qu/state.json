@@ -1,0 +1,326 @@
+{
+  "projectName": "Notion0q9qu",
+  "createdAt": "2026-03-02T14:54:42.580Z",
+  "updatedAt": "2026-03-02T15:05:37.233Z",
+  "currentStep": "done",
+  "steps": {
+    "scrape": {
+      "completed": true,
+      "completedAt": "2026-03-02T14:54:42.580Z"
+    },
+    "prompt": {
+      "completed": true,
+      "completedAt": "2026-03-02T14:54:42.580Z"
+    },
+    "script": {
+      "completed": true,
+      "completedAt": "2026-03-02T14:54:42.580Z"
+    },
+    "video": {
+      "completed": true,
+      "completedAt": "2026-03-02T14:56:39.488Z"
+    },
+    "register": {
+      "completed": true,
+      "completedAt": "2026-03-02T14:56:43.479Z"
+    },
+    "validate": {
+      "completed": true,
+      "completedAt": "2026-03-02T15:05:37.233Z"
+    }
+  },
+  "brandData": {
+    "url": "https://www.notion.com/",
+    "name": "Notion",
+    "tagline": "",
+    "headline": "Meet the night shift.",
+    "subheadline": "",
+    "ctaText": "Get Notion freeRequest a demo",
+    "colors": {
+      "primary": "rgb(0, 117, 222)",
+      "secondary": "rgb(69, 93, 211)",
+      "accent": "#14B8A6",
+      "background": "rgba(0, 0, 0, 0)",
+      "text": "rgba(0, 0, 0, 0.95)"
+    },
+    "features": [
+      {
+        "title": "Close dialog",
+        "description": ""
+      },
+      {
+        "title": "Triage product feedback→",
+        "description": ""
+      },
+      {
+        "title": "Resolve support tickets in Slack→",
+        "description": ""
+      },
+      {
+        "title": "Respond to security alerts faster→",
+        "description": ""
+      },
+      {
+        "title": "Automate weekly reporting→",
+        "description": ""
+      },
+      {
+        "title": "Create your own Custom Agent→",
+        "description": ""
+      }
+    ],
+    "benefits": [
+      "English (UK)English (UK)",
+      "English (US)English (US)",
+      "العربيةArabic",
+      "Français (France)French (France)",
+      "DeutschGerman",
+      "עבריתHebrew",
+      "Bahasa IndonesiaIndonesian",
+      "日本語Japanese",
+      "Português (Brasil)Portuguese (Brazil)",
+      "简体中文Simplified Chinese",
+      "Español (Latinoamérica)Spanish (Latin America)",
+      "Español (España)Spanish (Spain)"
+    ],
+    "screenshots": {
+      "hero": "/screenshots/notion-hero.png",
+      "fullPage": "/screenshots/notion-full.png",
+      "additional": [
+        "/screenshots/notion-section1.png",
+        "/screenshots/notion-section2.png",
+        "/screenshots/notion-section3.png"
+      ]
+    },
+    "logo": "/screenshots/notion-logo.svg",
+    "videos": [
+      "https://videos.ctfassets.net/spoqsaf9291f/1EL7UZIXfcqngxsNSbL8tR/a35c698ae3499345013792fe78804a38/web-homepage-hero-1920x1200_final.mp4",
+      "https://videos.ctfassets.net/spoqsaf9291f/NbFul3fpx8iFqd92FdjZb/2a0b3f2e96fdcd6623bf0f97064bfc1c/web-qa-agent-4x3_final.mp4",
+      "https://videos.ctfassets.net/spoqsaf9291f/2BBKdrJqpdkidHvMHvgIk0/0d499deb99b740aec9317472171d72e5/web-task-router-1488x1116-coloredBG_final.mp4",
+      "https://videos.ctfassets.net/spoqsaf9291f/3xpS1KlpBGIYvPV48fJVM9/484648af81f65176c36fd932dbbf3d88/web-status-reporter-4x3_final.mp4",
+      "https://videos.ctfassets.net/spoqsaf9291f/1OLb7tmvBV87BCaVvTUhsO/bf8b7aa035add8cb4482c840342aa2f6/web-create-your-own-4x3_final.mp4"
+    ],
+    "rawContent": "See this page in your preferred language.\nChange to English (UK)→\nProduct\nAI\nSolutions\nResources\nEnterprise\nPricing\nRequest a demo\nLog in\nGet Notion free\nMeet the night shift.\n\nNotion agents keep work moving 24/7. They capture knowledge, answer questions, and push projects forward—all while you sleep.\n\nGet Notion free\nRequest a demo\nPause\n\nTrusted by 98% of the Forbes Cloud 100\n\nMeet your new 24/7 AI teammates.\nCustom Agents\nNew\n\nAutomate repetitive work for your team.\n→\n\nPause\n\nQ&A agents\n\nAnswers questions instantly using knowledge you already have.\n\nTask routing agents\n\nAssigns, prioritizes, and routes tasks on its own.\n\nReporting agents\n\nSummarizes, writes, and sends reports for you.\n\nCreate your own\n\nMake a Custom Agent for any work that repeats.\n\nSee what Custom Agents can do\n \nTriage product feedback→\n \nResolve support tickets in Slack→\n \nRespond to security alerts faster→\n \nAutomate weekly reporting→\n \nCreate your own Custom Agent→\nAsk your on-demand assistants.\n \nNotion Agent\nYou assign the tasks. Notion Agent does the work.\n→\n \nEnterprise Search\nOne search for everything.\n→\n \nAI Meeting Notes\nPerfect notes, every time.\n→\nBring all your work together.\n \nDocs\nSimple and powerful.\n→\n \nKnowledge Base\nOne source of truth for teams and agents.\n→\n \nProjects\nLess tracking. More progress.\n→\nYour AI everything app.\nMore productivity. Fewer tools.\n\nBring all your tools and teams under one roof. Calculate savings below.\n\nSee pricing plans→\nAI Search\nAI Chatbot$20/user\nAI Meeting Notes\nAI Writing Assistant\nAI Email App\nAI Research\nCalendar Scheduling\nTeam Wiki$10/user\nProject Management Tool$24/user\nBasic CRM\nSite Builder\nForms\nTeam size\nMonthly savings\n$340\nAnnual savings\n$4,080\nTrusted by teams that ship.\nThere’s power in a single platform where you can do all your work. Notion is that single place.\nRead the full story→\nStreamlined workflows to reduce timelines by 3x.→\n“With Notion, every person at Ramp has an AI agent.”→\n“Notion understands that you can solve a lot of problems with one tool.”→\n“Notion has been the most powerful and impactful way to streamline our workflow.”→\n“Using the most AI‑native tools like Notion is an important competitive advantage for us.”→\nOne hub for work and AI keeps everyone informed and work flowing.→\n\nOver 100M users worldwide\n\n#1 knowledge base 3 years running (G2)\n\n#1 AI enterprise search (G2)\n\n#1 rated AI writing (G2)\n\n62% of Fortune 100\n\nOver 50% of YC companies\n\n1.4M+ community members\n\nOver 100M users worldwide\n\n#1 knowledge base 3 years running (G2)\n\n#1 AI enterprise search (G2)\n\n#1 rated AI writing (G2)\n\n62% of Fortune 100\n\nOver 50% of YC companies\n\n1.4M+ community members\n\nOver 100M users worldwide\n\n#1 knowledge base 3 years running (G2)\n\n#1 AI enterprise search (G2)\n\n#1 rated AI writing (G2)\n\n62% of Fortune 100\n\nOver 50% of YC companies\n\n1.4M+ community members\n\nTry for free.\nGet started on Notion\n\nYour AI workspace with built-in agents.\n\nDownload for Mac\nNotion Mail\n\nThe AI inbox that thinks like you.\n\nDownload\nNotion Calendar\n\nTime, scheduling, tasks—all together.\n\nDownload\n\nNotion is always at home right in your browser.\n\nEnglish (US)\nCookie settings\n© 2026 Notion Labs, Inc.\n\nCompany\n\nAbout us\nCareers\nSecurity\nStatus\nTerms & privacy\nYour privacy rights\n\nDownload\n\niOS & Android\nMac & Windows\nMail\nCalendar\nWeb Clipper\n\nResources\n\nHelp center\nPricing\nBlog\nCommunity\nIntegrations\nTemplates\nPartner programs\n\nNotion for\n\nEnterprise\nSmall business\nPersonal\nExplore more→"
+  },
+  "refinedPrompt": "Notion is the revolutionary AI-powered workspace platform that introduces \"the night shift\" - a suite of autonomous AI agents that work 24/7 to transform how teams manage projects, knowledge, and workflows by seamlessly integrating docs, databases, project management, and intelligent automation into one unified ecosystem. This comprehensive SaaS solution empowers businesses, startups, and enterprise teams (trusted by 98% of the Forbes Cloud 100) to eliminate tool sprawl and boost productivity through custom agents that triage product feedback automatically, resolve support tickets directly in Slack, respond to security alerts with lightning speed, automate weekly reporting cycles, and allow users to create personalized custom agents for any repetitive work - all while leveraging Q&A agents that instantly answer questions using existing knowledge, task routing agents that autonomously assign and prioritize work, and reporting agents that summarize and distribute insights. Notion solves the critical problem of fragmented workflows and information silos by serving as the single source of truth where teams can collaborate on documents, manage projects with less tracking and more progress, maintain comprehensive knowledge bases, conduct AI-powered searches across all content, and generate perfect meeting notes automatically, ultimately saving teams up to $4,080 annually by replacing multiple expensive tools with one intelligent platform that keeps work moving forward even while you sleep, all enhanced by the brand's signature deep blue (rgb(0, 117, 222)) visual identity that should flow through video backgrounds as sophisticated gradient glows and layered depth effects.",
+  "script": {
+    "brandName": "Notion",
+    "totalFrames": 330,
+    "totalDuration": 11,
+    "fps": 30,
+    "creativeDirection": "A cinematic journey from day to night showcasing AI agents taking over work. Deep blue gradient flows throughout with sophisticated layered depth effects. Each scene builds the narrative of autonomous productivity.",
+    "frames": [
+      {
+        "frameStart": 0,
+        "frameEnd": 30,
+        "durationFrames": 30,
+        "durationSeconds": 1,
+        "sceneName": "Night Shift Hook",
+        "sceneType": "hook",
+        "background": "linear-gradient(135deg, #000814 0%, #001d3d 50%, #0057de 100%)",
+        "textContent": "Meet The Night Shift",
+        "subText": "",
+        "visualConcept": "Dark blue gradient with subtle city skyline silhouette fading in, clock showing nighttime",
+        "motionConcept": "Text slides up with gentle glow effect, background gradient shifts deeper",
+        "textStyle": {
+          "fontSize": 72,
+          "fontWeight": 700,
+          "color": "#ffffff",
+          "position": "center"
+        }
+      },
+      {
+        "frameStart": 30,
+        "frameEnd": 60,
+        "durationFrames": 30,
+        "durationSeconds": 1,
+        "sceneName": "Work Never Stops Problem",
+        "sceneType": "problem",
+        "background": "linear-gradient(45deg, #1a1a2e 0%, #16213e 50%, #0057de 100%)",
+        "textContent": "Work Never Stops",
+        "subText": "But your team does",
+        "visualConcept": "Clock ticking past midnight, scattered task icons floating in dark space",
+        "motionConcept": "Clock hands spinning, task icons fade in and out representing unfinished work",
+        "textStyle": {
+          "fontSize": 64,
+          "fontWeight": 600,
+          "color": "#e8f4fd",
+          "position": "center"
+        }
+      },
+      {
+        "frameStart": 60,
+        "frameEnd": 90,
+        "durationFrames": 30,
+        "durationSeconds": 1,
+        "sceneName": "AI Agent Revolution",
+        "sceneType": "solution",
+        "background": "linear-gradient(180deg, #001122 0%, #0057de 60%, #00aaff 100%)",
+        "textContent": "AI Agents Work",
+        "subText": "While you sleep",
+        "visualConcept": "Glowing AI agent icons materializing in a network formation, pulsing with blue energy",
+        "motionConcept": "Agent icons scale up with spring physics, connecting lines draw between them",
+        "textStyle": {
+          "fontSize": 68,
+          "fontWeight": 700,
+          "color": "#ffffff",
+          "position": "center"
+        }
+      },
+      {
+        "frameStart": 90,
+        "frameEnd": 120,
+        "durationFrames": 30,
+        "durationSeconds": 1,
+        "sceneName": "Triage Feature",
+        "sceneType": "feature",
+        "background": "linear-gradient(225deg, #0d1b2a 0%, #0057de 40%, #415a77 100%)",
+        "textContent": "Triage Product Feedback",
+        "subText": "Automatically organize and prioritize",
+        "visualConcept": "Feedback bubbles flowing into organized columns, sorting themselves by priority",
+        "motionConcept": "Feedback items animate from chaos to organized grid, color-coding by importance",
+        "textStyle": {
+          "fontSize": 48,
+          "fontWeight": 600,
+          "color": "#ffffff",
+          "position": "center"
+        }
+      },
+      {
+        "frameStart": 120,
+        "frameEnd": 150,
+        "durationFrames": 30,
+        "durationSeconds": 1,
+        "sceneName": "Slack Integration",
+        "sceneType": "feature",
+        "background": "linear-gradient(315deg, #001845 0%, #0057de 50%, #023e8a 100%)",
+        "textContent": "Resolve Support Tickets",
+        "subText": "Directly in Slack",
+        "visualConcept": "Slack interface with tickets being automatically resolved, checkmarks appearing",
+        "motionConcept": "Tickets slide in from right, AI agent icon appears, tickets transform to resolved state",
+        "textStyle": {
+          "fontSize": 48,
+          "fontWeight": 600,
+          "color": "#ffffff",
+          "position": "center"
+        }
+      },
+      {
+        "frameStart": 150,
+        "frameEnd": 180,
+        "durationFrames": 30,
+        "durationSeconds": 1,
+        "sceneName": "Security Response",
+        "sceneType": "feature",
+        "background": "linear-gradient(90deg, #0a0a23 0%, #0057de 30%, #ff006e 70%, #0057de 100%)",
+        "textContent": "Lightning Fast Security",
+        "subText": "Instant alert response",
+        "visualConcept": "Security shields materializing around data nodes, warning signals being neutralized",
+        "motionConcept": "Alert icons pulse red, then blue shield expands to cover them, color shifts to safe green",
+        "textStyle": {
+          "fontSize": 48,
+          "fontWeight": 700,
+          "color": "#ffffff",
+          "position": "center"
+        }
+      },
+      {
+        "frameStart": 180,
+        "frameEnd": 210,
+        "durationFrames": 30,
+        "durationSeconds": 1,
+        "sceneName": "Reporting Automation",
+        "sceneType": "feature",
+        "background": "linear-gradient(135deg, #03045e 0%, #0057de 40%, #90e0ef 100%)",
+        "textContent": "Automate Weekly Reports",
+        "subText": "Perfect summaries, zero effort",
+        "visualConcept": "Charts and graphs assembling themselves into polished report layout",
+        "motionConcept": "Data points fly in to form charts, report sections slide into place with smooth transitions",
+        "textStyle": {
+          "fontSize": 48,
+          "fontWeight": 600,
+          "color": "#ffffff",
+          "position": "center"
+        }
+      },
+      {
+        "frameStart": 210,
+        "frameEnd": 240,
+        "durationFrames": 30,
+        "durationSeconds": 1,
+        "sceneName": "Custom Agents",
+        "sceneType": "feature",
+        "background": "linear-gradient(270deg, #001122 0%, #0057de 50%, #7209b7 100%)",
+        "textContent": "Create Custom Agents",
+        "subText": "For any repetitive task",
+        "visualConcept": "User building an AI agent with drag-and-drop components, agent comes to life",
+        "motionConcept": "Building blocks snap together, completed agent glows and starts working autonomously",
+        "textStyle": {
+          "fontSize": 48,
+          "fontWeight": 600,
+          "color": "#ffffff",
+          "position": "center"
+        }
+      },
+      {
+        "frameStart": 240,
+        "frameEnd": 270,
+        "durationFrames": 30,
+        "durationSeconds": 1,
+        "sceneName": "Unified Workspace",
+        "sceneType": "solution",
+        "background": "linear-gradient(180deg, #000814 0%, #0057de 60%, #48cae4 100%)",
+        "textContent": "One Intelligent Workspace",
+        "subText": "Docs, databases, projects unified",
+        "visualConcept": "Multiple tool icons merging into single Notion interface, everything connecting seamlessly",
+        "motionConcept": "Scattered tools converge toward center, morphing into unified Notion workspace",
+        "textStyle": {
+          "fontSize": 52,
+          "fontWeight": 700,
+          "color": "#ffffff",
+          "position": "center"
+        },
+        "mediaUrl": "/screenshots/notion-hero.png"
+      },
+      {
+        "frameStart": 270,
+        "frameEnd": 300,
+        "durationFrames": 30,
+        "durationSeconds": 1,
+        "sceneName": "Trust Proof",
+        "sceneType": "proof",
+        "background": "linear-gradient(45deg, #001d3d 0%, #0057de 40%, #0077b6 100%)",
+        "textContent": "Trusted By Forbes",
+        "subText": "98% of Cloud 100 companies",
+        "visualConcept": "Forbes Cloud 100 badge with 98% statistic prominently displayed, company logos flowing past",
+        "motionConcept": "Badge scales up with authority, percentage counter animates from 0 to 98%",
+        "textStyle": {
+          "fontSize": 56,
+          "fontWeight": 700,
+          "color": "#ffffff",
+          "position": "center"
+        }
+      },
+      {
+        "frameStart": 300,
+        "frameEnd": 330,
+        "durationFrames": 30,
+        "durationSeconds": 1,
+        "sceneName": "Brand Outro",
+        "sceneType": "outro",
+        "background": "linear-gradient(135deg, #000814 0%, #001d3d 30%, #0057de 70%, #023e8a 100%)",
+        "textContent": "Notion",
+        "subText": "Work never stops. Now neither do you.",
+        "visualConcept": "Clean Notion logo with sophisticated depth effects, URL subtitle",
+        "motionConcept": "Logo fades in with elegant scale animation, tagline appears with subtle glow",
+        "textStyle": {
+          "fontSize": 84,
+          "fontWeight": 800,
+          "color": "#ffffff",
+          "position": "center"
+        },
+        "logoUrl": "/screenshots/notion-logo.svg"
+      }
+    ]
+  }
+}

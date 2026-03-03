@@ -1,0 +1,240 @@
+{
+  "brandName": "LMS Software for Customer Education & Training",
+  "totalFrames": 1500,
+  "totalDuration": 50,
+  "fps": 30,
+  "creativeDirection": "Dynamic learning-focused visual narrative with deep blue accents, animated educational elements, and seamless flow between problem-solution-proof storytelling",
+  "frames": [
+    {
+      "frameStart": 0,
+      "frameEnd": 136,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "Learning Revolution Hook",
+      "sceneType": "hook",
+      "background": "linear-gradient(135deg, #001a3d 0%, #0065cc 50%, #004499 100%)",
+      "textContent": "Learning That Lives Everywhere",
+      "subText": "Transform customer education into revenue",
+      "visualConcept": "Floating interconnected learning nodes expanding across the frame with pulsing connections",
+      "motionConcept": "Nodes materialize with spring physics, text emerges with scale and opacity interpolation",
+      "textStyle": {
+        "fontSize": 48,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": null,
+      "logoUrl": null
+    },
+    {
+      "frameStart": 136,
+      "frameEnd": 272,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "Training Cost Problem",
+      "sceneType": "problem",
+      "background": "linear-gradient(45deg, #2c2c2c 0%, #1a1a1a 100%)",
+      "textContent": "Training Drains Your Budget",
+      "subText": "One-to-one sessions and static videos don't scale",
+      "visualConcept": "Declining graph with dollar signs falling, broken video play buttons scattered",
+      "motionConcept": "Graph animates downward with easing, money symbols cascade with gravity physics",
+      "textStyle": {
+        "fontSize": 44,
+        "fontWeight": 600,
+        "color": "#ff6b6b",
+        "position": "center"
+      },
+      "mediaUrl": null,
+      "logoUrl": null
+    },
+    {
+      "frameStart": 272,
+      "frameEnd": 408,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "LMS Solution Introduction",
+      "sceneType": "solution",
+      "background": "linear-gradient(135deg, #0065cc 0%, #004499 50%, #001a3d 100%)",
+      "textContent": "Take Control Of Learning",
+      "subText": "Customizable academies that integrate everywhere",
+      "visualConcept": "Command dashboard with learning paths branching outward, integration icons orbiting",
+      "motionConcept": "Dashboard slides in from left, paths draw themselves with SVG animation, icons orbit smoothly",
+      "textStyle": {
+        "fontSize": 46,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": null,
+      "logoUrl": null
+    },
+    {
+      "frameStart": 408,
+      "frameEnd": 544,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "Revenue Generation Value",
+      "sceneType": "feature",
+      "background": "linear-gradient(45deg, #00a86b 0%, #0065cc 100%)",
+      "textContent": "Turn Training Into Profit",
+      "subText": "Subscriptions, certifications, and course sales",
+      "visualConcept": "Growing revenue chart with learning certificates transforming into dollar symbols",
+      "motionConcept": "Chart bars grow with spring animation, certificates morph smoothly into currency icons",
+      "textStyle": {
+        "fontSize": 44,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": null,
+      "logoUrl": null
+    },
+    {
+      "frameStart": 544,
+      "frameEnd": 680,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "Personalized Learning Paths",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #667eea 0%, #0065cc 100%)",
+      "textContent": "Dynamic Learning Journeys",
+      "subText": "Microlearning, courses, live sessions, certifications",
+      "visualConcept": "Branching pathway with different learning modules as interactive waypoints",
+      "motionConcept": "Path draws progressively, modules pop in with staggered timing and bounce effects",
+      "textStyle": {
+        "fontSize": 42,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": null,
+      "logoUrl": null
+    },
+    {
+      "frameStart": 680,
+      "frameEnd": 816,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "Integration Everywhere",
+      "sceneType": "feature",
+      "background": "linear-gradient(45deg, #0065cc 0%, #764ba2 100%)",
+      "textContent": "Integrate With Everything",
+      "subText": "Salesforce, payment processors, your existing tools",
+      "visualConcept": "Network of connected platform logos with data flowing between them",
+      "motionConcept": "Logos arrange in orbit, connection lines draw with electrical pulse effects",
+      "textStyle": {
+        "fontSize": 44,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": null,
+      "logoUrl": null
+    },
+    {
+      "frameStart": 816,
+      "frameEnd": 952,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "Platform Demo",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #f093fb 0%, #0065cc 100%)",
+      "textContent": "See It In Action",
+      "subText": null,
+      "visualConcept": "Hero screenshot of Skilljar interface with animated highlights and callouts",
+      "motionConcept": "Screenshot fades in, UI elements highlight sequentially with glow effects",
+      "textStyle": {
+        "fontSize": 48,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": "/screenshots/skilljar-hero.png",
+      "logoUrl": null
+    },
+    {
+      "frameStart": 952,
+      "frameEnd": 1088,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "ROI Analytics",
+      "sceneType": "feature",
+      "background": "linear-gradient(45deg, #0065cc 0%, #4ecdc4 100%)",
+      "textContent": "Measure Real ROI",
+      "subText": "Connect learning to business outcomes",
+      "visualConcept": "Dashboard with rising metrics, NPS scores, and revenue graphs interconnected",
+      "motionConcept": "Metrics counter up with typewriter effect, graphs animate upward with easing",
+      "textStyle": {
+        "fontSize": 46,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": null,
+      "logoUrl": null
+    },
+    {
+      "frameStart": 1088,
+      "frameEnd": 1224,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "Success Stories Proof",
+      "sceneType": "proof",
+      "background": "linear-gradient(135deg, #667eea 0%, #0065cc 100%)",
+      "textContent": "Proven Results Delivered",
+      "subText": "Egnyte: 2x faster • Asana: +19 NPS • Smartsheet: $1M+ revenue",
+      "visualConcept": "Company logos with animated success metrics floating around them",
+      "motionConcept": "Logos scale in with spring physics, metrics count up with staggered timing",
+      "textStyle": {
+        "fontSize": 42,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": null,
+      "logoUrl": null
+    },
+    {
+      "frameStart": 1224,
+      "frameEnd": 1360,
+      "durationFrames": 136,
+      "durationSeconds": 4.53,
+      "sceneName": "Call to Action",
+      "sceneType": "cta",
+      "background": "linear-gradient(45deg, #ff6b6b 0%, #0065cc 100%)",
+      "textContent": "Start Your Learning Revolution",
+      "subText": "Transform training into your competitive advantage",
+      "visualConcept": "Pulsing CTA button with energy radiating outward, rocket ship launching upward",
+      "motionConcept": "Button pulses rhythmically, energy waves expand concentrically, rocket trails sparkles",
+      "textStyle": {
+        "fontSize": 44,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": null,
+      "logoUrl": null
+    },
+    {
+      "frameStart": 1360,
+      "frameEnd": 1500,
+      "durationFrames": 140,
+      "durationSeconds": 4.67,
+      "sceneName": "Brand Finale",
+      "sceneType": "outro",
+      "background": "linear-gradient(135deg, #0065cc 0%, #001a3d 100%)",
+      "textContent": "LMS Software for Customer Education & Training",
+      "subText": "skilljar.com",
+      "visualConcept": "Skilljar logo prominently displayed with subtle particle effects and brand colors",
+      "motionConcept": "Logo fades in with elegant scale animation, particles drift gently, URL appears below",
+      "textStyle": {
+        "fontSize": 36,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": null,
+      "logoUrl": "/screenshots/skilljar-logo.svg"
+    }
+  ]
+}

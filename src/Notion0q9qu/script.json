@@ -1,0 +1,220 @@
+{
+  "brandName": "Notion",
+  "totalFrames": 330,
+  "totalDuration": 11,
+  "fps": 30,
+  "creativeDirection": "A cinematic journey from day to night showcasing AI agents taking over work. Deep blue gradient flows throughout with sophisticated layered depth effects. Each scene builds the narrative of autonomous productivity.",
+  "frames": [
+    {
+      "frameStart": 0,
+      "frameEnd": 30,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Night Shift Hook",
+      "sceneType": "hook",
+      "background": "linear-gradient(135deg, #000814 0%, #001d3d 50%, #0057de 100%)",
+      "textContent": "Meet The Night Shift",
+      "subText": "",
+      "visualConcept": "Dark blue gradient with subtle city skyline silhouette fading in, clock showing nighttime",
+      "motionConcept": "Text slides up with gentle glow effect, background gradient shifts deeper",
+      "textStyle": {
+        "fontSize": 72,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 30,
+      "frameEnd": 60,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Work Never Stops Problem",
+      "sceneType": "problem",
+      "background": "linear-gradient(45deg, #1a1a2e 0%, #16213e 50%, #0057de 100%)",
+      "textContent": "Work Never Stops",
+      "subText": "But your team does",
+      "visualConcept": "Clock ticking past midnight, scattered task icons floating in dark space",
+      "motionConcept": "Clock hands spinning, task icons fade in and out representing unfinished work",
+      "textStyle": {
+        "fontSize": 64,
+        "fontWeight": 600,
+        "color": "#e8f4fd",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 60,
+      "frameEnd": 90,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "AI Agent Revolution",
+      "sceneType": "solution",
+      "background": "linear-gradient(180deg, #001122 0%, #0057de 60%, #00aaff 100%)",
+      "textContent": "AI Agents Work",
+      "subText": "While you sleep",
+      "visualConcept": "Glowing AI agent icons materializing in a network formation, pulsing with blue energy",
+      "motionConcept": "Agent icons scale up with spring physics, connecting lines draw between them",
+      "textStyle": {
+        "fontSize": 68,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 90,
+      "frameEnd": 120,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Triage Feature",
+      "sceneType": "feature",
+      "background": "linear-gradient(225deg, #0d1b2a 0%, #0057de 40%, #415a77 100%)",
+      "textContent": "Triage Product Feedback",
+      "subText": "Automatically organize and prioritize",
+      "visualConcept": "Feedback bubbles flowing into organized columns, sorting themselves by priority",
+      "motionConcept": "Feedback items animate from chaos to organized grid, color-coding by importance",
+      "textStyle": {
+        "fontSize": 48,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 120,
+      "frameEnd": 150,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Slack Integration",
+      "sceneType": "feature",
+      "background": "linear-gradient(315deg, #001845 0%, #0057de 50%, #023e8a 100%)",
+      "textContent": "Resolve Support Tickets",
+      "subText": "Directly in Slack",
+      "visualConcept": "Slack interface with tickets being automatically resolved, checkmarks appearing",
+      "motionConcept": "Tickets slide in from right, AI agent icon appears, tickets transform to resolved state",
+      "textStyle": {
+        "fontSize": 48,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 150,
+      "frameEnd": 180,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Security Response",
+      "sceneType": "feature",
+      "background": "linear-gradient(90deg, #0a0a23 0%, #0057de 30%, #ff006e 70%, #0057de 100%)",
+      "textContent": "Lightning Fast Security",
+      "subText": "Instant alert response",
+      "visualConcept": "Security shields materializing around data nodes, warning signals being neutralized",
+      "motionConcept": "Alert icons pulse red, then blue shield expands to cover them, color shifts to safe green",
+      "textStyle": {
+        "fontSize": 48,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 180,
+      "frameEnd": 210,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Reporting Automation",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #03045e 0%, #0057de 40%, #90e0ef 100%)",
+      "textContent": "Automate Weekly Reports",
+      "subText": "Perfect summaries, zero effort",
+      "visualConcept": "Charts and graphs assembling themselves into polished report layout",
+      "motionConcept": "Data points fly in to form charts, report sections slide into place with smooth transitions",
+      "textStyle": {
+        "fontSize": 48,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 210,
+      "frameEnd": 240,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Custom Agents",
+      "sceneType": "feature",
+      "background": "linear-gradient(270deg, #001122 0%, #0057de 50%, #7209b7 100%)",
+      "textContent": "Create Custom Agents",
+      "subText": "For any repetitive task",
+      "visualConcept": "User building an AI agent with drag-and-drop components, agent comes to life",
+      "motionConcept": "Building blocks snap together, completed agent glows and starts working autonomously",
+      "textStyle": {
+        "fontSize": 48,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 240,
+      "frameEnd": 270,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Unified Workspace",
+      "sceneType": "solution",
+      "background": "linear-gradient(180deg, #000814 0%, #0057de 60%, #48cae4 100%)",
+      "textContent": "One Intelligent Workspace",
+      "subText": "Docs, databases, projects unified",
+      "visualConcept": "Multiple tool icons merging into single Notion interface, everything connecting seamlessly",
+      "motionConcept": "Scattered tools converge toward center, morphing into unified Notion workspace",
+      "textStyle": {
+        "fontSize": 52,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "mediaUrl": "/screenshots/notion-hero.png"
+    },
+    {
+      "frameStart": 270,
+      "frameEnd": 300,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Trust Proof",
+      "sceneType": "proof",
+      "background": "linear-gradient(45deg, #001d3d 0%, #0057de 40%, #0077b6 100%)",
+      "textContent": "Trusted By Forbes",
+      "subText": "98% of Cloud 100 companies",
+      "visualConcept": "Forbes Cloud 100 badge with 98% statistic prominently displayed, company logos flowing past",
+      "motionConcept": "Badge scales up with authority, percentage counter animates from 0 to 98%",
+      "textStyle": {
+        "fontSize": 56,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 300,
+      "frameEnd": 330,
+      "durationFrames": 30,
+      "durationSeconds": 1,
+      "sceneName": "Brand Outro",
+      "sceneType": "outro",
+      "background": "linear-gradient(135deg, #000814 0%, #001d3d 30%, #0057de 70%, #023e8a 100%)",
+      "textContent": "Notion",
+      "subText": "Work never stops. Now neither do you.",
+      "visualConcept": "Clean Notion logo with sophisticated depth effects, URL subtitle",
+      "motionConcept": "Logo fades in with elegant scale animation, tagline appears with subtle glow",
+      "textStyle": {
+        "fontSize": 84,
+        "fontWeight": 800,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "logoUrl": "/screenshots/notion-logo.svg"
+    }
+  ]
+}

@@ -1,0 +1,1302 @@
+
+================================================================================
+ASSET PATHS (IMPORTANT)
+================================================================================
+This project's assets are located at: public/Skilljaryh9pk/
+Use staticFile() with the project folder prefix:
+
+- Hero screenshot: staticFile('Skilljaryh9pk/hero.png')
+- Logo: staticFile('Skilljaryh9pk/logo.png')
+
+Example usage in Scene 3:
+<Img src={staticFile('Skilljaryh9pk/hero.png')} style={{ width: 800 }} />
+
+# Video Generation Prompt Template V4
+# Premium SaaS Launch Videos with Cinematic Quality
+# Version: 4.0 - Scene-by-Scene Technical Specifications
+
+================================================================================
+ASSET PATHS
+================================================================================
+
+Use staticFile() with the project folder prefix:
+- Hero screenshot: staticFile('Skilljaryh9pk/hero.png')
+- Logo: staticFile('Skilljaryh9pk/logo.png')
+
+================================================================================
+PROJECT CONTEXT
+================================================================================
+
+Brand: Skilljar
+Product: Learning that lives everywhere
+Website: https://www.skilljar.com/
+
+## AI REFINED PROMPT (Product Brief):
+Skilljar is the external Learning Management System that transforms customer education from a cost center into a revenue driver by powering customizable learning academies that live everywhere your customers are - from dedicated portals to in-app experiences and community platforms. Built specifically for SaaS companies and enterprises who need to scale customer onboarding, product adoption, and retention beyond traditional one-to-one training methods, Skilljar enables organizations to take complete control of the learner journey through dynamic, personalized learning paths that blend quick tips, comprehensive courses, live sessions, and certification programs to inspire discovery and expertise development. The platform solves the critical challenge of turning customer education into measurable business value by offering flexible monetization options including course subscriptions, à-la-carte purchases, credit systems, and paid certifications integrated seamlessly with Salesforce and payment processors, while providing robust analytics that directly connect training engagement to tangible outcomes like NPS improvements, faster time-to-value, increased product adoption, and enhanced customer retention. Companies like Egnyte, Asana, and Smartsheet leverage Skilljar's comprehensive suite to deliver scalable learning programs that have generated over $1M in training revenue, achieved 2x faster time-to-value, and driven +19 point NPS improvements, all while maintaining complete brand control through customizable academies that feel authentically theirs rather than generic LMS experiences, with the platform's signature deep blue (rgb(0, 101, 204)) brand presence subtly reinforcing trust and professionalism throughout every customer touchpoint.
+## GENERATED SCRIPT (11 Scenes):
+```json
+{
+  "brand": {
+    "name": "Skilljar",
+    "primary": "rgb(0, 101, 204)",
+    "secondary": "rgba(255, 255, 255, 0.75)",
+    "dark": "#0a0a0f",
+    "url": "https://www.skilljar.com/",
+    "tagline": ""
+  },
+  "video": {
+    "duration": 50,
+    "fps": 30,
+    "totalFrames": 1500
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Learning Revolution Hook",
+      "type": "hook",
+      "duration": 136,
+      "headline": "Learning That Lives Everywhere",
+      "subtitle": "Transform customer education into revenue",
+      "svgConcept": "Floating interconnected learning nodes expanding across the frame with pulsing connections",
+      "background": "default"
+    },
+    {
+      "id": 2,
+      "name": "Training Cost Problem",
+      "type": "problem",
+      "duration": 136,
+      "headline": "Training Drains Your Budget",
+      "subtitle": "One-to-one sessions and static videos don't scale",
+      "svgConcept": "Declining graph with dollar signs falling, broken video play buttons scattered",
+      "background": "default"
+    },
+    {
+      "id": 3,
+      "name": "LMS Solution Introduction",
+      "type": "solution",
+      "duration": 136,
+      "headline": "Take Control Of Learning",
+      "subtitle": "Customizable academies that integrate everywhere",
+      "svgConcept": "Command dashboard with learning paths branching outward, integration icons orbiting",
+      "background": "default"
+    },
+    {
+      "id": 4,
+      "name": "Revenue Generation Value",
+      "type": "feature",
+      "duration": 136,
+      "headline": "Turn Training Into Profit",
+      "subtitle": "Subscriptions, certifications, and course sales",
+      "svgConcept": "Growing revenue chart with learning certificates transforming into dollar symbols",
+      "background": "default"
+    },
+    {
+      "id": 5,
+      "name": "Personalized Learning Paths",
+      "type": "feature",
+      "duration": 136,
+      "headline": "Dynamic Learning Journeys",
+      "subtitle": "Microlearning, courses, live sessions, certifications",
+      "svgConcept": "Branching pathway with different learning modules as interactive waypoints",
+      "background": "default"
+    },
+    {
+      "id": 6,
+      "name": "Integration Everywhere",
+      "type": "feature",
+      "duration": 136,
+      "headline": "Integrate With Everything",
+      "subtitle": "Salesforce, payment processors, your existing tools",
+      "svgConcept": "Network of connected platform logos with data flowing between them",
+      "background": "default"
+    },
+    {
+      "id": 7,
+      "name": "Platform Demo",
+      "type": "feature",
+      "duration": 136,
+      "headline": "See It In Action",
+      "subtitle": "",
+      "svgConcept": "Hero screenshot of Skilljar interface with animated highlights and callouts",
+      "background": "default"
+    },
+    {
+      "id": 8,
+      "name": "ROI Analytics",
+      "type": "feature",
+      "duration": 136,
+      "headline": "Measure Real ROI",
+      "subtitle": "Connect learning to business outcomes",
+      "svgConcept": "Dashboard with rising metrics, NPS scores, and revenue graphs interconnected",
+      "background": "default"
+    },
+    {
+      "id": 9,
+      "name": "Success Stories Proof",
+      "type": "proof",
+      "duration": 136,
+      "headline": "Proven Results Delivered",
+      "subtitle": "Egnyte: 2x faster • Asana: +19 NPS • Smartsheet: $1M+ revenue",
+      "svgConcept": "Company logos with animated success metrics floating around them",
+      "background": "default"
+    },
+    {
+      "id": 10,
+      "name": "Call to Action",
+      "type": "cta",
+      "duration": 136,
+      "headline": "Start Your Learning Revolution",
+      "subtitle": "Transform training into your competitive advantage",
+      "svgConcept": "Pulsing CTA button with energy radiating outward, rocket ship launching upward",
+      "background": "default"
+    },
+    {
+      "id": 11,
+      "name": "Brand Finale",
+      "type": "outro",
+      "duration": 140,
+      "headline": "LMS Software for Customer Education & Training",
+      "subtitle": "skilljar.com",
+      "svgConcept": "Skilljar logo prominently displayed with subtle particle effects and brand colors",
+      "background": "default"
+    }
+  ]
+}
+```
+
+================================================================================
+CRITICAL: UNDERSTAND THE PRODUCT FIRST
+================================================================================
+
+Before writing ANY script, you MUST:
+
+1. **Identify the CORE product** - What is the main thing they sell?
+   - NOT a feature or tagline
+   - The actual product name and category
+
+2. **Identify the PRIMARY value** - What transformation do users get?
+   - Before: [pain state]
+   - After: [desired state]
+
+3. **Identify the TARGET audience** - Who is this for?
+   - Role/job title
+   - Industry
+   - Pain points
+
+ONLY after understanding these, write the 11-scene script.
+
+================================================================================
+VIDEO SPECIFICATIONS
+================================================================================
+
+- Duration: 50 seconds (1500 frames @ 30fps)
+- Resolution: 1920x1080 (Full HD)
+- Scenes: Exactly 11 scenes, ~136 frames each
+- Font: DM Sans (weights: 400, 500, 600, 700, 800)
+
+================================================================================
+PREMIUM BACKGROUND SYSTEM (USED THROUGHOUT)
+================================================================================
+
+The background is NOT plain black. It's a living, breathing canvas with:
+
+```typescript
+const PremiumBackground: React.FC = () => {
+    const frame = useCurrentFrame();
+
+    // Animated gradient position
+    const gradientX = 30 + Math.sin(frame * 0.008) * 10;
+    const gradientY = 30 + Math.cos(frame * 0.006) * 10;
+
+    return (
+        <AbsoluteFill style={{ backgroundColor: '#0a0a0f' }}>
+            {/* Primary gradient orb - brand color */}
+            <div style={{
+                position: 'absolute',
+                width: '120%',
+                height: '120%',
+                left: '-10%',
+                top: '-10%',
+                background: `radial-gradient(ellipse at ${gradientX}% ${gradientY}%,
+                    rgba(99, 102, 241, 0.15) 0%,
+                    rgba(99, 102, 241, 0.05) 30%,
+                    transparent 60%)`,
+                filter: 'blur(40px)',
+            }} />
+
+            {/* Secondary gradient orb - accent color */}
+            <div style={{
+                position: 'absolute',
+                width: '100%',
+                height: '100%',
+                background: `radial-gradient(ellipse at ${70 - gradientX * 0.5}% ${80 - gradientY * 0.5}%,
+                    rgba(236, 72, 153, 0.1) 0%,
+                    transparent 50%)`,
+                filter: 'blur(60px)',
+            }} />
+
+            {/* Subtle noise texture overlay */}
+            <div style={{
+                position: 'absolute',
+                inset: 0,
+                opacity: 0.03,
+                backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+            }} />
+
+            {/* Flowing horizontal lines */}
+            <svg style={{ position: 'absolute', inset: 0, opacity: 0.1 }}>
+                {[0, 1, 2, 3, 4].map(i => {
+                    const y = 200 + i * 180;
+                    const wave = Math.sin(frame * 0.02 + i) * 30;
+                    return (
+                        <path
+                            key={i}
+                            d={`M -100 ${y + wave} Q 480 ${y + wave + 50} 960 ${y + wave} Q 1440 ${y + wave - 50} 2020 ${y + wave}`}
+                            stroke="rgba(255,255,255,0.3)"
+                            strokeWidth="1"
+                            fill="none"
+                            strokeDasharray="8 16"
+                            strokeDashoffset={-frame * 0.5}
+                        />
+                    );
+                })}
+            </svg>
+        </AbsoluteFill>
+    );
+};
+```
+
+This background PERSISTS through all scenes, creating visual continuity.
+
+================================================================================
+SCENE 1: HOOK (frames 0-136)
+================================================================================
+
+**Purpose**: Grab attention with a bold statement about their pain point.
+
+**Visual Specification**:
+- Start with entire frame BLURRED (filter: blur(20px))
+- Over frames 0-30, UNBLUR to sharp (blur: 20px → 0px)
+- Headline fades in from frames 15-40 with slight upward motion (translateY: 30px → 0px)
+- Subtitle fades in from frames 35-55
+- SVG animation starts at frame 40, completes by frame 100
+- From frames 110-136, all content fades to 70% opacity (preparing for next scene)
+
+**Headline Style**:
+- Font size: 72px
+- Font weight: 800
+- Color: #ffffff
+- Text should be a PROVOCATIVE QUESTION or BOLD CLAIM about their problem
+- Example: "Your Team Loses 10 Hours Every Week"
+- NOT the product name, NOT a feature
+
+**SVG Animation**:
+Create an animation that VISUALIZES the problem. For productivity tools:
+- Scattered documents flying apart
+- Clock hands spinning chaotically
+- Multiple notification bells ringing
+
+```typescript
+const Scene1Hook: React.FC<{ duration: number }> = ({ duration }) => {
+    const frame = useCurrentFrame();
+
+    // Blur intro effect
+    const blur = interpolate(frame, [0, 30], [20, 0], { extrapolateRight: 'clamp' });
+
+    // Text animations
+    const headlineOpacity = interpolate(frame, [15, 40], [0, 1], { extrapolateRight: 'clamp' });
+    const headlineY = interpolate(frame, [15, 40], [30, 0], { extrapolateRight: 'clamp' });
+    const subtitleOpacity = interpolate(frame, [35, 55], [0, 1], { extrapolateRight: 'clamp' });
+
+    // Exit fade
+    const exitOpacity = interpolate(frame, [duration - 26, duration], [1, 0.7], { extrapolateLeft: 'clamp' });
+
+    return (
+        <AbsoluteFill style={{ filter: `blur(${blur}px)` }}>
+            <PremiumBackground />
+
+            <div style={{
+                position: 'absolute',
+                inset: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                opacity: exitOpacity,
+            }}>
+                <h1 style={{
+                    fontSize: 72,
+                    fontWeight: 800,
+                    color: '#ffffff',
+                    textAlign: 'center',
+                    opacity: headlineOpacity,
+                    transform: `translateY(${headlineY}px)`,
+                    maxWidth: 1000,
+                }}>
+                    Your Team Loses 10 Hours Every Week
+                </h1>
+
+                <p style={{
+                    fontSize: 32,
+                    fontWeight: 400,
+                    color: 'rgba(255,255,255,0.6)',
+                    marginTop: 20,
+                    opacity: subtitleOpacity,
+                }}>
+                    To scattered tools, lost context, and endless searching
+                </p>
+
+                <div style={{ marginTop: 60 }}>
+                    <ChaosSVG frame={frame} />
+                </div>
+            </div>
+        </AbsoluteFill>
+    );
+};
+
+// SVG showing chaos/problem
+const ChaosSVG: React.FC<{ frame: number }> = ({ frame }) => {
+    const animationStart = 40;
+    const progress = interpolate(frame, [animationStart, animationStart + 60], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    return (
+        <svg width="500" height="300" viewBox="0 0 500 300">
+            {/* Scattered documents flying apart */}
+            {[0, 1, 2, 3, 4].map(i => {
+                const angle = (i * 72) * Math.PI / 180;
+                const distance = progress * 80;
+                const x = 250 + Math.cos(angle) * distance;
+                const y = 150 + Math.sin(angle) * distance;
+                const rotation = progress * (i % 2 === 0 ? 30 : -30);
+                const opacity = 0.3 + (1 - progress) * 0.5;
+
+                return (
+                    <g key={i} transform={`translate(${x}, ${y}) rotate(${rotation})`}>
+                        <rect
+                            x="-25" y="-35"
+                            width="50" height="70"
+                            rx="4"
+                            fill="none"
+                            stroke="rgba(255,255,255,0.5)"
+                            strokeWidth="2"
+                            opacity={opacity}
+                        />
+                        {/* Document lines */}
+                        <line x1="-15" y1="-20" x2="15" y2="-20" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
+                        <line x1="-15" y1="-8" x2="10" y2="-8" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
+                        <line x1="-15" y1="4" x2="15" y2="4" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
+                    </g>
+                );
+            })}
+
+            {/* Central question mark */}
+            <text
+                x="250" y="160"
+                textAnchor="middle"
+                fill="rgba(255,255,255,0.2)"
+                fontSize="60"
+                fontWeight="300"
+                opacity={progress}
+            >?</text>
+        </svg>
+    );
+};
+```
+
+================================================================================
+SCENE 2: PROBLEM AGITATION (frames 136-272)
+================================================================================
+
+**Purpose**: Make them FEEL the pain. Deepen the problem.
+
+**Visual Specification**:
+- Content fades in from frames 0-25 (relative to scene start)
+- Headline appears with TYPEWRITER effect or word-by-word reveal
+- SVG shows the CONSEQUENCE of the problem (lost time, money, opportunities)
+- Use warm warning colors (coral, amber) to create urgency
+- Exit: content fades to 70% from frames 110-136
+
+**Headline Style**:
+- Font size: 64px
+- Font weight: 700
+- Color: #ffffff
+- Text should describe the COST or CONSEQUENCE
+- Example: "Context Switching Kills Deep Work"
+
+**SVG Animation**:
+Visualize what they're LOSING:
+- Time slipping away (hourglass emptying)
+- Money floating away
+- Opportunities missed (doors closing)
+
+```typescript
+const Scene2Problem: React.FC<{ duration: number }> = ({ duration }) => {
+    const frame = useCurrentFrame();
+
+    // Entry and exit
+    const entryOpacity = interpolate(frame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
+    const exitOpacity = interpolate(frame, [duration - 26, duration], [1, 0.7], { extrapolateLeft: 'clamp' });
+    const opacity = Math.min(entryOpacity, exitOpacity);
+
+    // Headline word-by-word reveal
+    const words = "Context Switching Kills Deep Work".split(' ');
+
+    return (
+        <AbsoluteFill>
+            <PremiumBackground />
+
+            <div style={{
+                position: 'absolute',
+                inset: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                opacity,
+            }}>
+                <h1 style={{
+                    fontSize: 64,
+                    fontWeight: 700,
+                    color: '#ffffff',
+                    textAlign: 'center',
+                    maxWidth: 900,
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    justifyContent: 'center',
+                    gap: '0 16px',
+                }}>
+                    {words.map((word, i) => {
+                        const wordOpacity = interpolate(
+                            frame,
+                            [10 + i * 8, 18 + i * 8],
+                            [0, 1],
+                            { extrapolateRight: 'clamp', extrapolateLeft: 'clamp' }
+                        );
+                        return (
+                            <span key={i} style={{ opacity: wordOpacity }}>{word}</span>
+                        );
+                    })}
+                </h1>
+
+                <p style={{
+                    fontSize: 28,
+                    color: 'rgba(255,255,255,0.5)',
+                    marginTop: 16,
+                    opacity: interpolate(frame, [50, 70], [0, 1], { extrapolateRight: 'clamp' }),
+                }}>
+                    Every interruption costs 23 minutes to refocus
+                </p>
+
+                <div style={{ marginTop: 50 }}>
+                    <TimeLeakingSVG frame={frame} />
+                </div>
+            </div>
+        </AbsoluteFill>
+    );
+};
+
+const TimeLeakingSVG: React.FC<{ frame: number }> = ({ frame }) => {
+    const progress = interpolate(frame, [40, 100], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    // Hourglass sand level
+    const topSand = interpolate(progress, [0, 1], [40, 5]);
+    const bottomSand = interpolate(progress, [0, 1], [5, 40]);
+
+    return (
+        <svg width="400" height="350" viewBox="0 0 400 350">
+            {/* Hourglass outline */}
+            <path
+                d="M 140 50 L 260 50 L 220 150 L 260 250 L 140 250 L 180 150 Z"
+                fill="none"
+                stroke="rgba(255,255,255,0.4)"
+                strokeWidth="3"
+            />
+
+            {/* Top sand */}
+            <path
+                d={`M 150 60 L 250 60 L 250 ${60 + topSand} L 200 120 L 150 ${60 + topSand} Z`}
+                fill="rgba(251, 191, 36, 0.6)"
+            />
+
+            {/* Bottom sand */}
+            <path
+                d={`M 150 ${240 - bottomSand} L 200 180 L 250 ${240 - bottomSand} L 250 240 L 150 240 Z`}
+                fill="rgba(251, 191, 36, 0.6)"
+            />
+
+            {/* Falling sand particles */}
+            {[0, 1, 2].map(i => {
+                const particleY = 130 + ((frame * 3 + i * 40) % 80);
+                const particleOpacity = particleY < 200 ? 0.8 : 0;
+                return (
+                    <circle
+                        key={i}
+                        cx={200 + (i - 1) * 3}
+                        cy={particleY}
+                        r="2"
+                        fill="rgba(251, 191, 36, 0.8)"
+                        opacity={particleOpacity}
+                    />
+                );
+            })}
+
+            {/* "Lost" text appearing */}
+            <text
+                x="200" y="300"
+                textAnchor="middle"
+                fill="rgba(239, 68, 68, 0.7)"
+                fontSize="24"
+                fontWeight="600"
+                opacity={interpolate(progress, [0.7, 1], [0, 1], { extrapolateLeft: 'clamp' })}
+            >
+                Time Lost Forever
+            </text>
+        </svg>
+    );
+};
+```
+
+================================================================================
+SCENE 3: PRODUCT REVEAL (frames 272-408)
+================================================================================
+
+**Purpose**: Introduce the solution with IMPACT. This is the hero moment.
+
+**Visual Specification**:
+- "Introducing [Product]" or "Meet [Product]" headline
+- hero.png should be LARGE (at least 900px wide)
+- Apply 3D perspective rotation: start rotated, animate to straight
+- Add glowing shadow behind the image
+- Subtle zoom IN throughout the scene (scale: 0.95 → 1.05)
+- Add blur-to-sharp on the image entrance
+
+**CRITICAL**: hero.png must use the full path: staticFile('Skilljaryh9pk/hero.png')
+
+```typescript
+const Scene3ProductReveal: React.FC<{ duration: number }> = ({ duration }) => {
+    const frame = useCurrentFrame();
+
+    // Entry
+    const entryProgress = interpolate(frame, [0, 40], [0, 1], { extrapolateRight: 'clamp' });
+
+    // Headline
+    const headlineOpacity = interpolate(frame, [5, 30], [0, 1], { extrapolateRight: 'clamp' });
+    const headlineY = interpolate(frame, [5, 30], [40, 0], { extrapolateRight: 'clamp' });
+
+    // Hero image 3D entrance
+    const imageOpacity = interpolate(frame, [25, 50], [0, 1], { extrapolateRight: 'clamp' });
+    const imageBlur = interpolate(frame, [25, 50], [15, 0], { extrapolateRight: 'clamp' });
+    const imageRotateY = interpolate(frame, [25, 60], [-15, 0], { extrapolateRight: 'clamp' });
+    const imageRotateX = interpolate(frame, [25, 60], [8, 0], { extrapolateRight: 'clamp' });
+    const imageScale = interpolate(frame, [25, duration], [0.95, 1.05], { extrapolateRight: 'clamp' });
+
+    // Glow intensity
+    const glowIntensity = interpolate(frame, [40, 70], [0, 1], { extrapolateRight: 'clamp' });
+
+    // Exit
+    const exitOpacity = interpolate(frame, [duration - 26, duration], [1, 0.7], { extrapolateLeft: 'clamp' });
+
+    return (
+        <AbsoluteFill>
+            <PremiumBackground />
+
+            <div style={{
+                position: 'absolute',
+                inset: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                opacity: exitOpacity,
+            }}>
+                {/* Headline */}
+                <h1 style={{
+                    fontSize: 56,
+                    fontWeight: 700,
+                    color: '#ffffff',
+                    textAlign: 'center',
+                    opacity: headlineOpacity,
+                    transform: `translateY(${headlineY}px)`,
+                    marginBottom: 40,
+                }}>
+                    Meet [BRAND_NAME]
+                </h1>
+
+                {/* Hero image container with glow */}
+                <div style={{
+                    position: 'relative',
+                    opacity: imageOpacity,
+                    filter: `blur(${imageBlur}px)`,
+                    transform: `
+                        perspective(1200px)
+                        rotateY(${imageRotateY}deg)
+                        rotateX(${imageRotateX}deg)
+                        scale(${imageScale})
+                    `,
+                }}>
+                    {/* Glow behind image */}
+                    <div style={{
+                        position: 'absolute',
+                        inset: -40,
+                        background: `radial-gradient(ellipse at center,
+                            rgba(99, 102, 241, ${0.4 * glowIntensity}) 0%,
+                            rgba(99, 102, 241, ${0.1 * glowIntensity}) 40%,
+                            transparent 70%)`,
+                        filter: 'blur(30px)',
+                        zIndex: -1,
+                    }} />
+
+                    {/* Hero image - LARGE */}
+                    <Img
+                        src={staticFile('Skilljaryh9pk/hero.png')}
+                        style={{
+                            width: 900,
+                            height: 'auto',
+                            borderRadius: 12,
+                            boxShadow: `
+                                0 25px 50px rgba(0,0,0,0.5),
+                                0 0 100px rgba(99, 102, 241, ${0.3 * glowIntensity})
+                            `,
+                        }}
+                    />
+                </div>
+            </div>
+        </AbsoluteFill>
+    );
+};
+```
+
+================================================================================
+SCENE 4: CORE VALUE PROPOSITION (frames 408-544)
+================================================================================
+
+**Purpose**: State the main TRANSFORMATION the product provides.
+
+**Visual Specification**:
+- Before → After visual metaphor
+- Or a single powerful statement about the outcome
+- SVG should show TRANSFORMATION (chaos → order, scattered → unified)
+- Use brand colors prominently
+
+**Headline**: Should be about the OUTCOME, not features
+- "From Chaos To Clarity"
+- "Ship Faster, Sleep Better"
+- "One Place For Everything"
+
+```typescript
+// SVG showing transformation
+const TransformationSVG: React.FC<{ frame: number }> = ({ frame }) => {
+    const progress = interpolate(frame, [30, 90], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    // Items converge from scattered to organized
+    const items = [
+        { startX: 50, startY: 80, endX: 200, endY: 120 },
+        { startX: 450, startY: 60, endX: 200, endY: 160 },
+        { startX: 100, startY: 280, endX: 200, endY: 200 },
+        { startX: 400, startY: 250, endX: 200, endY: 240 },
+        { startX: 250, startY: 320, endX: 200, endY: 280 },
+    ];
+
+    return (
+        <svg width="500" height="350" viewBox="0 0 500 350">
+            {/* Central organized container (appears as items converge) */}
+            <rect
+                x="150" y="100"
+                width="200" height="200"
+                rx="12"
+                fill="none"
+                stroke="rgba(99, 102, 241, 0.6)"
+                strokeWidth="2"
+                strokeDasharray="8 4"
+                opacity={progress}
+            />
+
+            {/* Items moving from scattered to organized */}
+            {items.map((item, i) => {
+                const x = interpolate(progress, [0, 1], [item.startX, item.endX]);
+                const y = interpolate(progress, [0, 1], [item.startY, item.endY]);
+                const rotation = interpolate(progress, [0, 1], [(i * 30) - 60, 0]);
+                const scale = interpolate(progress, [0, 0.5, 1], [0.8, 1.1, 1]);
+
+                return (
+                    <g key={i} transform={`translate(${x}, ${y}) rotate(${rotation}) scale(${scale})`}>
+                        <rect
+                            x="-30" y="-15"
+                            width="60" height="30"
+                            rx="6"
+                            fill="rgba(99, 102, 241, 0.3)"
+                            stroke="rgba(99, 102, 241, 0.8)"
+                            strokeWidth="2"
+                        />
+                    </g>
+                );
+            })}
+
+            {/* Checkmark appears when organized */}
+            <path
+                d="M 230 190 L 250 210 L 290 160"
+                fill="none"
+                stroke="#22c55e"
+                strokeWidth="4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeDasharray="80"
+                strokeDashoffset={interpolate(progress, [0.8, 1], [80, 0], { extrapolateLeft: 'clamp' })}
+            />
+        </svg>
+    );
+};
+```
+
+================================================================================
+SCENES 5-7: FEATURE SHOWCASES (frames 544-952)
+================================================================================
+
+**Purpose**: Prove the value with specific features. Each feature = 136 frames.
+
+**Visual Specification for EACH feature scene**:
+- Feature name as headline (32-48px)
+- Benefit as subtitle (explaining WHY it matters)
+- SVG animation that DEMONSTRATES the feature working
+- Use brand colors consistently
+- Each scene should feel connected but distinct
+
+**Feature SVG Guidelines**:
+- Dashboard/Analytics → Line chart drawing itself with data points appearing
+- Automation → Gears connecting and spinning, conveyor belt moving items
+- Collaboration → User avatars connecting, messages flowing between
+- Search/Find → Magnifying glass with results appearing
+- Organization → Items sorting themselves into categories
+- Speed → Progress bar racing, rocket launching
+- AI/Smart → Neural network lighting up, brain-circuit hybrid
+
+**Example: Automation Feature**
+```typescript
+const AutomationSVG: React.FC<{ frame: number }> = ({ frame }) => {
+    const progress = interpolate(frame, [30, 100], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    // Gear rotation
+    const gearRotation = frame * 2;
+
+    // Conveyor belt movement
+    const beltOffset = frame * 1.5;
+
+    // Items moving along conveyor
+    const items = [0, 1, 2, 3].map(i => ({
+        x: ((beltOffset + i * 100) % 400) + 50,
+        opacity: interpolate(progress, [0, 0.3], [0, 1], { extrapolateRight: 'clamp' }),
+    }));
+
+    return (
+        <svg width="500" height="300" viewBox="0 0 500 300">
+            {/* Conveyor belt track */}
+            <rect x="50" y="180" width="400" height="60" rx="8"
+                fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" strokeWidth="2" />
+
+            {/* Belt lines moving */}
+            {[0, 1, 2, 3, 4, 5, 6, 7].map(i => (
+                <line
+                    key={i}
+                    x1={((beltOffset + i * 60) % 400) + 50}
+                    y1="185"
+                    x2={((beltOffset + i * 60) % 400) + 50}
+                    y2="235"
+                    stroke="rgba(255,255,255,0.1)"
+                    strokeWidth="2"
+                />
+            ))}
+
+            {/* Items on belt */}
+            {items.map((item, i) => (
+                <rect
+                    key={i}
+                    x={item.x - 20}
+                    y="155"
+                    width="40"
+                    height="40"
+                    rx="6"
+                    fill="rgba(99, 102, 241, 0.5)"
+                    stroke="rgba(99, 102, 241, 0.8)"
+                    strokeWidth="2"
+                    opacity={item.opacity}
+                />
+            ))}
+
+            {/* Gears */}
+            <g transform={`translate(250, 80) rotate(${gearRotation})`}>
+                <circle r="35" fill="none" stroke="rgba(251, 191, 36, 0.6)" strokeWidth="3" />
+                {[0, 1, 2, 3, 4, 5, 6, 7].map(i => (
+                    <rect
+                        key={i}
+                        x="-6" y="-45"
+                        width="12" height="15"
+                        fill="rgba(251, 191, 36, 0.6)"
+                        transform={`rotate(${i * 45})`}
+                    />
+                ))}
+            </g>
+
+            <g transform={`translate(320, 100) rotate(${-gearRotation * 0.8})`}>
+                <circle r="25" fill="none" stroke="rgba(251, 191, 36, 0.4)" strokeWidth="2" />
+                {[0, 1, 2, 3, 4, 5].map(i => (
+                    <rect
+                        key={i}
+                        x="-5" y="-32"
+                        width="10" height="12"
+                        fill="rgba(251, 191, 36, 0.4)"
+                        transform={`rotate(${i * 60})`}
+                    />
+                ))}
+            </g>
+
+            {/* "Automated" label */}
+            <text x="250" y="270" textAnchor="middle" fill="rgba(34, 197, 94, 0.8)"
+                fontSize="18" fontWeight="600" opacity={progress}>
+                Running Automatically
+            </text>
+        </svg>
+    );
+};
+```
+
+================================================================================
+SCENE 8: HOW IT WORKS (frames 952-1088)
+================================================================================
+
+**Purpose**: Show simplicity. 3-step process.
+
+**Visual Specification**:
+- "How It Works" or "Three Simple Steps" headline
+- Three steps appearing sequentially with numbers
+- Connecting lines/arrows between steps
+- Each step has an icon + short text
+- Steps should animate in sequence (not all at once)
+
+```typescript
+const HowItWorksSVG: React.FC<{ frame: number }> = ({ frame }) => {
+    const steps = [
+        { icon: '1', label: 'Connect', delay: 20 },
+        { icon: '2', label: 'Organize', delay: 45 },
+        { icon: '3', label: 'Launch', delay: 70 },
+    ];
+
+    return (
+        <svg width="600" height="200" viewBox="0 0 600 200">
+            {/* Connecting line */}
+            <line x1="100" y1="80" x2="500" y2="80"
+                stroke="rgba(255,255,255,0.2)" strokeWidth="2" strokeDasharray="8 8" />
+
+            {steps.map((step, i) => {
+                const stepProgress = interpolate(frame, [step.delay, step.delay + 25], [0, 1], {
+                    extrapolateLeft: 'clamp',
+                    extrapolateRight: 'clamp'
+                });
+                const x = 100 + i * 200;
+
+                return (
+                    <g key={i} transform={`translate(${x}, 80)`} opacity={stepProgress}>
+                        {/* Circle */}
+                        <circle r="40" fill="rgba(99, 102, 241, 0.2)" stroke="rgba(99, 102, 241, 0.8)" strokeWidth="3" />
+
+                        {/* Number */}
+                        <text y="8" textAnchor="middle" fill="#ffffff" fontSize="28" fontWeight="700">
+                            {step.icon}
+                        </text>
+
+                        {/* Label */}
+                        <text y="70" textAnchor="middle" fill="rgba(255,255,255,0.7)" fontSize="18" fontWeight="500">
+                            {step.label}
+                        </text>
+                    </g>
+                );
+            })}
+
+            {/* Arrows between steps */}
+            {[0, 1].map(i => {
+                const arrowProgress = interpolate(frame, [45 + i * 25, 60 + i * 25], [0, 1], {
+                    extrapolateLeft: 'clamp',
+                    extrapolateRight: 'clamp'
+                });
+                const x = 160 + i * 200;
+
+                return (
+                    <path
+                        key={i}
+                        d={`M ${x} 80 L ${x + 60} 80`}
+                        fill="none"
+                        stroke="rgba(99, 102, 241, 0.6)"
+                        strokeWidth="3"
+                        markerEnd="url(#arrow)"
+                        strokeDasharray="60"
+                        strokeDashoffset={60 - arrowProgress * 60}
+                    />
+                );
+            })}
+
+            {/* Arrow marker definition */}
+            <defs>
+                <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L9,3 z" fill="rgba(99, 102, 241, 0.6)" />
+                </marker>
+            </defs>
+        </svg>
+    );
+};
+```
+
+================================================================================
+SCENE 9: SOCIAL PROOF (frames 1088-1224)
+================================================================================
+
+**Purpose**: Build trust with evidence.
+
+**Visual Specification**:
+- Large stat or testimonial
+- Stars rating, user count, or company logos
+- Animated counter for numbers
+- Trust badges or certifications
+
+```typescript
+const SocialProofScene: React.FC<{ duration: number }> = ({ duration }) => {
+    const frame = useCurrentFrame();
+
+    // Counter animation (e.g., "10,000+" users)
+    const targetNumber = 10000;
+    const countProgress = interpolate(frame, [30, 80], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+    const currentNumber = Math.floor(targetNumber * countProgress);
+
+    // Stars animation
+    const starsProgress = interpolate(frame, [50, 90], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    return (
+        <AbsoluteFill>
+            <PremiumBackground />
+
+            <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                height: '100%',
+            }}>
+                <h1 style={{
+                    fontSize: 100,
+                    fontWeight: 800,
+                    color: '#ffffff',
+                    fontFeatureSettings: '"tnum"', // Tabular numbers for counter
+                }}>
+                    {currentNumber.toLocaleString()}+
+                </h1>
+
+                <p style={{
+                    fontSize: 32,
+                    color: 'rgba(255,255,255,0.6)',
+                    marginTop: 8,
+                }}>
+                    Teams Already Shipping Faster
+                </p>
+
+                {/* Star rating */}
+                <div style={{ display: 'flex', gap: 8, marginTop: 40 }}>
+                    {[0, 1, 2, 3, 4].map(i => {
+                        const starOpacity = interpolate(
+                            starsProgress,
+                            [i * 0.15, i * 0.15 + 0.15],
+                            [0, 1],
+                            { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+                        );
+                        return (
+                            <svg key={i} width="40" height="40" viewBox="0 0 24 24" style={{ opacity: starOpacity }}>
+                                <path
+                                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+                                    fill="#fbbf24"
+                                />
+                            </svg>
+                        );
+                    })}
+                </div>
+
+                <p style={{
+                    fontSize: 20,
+                    color: 'rgba(255,255,255,0.4)',
+                    marginTop: 16,
+                }}>
+                    4.9/5 from 500+ reviews
+                </p>
+            </div>
+        </AbsoluteFill>
+    );
+};
+```
+
+================================================================================
+SCENE 10: CALL TO ACTION (frames 1224-1360)
+================================================================================
+
+**Purpose**: Drive action. Clear next step.
+
+**Visual Specification**:
+- Strong, clear headline: "Start Free Today"
+- Pulsing/glowing button animation
+- Directional arrow pointing to action
+- Urgency without being pushy
+- Website URL visible
+
+```typescript
+const CTAScene: React.FC<{ duration: number }> = ({ duration }) => {
+    const frame = useCurrentFrame();
+
+    // Button pulse animation
+    const pulse = Math.sin(frame * 0.15) * 0.5 + 0.5;
+    const buttonGlow = 20 + pulse * 20;
+    const buttonScale = 1 + pulse * 0.02;
+
+    // Arrow animation
+    const arrowX = Math.sin(frame * 0.2) * 10;
+
+    return (
+        <AbsoluteFill>
+            <PremiumBackground />
+
+            <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                height: '100%',
+            }}>
+                <h1 style={{
+                    fontSize: 64,
+                    fontWeight: 800,
+                    color: '#ffffff',
+                    textAlign: 'center',
+                }}>
+                    Ready To Ship Faster?
+                </h1>
+
+                <p style={{
+                    fontSize: 28,
+                    color: 'rgba(255,255,255,0.6)',
+                    marginTop: 16,
+                    marginBottom: 50,
+                }}>
+                    Join 10,000+ teams already using [BRAND]
+                </p>
+
+                {/* CTA Button */}
+                <div style={{
+                    padding: '20px 60px',
+                    background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
+                    borderRadius: 12,
+                    boxShadow: `0 0 ${buttonGlow}px rgba(99, 102, 241, 0.5)`,
+                    transform: `scale(${buttonScale})`,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 16,
+                }}>
+                    <span style={{
+                        fontSize: 24,
+                        fontWeight: 700,
+                        color: '#ffffff',
+                    }}>
+                        Start Free Today
+                    </span>
+
+                    {/* Arrow */}
+                    <svg width="24" height="24" viewBox="0 0 24 24"
+                        style={{ transform: `translateX(${arrowX}px)` }}>
+                        <path d="M5 12h14M12 5l7 7-7 7"
+                            stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                    </svg>
+                </div>
+
+                <p style={{
+                    fontSize: 18,
+                    color: 'rgba(255,255,255,0.4)',
+                    marginTop: 30,
+                }}>
+                    [BRAND_URL]
+                </p>
+            </div>
+        </AbsoluteFill>
+    );
+};
+```
+
+================================================================================
+SCENE 11: BRAND FINALE (frames 1360-1500)
+================================================================================
+
+**Purpose**: Leave lasting impression. Logo reveal.
+
+**Visual Specification**:
+- Logo SVG draws itself with stroke-dasharray animation
+- Tagline fades in below
+- Subtle particle explosion or glow burst
+- NO hero.png in this scene - only the animated logo
+- End with logo fully visible, slight glow
+
+**IMPORTANT**: Create the logo as SVG paths, don't use an image.
+
+```typescript
+const BrandFinale: React.FC<{ duration: number }> = ({ duration }) => {
+    const frame = useCurrentFrame();
+
+    // Logo draw animation
+    const drawProgress = interpolate(frame, [20, 80], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    // Tagline fade
+    const taglineOpacity = interpolate(frame, [70, 95], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    // Glow burst
+    const glowScale = interpolate(frame, [75, 100], [0.5, 1.5], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+    const glowOpacity = interpolate(frame, [75, 100, 130], [0, 0.5, 0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    return (
+        <AbsoluteFill>
+            <PremiumBackground />
+
+            <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                height: '100%',
+                position: 'relative',
+            }}>
+                {/* Glow burst behind logo */}
+                <div style={{
+                    position: 'absolute',
+                    width: 400,
+                    height: 400,
+                    borderRadius: '50%',
+                    background: 'radial-gradient(circle, rgba(99, 102, 241, 0.4) 0%, transparent 70%)',
+                    transform: `scale(${glowScale})`,
+                    opacity: glowOpacity,
+                }} />
+
+                {/* Animated Logo SVG */}
+                <svg width="300" height="80" viewBox="0 0 300 80">
+                    {/* Replace with actual brand logo paths */}
+                    <text
+                        x="150" y="55"
+                        textAnchor="middle"
+                        fill="none"
+                        stroke="#ffffff"
+                        strokeWidth="2"
+                        fontSize="48"
+                        fontWeight="800"
+                        strokeDasharray="500"
+                        strokeDashoffset={500 - drawProgress * 500}
+                    >
+                        [BRAND]
+                    </text>
+
+                    {/* Fill appears after stroke */}
+                    <text
+                        x="150" y="55"
+                        textAnchor="middle"
+                        fill="#ffffff"
+                        fontSize="48"
+                        fontWeight="800"
+                        opacity={interpolate(drawProgress, [0.8, 1], [0, 1], { extrapolateLeft: 'clamp' })}
+                    >
+                        [BRAND]
+                    </text>
+                </svg>
+
+                {/* Tagline */}
+                <p style={{
+                    fontSize: 24,
+                    color: 'rgba(255,255,255,0.6)',
+                    marginTop: 20,
+                    opacity: taglineOpacity,
+                }}>
+                    [BRAND_TAGLINE]
+                </p>
+            </div>
+        </AbsoluteFill>
+    );
+};
+```
+
+================================================================================
+SCRIPT JSON FORMAT
+================================================================================
+
+```json
+{
+  "brand": {
+    "name": "Brand Name",
+    "primary": "#6366f1",
+    "secondary": "#ec4899",
+    "dark": "#0a0a0f",
+    "url": "https://brand.com",
+    "tagline": "Brand Tagline"
+  },
+  "video": {
+    "duration": 50,
+    "fps": 30,
+    "totalFrames": 1500
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "type": "hook",
+      "duration": 136,
+      "headline": "Problem-focused headline as question or bold claim",
+      "subtitle": "Supporting context about the pain",
+      "svgConcept": "Detailed description of what the SVG should show and animate"
+    }
+  ]
+}
+```
+
+================================================================================
+CHECKLIST
+================================================================================
+
+[ ] Scene 1 starts with blur effect (20px → 0px over 30 frames)
+[ ] All scenes have entry fade (0-25 frames) and exit fade (last 26 frames to 70% opacity)
+[ ] Hero image in Scene 3 is at least 900px wide with 3D perspective animation
+[ ] staticFile() uses project folder prefix: staticFile('Skilljaryh9pk/hero.png')
+[ ] Background has animated gradients and flowing elements (not plain black)
+[ ] SVG animations are meaningful and demonstrate the concept (not decorative)
+[ ] Headlines are benefit-focused, not feature-focused
+[ ] Scene 11 uses logo SVG animation only (NO hero.png)
+[ ] Total duration is 1500 frames (50 seconds at 30fps)
+[ ] All interpolate() calls have ASCENDING input ranges
+
+================================================================================
+END OF TEMPLATE V4
+================================================================================

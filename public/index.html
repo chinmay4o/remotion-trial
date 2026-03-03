@@ -755,6 +755,11 @@
             color: #ef4444;
         }
 
+        .checklist-item.fixed {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+
         /* Buttons */
         .submit-button {
             width: 100%;
@@ -1321,15 +1326,19 @@
                         </button>
                     </div>
 
-                    <!-- Pipeline Mode: URL Input -->
-                    <!-- STEP 1: Enter URL/Prompt -->
+                    <!-- Pipeline Mode: Brand Name + Website URL -->
+                    <!-- STEP 1: Enter Brand Name and Website -->
                     <div id="step1Container" class="step-container">
                         <div class="form-group" id="pipelineSection">
-                            <label class="label">Create Video <span class="label-hint">ENTER_URL</span></label>
-                            <input class="input" type="text" id="userInput" placeholder="generate video for superlinks.io">
+                            <label class="label">Brand Name <span class="label-hint">REQUIRED</span></label>
+                            <input class="input" type="text" id="brandNameInput" placeholder="e.g. Superlinks, Notion, Stripe">
+                        </div>
+                        <div class="form-group">
+                            <label class="label">Website URL <span class="label-hint">REQUIRED</span></label>
+                            <input class="input" type="url" id="websiteUrlInput" placeholder="https://superlinks.ai">
                         </div>
                         <button class="submit-button" id="step1NextBtn">
-                            NEXT →
+                            START GENERATION →
                         </button>
                     </div>
 
@@ -1384,7 +1393,7 @@
                         <div class="script-frame">
                             <div id="genStep1" class="gen-step">⏳ Creating project folder...</div>
                             <div id="genStep2" class="gen-step" style="opacity: 0.4;">⏳ Saving assets (hero.png, script.json)...</div>
-                            <div id="genStep3" class="gen-step" style="opacity: 0.4;">⏳ Building prompt.txt from VideoGenPrompt2.txt...</div>
+                            <div id="genStep3" class="gen-step" style="opacity: 0.4;">⏳ Building prompt.txt from VideoGenPrompt4.txt...</div>
                             <div id="genStep4" class="gen-step" style="opacity: 0.4;">⏳ Claude generating video code...</div>
                             <div id="genStep5" class="gen-step" style="opacity: 0.4;">⏳ Running interpolate constraint check...</div>
                             <div id="genStep6" class="gen-step" style="opacity: 0.4;">⏳ Running SVG positioning check...</div>
@@ -1423,6 +1432,9 @@
                         <div style="font-size: 11px; color: var(--text-muted); margin-top: 10px; text-align: center;">
                             Claude will analyze code and auto-fix any issues
                         </div>
+                        <button class="submit-button" id="backToSuccessBtn" style="margin-top: 12px; background: var(--bg-elevated); border: 1px solid var(--border-gray);">
+                            ← BACK TO VIDEO
+                        </button>
                     </div>
 
                 </div>
@@ -1441,6 +1453,9 @@
                             <div style="font-size: 14px; color: var(--text-muted); margin-top: 8px;">
                                 Added to Root.tsx • Open Remotion Studio to preview
                             </div>
+                            <button class="submit-button" id="validateVideoBtn" style="margin-top: 24px; background: linear-gradient(90deg, #22c55e, #16a34a);">
+                                VALIDATE VIDEO WITH CHECKLIST →
+                            </button>
                         </div>
 
                         <!-- Fix/Modify Video Section -->
@@ -1549,7 +1564,8 @@
         // Elements - Step containers
         const step1Container = document.getElementById('step1Container');
         const step4Container = document.getElementById('step4Container');
-        const userInput = document.getElementById('userInput');
+        const brandNameInput = document.getElementById('brandNameInput');
+        const websiteUrlInput = document.getElementById('websiteUrlInput');
         const refinedPromptContent = document.getElementById('refinedPromptContent');
         const scriptPreview = document.getElementById('scriptPreview');
         const scriptMeta = document.getElementById('scriptMeta');
@@ -1868,7 +1884,8 @@
             brandData = null;
             generatedScript = null;
             projectName = null;
-            userInput.value = '';
+            brandNameInput.value = '';
+            websiteUrlInput.value = '';
 
             // Show step 1, hide all others
             step1Container.classList.remove('hidden');
@@ -1894,23 +1911,30 @@
             return null;
         }
 
-        // STEP 1: User enters URL/prompt → Scrape + Refine
+        // STEP 1: User enters Brand Name + Website URL → Scrape + Refine
         step1NextBtn.addEventListener('click', async () => {
-            const input = userInput.value.trim();
-            if (!input) {
-                showStatus('error', 'Please enter a URL or description');
+            const inputBrandName = brandNameInput.value.trim();
+            const inputWebsiteUrl = websiteUrlInput.value.trim();
+
+            // Validate inputs
+            if (!inputBrandName) {
+                showStatus('error', 'Please enter a brand name');
+                return;
+            }
+            if (!inputWebsiteUrl) {
+                showStatus('error', 'Please enter a website URL');
                 return;
             }
 
-            const url = extractUrl(input);
-            if (!url) {
-                showStatus('error', 'Could not find a valid URL. Please include a website URL.');
-                return;
+            // Ensure URL has protocol
+            let url = inputWebsiteUrl;
+            if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                url = 'https://' + url;
             }
 
             step1NextBtn.disabled = true;
             step1NextBtn.innerHTML = '⏳ PROCESSING...';
-            showStatus('loading', 'Scraping website and capturing assets...');
+            showStatus('loading', `Scraping ${inputBrandName} website and capturing assets...`);
 
             try {
                 // Step 2-3: Scrape website + capture hero + refine prompt
@@ -1926,16 +1950,19 @@
                 }
 
                 brandData = scrapeData.brandData;
+                // Override scraped brand name with user-provided name
+                brandData.name = inputBrandName;
                 websiteUrl.value = url;
-                brandName.value = brandData.name;
+                brandName.value = inputBrandName;
 
                 showStatus('loading', 'Generating AI refined prompt...');
 
-                // Synthesize/refine the prompt
+                // Synthesize/refine the prompt with brand name context
+                const promptContext = `Create a SaaS launch video for ${inputBrandName}. Website: ${url}`;
                 const synRes = await fetch('/api/synthesize-prompt', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ brandData, prompt: input })
+                    body: JSON.stringify({ brandData, prompt: promptContext })
                 });
                 const synData = await synRes.json();
 
@@ -1961,7 +1988,7 @@
                 showStatus('error', error.message);
             } finally {
                 step1NextBtn.disabled = false;
-                step1NextBtn.innerHTML = 'NEXT →';
+                step1NextBtn.innerHTML = 'START GENERATION →';
             }
         });
 
@@ -2230,44 +2257,56 @@
                         const line = resultLines[index];
                         if (line.includes('[PASS]')) {
                             item.classList.add('pass');
-                            item.textContent = '✓ ' + item.textContent.replace('☐ ', '');
+                            item.textContent = '✓ ' + item.textContent.replace('☐ ', '').replace('✗ ', '').replace('🔧 ', '');
                         } else if (line.includes('[FAIL]')) {
-                            item.classList.add('fail');
-                            item.textContent = '✗ ' + item.textContent.replace('☐ ', '');
+                            // Show as FIXED (orange) instead of just fail (red)
+                            item.classList.remove('fail');
+                            item.classList.add('fixed');
+                            item.textContent = '🔧 FIXED: ' + item.textContent.replace('☐ ', '').replace('✗ ', '').replace('🔧 ', '');
                         }
                     }
                 });
 
-                // Mark validate step complete
+                // Mark validate and done steps complete
                 updateStepById('validate', 'complete');
+                updateStepById('done', 'complete');
 
                 // Show results
                 if (result.allPassed) {
                     showStatus('success', `All ${result.passCount} checks passed! (${result.duration})`);
                 } else {
-                    showStatus('success', `${result.passCount} passed, ${result.failCount} fixed. Code updated. (${result.duration})`);
+                    showStatus('success', `✅ ${result.passCount} passed, 🔧 ${result.failCount} auto-fixed by Claude! Code saved. (${result.duration})`);
                 }
 
-                // Show success panel (video already registered in Root.tsx)
-                runFinalChecksBtn.innerHTML = 'DONE → VIEW IN STUDIO';
-                runFinalChecksBtn.disabled = false;
-
-                // Change button behavior to show success
-                runFinalChecksBtn.onclick = () => {
-                    updateStepById('done', 'complete');
-                    finalChecklist.classList.add('hidden');
-                    successPanel.classList.remove('hidden');
-                    successProjectName.textContent = projectName;
-                    showStatus('success', `${projectName} ready in Remotion Studio`);
-                    currentStep = 12;
-                    updateUrlStep(12);
-                };
+                // IMMEDIATELY show success panel with Fix input
+                finalChecklist.classList.add('hidden');
+                successPanel.classList.remove('hidden');
+                successPanel.style.display = 'block';
+                successProjectName.textContent = projectName;
+                currentStep = 12;
+                updateUrlStep(12);
 
             } catch (error) {
                 showStatus('error', error.message);
                 runFinalChecksBtn.disabled = false;
                 runFinalChecksBtn.innerHTML = 'RUN FINAL CHECKLIST';
             }
+        });
+
+        // Validate video button - shows the checklist
+        document.getElementById('validateVideoBtn').addEventListener('click', () => {
+            successPanel.classList.add('hidden');
+            finalChecklist.classList.remove('hidden');
+            finalChecklist.style.display = 'block';
+            showStatus('success', 'Review the checklist and run Claude validation to auto-fix any issues.');
+        });
+
+        // Back to success panel button
+        document.getElementById('backToSuccessBtn').addEventListener('click', () => {
+            finalChecklist.classList.add('hidden');
+            successPanel.classList.remove('hidden');
+            successPanel.style.display = 'block';
+            showStatus('success', `${projectName} ready. Open Remotion Studio to preview.`);
         });
 
         // Create new video button

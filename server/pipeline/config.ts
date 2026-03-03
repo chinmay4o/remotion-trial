@@ -23,41 +23,52 @@ export const PIPELINE_CONFIG = {
     ENABLE_MUSIC_GENERATION: false,  // Set to true to enable ElevenLabs music generation
 };
 
-// Tier configurations - CONTENT-DRIVEN durations
-// Videos scale based on actual content, not forced to fixed lengths
+// PREMIUM VIDEO STANDARD - Fixed 50 seconds / 1500 frames / 11 scenes
+// All videos follow this specification for consistent premium quality
+export const PREMIUM_VIDEO_STANDARD = {
+    totalFrames: 1500,
+    totalDuration: 50,  // seconds
+    fps: 30,
+    sceneCount: 11,
+    framesPerScene: 136,  // ~4.5 seconds per scene
+    description: "Premium SaaS launch video - 50 seconds, 11 scenes"
+};
+
+// Tier configurations - Now all tiers use PREMIUM_VIDEO_STANDARD
+// Kept for backward compatibility but all resolve to same values
 export const DURATION_TIERS: Record<ContentTier, DurationConfig> = {
     MINIMAL: {
         tier: "MINIMAL",
-        minDuration: 900,      // 30 seconds - short punchy videos
-        maxDuration: 1500,     // 50 seconds
-        targetDuration: 1200,  // 40 seconds
-        minScenes: 6,
-        maxScenes: 12,
-        maxSceneDuration: 90,  // 3 seconds max per scene
+        minDuration: 1500,
+        maxDuration: 1500,
+        targetDuration: 1500,
+        minScenes: 11,
+        maxScenes: 11,
+        maxSceneDuration: 150,  // ~5 seconds max per scene
         fps: 30,
-        description: "Short punchy video for simple brands (0-2 features) - 30-50s"
+        description: "Premium video - 50 seconds, 11 scenes"
     },
     STANDARD: {
         tier: "STANDARD",
-        minDuration: 1200,     // 40 seconds
-        maxDuration: 2100,     // 70 seconds
-        targetDuration: 1650,  // 55 seconds
-        minScenes: 10,
-        maxScenes: 18,
-        maxSceneDuration: 90,
+        minDuration: 1500,
+        maxDuration: 1500,
+        targetDuration: 1500,
+        minScenes: 11,
+        maxScenes: 11,
+        maxSceneDuration: 150,
         fps: 30,
-        description: "Balanced video for moderate content (3-5 features) - 40-70s"
+        description: "Premium video - 50 seconds, 11 scenes"
     },
     RICH: {
         tier: "RICH",
-        minDuration: 1800,     // 60 seconds
-        maxDuration: 3600,     // 120 seconds (2 minutes)
-        targetDuration: 2700,  // 90 seconds
-        minScenes: 15,
-        maxScenes: 35,
-        maxSceneDuration: 120, // 4 seconds
+        minDuration: 1500,
+        maxDuration: 1500,
+        targetDuration: 1500,
+        minScenes: 11,
+        maxScenes: 11,
+        maxSceneDuration: 150,
         fps: 30,
-        description: "Full-length video for content-rich brands (6+ features) - 60-120s"
+        description: "Premium video - 50 seconds, 11 scenes"
     }
 };
 

@@ -1,0 +1,312 @@
+{
+  "projectName": "Skilljarobu4s",
+  "createdAt": "2026-03-02T17:06:04.497Z",
+  "updatedAt": "2026-03-02T17:06:04.498Z",
+  "currentStep": "video",
+  "steps": {
+    "scrape": {
+      "completed": true,
+      "completedAt": "2026-03-02T17:06:04.497Z"
+    },
+    "prompt": {
+      "completed": true,
+      "completedAt": "2026-03-02T17:06:04.497Z"
+    },
+    "script": {
+      "completed": true,
+      "completedAt": "2026-03-02T17:06:04.497Z"
+    },
+    "video": {
+      "completed": false
+    },
+    "register": {
+      "completed": false
+    },
+    "validate": {
+      "completed": false
+    }
+  },
+  "brandData": {
+    "url": "https://www.skilljar.com/",
+    "name": "Skilljar",
+    "tagline": "",
+    "headline": "Learning that lives everywhere",
+    "subheadline": "",
+    "ctaText": "Product tour →See Skilljar in action",
+    "colors": {
+      "primary": "rgb(0, 101, 204)",
+      "secondary": "rgba(255, 255, 255, 0.75)",
+      "accent": "#14B8A6",
+      "background": "rgb(255, 251, 245)",
+      "text": "rgb(18, 18, 18)"
+    },
+    "features": [
+      {
+        "title": "Take control of the learner journey",
+        "description": "From quick tips to live sessions, Skilljar makes training dynamic with personalized paths and certifications, inspiring discovery."
+      },
+      {
+        "title": "Turn training into profit",
+        "description": "Monetize effortlessly with flexible pricing options for courses, paths, subscriptions, or credits, using our payments and Salesforce integrations."
+      },
+      {
+        "title": "Discover the ROI of a trained customer",
+        "description": "Transition from tactics to tangible results, leveraging analytics and Salesforce to link training with NPS, adoption, and customer retention."
+      }
+    ],
+    "benefits": [],
+    "screenshots": {
+      "hero": "/screenshots/skilljar-hero.png",
+      "fullPage": "/screenshots/skilljar-full.png",
+      "additional": [
+        "/screenshots/skilljar-section1.png",
+        "/screenshots/skilljar-section2.png",
+        "/screenshots/skilljar-section3.png"
+      ]
+    },
+    "logo": "/screenshots/skilljar-logo.svg",
+    "videos": [],
+    "rawContent": "Product\nIndustries\nLearn\nCustomers\nPricing\nSign in\nRequest demo\nLearning that lives everywhere\n\nTake education to your customers—in your Academy, Community, in-app, and in the moments that matter.\n\nRequest demo\nTake product tour\nTHE EXTERNAL LMS THAT POWERS\nBuilt for your customers\n\nDraw customers in with easy, engaging learning. Skilljar's LMS turns education into a breeze, speeding up onboarding, and keeping customers coming back.\n\nProduct overview\nDESIGN\nTake control of the learner journey\n\nFrom quick tips to live sessions, Skilljar makes training dynamic with personalized paths and certifications, inspiring discovery.\n\nTurn customers into experts\nMONETIZE\nTurn training into profit\n\nMonetize effortlessly with flexible pricing options for courses, paths, subscriptions, or credits, using our payments and Salesforce integrations.\n\nFund your growth\nDELIVER\nDiscover the ROI of a trained customer\n\nTransition from tactics to tangible results, leveraging analytics and Salesforce to link training with NPS, adoption, and customer retention.\n\nProve your Academy’s impact\nThe results speak for themselves\n\nSee how real companies deliver scalable customer learning programs with Skilljar.\n\nMore success stories\n2x\nFaster TTV\n\nEgnyte University blends on-demand training with customized learning paths for end-users and admins.\n\nLearn more →\n+19pt\nNPS improvement\n\nSkilljar empowers Asana to closely track customer engagement and learning, leading to proven ROI on product usage and retention.\n\nLearn more →\n$1M+\nIn training revenue\n\nSmartsheet drove over $1M in training revenue in the first year through subscriptions, a-la-carte purchases, and paid certifications.\n\nLearn more →\nHow Skilljar works\n\nAfter a decade in customer education, we’ve learned that one-to-one training doesn't scale and how-to videos alone don’t work. Here’s what our customers do instead.\n\nRequest demo\nTake product tour\nCustomizable Academy\nMake it feel like your Academy, not our LMS. With options for coders and non-coders alike, tailor everything from aesthetics to access using simple templates, HTML or CSS. Integrate SSO for an intuitive user experience, gated or public, making it uniquely yours.\nCertificates & Certifications\nElevate your community to official expert status. Whether it's with straightforward completion certificates, rigorous proctored exams, or accredited certifications, our integrations with LinkedIn, Credly, Accredible and Caveon ensure your recognition stands out.\nMonetized Training\nSell your training with flexible purchase options. From self-checkout with training credits and promo codes to subscriptions, integrate with Stripe, PayPal, and Salesforce for seamless transactions.\nPowerful Integrations\nSync Skilljar data with your essential systems. Empower customer-facing teams with account-level insights and link training directly to key business metrics through APIs and native integrations with Salesforce, Gainsight, Google Analytics, Zoom, Webex, GoTo and Zendesk.\nInsightful Reporting\nGain valuable insights with detailed analytics on enrollments and engagement, and benchmark your program against other Skilljar customers. Customize and export reports, and get your training data in Salesforce to align training outcomes with business goals.\nHere to help you, every step of the way\nSee all resources\nBest Practices for Launching an LMS\nThe 2025 CE Trends\nReport—From Customer Education to Customer Everything\nDemo Library\nThe Customer Education LMS Evaluation Playbook\nLooking for inspiration? Explore Academies powered by Skilljar\nYour new Academy is ready. Are you?\nGet started\nProduct\nOverview\nPricing\nProduct Tour\nData Connector\nSalesforce Integration\nGainsight CS Integration\nRoadmap\nCustomer Success\nAPIs\nCustomer Education\nWhat is Customer Education?\nWhat is an External LMS?\nThe Customer Education Playbook\nCustomer Education LMS Evaluation Playbook\nCustomer Education LMS Implementation & Migration Playbook\nWhat is Customer Onboarding?\nHow to Improve Customer Retention\nHow to Scale Customer Success\nResources\nHelp Center\nSkilljar Academy\nDeveloper Center\nWhat’s New at Skilljar\nBlog\nGuides\nTools & Templates\nWebinars & Videos\nDemo Library\nCompany\nAbout Us\nCareers\nAccessibility\nContact Us\n© \n2026\n Copyright Skilljar\nStatus\nTerms\nAI Terms\nPrivacy Notice\nSecurity\nCookies Settings\nBy clicking “Accept All Cookies”, you agree to the storing of cookies on your device to enhance site navigation, analyze site usage, and assist in our marketing efforts. Privacy Policy\nAccept All Cookies\nCookies Settings"
+  },
+  "refinedPrompt": "Skilljar is the external Learning Management System that transforms customer education from a cost center into a revenue driver by powering customizable learning academies that live everywhere your customers are - from dedicated portals to in-app experiences and community platforms. Built specifically for SaaS companies and enterprises who need to scale customer onboarding, product adoption, and retention beyond traditional one-to-one training methods, Skilljar enables organizations to take complete control of the learner journey through dynamic, personalized learning paths that blend quick tips, comprehensive courses, live sessions, and certification programs to inspire discovery and expertise development. The platform solves the critical challenge of turning customer education into measurable business value by offering flexible monetization options including course subscriptions, à-la-carte purchases, credit systems, and paid certifications integrated seamlessly with Salesforce and payment processors, while providing robust analytics that directly connect training engagement to tangible outcomes like NPS improvements, faster time-to-value, increased product adoption, and enhanced customer retention. Companies like Egnyte, Asana, and Smartsheet leverage Skilljar's comprehensive suite to deliver scalable learning programs that have generated over $1M in training revenue, achieved 2x faster time-to-value, and driven +19 point NPS improvements, all while maintaining complete brand control through customizable academies that feel authentically theirs rather than generic LMS experiences, with the platform's signature deep blue (rgb(0, 101, 204)) brand presence subtly reinforcing trust and professionalism throughout every customer touchpoint.",
+  "script": {
+    "brandName": "LMS Software for Customer Education & Training",
+    "totalFrames": 1500,
+    "totalDuration": 50,
+    "fps": 30,
+    "creativeDirection": "Dynamic learning-focused visual narrative with deep blue accents, animated educational elements, and seamless flow between problem-solution-proof storytelling",
+    "frames": [
+      {
+        "frameStart": 0,
+        "frameEnd": 136,
+        "durationFrames": 136,
+        "durationSeconds": 4.53,
+        "sceneName": "Learning Revolution Hook",
+        "sceneType": "hook",
+        "background": "linear-gradient(135deg, #001a3d 0%, #0065cc 50%, #004499 100%)",
+        "textContent": "Learning That Lives Everywhere",
+        "subText": "Transform customer education into revenue",
+        "visualConcept": "Floating interconnected learning nodes expanding across the frame with pulsing connections",
+        "motionConcept": "Nodes materialize with spring physics, text emerges with scale and opacity interpolation",
+        "textStyle": {
+          "fontSize": 48,
+          "fontWeight": 700,
+          "color": "#ffffff",
+          "position": "center"
+        },
+        "mediaUrl": null,
+        "logoUrl": null
+      },
+      {
+        "frameStart": 136,
+        "frameEnd": 272,
+        "durationFrames": 136,
+        "durationSeconds": 4.53,
+        "sceneName": "Training Cost Problem",
+        "sceneType": "problem",
+        "background": "linear-gradient(45deg, #2c2c2c 0%, #1a1a1a 100%)",
+        "textContent": "Training Drains Your Budget",
+        "subText": "One-to-one sessions and static videos don't scale",
+        "visualConcept": "Declining graph with dollar signs falling, broken video play buttons scattered",
+        "motionConcept": "Graph animates downward with easing, money symbols cascade with gravity physics",
+        "textStyle": {
+          "fontSize": 44,
+          "fontWeight": 600,
+          "color": "#ff6b6b",
+          "position": "center"
+        },
+        "mediaUrl": null,
+        "logoUrl": null
+      },
+      {
+        "frameStart": 272,
+        "frameEnd": 408,
+        "durationFrames": 136,
+        "durationSeconds": 4.53,
+        "sceneName": "LMS Solution Introduction",
+        "sceneType": "solution",
+        "background": "linear-gradient(135deg, #0065cc 0%, #004499 50%, #001a3d 100%)",
+        "textContent": "Take Control Of Learning",
+        "subText": "Customizable academies that integrate everywhere",
+        "visualConcept": "Command dashboard with learning paths branching outward, integration icons orbiting",
+        "motionConcept": "Dashboard slides in from left, paths draw themselves with SVG animation, icons orbit smoothly",
+        "textStyle": {
+          "fontSize": 46,
+          "fontWeight": 700,
+          "color": "#ffffff",
+          "position": "center"
+        },
+        "mediaUrl": null,
+        "logoUrl": null
+      },
+      {
+        "frameStart": 408,
+        "frameEnd": 544,
+        "durationFrames": 136,
+        "durationSeconds": 4.53,
+        "sceneName": "Revenue Generation Value",
+        "sceneType": "feature",
+        "background": "linear-gradient(45deg, #00a86b 0%, #0065cc 100%)",
+        "textContent": "Turn Training Into Profit",
+        "subText": "Subscriptions, certifications, and course sales",
+        "visualConcept": "Growing revenue chart with learning certificates transforming into dollar symbols",
+        "motionConcept": "Chart bars grow with spring animation, certificates morph smoothly into currency icons",
+        "textStyle": {
+          "fontSize": 44,
+          "fontWeight": 600,
+          "color": "#ffffff",
+          "position": "center"
+        },
+        "mediaUrl": null,
+        "logoUrl": null
+      },
+      {
+        "frameStart": 544,
+        "frameEnd": 680,
+        "durationFrames": 136,
+        "durationSeconds": 4.53,
+        "sceneName": "Personalized Learning Paths",
+        "sceneType": "feature",
+        "background": "linear-gradient(135deg, #667eea 0%, #0065cc 100%)",
+        "textContent": "Dynamic Learning Journeys",
+        "subText": "Microlearning, courses, live sessions, certifications",
+        "visualConcept": "Branching pathway with different learning modules as interactive waypoints",
+        "motionConcept": "Path draws progressively, modules pop in with staggered timing and bounce effects",
+        "textStyle": {
+          "fontSize": 42,
+          "fontWeight": 600,
+          "color": "#ffffff",
+          "position": "center"
+        },
+        "mediaUrl": null,
+        "logoUrl": null
+      },
+      {
+        "frameStart": 680,
+        "frameEnd": 816,
+        "durationFrames": 136,
+        "durationSeconds": 4.53,
+        "sceneName": "Integration Everywhere",
+        "sceneType": "feature",
+        "background": "linear-gradient(45deg, #0065cc 0%, #764ba2 100%)",
+        "textContent": "Integrate With Everything",
+        "subText": "Salesforce, payment processors, your existing tools",
+        "visualConcept": "Network of connected platform logos with data flowing between them",
+        "motionConcept": "Logos arrange in orbit, connection lines draw with electrical pulse effects",
+        "textStyle": {
+          "fontSize": 44,
+          "fontWeight": 600,
+          "color": "#ffffff",
+          "position": "center"
+        },
+        "mediaUrl": null,
+        "logoUrl": null
+      },
+      {
+        "frameStart": 816,
+        "frameEnd": 952,
+        "durationFrames": 136,
+        "durationSeconds": 4.53,
+        "sceneName": "Platform Demo",
+        "sceneType": "feature",
+        "background": "linear-gradient(135deg, #f093fb 0%, #0065cc 100%)",
+        "textContent": "See It In Action",
+        "subText": null,
+        "visualConcept": "Hero screenshot of Skilljar interface with animated highlights and callouts",
+        "motionConcept": "Screenshot fades in, UI elements highlight sequentially with glow effects",
+        "textStyle": {
+          "fontSize": 48,
+          "fontWeight": 700,
+          "color": "#ffffff",
+          "position": "center"
+        },
+        "mediaUrl": "/screenshots/skilljar-hero.png",
+        "logoUrl": null
+      },
+      {
+        "frameStart": 952,
+        "frameEnd": 1088,
+        "durationFrames": 136,
+        "durationSeconds": 4.53,
+        "sceneName": "ROI Analytics",
+        "sceneType": "feature",
+        "background": "linear-gradient(45deg, #0065cc 0%, #4ecdc4 100%)",
+        "textContent": "Measure Real ROI",
+        "subText": "Connect learning to business outcomes",
+        "visualConcept": "Dashboard with rising metrics, NPS scores, and revenue graphs interconnected",
+        "motionConcept": "Metrics counter up with typewriter effect, graphs animate upward with easing",
+        "textStyle": {
+          "fontSize": 46,
+          "fontWeight": 600,
+          "color": "#ffffff",
+          "position": "center"
+        },
+        "mediaUrl": null,
+        "logoUrl": null
+      },
+      {
+        "frameStart": 1088,
+        "frameEnd": 1224,
+        "durationFrames": 136,
+        "durationSeconds": 4.53,
+        "sceneName": "Success Stories Proof",
+        "sceneType": "proof",
+        "background": "linear-gradient(135deg, #667eea 0%, #0065cc 100%)",
+        "textContent": "Proven Results Delivered",
+        "subText": "Egnyte: 2x faster • Asana: +19 NPS • Smartsheet: $1M+ revenue",
+        "visualConcept": "Company logos with animated success metrics floating around them",
+        "motionConcept": "Logos scale in with spring physics, metrics count up with staggered timing",
+        "textStyle": {
+          "fontSize": 42,
+          "fontWeight": 700,
+          "color": "#ffffff",
+          "position": "center"
+        },
+        "mediaUrl": null,
+        "logoUrl": null
+      },
+      {
+        "frameStart": 1224,
+        "frameEnd": 1360,
+        "durationFrames": 136,
+        "durationSeconds": 4.53,
+        "sceneName": "Call to Action",
+        "sceneType": "cta",
+        "background": "linear-gradient(45deg, #ff6b6b 0%, #0065cc 100%)",
+        "textContent": "Start Your Learning Revolution",
+        "subText": "Transform training into your competitive advantage",
+        "visualConcept": "Pulsing CTA button with energy radiating outward, rocket ship launching upward",
+        "motionConcept": "Button pulses rhythmically, energy waves expand concentrically, rocket trails sparkles",
+        "textStyle": {
+          "fontSize": 44,
+          "fontWeight": 700,
+          "color": "#ffffff",
+          "position": "center"
+        },
+        "mediaUrl": null,
+        "logoUrl": null
+      },
+      {
+        "frameStart": 1360,
+        "frameEnd": 1500,
+        "durationFrames": 140,
+        "durationSeconds": 4.67,
+        "sceneName": "Brand Finale",
+        "sceneType": "outro",
+        "background": "linear-gradient(135deg, #0065cc 0%, #001a3d 100%)",
+        "textContent": "LMS Software for Customer Education & Training",
+        "subText": "skilljar.com",
+        "visualConcept": "Skilljar logo prominently displayed with subtle particle effects and brand colors",
+        "motionConcept": "Logo fades in with elegant scale animation, particles drift gently, URL appears below",
+        "textStyle": {
+          "fontSize": 36,
+          "fontWeight": 600,
+          "color": "#ffffff",
+          "position": "center"
+        },
+        "mediaUrl": null,
+        "logoUrl": "/screenshots/skilljar-logo.svg"
+      }
+    ]
+  }
+}

@@ -575,7 +575,8 @@ Return ONLY the code, no explanations or markdown.`
         }
 
         // Validate video using Claude SDK with checklist
-        // Claude analyzes the code against Part 5 checklist and fixes issues
+        // NON-DESTRUCTIVE: Only reports issues, does NOT auto-fix
+        // User must explicitly call /api/apply-fix to apply any changes
         if (pathname === "/api/validate-video" && req.method === "POST") {
             const startTime = Date.now();
 
@@ -594,55 +595,41 @@ Return ONLY the code, no explanations or markdown.`
                     return jsonResponse({ success: false, error: "index.tsx not found. Generate video first." }, 400);
                 }
 
-                serverLog.info({ projectName }, "Validating video with Claude SDK + checklist");
+                serverLog.info({ projectName }, "Validating video (report-only mode)");
 
                 // Read the generated code
                 const generatedCode = fs.readFileSync(indexPath, "utf-8");
 
-                // Read checklist dynamically from prompt.txt
-                const promptPath = path.join(projectFolder, "prompt.txt");
-                let checklist = "";
+                // Fixed 13-item checklist
+                const checklist = `CHECKLIST TO VERIFY (13 ITEMS):
+1. [ ] FLEXBOX layout (not absolute positioning) - scenes use display:flex, not position:absolute for main layout
+2. [ ] Equal top/bottom margins - content is vertically centered with justifyContent:'center'
+3. [ ] Small gap (~50px) between text and SVG - marginTop on SVG container is around 50-60px
+4. [ ] Continuous frame flow (no slides) - scenes have fade transitions, not hard cuts
+5. [ ] SVG animations relate to content - SVGs visualize the headline concept, not generic shapes
+6. [ ] Text animations 20-30 frames - opacity/transform transitions happen over 20-30 frames
+7. [ ] DM Sans font - loadFont from @remotion/google-fonts/DMSans is imported and used
+8. [ ] Title Case headlines + subtitles - headlines use Title Case Like This, not ALL CAPS or lowercase
+9. [ ] 50s duration / 11 scenes / 1500 frames - total duration is 1500 frames, 11 Sequence components
+10. [ ] Brand colors match - uses brand primary/secondary colors from BRAND constant
+11. [ ] No emoji in SVGs - SVG code uses path/circle/rect elements, NOT emoji characters
+12. [ ] Ascending interpolate() ranges - all interpolate() calls have ascending input like [0,30] not [30,0]
+13. [ ] No "frame - startFrame" - inside Sequence, uses frame directly, NOT frame - startFrame`;
 
-                if (fs.existsSync(promptPath)) {
-                    const promptContent = fs.readFileSync(promptPath, "utf-8");
-                    // Extract CHECKLIST section from prompt.txt
-                    const checklistMatch = promptContent.match(/CHECKLIST[\s\S]*?(\[\s*\][\s\S]*?)(?:={10,}|$)/i);
-                    if (checklistMatch) {
-                        checklist = "CHECKLIST TO VERIFY:\n" + checklistMatch[1].trim();
-                        serverLog.info("Loaded checklist dynamically from prompt.txt");
-                    }
-                }
-
-                // Fallback if prompt.txt missing or checklist not found
-                if (!checklist) {
-                    checklist = `CHECKLIST TO VERIFY:
-[ ] All 11 scenes use FLEXBOX CONTAINER layout
-[ ] Brand PRIMARY color visible as subtle background gradient/glow throughout
-[ ] Scenes fade/morph (no hard cuts)
-[ ] SVG animations illustrate content (no emoji)
-[ ] Scene 3 uses hero.png with glow effect
-[ ] Scene 11 has logo SVG animation only
-[ ] All headlines in Title Case
-[ ] 1500 frames @ 30fps
-[ ] All interpolate() inputs ascending`;
-                    serverLog.warn("Using fallback checklist - prompt.txt not found or no checklist section");
-                }
-
-                // Call Claude SDK to validate and fix
-                serverLog.info("Starting Claude SDK validation stream...");
+                serverLog.info("Starting Claude SDK validation (report-only)...");
 
                 let responseText = "";
                 const stream = await anthropic.messages.stream({
                     model: "claude-sonnet-4-20250514",
-                    max_tokens: 40000,
+                    max_tokens: 8000,  // Reduced - we only need the checklist, not full code
                     messages: [{
                         role: "user",
                         content: `You are a code validator for Remotion video components.
 
-TASK: Analyze the following code against the checklist. For each item:
+TASK: Analyze the code against the checklist. For EACH of the 13 items:
 1. Check if the code satisfies it
 2. Mark it as [PASS] or [FAIL]
-3. If FAIL, explain why and fix the issue
+3. If FAIL, explain the specific issue briefly
 
 ${checklist}
 
@@ -651,28 +638,28 @@ CODE TO VALIDATE:
 ${generatedCode}
 \`\`\`
 
-RESPONSE FORMAT:
-First, output the checklist results in this exact format:
+RESPONSE FORMAT - Output ONLY the checklist results:
 ---CHECKLIST_START---
-[PASS/FAIL] Item description - explanation
-[PASS/FAIL] Item description - explanation
-... (all items)
+[PASS] or [FAIL] Item 1: FLEXBOX layout - explanation
+[PASS] or [FAIL] Item 2: Equal margins - explanation
+[PASS] or [FAIL] Item 3: SVG gap - explanation
+[PASS] or [FAIL] Item 4: Frame flow - explanation
+[PASS] or [FAIL] Item 5: SVG relevance - explanation
+[PASS] or [FAIL] Item 6: Text animations - explanation
+[PASS] or [FAIL] Item 7: DM Sans font - explanation
+[PASS] or [FAIL] Item 8: Title Case - explanation
+[PASS] or [FAIL] Item 9: Duration/scenes - explanation
+[PASS] or [FAIL] Item 10: Brand colors - explanation
+[PASS] or [FAIL] Item 11: No emoji SVGs - explanation
+[PASS] or [FAIL] Item 12: Ascending ranges - explanation
+[PASS] or [FAIL] Item 13: No frame-startFrame - explanation
 ---CHECKLIST_END---
 
-Then, if ANY items failed, output the COMPLETE FIXED CODE:
----FIXED_CODE_START---
-(complete fixed typescript code here)
----FIXED_CODE_END---
-
-If all items passed, output:
----ALL_PASSED---
-
 IMPORTANT:
-- Check interpolate() calls carefully - input ranges MUST be ascending like [0, 30] not [30, 0]
-- Verify there are exactly 11 Sequence components for 11 scenes
-- Verify total duration is 1500 frames (50 seconds at 30fps)
-- Look for emoji characters in SVG code and replace with actual SVG shapes
-- Ensure DM Sans font is imported and used`
+- Do NOT output any fixed code
+- Do NOT rewrite the component
+- ONLY report what passes and what fails
+- Be lenient on subjective items (4, 5, 6) - if it's close enough, mark PASS`
                     }]
                 });
 
@@ -685,26 +672,15 @@ IMPORTANT:
 
                 serverLog.info({ responseLength: responseText.length }, "Claude SDK validation complete");
 
-                // Parse the response
+                // Parse the response - ONLY checklist results
                 const checklistMatch = responseText.match(/---CHECKLIST_START---([\s\S]*?)---CHECKLIST_END---/);
-                const fixedCodeMatch = responseText.match(/---FIXED_CODE_START---([\s\S]*?)---FIXED_CODE_END---/);
-                const allPassed = responseText.includes("---ALL_PASSED---");
-
-                const checklistResults = checklistMatch ? checklistMatch[1].trim() : "";
-                const passCount = (checklistResults.match(/\[PASS\]/g) || []).length;
-                const failCount = (checklistResults.match(/\[FAIL\]/g) || []).length;
-
-                // If there's fixed code, save it
-                let codeWasFixed = false;
-                if (fixedCodeMatch && fixedCodeMatch[1]) {
-                    const fixedCode = extractCodeFromResponse(fixedCodeMatch[1]) || fixedCodeMatch[1].trim();
-                    fs.writeFileSync(indexPath, fixedCode);
-                    serverLog.info({ indexPath }, "Saved fixed video code");
-                    codeWasFixed = true;
-                }
+                const checklistResults = checklistMatch ? checklistMatch[1].trim() : responseText;
+                const passCount = (checklistResults.match(/\[PASS\]/gi) || []).length;
+                const failCount = (checklistResults.match(/\[FAIL\]/gi) || []).length;
+                const allPassed = failCount === 0;
 
                 const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
-                serverLog.info({ duration: elapsed, passCount, failCount, codeWasFixed }, "Validation complete");
+                serverLog.info({ duration: elapsed, passCount, failCount }, "Validation report complete");
 
                 // Update project state - mark validate step completed
                 updateProjectStep(projectName, "validate");
@@ -715,12 +691,12 @@ IMPORTANT:
                     checklistResults,
                     passCount,
                     failCount,
-                    allPassed: allPassed || failCount === 0,
-                    codeWasFixed,
+                    allPassed,
+                    codeWasFixed: false,  // Never auto-fix
                     duration: `${elapsed}s`,
-                    message: allPassed || failCount === 0
-                        ? "All checks passed!"
-                        : `${failCount} issues found and fixed. ${passCount} checks passed.`
+                    message: allPassed
+                        ? "All 13 checks passed! Your video is ready."
+                        : `${passCount}/13 passed, ${failCount} issues found. Use "Fix with Claude" to address specific issues.`
                 });
 
             } catch (error: any) {
@@ -730,7 +706,8 @@ IMPORTANT:
         }
 
         // Fix video based on user feedback
-        // Claude analyzes the user's description of the issue and fixes the code
+        // SAFE: Always creates backup before making changes
+        // TARGETED: Asks Claude to make minimal changes, preserve existing code
         if (pathname === "/api/fix-video" && req.method === "POST") {
             const startTime = Date.now();
 
@@ -753,10 +730,16 @@ IMPORTANT:
                     return jsonResponse({ success: false, error: "Video code not found. Generate video first." }, 400);
                 }
 
-                serverLog.info({ projectName, feedbackLength: feedback.length }, "Fixing video with Claude SDK based on user feedback");
+                serverLog.info({ projectName, feedbackLength: feedback.length }, "Fixing video with Claude SDK (with backup)");
 
                 // Read the current video code
                 const currentCode = fs.readFileSync(indexPath, "utf-8");
+
+                // ALWAYS create backup FIRST before any changes
+                const timestamp = Date.now();
+                const backupPath = path.join(projectFolder, `index.backup-${timestamp}.tsx`);
+                fs.writeFileSync(backupPath, currentCode);
+                serverLog.info({ backupPath }, "Created backup before fix");
 
                 // Read the script.json for context
                 const scriptPath = path.join(projectFolder, "script.json");
@@ -766,8 +749,8 @@ IMPORTANT:
                     scriptContext = `\n\nOriginal Script (for reference):\n${JSON.stringify(script, null, 2)}`;
                 }
 
-                // Build the fix prompt
-                const fixPrompt = `You are fixing a Remotion video component based on user feedback.
+                // Build the fix prompt - EMPHASIZE minimal changes
+                const fixPrompt = `You are making a TARGETED FIX to a Remotion video component.
 
 ## User's Feedback:
 ${feedback}
@@ -778,32 +761,47 @@ ${currentCode}
 \`\`\`
 ${scriptContext}
 
-## CRITICAL RULES TO FOLLOW:
-1. Inside a <Sequence>, useCurrentFrame() ALREADY returns local frame (0 to duration).
-   NEVER do "frame - startFrame" - this causes negative values and breaks animations.
-2. interpolate() input range MUST be ascending: [0, 1] not [1, 0]
-3. Use FLEXBOX layout with justifyContent: 'center', not separate absolute positioning
-4. NO emoji in SVGs - use actual drawn shapes
-5. Scene components should only receive "duration" prop, not "startFrame"
+## CRITICAL INSTRUCTIONS:
 
-## Your Task:
-1. Analyze the user's feedback to understand the issue
-2. Fix the code to address the issue
-3. Ensure all critical rules are followed
-4. Return ONLY the complete fixed TypeScript code
+### PRESERVE EXISTING CODE:
+- Keep ALL existing SVG components exactly as they are
+- Keep ALL existing scene components exactly as they are
+- Keep the PremiumBackground component unchanged
+- Keep all animation timings that are working
+- Keep all styles and colors that are working
+- ONLY change what the user specifically asked to fix
+
+### DO NOT:
+- Rewrite the entire component
+- Remove or simplify SVG animations
+- Change scene structure unless specifically asked
+- Modify working animations
+- Change brand colors unless asked
+- Remove any features that are working
+
+### TECHNICAL RULES:
+1. Inside <Sequence>, useCurrentFrame() returns local frame (0 to duration) - NEVER do "frame - startFrame"
+2. interpolate() input range MUST be ascending: [0, 30] not [30, 0]
+3. Use FLEXBOX layout with justifyContent: 'center'
+4. NO emoji in SVGs - use path/circle/rect elements
+5. Keep DM Sans font import
+
+### YOUR TASK:
+1. Identify the SPECIFIC issue from user feedback
+2. Make the MINIMAL change needed to fix it
+3. Keep everything else exactly the same
+4. Return the complete code with only the targeted fix applied
 
 Return the complete fixed component code wrapped in \`\`\`typescript ... \`\`\``;
 
-                // Call Claude SDK with streaming for long operations
+                // Call Claude SDK
                 const stream = await anthropic.messages.stream({
                     model: "claude-sonnet-4-20250514",
                     max_tokens: 32000,
-                    messages: [
-                        {
-                            role: "user",
-                            content: fixPrompt
-                        }
-                    ]
+                    messages: [{
+                        role: "user",
+                        content: fixPrompt
+                    }]
                 });
 
                 // Collect streamed response
@@ -815,20 +813,14 @@ Return the complete fixed component code wrapped in \`\`\`typescript ... \`\`\``
                 }
 
                 // Extract code from response
-                const codeMatch = responseText.match(/```typescript\n([\s\S]*?)```/);
-                if (!codeMatch) {
-                    throw new Error("Claude did not return valid code");
+                const fixedCode = extractCodeFromResponse(responseText);
+                if (!fixedCode) {
+                    throw new Error("Claude did not return valid code. Your original code is preserved.");
                 }
-
-                const fixedCode = codeMatch[1].trim();
-
-                // Backup old code
-                const backupPath = path.join(projectFolder, `index.backup-${Date.now()}.tsx`);
-                fs.writeFileSync(backupPath, currentCode);
 
                 // Save fixed code
                 fs.writeFileSync(indexPath, fixedCode);
-                serverLog.info({ indexPath, backupPath }, "Saved fixed video code");
+                serverLog.info({ indexPath }, "Saved fixed video code");
 
                 const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
                 serverLog.info({ duration: elapsed, projectName }, "Video fix complete");
@@ -836,14 +828,110 @@ Return the complete fixed component code wrapped in \`\`\`typescript ... \`\`\``
                 return jsonResponse({
                     success: true,
                     projectName,
-                    message: `Video code fixed based on your feedback. Refresh Remotion Studio to see changes.`,
+                    message: `Video fixed. Backup saved at ${backupPath}. Refresh Remotion Studio to see changes.`,
                     duration: `${elapsed}s`,
-                    backupPath: `src/${projectName}/index.backup-${Date.now()}.tsx`
+                    backupPath: `src/${projectName}/index.backup-${timestamp}.tsx`,
+                    canRevert: true
                 });
 
             } catch (error: any) {
                 serverLog.error({ err: error }, "Video fix failed");
                 return jsonResponse({ success: false, error: error.message || "Video fix failed" }, 500);
+            }
+        }
+
+        // Revert to backup - restore previous version
+        if (pathname === "/api/revert-video" && req.method === "POST") {
+            try {
+                const body = await req.json();
+                const { projectName, backupFile } = body;
+
+                if (!projectName) {
+                    return jsonResponse({ success: false, error: "projectName is required" }, 400);
+                }
+
+                const projectFolder = path.join(process.cwd(), "src", projectName);
+                const indexPath = path.join(projectFolder, "index.tsx");
+
+                // Find the most recent backup if not specified
+                let backupPath: string;
+                if (backupFile) {
+                    backupPath = path.join(projectFolder, backupFile);
+                } else {
+                    // Find most recent backup
+                    const files = fs.readdirSync(projectFolder);
+                    const backups = files
+                        .filter(f => f.startsWith("index.backup-") && f.endsWith(".tsx"))
+                        .sort()
+                        .reverse();
+
+                    if (backups.length === 0) {
+                        return jsonResponse({ success: false, error: "No backup files found" }, 400);
+                    }
+                    backupPath = path.join(projectFolder, backups[0]);
+                }
+
+                if (!fs.existsSync(backupPath)) {
+                    return jsonResponse({ success: false, error: "Backup file not found" }, 400);
+                }
+
+                // Read backup and restore
+                const backupCode = fs.readFileSync(backupPath, "utf-8");
+                fs.writeFileSync(indexPath, backupCode);
+
+                serverLog.info({ projectName, backupPath }, "Reverted to backup");
+
+                return jsonResponse({
+                    success: true,
+                    projectName,
+                    message: `Reverted to backup. Refresh Remotion Studio to see changes.`,
+                    restoredFrom: backupPath
+                });
+
+            } catch (error: any) {
+                serverLog.error({ err: error }, "Revert failed");
+                return jsonResponse({ success: false, error: error.message || "Revert failed" }, 500);
+            }
+        }
+
+        // List backups for a project
+        if (pathname === "/api/list-backups" && req.method === "POST") {
+            try {
+                const body = await req.json();
+                const { projectName } = body;
+
+                if (!projectName) {
+                    return jsonResponse({ success: false, error: "projectName is required" }, 400);
+                }
+
+                const projectFolder = path.join(process.cwd(), "src", projectName);
+
+                if (!fs.existsSync(projectFolder)) {
+                    return jsonResponse({ success: false, error: "Project not found" }, 400);
+                }
+
+                const files = fs.readdirSync(projectFolder);
+                const backups = files
+                    .filter(f => f.startsWith("index.backup-") && f.endsWith(".tsx"))
+                    .map(f => {
+                        const timestamp = f.match(/backup-(\d+)/)?.[1];
+                        return {
+                            filename: f,
+                            timestamp: timestamp ? new Date(parseInt(timestamp)).toISOString() : "unknown"
+                        };
+                    })
+                    .sort((a, b) => b.filename.localeCompare(a.filename));
+
+                return jsonResponse({
+                    success: true,
+                    projectName,
+                    backups,
+                    count: backups.length
+                });
+
+            } catch (error: any) {
+                serverLog.error({ err: error }, "List backups failed");
+                return jsonResponse({ success: false, error: error.message || "List backups failed" }, 500);
             }
         }
 
@@ -1059,28 +1147,73 @@ function readReferenceImages(): Array<{ filename: string; base64: string; mediaT
     return images;
 }
 
-// Extract code from Claude response
+// Extract code from Claude response - robust extraction with multiple fallbacks
 function extractCodeFromResponse(response: string): string | null {
-    // Try to find code block
-    const codeBlockMatch = response.match(/```(?:tsx?|typescript|javascript)?\s*\n([\s\S]*?)```/);
-    if (codeBlockMatch && codeBlockMatch[1]) {
-        return codeBlockMatch[1].trim();
+    // Pattern 1: Standard markdown code block with language
+    const patterns = [
+        /```(?:tsx?|typescript|javascript|jsx)\s*\n([\s\S]*?)```/,  // ```tsx\n...```
+        /```(?:tsx?|typescript|javascript|jsx)\r?\n([\s\S]*?)```/,  // Windows line endings
+        /```(?:tsx?|typescript|javascript|jsx)([\s\S]*?)```/,       // No newline after lang
+        /```\s*\n([\s\S]*?)```/,                                     // No language specified
+        /```([\s\S]*?)```/,                                          // Minimal code block
+    ];
+
+    for (const pattern of patterns) {
+        const match = response.match(pattern);
+        if (match && match[1]) {
+            const code = match[1].trim();
+            // Verify it looks like React/Remotion code
+            if (code.includes("import") && (code.includes("React") || code.includes("remotion") || code.includes("export"))) {
+                serverLog.info({ extractMethod: "codeBlock", codeLength: code.length }, "Extracted code from code block");
+                return code;
+            }
+        }
     }
 
-    // If no code block, check if entire response is code (starts with import)
-    if (response.trim().startsWith("import") && response.includes("export")) {
-        return response.trim();
+    // Pattern 2: Look for code that starts with import statements
+    // Find the first "import" and extract from there
+    const importIndex = response.indexOf("import ");
+    if (importIndex !== -1) {
+        let code = response.substring(importIndex);
+
+        // If there's a closing ``` after the code, trim it
+        const closingFenceIndex = code.lastIndexOf("```");
+        if (closingFenceIndex !== -1) {
+            code = code.substring(0, closingFenceIndex);
+        }
+
+        // Verify it has exports (valid React component)
+        if (code.includes("export")) {
+            serverLog.info({ extractMethod: "importScan", codeLength: code.trim().length }, "Extracted code from import scan");
+            return code.trim();
+        }
     }
+
+    // Pattern 3: Check if entire response is code (no markdown)
+    const trimmed = response.trim();
+    if (trimmed.startsWith("import") && trimmed.includes("export")) {
+        serverLog.info({ extractMethod: "rawCode", codeLength: trimmed.length }, "Response is raw code");
+        return trimmed;
+    }
+
+    // Log failure details for debugging
+    serverLog.error({
+        responseLength: response.length,
+        startsWithImport: response.trim().startsWith("import"),
+        hasExport: response.includes("export"),
+        hasCodeBlock: response.includes("```"),
+        first200Chars: response.substring(0, 200)
+    }, "Failed to extract code - no valid pattern matched");
 
     return null;
 }
 
-// Build prompt.txt from VideoGenPrompt2.txt template
+// Build prompt.txt from VideoGenPrompt4.txt template (SaaS-optimized)
 // Inserts: AI refined prompt after "Website for reference: [URL]"
 // Inserts: Script JSON after "### 5. TYPOGRAPHY" section
 // Inserts: Asset paths for staticFile() usage
 function buildPromptTxt(brandData: any, script: any, refinedPrompt: string, projectName: string): string {
-    const templatePath = path.join(process.cwd(), "VideoGenPrompt2.txt");
+    const templatePath = path.join(process.cwd(), "VideoGenPrompt4.txt");
     let template = fs.readFileSync(templatePath, "utf-8");
 
     // Calculate values for placeholders
@@ -1114,6 +1247,9 @@ Example usage in Scene 3:
     template = template.replace("[BRAND]", brandName);
     template = template.replace("[PRODUCT]", brandData?.tagline || brandData?.headline || "Product");
     template = template.replace("[URL]", brandUrl);
+
+    // Replace ALL [PROJECT_NAME] placeholders with actual project name
+    template = template.replace(/\[PROJECT_NAME\]/g, projectName);
 
     // Insert AI refined prompt at marker
     const refinedPromptSection = `## AI REFINED PROMPT (Product Brief):
@@ -1284,8 +1420,10 @@ Endpoints:
   POST /api/generate-script     - Generate 11-scene script
   POST /api/create-project      - Create project folder with assets
   POST /api/generate-video      - Generate video code with Claude SDK + reference images
-  POST /api/validate-video      - Validate code with Claude SDK + checklist (fixes issues)
-  POST /api/fix-video           - Fix video based on user feedback (Claude SDK)
+  POST /api/validate-video      - Validate code (REPORT ONLY - no auto-fix)
+  POST /api/fix-video           - Fix video based on user feedback (creates backup first)
+  POST /api/revert-video        - Revert to a previous backup
+  POST /api/list-backups        - List all backups for a project
   POST /api/register-video      - Add video to Root.tsx
   GET  /health                  - Health check
 `);

@@ -22,6 +22,9 @@ import { loadFont as loadOutfit } from "@remotion/google-fonts/Outfit";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import { loadFont as loadDMSans } from "@remotion/google-fonts/DMSans";
 import SuperlinksTurnYourKnowledgeIntoIncomeewfrb, { DURATION as SuperlinksTurnYourKnowledgeIntoIncomeewfrb_DURATION } from "./SuperlinksTurnYourKnowledgeIntoIncomeewfrb";
+import Notion0q9qu, { DURATION as Notion0q9qu_DURATION } from "./Notion0q9qu";
+import Komodo1ii1r, { DURATION as Komodo1ii1r_DURATION } from "./Komodo1ii1r";
+import Skilljaryh9pk, { DURATION as Skilljaryh9pk_DURATION } from "./Skilljaryh9pk";
 // import InstantlyaiSalesEngagementLeadInt/elligence from "./InstantlyaiSalesEngagementLeadIntelligence-20260223-163036";
 
 loadOutfit("normal", {
@@ -176,6 +179,33 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+      <Composition
+        id="Notion0q9qu"
+        component={Notion0q9qu}
+        durationInFrames={Notion0q9qu_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Komodo1ii1r"
+        component={Komodo1ii1r}
+        durationInFrames={Komodo1ii1r_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Skilljaryh9pk"
+        component={Skilljaryh9pk}
+        durationInFrames={Skilljaryh9pk_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+    
+    
+    
     
     </>
   );

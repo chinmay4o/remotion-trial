@@ -1,0 +1,1059 @@
+
+================================================================================
+ASSET PATHS (IMPORTANT)
+================================================================================
+This project's assets are located at: public/Notion0q9qu/
+Use staticFile() with the project folder prefix:
+
+- Hero screenshot: staticFile('Notion0q9qu/hero.png')
+- Logo: staticFile('Notion0q9qu/logo.png')
+
+Example usage in Scene 3:
+<Img src={staticFile('Notion0q9qu/hero.png')} style={{ width: 800 }} />
+
+# Video Generation Prompt Template V4
+# For Creating Premium SaaS Launch Videos with Cinematic Storytelling
+# By: Chinmai
+# Version: 4.0 - SaaS Launch Optimized
+
+================================================================================
+PROJECT INFO
+================================================================================
+
+Brand: Notion
+Product: Meet the night shift.
+Website for reference: https://www.notion.com/
+
+## AI REFINED PROMPT (Product Brief):
+Notion is the revolutionary AI-powered workspace platform that introduces "the night shift" - a suite of autonomous AI agents that work 24/7 to transform how teams manage projects, knowledge, and workflows by seamlessly integrating docs, databases, project management, and intelligent automation into one unified ecosystem. This comprehensive SaaS solution empowers businesses, startups, and enterprise teams (trusted by 98% of the Forbes Cloud 100) to eliminate tool sprawl and boost productivity through custom agents that triage product feedback automatically, resolve support tickets directly in Slack, respond to security alerts with lightning speed, automate weekly reporting cycles, and allow users to create personalized custom agents for any repetitive work - all while leveraging Q&A agents that instantly answer questions using existing knowledge, task routing agents that autonomously assign and prioritize work, and reporting agents that summarize and distribute insights. Notion solves the critical problem of fragmented workflows and information silos by serving as the single source of truth where teams can collaborate on documents, manage projects with less tracking and more progress, maintain comprehensive knowledge bases, conduct AI-powered searches across all content, and generate perfect meeting notes automatically, ultimately saving teams up to $4,080 annually by replacing multiple expensive tools with one intelligent platform that keeps work moving forward even while you sleep, all enhanced by the brand's signature deep blue (rgb(0, 117, 222)) visual identity that should flow through video backgrounds as sophisticated gradient glows and layered depth effects.
+## GENERATED SCRIPT (11 Scenes):
+```json
+{
+  "brand": {
+    "name": "Notion",
+    "primary": "rgb(0, 117, 222)",
+    "secondary": "rgb(69, 93, 211)",
+    "dark": "#0a0a0f",
+    "url": "https://www.notion.com/",
+    "tagline": ""
+  },
+  "video": {
+    "duration": 11,
+    "fps": 30,
+    "totalFrames": 330
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Night Shift Hook",
+      "type": "hook",
+      "duration": 30,
+      "headline": "Meet The Night Shift",
+      "subtitle": "",
+      "svgConcept": "Dark blue gradient with subtle city skyline silhouette fading in, clock showing nighttime",
+      "background": "default"
+    },
+    {
+      "id": 2,
+      "name": "Work Never Stops Problem",
+      "type": "problem",
+      "duration": 30,
+      "headline": "Work Never Stops",
+      "subtitle": "But your team does",
+      "svgConcept": "Clock ticking past midnight, scattered task icons floating in dark space",
+      "background": "default"
+    },
+    {
+      "id": 3,
+      "name": "AI Agent Revolution",
+      "type": "solution",
+      "duration": 30,
+      "headline": "AI Agents Work",
+      "subtitle": "While you sleep",
+      "svgConcept": "Glowing AI agent icons materializing in a network formation, pulsing with blue energy",
+      "background": "default"
+    },
+    {
+      "id": 4,
+      "name": "Triage Feature",
+      "type": "feature",
+      "duration": 30,
+      "headline": "Triage Product Feedback",
+      "subtitle": "Automatically organize and prioritize",
+      "svgConcept": "Feedback bubbles flowing into organized columns, sorting themselves by priority",
+      "background": "default"
+    },
+    {
+      "id": 5,
+      "name": "Slack Integration",
+      "type": "feature",
+      "duration": 30,
+      "headline": "Resolve Support Tickets",
+      "subtitle": "Directly in Slack",
+      "svgConcept": "Slack interface with tickets being automatically resolved, checkmarks appearing",
+      "background": "default"
+    },
+    {
+      "id": 6,
+      "name": "Security Response",
+      "type": "feature",
+      "duration": 30,
+      "headline": "Lightning Fast Security",
+      "subtitle": "Instant alert response",
+      "svgConcept": "Security shields materializing around data nodes, warning signals being neutralized",
+      "background": "default"
+    },
+    {
+      "id": 7,
+      "name": "Reporting Automation",
+      "type": "feature",
+      "duration": 30,
+      "headline": "Automate Weekly Reports",
+      "subtitle": "Perfect summaries, zero effort",
+      "svgConcept": "Charts and graphs assembling themselves into polished report layout",
+      "background": "default"
+    },
+    {
+      "id": 8,
+      "name": "Custom Agents",
+      "type": "feature",
+      "duration": 30,
+      "headline": "Create Custom Agents",
+      "subtitle": "For any repetitive task",
+      "svgConcept": "User building an AI agent with drag-and-drop components, agent comes to life",
+      "background": "default"
+    },
+    {
+      "id": 9,
+      "name": "Unified Workspace",
+      "type": "solution",
+      "duration": 30,
+      "headline": "One Intelligent Workspace",
+      "subtitle": "Docs, databases, projects unified",
+      "svgConcept": "Multiple tool icons merging into single Notion interface, everything connecting seamlessly",
+      "background": "default"
+    },
+    {
+      "id": 10,
+      "name": "Trust Proof",
+      "type": "proof",
+      "duration": 30,
+      "headline": "Trusted By Forbes",
+      "subtitle": "98% of Cloud 100 companies",
+      "svgConcept": "Forbes Cloud 100 badge with 98% statistic prominently displayed, company logos flowing past",
+      "background": "default"
+    },
+    {
+      "id": 11,
+      "name": "Brand Outro",
+      "type": "outro",
+      "duration": 30,
+      "headline": "Notion",
+      "subtitle": "Work never stops. Now neither do you.",
+      "svgConcept": "Clean Notion logo with sophisticated depth effects, URL subtitle",
+      "background": "default"
+    }
+  ]
+}
+```
+
+================================================================================
+CRITICAL: 11-SCENE RULE (SAAS NARRATIVE ARC)
+================================================================================
+
+ALL VIDEOS MUST HAVE EXACTLY 11 SCENES following this SaaS storytelling structure:
+
+| Scene | Purpose              | Duration | Focus                              |
+|-------|----------------------|----------|------------------------------------|
+| 1     | Hook/Attention       | 136      | Bold claim or provocative question |
+| 2     | Problem Agitation    | 136      | Pain point they're experiencing    |
+| 3     | Product Reveal       | 136      | Hero.png with glowing effect       |
+| 4     | Core Value Prop      | 136      | Main benefit (not feature!)        |
+| 5     | Feature Showcase 1   | 136      | Primary feature with visual demo   |
+| 6     | Feature Showcase 2   | 136      | Secondary feature                  |
+| 7     | Feature Showcase 3   | 136      | Tertiary feature                   |
+| 8     | How It Works         | 136      | Simple process visualization       |
+| 9     | Social Proof         | 136      | Stats, testimonials, or trust      |
+| 10    | CTA                  | 136      | Clear call to action               |
+| 11    | Brand Finale         | 136      | Logo SVG animation (NO hero.png)   |
+
+**Total: 1500 frames @ 30fps = 50 seconds**
+
+================================================================================
+SAAS STORYTELLING FRAMEWORK
+================================================================================
+
+## The Emotional Journey
+
+A great SaaS video takes viewers through an emotional transformation:
+
+1. **HOOK (Scene 1)**: Curiosity + Recognition
+   - Start with a bold claim they can't ignore
+   - Example: "Your Team Is Losing 10 Hours Weekly"
+
+2. **AGITATION (Scene 2)**: Frustration + Pain
+   - Make them FEEL their current problem
+   - Example: "Spreadsheets, Emails, Missed Deadlines"
+
+3. **REVEAL (Scene 3)**: Hope + Excitement
+   - Introduce your solution as the hero
+   - This is where hero.png shines with the product
+
+4. **VALUE (Scene 4)**: Understanding + Want
+   - NOT a feature list - the core transformation
+   - Example: "Ship Faster With Confidence"
+
+5. **FEATURES (Scenes 5-7)**: Proof + Trust
+   - Show HOW you deliver the value
+   - Each feature connects to a benefit
+
+6. **PROCESS (Scene 8)**: Simplicity + Relief
+   - "It's easier than you think"
+   - 3-step process visualization
+
+7. **PROOF (Scene 9)**: Validation + FOMO
+   - Others are already succeeding with this
+   - Stats, logos, or testimonial
+
+8. **CTA (Scene 10)**: Urgency + Action
+   - Clear next step
+   - "Get Started Free Today"
+
+9. **BRAND (Scene 11)**: Memory + Recognition
+   - Logo reveal with tagline
+   - Leave lasting impression
+
+================================================================================
+HEADLINE COPYWRITING RULES (SAAS-OPTIMIZED)
+================================================================================
+
+## The Formula
+
+**Scene Type** → **Headline Formula**
+
+1. **Hook**: [Provocative Stat] or [Bold Claim]
+   - "Your Data Is Scattered Everywhere"
+   - "Stop Losing Customers To Slow Support"
+
+2. **Problem**: [Pain Point] + [Consequence]
+   - "Manual Processes Kill Productivity"
+   - "Every Missed Lead Costs You Revenue"
+
+3. **Reveal**: "Meet [Product Name]" or "Introducing [Product]"
+   - ALWAYS use "Meet" or "Introducing"
+   - Short, punchy, memorable
+
+4. **Value Prop**: [Transformation] + [Outcome]
+   - "From Chaos To Clarity"
+   - "Build Faster, Ship Sooner"
+
+5. **Features**: [Feature] + [Benefit Verb]
+   - "Smart Automation That Saves Hours"
+   - "Real-Time Analytics That Drive Growth"
+
+6. **Process**: "How It Works" or [Number] + "Steps To [Outcome]"
+   - "Three Steps To Faster Launches"
+   - "Connect. Automate. Scale."
+
+7. **Social Proof**: [Impressive Stat] or [Trust Signal]
+   - "Trusted By 10,000+ Teams"
+   - "4.9 Stars From 500+ Reviews"
+
+8. **CTA**: [Action Verb] + [Time Frame] + [Benefit]
+   - "Start Free Today"
+   - "Get Your Demo In Minutes"
+
+9. **Brand Finale**: [Brand Name] + [Tagline]
+   - Keep it simple and memorable
+
+## Power Words for SaaS Headlines
+
+**Action**: Launch, Ship, Build, Scale, Automate, Transform, Accelerate
+**Value**: Free, Instant, Unlimited, Powerful, Smart, Simple
+**Emotion**: Finally, Effortless, Seamless, Confident, Unstoppable
+**Urgency**: Now, Today, Instantly, Immediately
+
+## What NOT To Write
+
+- Generic features: "Advanced Analytics Dashboard"
+- Jargon: "AI-Powered ML-Driven Solutions"
+- Vague claims: "The Best Platform Ever"
+- Boring: "Software For Your Business"
+
+================================================================================
+SVG ANIMATION CONCEPTS BY SCENE TYPE
+================================================================================
+
+## Scene 1: Hook/Attention
+**Concept**: Something that grabs attention and symbolizes the problem
+**Ideas**:
+- Scattered data particles coming apart
+- Clock with fast-spinning hands
+- Question marks floating chaotically
+- Alert/notification overload visualization
+**Style**: Energetic, slightly chaotic, attention-grabbing
+
+## Scene 2: Problem Agitation
+**Concept**: Visual metaphor for the pain point
+**Ideas**:
+- Tangled lines representing complexity
+- Broken pipeline with leaking data
+- Frustrated user icon surrounded by chaos
+- Data silos disconnected, isolated
+**Style**: Tense, uncomfortable, problem-focused
+
+## Scene 3: Product Reveal (SPECIAL - Use hero.png)
+**Concept**: Hero screenshot with premium frame
+**Required**:
+```typescript
+<Img
+    src={staticFile('{PROJECT_NAME}/hero.png')}
+    style={{
+        width: 800,
+        transform: `perspective(1000px) rotateY(${interpolate(frame, [0, 60], [-10, 0])}deg)`,
+        boxShadow: `0 20px 60px rgba(${BRAND.primaryRGB}, 0.4)`
+    }}
+/>
+```
+**Style**: Grand reveal, premium, 3D perspective entrance
+
+## Scene 4: Core Value Proposition
+**Concept**: Transformation visualization
+**Ideas**:
+- Before/after comparison morphing
+- Chaos → Order transition
+- Scattered → Unified flow
+- Broken → Complete cycle
+**Style**: Satisfying, transformative, hopeful
+
+## Scenes 5-7: Feature Showcases
+**Concept**: Contextual feature illustrations
+**Ideas by Feature Type**:
+- **Dashboard/Analytics**: Line chart drawing itself, bar graphs rising
+- **Automation**: Gears connecting, workflow arrows flowing
+- **Collaboration**: Multiple nodes connecting, messages flowing
+- **Integration**: API connectors linking, puzzle pieces fitting
+- **Security**: Shield forming, lock clicking shut
+- **Speed**: Rocket trajectory, speed lines, acceleration
+- **AI/Smart**: Neural network nodes, brain-circuit hybrid
+- **Mobile**: Device mockup with swipe gestures
+**Style**: Clean, explanatory, professional
+
+## Scene 8: How It Works
+**Concept**: 3-step process flow
+**Ideas**:
+- Left-to-right pipeline: Input → Process → Output
+- Three numbered nodes connecting in sequence
+- Vertical flow: Start → Middle → End with connecting lines
+**Style**: Simple, clear, educational
+
+## Scene 9: Social Proof
+**Concept**: Trust and validation signals
+**Ideas**:
+- Five stars filling up with glow
+- Counter animating up (10,000+ users)
+- Company logos fading in (trust badges)
+- Checkmarks appearing in a grid
+**Style**: Credible, trustworthy, impressive
+
+## Scene 10: CTA
+**Concept**: Action-oriented, directional
+**Ideas**:
+- Pulsing button with arrow
+- Cursor clicking animation
+- "Play" triangle transforming to arrow
+- Simple arrow pointing right
+**Style**: Clear, action-driving, urgent
+
+## Scene 11: Brand Finale (SPECIAL - Logo SVG ONLY)
+**Concept**: Animated logo drawing itself
+**Required**:
+- Create logo as SVG paths (reference logo.png in public folder)
+- Animate with stroke-dasharray/dashoffset
+- Use WHITE or BRAND PRIMARY for visibility on dark bg
+- NO hero.png in this scene
+**Style**: Premium, memorable, confident
+
+================================================================================
+CRITICAL: PREMIUM SVG STYLING (MUST FOLLOW)
+================================================================================
+
+## THE PREMIUM LOOK
+
+SVGs must look like high-end motion graphics - NOT cheap clip art. Study this pattern:
+
+### 1. WARM PREMIUM COLOR PALETTE (USE THESE EXACT COLORS)
+
+Instead of random colors, use this coordinated warm palette:
+
+```typescript
+const PREMIUM_COLORS = {
+    coral: '#E07A5F',      // Warm coral red
+    gold: '#D4A574',       // Muted gold/tan
+    yellow: '#E9C46A',     // Soft yellow
+    olive: '#8B9A46',      // Olive green
+    sage: '#A8B5A0',       // Muted sage
+    cream: '#F4E9CD',      // Warm cream
+    rust: '#BC6C25',       // Deep rust
+    terracotta: '#C08552', // Terracotta
+};
+
+// Background should be dark olive/brown, NOT pure black:
+const BACKGROUND = '#1A1A18';  // Dark warm charcoal (NOT #000000)
+```
+
+### 2. FLOWING DASHED LINES PATTERN
+
+Create horizontal flowing lines with wave motion:
+
+```typescript
+const FlowingLines: React.FC<{ frame: number }> = ({ frame }) => {
+    const colors = ['#E07A5F', '#D4A574', '#E9C46A', '#8B9A46', '#BC6C25'];
+
+    return (
+        <svg width="600" height="300" viewBox="0 0 600 300">
+            {colors.map((color, i) => {
+                const yBase = 60 + i * 45;
+                const wave = Math.sin(frame * 0.03 + i * 0.5) * 20;
+                const dashOffset = frame * 2;
+
+                return (
+                    <path
+                        key={i}
+                        d={`M 0 ${yBase + wave}
+                            Q 150 ${yBase + wave + 30} 300 ${yBase + wave}
+                            Q 450 ${yBase + wave - 30} 600 ${yBase + wave}`}
+                        fill="none"
+                        stroke={color}
+                        strokeWidth="2"
+                        strokeDasharray="8 12"
+                        strokeDashoffset={dashOffset}
+                        opacity={0.7}
+                    />
+                );
+            })}
+        </svg>
+    );
+};
+```
+
+### 3. CIRCULAR OUTLINED ICONS WITH SYMBOLS
+
+Icons should be circles with thin outlines and simple symbols inside:
+
+```typescript
+const CircleIcon: React.FC<{
+    x: number;
+    y: number;
+    color: string;
+    symbol: 'dollar' | 'gear' | 'sun' | 'check';
+    frame: number;
+}> = ({ x, y, color, symbol, frame }) => {
+    const scale = interpolate(frame, [0, 30], [0, 1], { extrapolateRight: 'clamp' });
+    const pulse = 1 + Math.sin(frame * 0.1) * 0.05;
+
+    return (
+        <g transform={`translate(${x}, ${y}) scale(${scale * pulse})`}>
+            {/* Outer circle - thin outline */}
+            <circle
+                cx="0"
+                cy="0"
+                r="35"
+                fill="none"
+                stroke={color}
+                strokeWidth="2"
+                opacity="0.8"
+            />
+
+            {/* Inner symbol */}
+            {symbol === 'dollar' && (
+                <text
+                    x="0"
+                    y="8"
+                    textAnchor="middle"
+                    fill={color}
+                    fontSize="28"
+                    fontWeight="300"
+                >$</text>
+            )}
+            {symbol === 'gear' && (
+                <circle cx="0" cy="0" r="12" fill="none" stroke={color} strokeWidth="2" />
+            )}
+        </g>
+    );
+};
+```
+
+### 4. COMPLETE PREMIUM SVG EXAMPLE
+
+Here's a full example combining flowing lines with icons:
+
+```typescript
+const PremiumComplexitySVG: React.FC<{ frame: number }> = ({ frame }) => {
+    const colors = {
+        coral: '#E07A5F',
+        gold: '#D4A574',
+        yellow: '#E9C46A',
+        olive: '#8B9A46',
+        rust: '#BC6C25'
+    };
+
+    const lineProgress = interpolate(frame, [0, 60], [0, 1], { extrapolateRight: 'clamp' });
+    const iconScale = interpolate(frame, [20, 50], [0, 1], { extrapolateRight: 'clamp' });
+
+    return (
+        <svg width="600" height="350" viewBox="0 0 600 350">
+            {/* Flowing dashed lines */}
+            {[0, 1, 2, 3, 4].map((i) => {
+                const yBase = 80 + i * 40;
+                const wave = Math.sin(frame * 0.025 + i * 0.7) * 25;
+                const color = Object.values(colors)[i];
+
+                return (
+                    <path
+                        key={i}
+                        d={`M 0 ${yBase + wave}
+                            Q 150 ${yBase + wave + 35} 300 ${yBase + wave}
+                            Q 450 ${yBase + wave - 35} 600 ${yBase + wave}`}
+                        fill="none"
+                        stroke={color}
+                        strokeWidth="2"
+                        strokeDasharray="10 15"
+                        strokeDashoffset={-frame * 1.5}
+                        opacity={0.6 * lineProgress}
+                    />
+                );
+            })}
+
+            {/* Circular icons positioned along the flow */}
+            <g transform={`scale(${iconScale})`} style={{ transformOrigin: 'center' }}>
+                {/* Dollar icon - coral */}
+                <g transform="translate(150, 120)">
+                    <circle r="32" fill="none" stroke={colors.coral} strokeWidth="2" />
+                    <text y="8" textAnchor="middle" fill={colors.coral} fontSize="26">$</text>
+                </g>
+
+                {/* Gear icon - yellow */}
+                <g transform="translate(300, 180)">
+                    <circle r="32" fill="none" stroke={colors.yellow} strokeWidth="2" />
+                    <circle r="10" fill="none" stroke={colors.yellow} strokeWidth="2" />
+                </g>
+
+                {/* Settings icon - rust */}
+                <g transform="translate(450, 130)">
+                    <circle r="32" fill="none" stroke={colors.rust} strokeWidth="2" />
+                    <circle r="8" fill="none" stroke={colors.rust} strokeWidth="2" />
+                    <circle cx="0" cy="0" r="3" fill={colors.rust} />
+                </g>
+            </g>
+        </svg>
+    );
+};
+```
+
+### 5. SVG STYLING RULES (NON-NEGOTIABLE)
+
+**DO:**
+- Use the WARM PREMIUM PALETTE above (coral, gold, yellow, olive, rust)
+- Use thin strokes (2-3px) for elegant lines
+- Use dashed lines (strokeDasharray) for flow patterns
+- Create circular outlined icons with simple symbols inside
+- Animate dashoffset for flowing motion
+- Keep opacity between 0.5-0.8 for depth
+- Use dark warm background (#1A1A18) not pure black
+
+**DON'T:**
+- Use random bright colors (no neon, no pure RGB)
+- Use thick heavy strokes (no 5px+)
+- Use solid filled shapes (outline style only)
+- Use pure black background (#000000)
+- Use emoji or unicode symbols
+- Create busy/cluttered compositions
+
+### 6. BACKGROUND COLOR
+
+The background should be a warm dark tone, NOT pure black:
+
+```typescript
+// CORRECT - Warm dark backgrounds
+const BACKGROUNDS = {
+    warmCharcoal: '#1A1A18',    // Primary choice
+    darkOlive: '#1C1E1A',       // Slight green tint
+    deepBrown: '#1A1816',       // Slight brown tint
+    nightBlue: '#181A1E',       // Slight blue tint
+};
+
+// WRONG - Too stark
+const BAD_BACKGROUNDS = {
+    pureBlack: '#000000',       // Too harsh
+    darkGray: '#0a0a0a',        // Too cold
+};
+```
+
+Apply to AbsoluteFill:
+```typescript
+<AbsoluteFill style={{ backgroundColor: '#1A1A18' }}>
+```
+
+================================================================================
+CRITICAL: LAYOUT POSITIONING
+================================================================================
+
+## THE SOLUTION: Centered Flexbox Container
+
+```typescript
+<div style={{
+    position: 'absolute',
+    inset: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: '60px 0',
+    zIndex: 10
+}}>
+    <div style={{ textAlign: 'center' }}>
+        <div style={{ fontSize: 56, fontWeight: 700, color: '#ffffff' }}>
+            Headline In Title Case
+        </div>
+        <div style={{ fontSize: 36, fontWeight: 400, color: '#a0a0a0', marginTop: 16 }}>
+            Subtitle goes here
+        </div>
+    </div>
+    <div style={{ marginTop: 50 }}>
+        <YourSVGComponent frame={frame} />
+    </div>
+</div>
+```
+
+**Result:**
+```
+┌─────────────────────────────────────────┐
+│                                         │
+│        ← Equal top margin (~15%)        │
+│                                         │
+│         Headline In Title Case          │
+│         Subtitle goes here              │
+│              ↕ 50px gap                 │
+│            ┌─────────────┐              │
+│            │   SVG       │              │
+│            │  Animation  │              │
+│            └─────────────┘              │
+│                                         │
+│        ← Equal bottom margin (~15%)     │
+│                                         │
+└─────────────────────────────────────────┘
+```
+
+**NEVER** use separate absolute positioning for text and SVG.
+
+================================================================================
+SEAMLESS SCENE TRANSITIONS (CINEMATIC FLOW)
+================================================================================
+
+## The Goal
+The video must feel like ONE continuous piece, not 11 separate slides.
+
+## Transition Code Pattern
+```typescript
+const Scene: React.FC<{ duration: number }> = ({ duration }) => {
+    const frame = useCurrentFrame(); // Already returns LOCAL frame inside <Sequence>
+
+    // Fade in first 25 frames
+    const fadeIn = interpolate(frame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
+
+    // Fade out last 25 frames
+    const fadeOut = interpolate(frame, [duration - 25, duration], [1, 0], { extrapolateLeft: 'clamp' });
+
+    // Combined opacity for smooth transition
+    const opacity = Math.min(fadeIn, fadeOut);
+
+    return (
+        <div style={{ opacity }}>
+            {/* Scene content */}
+        </div>
+    );
+};
+```
+
+## Visual Continuity Techniques
+
+1. **Persistent Background**: One ContinuousBackground component across ALL scenes
+2. **Color Evolution**: Gradually shift brand color intensity through video
+3. **Element Morphing**: Scene 2's scattered particles → Scene 3's unified shape
+4. **Position Flow**: Exit elements flow toward next scene's entry position
+
+================================================================================
+BACKGROUND - WARM DARK TONE (NOT PURE BLACK)
+================================================================================
+
+## Required: Warm Charcoal Background
+
+Use a warm dark tone instead of pure black for a premium feel:
+
+```typescript
+const ContinuousBackground: React.FC = () => {
+    const frame = useCurrentFrame();
+
+    // Premium warm colors for subtle accents
+    const WARM_COLORS = {
+        coral: '#E07A5F',
+        gold: '#D4A574',
+        olive: '#8B9A46'
+    };
+
+    return (
+        <AbsoluteFill style={{ backgroundColor: '#1A1A18' }}>
+            {/* Very subtle warm gradient - barely visible */}
+            <div style={{
+                position: 'absolute',
+                inset: 0,
+                background: `radial-gradient(ellipse at 30% 30%,
+                    rgba(224, 122, 95, 0.03) 0%,
+                    rgba(212, 165, 116, 0.02) 40%,
+                    transparent 70%)`
+            }} />
+
+            {/* Optional: Very subtle floating particles in warm colors */}
+            {[...Array(5)].map((_, i) => (
+                <div key={i} style={{
+                    position: 'absolute',
+                    width: 3,
+                    height: 3,
+                    borderRadius: '50%',
+                    background: Object.values(WARM_COLORS)[i % 3],
+                    opacity: 0.08,
+                    left: `${15 + i * 18}%`,
+                    top: `${25 + Math.sin(frame / 60 + i) * 8}%`,
+                }} />
+            ))}
+        </AbsoluteFill>
+    );
+};
+```
+
+**Key Points:**
+- Background: `#1A1A18` (warm charcoal, NOT pure black)
+- Gradient opacity: Very subtle (0.02-0.05)
+- Particles: Minimal, warm colors, low opacity (0.08)
+- This creates depth without competing with main content
+
+================================================================================
+TYPOGRAPHY (DM SANS)
+================================================================================
+
+- **Font**: DM Sans via @remotion/google-fonts/DMSans
+- **Headlines**: 48-72px, weight 700, white, Title Case
+- **Subtitles**: 28-38px, weight 400, #a0a0a0, Title Case
+- **Subtitle size**: Always 20% smaller than headline
+
+## Title Case Rules
+- Correct: "The Future Of AI Video"
+- Wrong: "THE FUTURE OF AI VIDEO"
+- Wrong: "the future of ai video"
+
+================================================================================
+SVG ANIMATION TECHNICAL SPECS
+================================================================================
+
+## Style Rules (PREMIUM LOOK)
+- **Stroke Width**: 2-3px (thin, elegant lines - NEVER thick)
+- **Line Style**: Dashed lines for flow (strokeDasharray="8 12")
+- **Icons**: Circular outlines with simple symbols inside
+- **Colors**: Use WARM PALETTE only (coral #E07A5F, gold #D4A574, yellow #E9C46A, olive #8B9A46, rust #BC6C25)
+- **Opacity**: 0.5-0.8 for depth layering
+- **Size**: 500-600px for visibility
+- **NO EMOJI**: Only actual SVG shapes (path, circle, rect, line)
+- **NO RANDOM COLORS**: Stick to the warm premium palette
+
+## Drawing Animation Pattern
+```typescript
+const drawProgress = interpolate(frame, [0, 60], [0, 1], { extrapolateRight: 'clamp' });
+
+<svg width="500" height="350">
+    <defs>
+        <filter id="glow">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+    <path
+        d="M 50 175 L 250 175 L 450 175"
+        fill="none"
+        stroke={BRAND.primary}
+        strokeWidth="3"
+        strokeDasharray="400"
+        strokeDashoffset={400 * (1 - drawProgress)}
+        filter="url(#glow)"
+    />
+</svg>
+```
+
+================================================================================
+PREMIUM MOTION DESIGN PARAMETERS
+================================================================================
+
+## Animation Timing
+
+| Animation Type        | Duration (frames) | Easing                    |
+|-----------------------|-------------------|---------------------------|
+| Text fade in          | 20-25             | Ease out                  |
+| Text slide            | 20-30             | Ease out                  |
+| SVG main animation    | 40-60             | Ease in-out               |
+| SVG drawing           | 60-80             | Linear or ease-in         |
+| Scene fade out        | 20-25             | Ease in                   |
+| Spring elements       | 30-50             | Spring physics            |
+
+## Spring Physics (for bouncy, organic motion)
+```typescript
+import { spring, useCurrentFrame, useVideoConfig } from "remotion";
+
+const { fps } = useVideoConfig();
+const springValue = spring({
+    frame,
+    fps,
+    config: { stiffness: 150, damping: 15, mass: 1 }
+});
+```
+
+## Easing Functions
+```typescript
+import { Easing, interpolate } from "remotion";
+
+// Smooth ease-out (starts fast, ends slow) - good for entrances
+interpolate(frame, [0, 30], [0, 1], {
+    easing: Easing.out(Easing.cubic),
+    extrapolateRight: 'clamp'
+});
+
+// Smooth ease-in (starts slow, ends fast) - good for exits
+interpolate(frame, [100, 130], [1, 0], {
+    easing: Easing.in(Easing.cubic),
+    extrapolateLeft: 'clamp'
+});
+```
+
+================================================================================
+CRITICAL: useCurrentFrame() INSIDE <Sequence>
+================================================================================
+
+**THE BUG:** When inside `<Sequence>`, `useCurrentFrame()` ALREADY returns local frame.
+
+**WRONG:**
+```typescript
+const Scene: React.FC<{ startFrame: number }> = ({ startFrame }) => {
+    const frame = useCurrentFrame();
+    const localFrame = frame - startFrame;  // BUG! Gives NEGATIVE values!
+};
+```
+
+**CORRECT:**
+```typescript
+const Scene: React.FC<{ duration: number }> = ({ duration }) => {
+    const frame = useCurrentFrame();  // Already 0 to duration inside Sequence
+    const fadeIn = interpolate(frame, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
+};
+```
+
+================================================================================
+CRITICAL: INTERPOLATE CONSTRAINT
+================================================================================
+
+**INPUT RANGE MUST BE ASCENDING:**
+
+```typescript
+// CORRECT
+interpolate(frame, [0, 30], [0, 1])
+interpolate(frame, [50, 100], [1, 0])  // Output can be reversed
+
+// WRONG - Will crash!
+interpolate(frame, [30, 0], [1, 0])    // Input descending = ERROR
+```
+
+================================================================================
+SCRIPT JSON FORMAT
+================================================================================
+
+```json
+{
+  "brand": {
+    "name": "Brand Name",
+    "primary": "#HexColor",
+    "secondary": "#HexColor",
+    "primaryRGB": "R, G, B",
+    "secondaryRGB": "R, G, B",
+    "dark": "#1A1A18",
+    "url": "https://website.com",
+    "tagline": "Brand Tagline"
+  },
+  "video": {
+    "duration": 50,
+    "fps": 30,
+    "totalFrames": 1500
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Hook",
+      "type": "hook",
+      "duration": 136,
+      "headline": "Your Data Lives In Too Many Places",
+      "subtitle": "And it's costing you hours every day",
+      "svgConcept": "Scattered data particles floating chaotically, some fading in/out",
+      "emotionalBeat": "recognition + frustration"
+    },
+    {
+      "id": 2,
+      "name": "Problem",
+      "type": "problem",
+      "duration": 136,
+      "headline": "Manual Processes Kill Productivity",
+      "subtitle": "Copy-paste, context-switch, repeat",
+      "svgConcept": "Tangled workflow lines with broken connections, gears grinding",
+      "emotionalBeat": "pain + frustration"
+    },
+    {
+      "id": 3,
+      "name": "Product Reveal",
+      "type": "solution",
+      "duration": 136,
+      "headline": "Meet [Brand Name]",
+      "subtitle": "Your [core benefit] solution",
+      "svgConcept": "Hero screenshot with glowing background effect, 3D perspective entrance",
+      "emotionalBeat": "hope + excitement"
+    }
+  ]
+}
+```
+
+================================================================================
+CHECKLIST BEFORE FINALIZING
+================================================================================
+
+## Layout & Structure
+[ ] All 11 scenes use FLEXBOX CONTAINER layout
+[ ] Top and bottom margins are visually EQUAL
+[ ] Gap between text and SVG is ~50px (not huge)
+[ ] Video is exactly 50 seconds (1500 frames @ 30fps)
+
+## Transitions & Flow
+[ ] Continuous animated background flows through entire video
+[ ] NO hard cuts - scenes fade/morph into each other (20-30 frame transitions)
+[ ] Video feels like ONE piece, not 11 slides
+
+## Assets
+[ ] Scene 3 uses hero.png with glowing background effect
+[ ] Scene 11 has logo SVG animation only (NO hero.png)
+[ ] Logo SVG uses WHITE or BRAND PRIMARY for contrast on dark bg
+
+## Typography
+[ ] Font is DM Sans
+[ ] All headlines are in Title Case
+[ ] Subtitles are 20% smaller than headlines
+[ ] Headlines are benefit-focused (not feature-focused)
+
+## SVG Animations (PREMIUM STYLE)
+[ ] SVG animations relate to their scene's content (contextual)
+[ ] NO EMOJI in SVGs - only actual drawn shapes
+[ ] SVG sizes are 500-600px for visibility
+[ ] All animations complete within scene duration
+[ ] Uses WARM PREMIUM PALETTE: coral #E07A5F, gold #D4A574, yellow #E9C46A, olive #8B9A46, rust #BC6C25
+[ ] NO random colors - ONLY warm palette colors
+[ ] Thin strokes (2-3px) - NEVER thick
+[ ] Dashed lines for flow patterns (strokeDasharray)
+[ ] Circular outlined icons with symbols inside
+[ ] Opacity between 0.5-0.8 for depth
+[ ] Flowing line animations with wave motion
+
+## Background
+[ ] Background is warm charcoal #1A1A18 (NOT pure black #000000)
+[ ] Very subtle warm gradient (opacity 0.02-0.05)
+[ ] Minimal floating particles in warm colors
+
+## Technical
+[ ] All interpolate() calls have ASCENDING input ranges
+[ ] NO "frame - startFrame" inside Sequence
+[ ] Scene components only receive `duration` prop, NOT `startFrame`
+
+## Storytelling
+[ ] Hook grabs attention (Scene 1)
+[ ] Problem is clearly felt (Scene 2)
+[ ] Product is the hero (Scene 3)
+[ ] Benefits are clear (Scene 4)
+[ ] Features prove the value (Scenes 5-7)
+[ ] Process is simple (Scene 8)
+[ ] Social proof builds trust (Scene 9)
+[ ] CTA is clear (Scene 10)
+[ ] Brand is memorable (Scene 11)
+[ ] Muted test: Story is understandable from visuals alone
+
+================================================================================
+TECHNICAL REFERENCE
+================================================================================
+
+## Remotion Imports
+```typescript
+import {
+  AbsoluteFill,
+  Sequence,
+  useCurrentFrame,
+  useVideoConfig,
+  interpolate,
+  spring,
+  Easing,
+  Img,
+  staticFile
+} from "remotion";
+
+import { loadFont } from "@remotion/google-fonts/DMSans";
+```
+
+## Font Loading (in component or Root.tsx)
+```typescript
+const { fontFamily } = loadFont("normal", {
+  weights: ["400", "500", "600", "700", "800"],
+});
+```
+
+## Component Structure
+```typescript
+export const DURATION = 1500; // Always export duration constant
+
+const MyVideo: React.FC = () => {
+    const frame = useCurrentFrame();
+
+    return (
+        <AbsoluteFill>
+            <ContinuousBackground />
+            <Sequence from={0} durationInFrames={136}>
+                <Scene1Hook duration={136} />
+            </Sequence>
+            <Sequence from={136} durationInFrames={136}>
+                <Scene2Problem duration={136} />
+            </Sequence>
+            {/* ... more scenes ... */}
+        </AbsoluteFill>
+    );
+};
+
+export default MyVideo;
+```
+
+================================================================================
+END OF TEMPLATE V4.0
+================================================================================
+
+Key improvements in V4:
+1. SaaS-specific 11-scene narrative arc with emotional journey
+2. Scene-by-scene SVG animation concepts for contextual visuals
+3. Headline copywriting framework with power words for SaaS
+4. Premium motion design parameters (spring, easing)
+5. Storytelling checklist for emotional impact
+6. Clear scene purpose table for consistent structure
+7. Benefit-focused messaging guidelines
+
+This template ensures consistent, professional SaaS launch videos
+that tell a compelling story and drive action.

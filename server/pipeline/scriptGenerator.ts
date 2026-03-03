@@ -111,17 +111,34 @@ ${userPrompt}
 - Hero Screenshot: ${brandData.screenshots?.hero || "none"}
 - Full Page Screenshot: ${brandData.screenshots?.fullPage || "none"}
 
-## VIDEO PARAMETERS
+## VIDEO PARAMETERS (MANDATORY - DO NOT DEVIATE)
 - FPS: 30
 - Resolution: 1920x1080
-- Max Scene Duration: ${config.maxSceneDuration} frames (~${(config.maxSceneDuration/30).toFixed(1)}s)
+- **TOTAL FRAMES: 1500 (50 seconds)**
+- **TOTAL SCENES: 11**
+- **FRAMES PER SCENE: ~136 frames each (4.5 seconds)**
 
-## MANDATORY: 11-FRAME RULE
-The video script MUST have EXACTLY 11 frames (scenes). No more, no fewer.
-- If content has many features, condense them into 11 frames
-- If content is sparse, expand and pace it across 11 frames
-- This ensures complete narrative arc and proper video pacing
-- Total duration will naturally be determined by how you pace the 11 frames
+## MANDATORY: 11-SCENE / 1500-FRAME RULE
+The video script MUST follow these EXACT specifications:
+1. **Exactly 11 scenes** - no more, no fewer
+2. **Total duration: 1500 frames (50 seconds)**
+3. **Each scene: approximately 136 frames** (can vary slightly, but total must equal 1500)
+4. Scene durations can range from 120-150 frames, but must sum to exactly 1500
+
+Example scene distribution:
+- Scene 1 (Hook): 136 frames (0-136)
+- Scene 2 (Problem): 136 frames (136-272)
+- Scene 3 (Solution): 136 frames (272-408)
+- Scene 4 (Value): 136 frames (408-544)
+- Scene 5 (Feature 1): 136 frames (544-680)
+- Scene 6 (Feature 2): 136 frames (680-816)
+- Scene 7 (Feature 3): 136 frames (816-952)
+- Scene 8 (How It Works): 136 frames (952-1088)
+- Scene 9 (Proof): 136 frames (1088-1224)
+- Scene 10 (CTA): 136 frames (1224-1360)
+- Scene 11 (Brand Finale): 140 frames (1360-1500)
+
+**CRITICAL**: If your scenes don't sum to 1500 frames, redistribute the frames until they do.
 
 ## ANIMATION APPROACH
 ${getAnimationApproach()}
@@ -197,12 +214,15 @@ Return a JSON script with your creative vision:
 }
 \`\`\`
 
-**IMPORTANT**:
-- The "frames" array MUST contain EXACTLY 11 frames - this is mandatory
-- Design a unique video for this specific brand
-- Let your creative instincts guide scene structure
-- The "visualConcept" and "motionConcept" fields are for YOUR creative vision
-- Vary durations naturally (don't make all scenes the same length)
+**IMPORTANT - MANDATORY REQUIREMENTS**:
+- The "frames" array MUST contain EXACTLY 11 scenes
+- **totalFrames MUST equal exactly 1500** (50 seconds at 30fps)
+- Each scene should be approximately 136 frames (can vary 120-150, but total must be 1500)
+- frameStart and frameEnd must be consecutive (scene 2 starts where scene 1 ends)
+- The last scene's frameEnd MUST be 1500
+
+**VALIDATION BEFORE OUTPUT**:
+Sum all durationFrames values. If they don't equal 1500, adjust scene durations until they do.
 
 Return ONLY the JSON, no explanations.`;
 
@@ -240,28 +260,70 @@ Return ONLY the JSON, no explanations.`;
         throw new Error("Could not find JSON in script response");
     }
 
-    // MANDATORY: Validate 11-frame rule
+    // MANDATORY: Validate 11-scene rule
     if (script.frames.length !== 11) {
-        log.error({ actualFrames: script.frames.length }, "Script does not have exactly 11 frames - this is a hard requirement");
-        throw new Error(`Script must have exactly 11 frames, but got ${script.frames.length}. Please regenerate.`);
+        log.error({ actualScenes: script.frames.length }, "Script does not have exactly 11 scenes - this is a hard requirement");
+        throw new Error(`Script must have exactly 11 scenes, but got ${script.frames.length}. Please regenerate.`);
     }
 
-    // Validate and fix script (minimal corrections, preserve creativity)
-    script.frames = script.frames.map((frame, i) => {
-        // Only cap scenes that are excessively long
-        if (frame.durationFrames > config.maxSceneDuration) {
-            log.warn({ scene: i + 1, sceneName: frame.sceneName, duration: frame.durationFrames, maxDuration: config.maxSceneDuration }, "Scene too long, capping");
-            frame.durationFrames = config.maxSceneDuration;
-            frame.frameEnd = frame.frameStart + config.maxSceneDuration;
-            frame.durationSeconds = config.maxSceneDuration / 30;
-        }
-        return frame;
-    });
+    // MANDATORY: Validate and FIX to exactly 1500 frames total
+    const REQUIRED_TOTAL_FRAMES = 1500;
+    const REQUIRED_FPS = 30;
+    const REQUIRED_DURATION = 50; // seconds
 
-    // Recalculate total frames
+    // Calculate current total
+    let currentTotal = script.frames.reduce((sum, f) => sum + f.durationFrames, 0);
+
+    // If total doesn't match 1500, redistribute frames proportionally
+    if (currentTotal !== REQUIRED_TOTAL_FRAMES) {
+        log.warn({ currentTotal, required: REQUIRED_TOTAL_FRAMES }, "Script total frames doesn't match requirement, redistributing");
+
+        const scaleFactor = REQUIRED_TOTAL_FRAMES / currentTotal;
+        let runningTotal = 0;
+
+        script.frames = script.frames.map((frame, i) => {
+            const isLastScene = i === script.frames.length - 1;
+
+            if (isLastScene) {
+                // Last scene gets whatever is left to reach exactly 1500
+                frame.durationFrames = REQUIRED_TOTAL_FRAMES - runningTotal;
+            } else {
+                // Scale duration proportionally, round to nearest integer
+                frame.durationFrames = Math.round(frame.durationFrames * scaleFactor);
+            }
+
+            frame.frameStart = runningTotal;
+            frame.frameEnd = runningTotal + frame.durationFrames;
+            frame.durationSeconds = parseFloat((frame.durationFrames / REQUIRED_FPS).toFixed(2));
+
+            runningTotal += frame.durationFrames;
+            return frame;
+        });
+
+        log.info({ newTotal: runningTotal }, "Frames redistributed to match requirement");
+    } else {
+        // Even if total is correct, ensure frameStart/frameEnd are consecutive
+        let runningTotal = 0;
+        script.frames = script.frames.map((frame) => {
+            frame.frameStart = runningTotal;
+            frame.frameEnd = runningTotal + frame.durationFrames;
+            frame.durationSeconds = parseFloat((frame.durationFrames / REQUIRED_FPS).toFixed(2));
+            runningTotal += frame.durationFrames;
+            return frame;
+        });
+    }
+
+    // Set correct totals
+    script.totalFrames = REQUIRED_TOTAL_FRAMES;
+    script.totalDuration = REQUIRED_DURATION;
+    script.fps = REQUIRED_FPS;
+
+    // Final validation
     const lastFrame = script.frames[script.frames.length - 1];
-    script.totalFrames = lastFrame ? lastFrame.frameEnd : 0;
-    script.totalDuration = script.totalFrames / 30;
+    if (lastFrame.frameEnd !== REQUIRED_TOTAL_FRAMES) {
+        log.error({ lastFrameEnd: lastFrame.frameEnd, required: REQUIRED_TOTAL_FRAMES }, "Frame redistribution failed");
+        throw new Error(`Failed to redistribute frames. Last frame ends at ${lastFrame.frameEnd}, expected ${REQUIRED_TOTAL_FRAMES}`);
+    }
 
     log.info({
         duration: timer(),

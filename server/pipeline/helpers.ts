@@ -41,57 +41,23 @@ export function getTextAnimationInstructions(): string {
 }
 
 /**
- * Calculate the appropriate video duration tier based on scraped content
+ * Calculate the video duration configuration
+ * NOTE: All videos now use PREMIUM_VIDEO_STANDARD (1500 frames / 50 seconds / 11 scenes)
  */
 export function calculateVideoDuration(brandData: BrandData): DurationConfig {
     const featureCount = brandData.features?.length || 0;
-    const benefitCount = brandData.benefits?.length || 0;
-    const contentLength = brandData.rawContent?.length || 0;
     const hasHeroScreenshot = !!brandData.screenshots?.hero;
-    const hasFullPageScreenshot = !!brandData.screenshots?.fullPage;
     const hasLogo = !!brandData.logo;
-    const hasTagline = !!brandData.tagline && brandData.tagline.length > 10;
-    const hasHeadline = !!brandData.headline && brandData.headline.length > 10;
 
-    // Calculate content score (0-120 points)
-    let score = 0;
+    // All videos use STANDARD (which equals PREMIUM_VIDEO_STANDARD)
+    const config = DURATION_TIERS.STANDARD;
 
-    // Features are the strongest signal (max 60 pts)
-    score += Math.min(featureCount * 10, 60);
-
-    // Benefits add secondary value (max 30 pts)
-    score += Math.min(benefitCount * 5, 30);
-
-    // Raw content length indicates depth (max 20 pts)
-    score += Math.min(contentLength / 100, 20);
-
-    // Visual assets bonus (max 10 pts)
-    if (hasHeroScreenshot) score += 3;
-    if (hasFullPageScreenshot) score += 3;
-    if (hasLogo) score += 2;
-    if (hasTagline) score += 1;
-    if (hasHeadline) score += 1;
-
-    // Determine tier based on score
-    let tier: ContentTier;
-    if (score < 30) {
-        tier = "MINIMAL";
-    } else if (score < 70) {
-        tier = "STANDARD";
-    } else {
-        tier = "RICH";
-    }
-
-    const config = DURATION_TIERS[tier];
-
-    console.log(`\n📊 Content Analysis:`);
-    console.log(`   Features: ${featureCount}, Benefits: ${benefitCount}`);
-    console.log(`   Content length: ${contentLength} chars`);
-    console.log(`   Visual assets: hero=${hasHeroScreenshot}, full=${hasFullPageScreenshot}, logo=${hasLogo}`);
-    console.log(`   Content score: ${score.toFixed(0)}/120`);
-    console.log(`   → Content tier: ${tier}`);
-    console.log(`   → Target duration: ${(config.targetDuration / 30).toFixed(0)}-${(config.maxDuration / 30).toFixed(0)}s`);
-    console.log(`   → Scene count: ${config.minScenes}-${config.maxScenes}\n`);
+    console.log(`\n📊 Video Configuration (Premium Standard):`);
+    console.log(`   Brand: ${brandData.name}`);
+    console.log(`   Features found: ${featureCount}`);
+    console.log(`   Assets: hero=${hasHeroScreenshot}, logo=${hasLogo}`);
+    console.log(`   → Duration: 50 seconds (1500 frames)`);
+    console.log(`   → Scenes: 11 (approximately 136 frames each)\n`);
 
     return config;
 }

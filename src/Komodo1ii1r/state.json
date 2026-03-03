@@ -1,0 +1,315 @@
+{
+  "projectName": "Komodo1ii1r",
+  "createdAt": "2026-03-02T16:14:45.505Z",
+  "updatedAt": "2026-03-02T16:21:46.198Z",
+  "currentStep": "done",
+  "steps": {
+    "scrape": {
+      "completed": true,
+      "completedAt": "2026-03-02T16:14:45.505Z"
+    },
+    "prompt": {
+      "completed": true,
+      "completedAt": "2026-03-02T16:14:45.505Z"
+    },
+    "script": {
+      "completed": true,
+      "completedAt": "2026-03-02T16:14:45.505Z"
+    },
+    "video": {
+      "completed": true,
+      "completedAt": "2026-03-02T16:17:43.447Z"
+    },
+    "register": {
+      "completed": true,
+      "completedAt": "2026-03-02T16:17:47.828Z"
+    },
+    "validate": {
+      "completed": true,
+      "completedAt": "2026-03-02T16:21:46.198Z"
+    }
+  },
+  "brandData": {
+    "url": "https://kommodo.ai/",
+    "name": "Komodo",
+    "tagline": "",
+    "headline": "The AI Screen Recorder",
+    "subheadline": "",
+    "ctaText": "Community",
+    "colors": {
+      "primary": "rgb(57, 190, 50)",
+      "secondary": "rgb(255, 255, 255)",
+      "accent": "#14B8A6",
+      "background": "rgb(245, 248, 250)",
+      "text": "rgb(64, 67, 69)"
+    },
+    "features": [],
+    "benefits": [
+      "Works on Windows & Mac",
+      "Clean, focused interface",
+      "Record your screen",
+      "Kommodo Tracks Every Action",
+      "Unlimited Step Tracking",
+      "Edit & Reorder Steps After Recording",
+      "No recording limits",
+      "Free recordings accessible for 60 days",
+      "Up to 4k resolution (premium)",
+      "AI transcripts & summaries",
+      "Subdomain Support",
+      "Add Logos & Custom Colors"
+    ],
+    "screenshots": {
+      "hero": "/screenshots/kommodo-hero.png",
+      "fullPage": "/screenshots/kommodo-full.png",
+      "additional": [
+        "/screenshots/kommodo-section1.png",
+        "/screenshots/kommodo-section2.png",
+        "/screenshots/kommodo-section3.png"
+      ]
+    },
+    "logo": "/screenshots/kommodo-logo.svg",
+    "videos": [],
+    "rawContent": "Home\nProducts\nPricing\nResources\nLogin\nGet Kommodo Free\nTrusted by 100,000+ teams\n#1 Product of the Month\n\nFound 3 relevant moments:\n\nSales Call - Acme Corp\n\nJump to 2:34\n\nCS Sync - Widget Inc\n\nJump to 14:22\n\nDemo Recording - Enterprise\n\nJump to 8:15\n\nThe AI Screen Recorder\n\nRecord • Transcribe • Document\n\nAll-in-one. Finally.\n\nStart Recording Free\n\nNo watermarks • No time limits • No credit card\n\nWhy teams choose Kommodo\n2 Hours Saved Weekly\n\nPer person. Real numbers.\n\nSearch Your Entire Library\n\nFind anything across all recordings.\n\nAuto-Generate SOPs\n\nRecordings become docs.\n\nReplace Multiple Tools\n\nLoom, Scribe, Fireflies.\n\nRebuilt Recording Experience\nThe new Kommodo app was built for speed and usability.\nWorks on Windows & Mac\nClean, focused interface\nRecord your screen\nCreate Guides & SOPs\nDocument a process while recording your screen:\nKommodo Tracks Every Action\nUnlimited Step Tracking\nEdit & Reorder Steps After Recording\nEasy Screen Recording\nKommodo supports unlimited recording for free users.\nNo recording limits\nFree recordings accessible for 60 days\nUp to 4k resolution (premium)\nAI transcripts & summaries\nCustom Branding\nPRO\nControl the viewing experience with your branding.\nSubdomain Support\nAdd Logos & Custom Colors\nEasy setup\nEdit Your Videos\nEdit videos with our browser-based video editor.\nEdit any video you record or upload to Kommodo\nVersion control to undo changes\nVideo export\nCustom Landing Pages\nEnhance your screen recording page with additional elements.\nAdd images and text\nFull markdown support\nEmbed tweets or lead forms (full JS support)\nThe “AI brain” for your Recordings\nAI meeting Recorder\n\nSync Kommodo with your Google calendar and record your meetings. Your video call recordings can now live with your other work videos inside Kommodo.\n\nAI notetaker\n\nAfter you record your call, Kommodo will generate meeting summaries, weekly recaps — complete with insights and action items you can share in Slack or Jira.\n\nAI assistant you can put to work\n\nKommodo AI intelligently extracts key information and insights from your entire library of videos and guides, providing precise answers with direct links to the source.\n\nLearn more\nUse Cases\nKommodo for Presentations\nKommodo for Education\nKommodo for Sales\nDon't just take our word for it\nShowing review batch 3 of 5\nPrevious slide\nNext slide\nStart using Kommodo today\nKommodo is the modern way to take screen recordings and turn them into high quality videos, all within your browser. Leveraging the power of CaptureFusion technology, you're able to easily edit, rerecord, or overdub parts of your video.\nGet Kommodo for FREE\nGet started today for FREE\n\nPick the right app for you to start off now\n\nMacOS\nWindows\nChrome Extension\niOS App\nAndroid App\n© Kommodo 2026\nCOMPANY\nBlog\nFeedback\nCommunity\nBecome an affiliate\nDeveloper\nPrivacy policy\nTerms of service\nUSE CASES\nPresentations\nEducation\nSales Enablement\nPRODUCTS\nScreen Recorder\nChrome Extension\nGuides\nVideo Editor\nPage Builder\nKnowledge Base\nAssistant\nFREE TOOLS\nScreen Recorder\nVideo to SOP\nWebcam Recorder\nVideo Compressor\nWebM to MP4\nVideo to GIF\nImage to URL\nAll Free Tools\nCOMPARE\nKommodo vs Loom\nKommodo vs Scribe\nKommodo vs Tango\nKommodo vs Camtasia\nKommodo vs Tella\nDOWNLOADS\nChrome Extension\nDesktop Apps\niOS App"
+  },
+  "refinedPrompt": "Komodo, the AI Screen Recorder, revolutionizes how modern teams capture, analyze, and transform their digital workflows by combining screen recording, AI transcription, and intelligent documentation into one powerful platform that eliminates the need for multiple tools like Loom, Scribe, and Fireflies. This comprehensive solution automatically tracks every on-screen action during recording sessions, generates searchable transcripts and meeting summaries, and converts recordings into step-by-step SOPs and process documentation, all while offering unlimited free recording without watermarks or time limits, advanced video editing capabilities, custom branding options, and seamless integration with Google Calendar for automated meeting capture. Designed for sales teams conducting client calls, customer success managers running sync meetings, product teams creating demos, and any organization looking to save 2+ hours weekly per person while building a searchable knowledge base from their screen activities, Komodo addresses the critical challenge of knowledge capture and process documentation in remote-first workplaces where important information gets lost in endless video calls and screen shares. The platform's sleek interface, enhanced by its signature vibrant green brand identity (rgb(57, 190, 50)) that should pulse through video backgrounds as dynamic gradient glows and depth effects, reflects its mission to transform chaotic screen recordings into organized, actionable business intelligence that teams can search, share, and scale across their entire organization.",
+  "script": {
+    "brandName": "Kommodo",
+    "totalFrames": 270,
+    "totalDuration": 9,
+    "fps": 30,
+    "creativeDirection": "Dynamic tech showcase using Kommodo's signature vibrant green with pulsing energy effects, smooth spring animations, and contextual SVG graphics that visualize AI processing and screen recording workflows",
+    "frames": [
+      {
+        "frameStart": 0,
+        "frameEnd": 20,
+        "durationFrames": 20,
+        "durationSeconds": 0.67,
+        "sceneName": "Hook Opening",
+        "sceneType": "hook",
+        "background": "radial-gradient(circle at center, rgba(57, 190, 50, 0.1), #000000)",
+        "textContent": "Still Using Multiple Tools?",
+        "subText": "",
+        "visualConcept": "Split screen showing fragmented tool icons (Loom, Scribe, Fireflies) scattered and disconnected",
+        "motionConcept": "Icons scatter and fade with elastic bounce, green glow pulses from center",
+        "textStyle": {
+          "fontSize": 48,
+          "fontWeight": 700,
+          "color": "#ffffff",
+          "position": "center"
+        },
+        "mediaUrl": "",
+        "logoUrl": ""
+      },
+      {
+        "frameStart": 20,
+        "frameEnd": 45,
+        "durationFrames": 25,
+        "durationSeconds": 0.83,
+        "sceneName": "Problem Statement",
+        "sceneType": "problem",
+        "background": "linear-gradient(135deg, #1a1a1a, #2d2d2d)",
+        "textContent": "Knowledge Gets Lost Forever",
+        "subText": "In endless calls and screen shares",
+        "visualConcept": "Abstract visualization of information disappearing - documents and screen elements dissolving into particles",
+        "motionConcept": "Text slides in from left with spring physics, particles drift and fade with opacity animation",
+        "textStyle": {
+          "fontSize": 44,
+          "fontWeight": 600,
+          "color": "#ffffff",
+          "position": "center"
+        },
+        "mediaUrl": "",
+        "logoUrl": ""
+      },
+      {
+        "frameStart": 45,
+        "frameEnd": 75,
+        "durationFrames": 30,
+        "durationSeconds": 1,
+        "sceneName": "Solution Reveal",
+        "sceneType": "solution",
+        "background": "radial-gradient(ellipse at center, rgba(57, 190, 50, 0.2), #000000)",
+        "textContent": "Meet The AI Solution",
+        "subText": "",
+        "visualConcept": "Kommodo logo materializes with energy rings expanding outward, AI brain network pattern in background",
+        "motionConcept": "Logo scales from 0 with elastic spring, green energy pulses radiate outward in waves",
+        "textStyle": {
+          "fontSize": 52,
+          "fontWeight": 700,
+          "color": "#39be32",
+          "position": "center"
+        },
+        "mediaUrl": "",
+        "logoUrl": "/screenshots/kommodo-logo.svg"
+      },
+      {
+        "frameStart": 75,
+        "frameEnd": 105,
+        "durationFrames": 30,
+        "durationSeconds": 1,
+        "sceneName": "Product Introduction",
+        "sceneType": "solution",
+        "background": "linear-gradient(45deg, #0a0a0a, rgba(57, 190, 50, 0.05))",
+        "textContent": "Kommodo",
+        "subText": "The AI Screen Recorder",
+        "visualConcept": "Hero interface screenshot slides in with depth shadow effects, glowing green accent lines frame the content",
+        "motionConcept": "Screenshot slides up from bottom with smooth easing, text fades in with stagger delay",
+        "textStyle": {
+          "fontSize": 64,
+          "fontWeight": 800,
+          "color": "#ffffff",
+          "position": "center"
+        },
+        "mediaUrl": "/screenshots/kommodo-hero.png",
+        "logoUrl": ""
+      },
+      {
+        "frameStart": 105,
+        "frameEnd": 135,
+        "durationFrames": 30,
+        "durationSeconds": 1,
+        "sceneName": "Core Feature 1",
+        "sceneType": "feature",
+        "background": "conic-gradient(from 180deg, #000000, rgba(57, 190, 50, 0.1), #000000)",
+        "textContent": "Record Everything Unlimited",
+        "subText": "No watermarks, no time limits",
+        "visualConcept": "Circular recording interface with pulsing record button, infinite symbol morphing with screen capture frames",
+        "motionConcept": "Record button pulses with scale animation, frames cascade in sequence with spring physics",
+        "textStyle": {
+          "fontSize": 46,
+          "fontWeight": 600,
+          "color": "#ffffff",
+          "position": "center"
+        },
+        "mediaUrl": "",
+        "logoUrl": ""
+      },
+      {
+        "frameStart": 135,
+        "frameEnd": 165,
+        "durationFrames": 30,
+        "durationSeconds": 1,
+        "sceneName": "Core Feature 2",
+        "sceneType": "feature",
+        "background": "radial-gradient(circle at 30% 70%, rgba(57, 190, 50, 0.15), #000000)",
+        "textContent": "AI Transcribes Everything",
+        "subText": "Fully searchable across all videos",
+        "visualConcept": "Waveform visualization transforming into text lines, search magnifying glass scanning through transcript",
+        "motionConcept": "Waveforms animate with audio visualization effect, text materializes with typewriter effect",
+        "textStyle": {
+          "fontSize": 46,
+          "fontWeight": 600,
+          "color": "#39be32",
+          "position": "center"
+        },
+        "mediaUrl": "",
+        "logoUrl": ""
+      },
+      {
+        "frameStart": 165,
+        "frameEnd": 195,
+        "durationFrames": 30,
+        "durationSeconds": 1,
+        "sceneName": "Core Feature 3",
+        "sceneType": "feature",
+        "background": "linear-gradient(225deg, #0d0d0d, rgba(57, 190, 50, 0.08))",
+        "textContent": "Auto Generate SOPs",
+        "subText": "From recordings to documentation",
+        "visualConcept": "Screen recording morphing into step-by-step document pages, AI processing nodes connecting workflow",
+        "motionConcept": "Pages flip and stack with 3D rotation, connecting lines draw with stroke animation",
+        "textStyle": {
+          "fontSize": 46,
+          "fontWeight": 600,
+          "color": "#ffffff",
+          "position": "center"
+        },
+        "mediaUrl": "",
+        "logoUrl": ""
+      },
+      {
+        "frameStart": 195,
+        "frameEnd": 225,
+        "durationFrames": 30,
+        "durationSeconds": 1,
+        "sceneName": "Benefit Statement",
+        "sceneType": "proof",
+        "background": "conic-gradient(from 90deg, rgba(57, 190, 50, 0.2), #000000, rgba(57, 190, 50, 0.1))",
+        "textContent": "Save 2+ Hours Weekly",
+        "subText": "Per team member",
+        "visualConcept": "Clock interface with time savings visualization, productivity metrics rising in animated charts",
+        "motionConcept": "Clock hands spin rapidly then slow, chart bars grow with elastic bounce animation",
+        "textStyle": {
+          "fontSize": 48,
+          "fontWeight": 700,
+          "color": "#39be32",
+          "position": "center"
+        },
+        "mediaUrl": "",
+        "logoUrl": ""
+      },
+      {
+        "frameStart": 225,
+        "frameEnd": 250,
+        "durationFrames": 25,
+        "durationSeconds": 0.83,
+        "sceneName": "Target Audience",
+        "sceneType": "feature",
+        "background": "radial-gradient(ellipse at center, rgba(57, 190, 50, 0.12), #000000)",
+        "textContent": "Perfect For Sales Teams",
+        "subText": "Customer success • Product demos • Training",
+        "visualConcept": "Team avatars in a circular formation with connecting communication lines, use case icons floating around",
+        "motionConcept": "Avatars appear with stagger delay, connection lines draw outward with path animation",
+        "textStyle": {
+          "fontSize": 44,
+          "fontWeight": 600,
+          "color": "#ffffff",
+          "position": "center"
+        },
+        "mediaUrl": "",
+        "logoUrl": ""
+      },
+      {
+        "frameStart": 250,
+        "frameEnd": 265,
+        "durationFrames": 15,
+        "durationSeconds": 0.5,
+        "sceneName": "Call to Action",
+        "sceneType": "cta",
+        "background": "linear-gradient(45deg, rgba(57, 190, 50, 0.3), #000000)",
+        "textContent": "Start Recording Smarter",
+        "subText": "",
+        "visualConcept": "Pulsing CTA button with energy particles, cursor hover effect simulation",
+        "motionConcept": "Button scales with pulse animation, particles emit from edges with random motion",
+        "textStyle": {
+          "fontSize": 48,
+          "fontWeight": 700,
+          "color": "#ffffff",
+          "position": "center"
+        },
+        "mediaUrl": "",
+        "logoUrl": ""
+      },
+      {
+        "frameStart": 265,
+        "frameEnd": 270,
+        "durationFrames": 5,
+        "durationSeconds": 0.17,
+        "sceneName": "Brand Outro",
+        "sceneType": "outro",
+        "background": "radial-gradient(circle at center, rgba(57, 190, 50, 0.4), #000000)",
+        "textContent": "kommodo.ai",
+        "subText": "",
+        "visualConcept": "Logo with domain URL, final green energy pulse that fills entire frame",
+        "motionConcept": "Logo appears with final scale animation, energy wave expands to screen edges",
+        "textStyle": {
+          "fontSize": 36,
+          "fontWeight": 500,
+          "color": "#39be32",
+          "position": "center"
+        },
+        "mediaUrl": "",
+        "logoUrl": "/screenshots/kommodo-logo.svg"
+      }
+    ]
+  }
+}
