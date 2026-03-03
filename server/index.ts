@@ -159,13 +159,34 @@ const server = Bun.serve({
             return new Response(null, { headers: corsHeaders });
         }
 
-        // Serve static files
+        // Serve React UI app
         if (pathname === "/" || pathname === "/index.html") {
-            const indexPath = path.join(process.cwd(), "public", "index.html");
-            const file = Bun.file(indexPath);
+            const uiPath = path.join(process.cwd(), "public", "ui.html");
+            const file = Bun.file(uiPath);
             if (await file.exists()) {
                 return new Response(file, {
                     headers: { "Content-Type": "text/html" },
+                });
+            }
+            return new Response("Not found", { status: 404 });
+        }
+
+        // Serve React UI bundle and assets from /ui/
+        if (pathname.startsWith("/ui/")) {
+            const filePath = path.join(process.cwd(), "public", pathname);
+            const file = Bun.file(filePath);
+            if (await file.exists()) {
+                const ext = pathname.split('.').pop();
+                const mimeTypes: Record<string, string> = {
+                    js: 'application/javascript',
+                    css: 'text/css',
+                    map: 'application/json',
+                };
+                return new Response(file, {
+                    headers: {
+                        "Content-Type": mimeTypes[ext || 'js'] || 'application/octet-stream',
+                        ...corsHeaders
+                    },
                 });
             }
             return new Response("Not found", { status: 404 });
@@ -1088,11 +1109,11 @@ Return the complete fixed component code wrapped in \`\`\`typescript ... \`\`\``
             }
         }
 
-        // SPA fallback: serve index.html for project name routes (e.g., /Superlinksx7k2m?step=register)
+        // SPA fallback: serve ui.html for project name routes (e.g., /Superlinksx7k2m?step=register)
         // Only if pathname is alphanumeric (project name) and not an API route
         if (!pathname.startsWith("/api/") && /^\/[a-zA-Z0-9]+$/.test(pathname)) {
-            const indexPath = path.join(process.cwd(), "public", "index.html");
-            const file = Bun.file(indexPath);
+            const uiPath = path.join(process.cwd(), "public", "ui.html");
+            const file = Bun.file(uiPath);
             if (await file.exists()) {
                 return new Response(file, {
                     headers: { "Content-Type": "text/html", ...corsHeaders },

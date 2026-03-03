@@ -25,6 +25,8 @@ import SuperlinksTurnYourKnowledgeIntoIncomeewfrb, { DURATION as SuperlinksTurnY
 import Notion0q9qu, { DURATION as Notion0q9qu_DURATION } from "./Notion0q9qu";
 import Komodo1ii1r, { DURATION as Komodo1ii1r_DURATION } from "./Komodo1ii1r";
 import Skilljaryh9pk, { DURATION as Skilljaryh9pk_DURATION } from "./Skilljaryh9pk";
+import Superprofile45ohl, { DURATION as Superprofile45ohl_DURATION } from "./Superprofile45ohl";
+import Superprofilevfce6, { DURATION as Superprofilevfce6_DURATION } from "./Superprofilevfce6";
 // import InstantlyaiSalesEngagementLeadInt/elligence from "./InstantlyaiSalesEngagementLeadIntelligence-20260223-163036";
 
 loadOutfit("normal", {
@@ -203,6 +205,24 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+      <Composition
+        id="Superprofile45ohl"
+        component={Superprofile45ohl}
+        durationInFrames={Superprofile45ohl_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Superprofilevfce6"
+        component={Superprofilevfce6}
+        durationInFrames={Superprofilevfce6_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+    
+    
     
     
     

@@ -80,6 +80,8 @@
   "scripts": {
     "dev": "remotion studio",
     "build": "remotion bundle",
+    "build:ui": "bun scripts/build-ui.ts",
+    "build:ui:watch": "bun --watch scripts/build-ui.ts",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
     "server": "bun --watch server/index.ts"

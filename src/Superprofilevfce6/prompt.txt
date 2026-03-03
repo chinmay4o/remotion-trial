@@ -1,0 +1,909 @@
+
+================================================================================
+ASSET PATHS (IMPORTANT)
+================================================================================
+This project's assets are located at: public/Superprofilevfce6/
+Use staticFile() with the project folder prefix:
+
+- Hero screenshot: staticFile('Superprofilevfce6/hero.png')
+- Logo: staticFile('Superprofilevfce6/logo.png')
+
+Example usage in Scene 3:
+<Img src={staticFile('Superprofilevfce6/hero.png')} style={{ width: 800 }} />
+
+# Video Generation Prompt Template V4
+# Premium SaaS Launch Videos with Cinematic Quality
+# Version: 4.1 - Premium SVG Library + Scene Specifications
+
+================================================================================
+ASSET PATHS
+================================================================================
+
+Use staticFile() with the project folder prefix:
+- Hero screenshot: staticFile('Superprofilevfce6/hero.png')
+- Logo: staticFile('Superprofilevfce6/logo.png')
+
+================================================================================
+PROJECT CONTEXT
+================================================================================
+
+Brand: Superprofile
+Product: Grow your reach, earn more, and save time, so you can focus on delivering real value to your audience.
+Website: https://superprofile.bio/in
+
+## AI REFINED PROMPT (Product Brief):
+Superprofile is the complete creator toolkit designed to help content creators, influencers, and digital entrepreneurs grow their reach, earn more, and save time so they can focus on delivering real value to their audience through an all-in-one SaaS platform that combines powerful growth and monetization tools including AutoDM for Instagram automation that attracts quality leads and drives sales through unlimited DM automations, a customizable link-in-bio storefront that showcases links, products, and social profiles as the only link-in-bio site creators need, lead magnets for capturing audience information through giveaways and forms, plus comprehensive revenue-driving features like digital product sales for PDFs, videos, and MP3s with automatically generated high-converting landing pages, community business creation on Telegram and Discord with paid subscription models, complete course building and launch capabilities designed to scale from zero to 100,000 students, event and webinar hosting with integrated ticketing and payment management, and streamlined 1-on-1 coaching session scheduling, all solving the core problem of creators struggling to manage multiple platforms and tools by providing a unified ecosystem that transforms subscribers into customers while the entire experience is enhanced with sleek purple gradient backgrounds featuring the signature #9B5DE5 brand color that creates dynamic depth effects throughout the interface, making Superprofile the Meta-certified tech provider trusted by thousands of creators who need to monetize their audience efficiently without the complexity of juggling separate tools for growth, sales, and community management.
+## GENERATED SCRIPT (11 Scenes):
+```json
+{
+  "brand": {
+    "name": "Superprofile",
+    "primary": "#9B5DE5",
+    "secondary": "#EC4899",
+    "dark": "#0a0a0f",
+    "url": "https://superprofile.bio/in",
+    "tagline": "Grow your reach, earn more, and save time, so you can focus on delivering real value to your audience."
+  },
+  "video": {
+    "duration": 50,
+    "fps": 30,
+    "totalFrames": 1500
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Creator Struggle Hook",
+      "type": "hook",
+      "duration": 135,
+      "headline": "Managing Multiple Creator Tools?",
+      "subtitle": "Scattered platforms killing your growth?",
+      "svgConcept": "Split screen chaos showing multiple platform logos flying around frantically",
+      "background": "default"
+    },
+    {
+      "id": 2,
+      "name": "Platform Fragmentation Problem",
+      "type": "problem",
+      "duration": 135,
+      "headline": "Juggling Fragmented Platforms",
+      "subtitle": "Growth tools • Sales funnels • Community management",
+      "svgConcept": "Broken puzzle pieces representing different tools floating apart",
+      "background": "default"
+    },
+    {
+      "id": 3,
+      "name": "Unified Solution Introduction",
+      "type": "solution",
+      "duration": 135,
+      "headline": "Meet Your Complete Toolkit",
+      "subtitle": "Everything creators need in one platform",
+      "svgConcept": "Scattered tools merge into a glowing unified dashboard interface",
+      "background": "default"
+    },
+    {
+      "id": 4,
+      "name": "Core Value Proposition",
+      "type": "solution",
+      "duration": 135,
+      "headline": "Grow Reach Earn More",
+      "subtitle": "Save time. Focus on creating value.",
+      "svgConcept": "Three ascending arrows with growth metrics and revenue symbols",
+      "background": "default"
+    },
+    {
+      "id": 5,
+      "name": "AutoDM Growth Feature",
+      "type": "feature",
+      "duration": 135,
+      "headline": "Automate Instagram Growth",
+      "subtitle": "Unlimited DMs • Quality leads • Smart conversations",
+      "svgConcept": "Instagram interface with automated message bubbles flowing toward potential customers",
+      "background": "default"
+    },
+    {
+      "id": 6,
+      "name": "Digital Products Revenue",
+      "type": "feature",
+      "duration": 135,
+      "headline": "Sell Digital Products Instantly",
+      "subtitle": "Upload • Generate pages • Start earning",
+      "svgConcept": "File uploads transforming into beautiful product landing pages with payment flows",
+      "background": "default"
+    },
+    {
+      "id": 7,
+      "name": "Community Building Power",
+      "type": "feature",
+      "duration": 135,
+      "headline": "Build Paid Communities Fast",
+      "subtitle": "Telegram • Discord • 10 minutes setup",
+      "svgConcept": "Community icons connecting with subscription payment flows and member avatars",
+      "background": "default"
+    },
+    {
+      "id": 8,
+      "name": "Simple Integration Process",
+      "type": "how",
+      "duration": 135,
+      "headline": "One Platform Everything Unified",
+      "subtitle": "No more switching between apps",
+      "svgConcept": "Dashboard interface showing all features seamlessly integrated with smooth transitions",
+      "background": "default"
+    },
+    {
+      "id": 9,
+      "name": "Trust Indicators",
+      "type": "proof",
+      "duration": 135,
+      "headline": "Trusted By Thousands",
+      "subtitle": "Meta certified • Forbes featured • Inc42 recognized",
+      "svgConcept": "Badge animations with verified checkmarks and media logos floating elegantly",
+      "background": "default"
+    },
+    {
+      "id": 10,
+      "name": "Strong Call To Action",
+      "type": "cta",
+      "duration": 145,
+      "headline": "Transform Your Creator Business",
+      "subtitle": "Start growing today → superprofile.bio/in",
+      "svgConcept": "Pulsing CTA button with creator success visualization and upward trending graphs",
+      "background": "default"
+    },
+    {
+      "id": 11,
+      "name": "Brand Finale",
+      "type": "outro",
+      "duration": 140,
+      "headline": "SuperProfile",
+      "subtitle": "Complete Toolkit for Creators in India",
+      "svgConcept": "Logo emerges with signature purple gradient backdrop and subtle creator tool icons orbiting",
+      "background": "default"
+    }
+  ]
+}
+```
+
+================================================================================
+PREMIUM COLOR PALETTE (USE THESE EXACT COLORS)
+================================================================================
+
+DO NOT use generic blue/purple. Use this WARM, PREMIUM palette:
+
+```typescript
+const COLORS = {
+    // Primary warm tones (use for lines, accents)
+    coral: '#FF6B6B',
+    peach: '#FF8E72',
+    gold: '#FFB347',
+    amber: '#FBBF24',
+    olive: '#A8C686',
+    sage: '#87A878',
+
+    // Cool accents (use sparingly)
+    sky: '#7DD3FC',
+    blue: '#60A5FA',
+
+    // Neutral
+    white: '#FFFFFF',
+    light: 'rgba(255,255,255,0.6)',
+    muted: 'rgba(255,255,255,0.3)',
+
+    // Background
+    dark: '#0a0a0f',
+    darkAlt: '#0f0f14',
+};
+```
+
+================================================================================
+PREMIUM BACKGROUND SYSTEM
+================================================================================
+
+The background uses subtle animated gradients. Adapt to brand colors:
+
+```typescript
+const PremiumBackground: React.FC = () => {
+    const frame = useCurrentFrame();
+    const gradientX = 30 + Math.sin(frame * 0.008) * 10;
+    const gradientY = 30 + Math.cos(frame * 0.006) * 10;
+
+    return (
+        <AbsoluteFill style={{ backgroundColor: '#0a0a0f' }}>
+            {/* Subtle gradient orbs */}
+            <div style={{
+                position: 'absolute',
+                width: '120%',
+                height: '120%',
+                left: '-10%',
+                top: '-10%',
+                background: `radial-gradient(ellipse at ${gradientX}% ${gradientY}%,
+                    rgba(255, 107, 107, 0.08) 0%,
+                    rgba(255, 179, 71, 0.04) 30%,
+                    transparent 60%)`,
+                filter: 'blur(60px)',
+            }} />
+        </AbsoluteFill>
+    );
+};
+```
+
+================================================================================
+PREMIUM SVG COMPONENT LIBRARY
+================================================================================
+
+## COMPONENT 1: Flowing Dashed Lines (from reference)
+Use for: Problem scenes, complexity visualization, data flow
+
+```typescript
+const FlowingLinesSVG: React.FC<{ frame: number }> = ({ frame }) => {
+    // 5 flowing curved lines with warm colors
+    const lineColors = ['#FF6B6B', '#FF8E72', '#FFB347', '#A8C686', '#87A878'];
+
+    return (
+        <svg width="800" height="400" viewBox="0 0 800 400">
+            {lineColors.map((color, i) => {
+                const yOffset = 80 + i * 60;
+                const waveAmplitude = 30 + i * 10;
+                const waveFreq = 0.008 + i * 0.002;
+                const phase = frame * 0.02 + i * 0.5;
+
+                // Create flowing bezier curve
+                const points = [];
+                for (let x = 0; x <= 800; x += 50) {
+                    const y = yOffset + Math.sin(x * waveFreq + phase) * waveAmplitude;
+                    points.push(`${x},${y}`);
+                }
+
+                // Convert to smooth bezier path
+                const pathD = `M ${points[0]} ` + points.slice(1).map((p, idx) => {
+                    const [x, y] = p.split(',');
+                    const [px, py] = points[idx].split(',');
+                    const cpx = (parseFloat(px) + parseFloat(x)) / 2;
+                    return `Q ${cpx},${py} ${x},${y}`;
+                }).join(' ');
+
+                return (
+                    <path
+                        key={i}
+                        d={pathD}
+                        fill="none"
+                        stroke={color}
+                        strokeWidth="2"
+                        strokeDasharray="12 8"
+                        strokeDashoffset={-frame * (0.5 + i * 0.1)}
+                        opacity={0.6 + i * 0.08}
+                    />
+                );
+            })}
+        </svg>
+    );
+};
+```
+
+## COMPONENT 2: Circular Outlined Icons (from reference)
+Use for: Feature scenes, process steps, tool representations
+
+```typescript
+const CircularIcon: React.FC<{
+    x: number;
+    y: number;
+    color: string;
+    icon: 'dollar' | 'gear' | 'play' | 'check' | 'star' | 'lightning';
+    frame: number;
+    delay?: number;
+}> = ({ x, y, color, icon, frame, delay = 0 }) => {
+    const progress = interpolate(frame, [delay, delay + 30], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    const pulse = Math.sin(frame * 0.1) * 0.1 + 1;
+
+    // Icon paths
+    const icons = {
+        dollar: 'M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6',
+        gear: 'M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z',
+        play: 'M5 3l14 9-14 9V3z',
+        check: 'M20 6L9 17l-5-5',
+        star: 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z',
+        lightning: 'M13 2L3 14h9l-1 8 10-12h-9l1-8z',
+    };
+
+    return (
+        <g transform={`translate(${x}, ${y}) scale(${progress * pulse})`} opacity={progress}>
+            {/* Outer circle - thin stroke */}
+            <circle
+                r="35"
+                fill="none"
+                stroke={color}
+                strokeWidth="1.5"
+                opacity="0.8"
+            />
+
+            {/* Inner glow */}
+            <circle
+                r="30"
+                fill={`${color}15`}
+            />
+
+            {/* Icon */}
+            <g transform="translate(-12, -12)">
+                <path
+                    d={icons[icon]}
+                    fill="none"
+                    stroke={color}
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                />
+            </g>
+        </g>
+    );
+};
+```
+
+## COMPONENT 3: Starburst / Radial Lines (from reference)
+Use for: Hook scenes, reveal moments, emphasis
+
+```typescript
+const StarburstSVG: React.FC<{ frame: number; color?: string }> = ({ frame, color = '#60A5FA' }) => {
+    const progress = interpolate(frame, [0, 40], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    const numRays = 12;
+    const centerGlow = interpolate(frame, [0, 30], [0, 1], { extrapolateRight: 'clamp' });
+
+    return (
+        <svg width="600" height="400" viewBox="0 0 600 400">
+            {/* Central glowing orb */}
+            <defs>
+                <radialGradient id="centerGlow">
+                    <stop offset="0%" stopColor={color} stopOpacity="0.8" />
+                    <stop offset="50%" stopColor={color} stopOpacity="0.3" />
+                    <stop offset="100%" stopColor={color} stopOpacity="0" />
+                </radialGradient>
+            </defs>
+
+            <circle
+                cx="300"
+                cy="200"
+                r={40 * centerGlow}
+                fill="url(#centerGlow)"
+            />
+
+            <circle
+                cx="300"
+                cy="200"
+                r="15"
+                fill={color}
+                opacity={centerGlow}
+            />
+
+            {/* Radiating lines */}
+            {Array.from({ length: numRays }).map((_, i) => {
+                const angle = (i * 360 / numRays) * Math.PI / 180;
+                const innerRadius = 25;
+                const outerRadius = 80 + Math.sin(frame * 0.05 + i) * 20;
+                const lineProgress = interpolate(frame, [10 + i * 2, 40 + i * 2], [0, 1], {
+                    extrapolateLeft: 'clamp',
+                    extrapolateRight: 'clamp'
+                });
+
+                const x1 = 300 + Math.cos(angle) * innerRadius;
+                const y1 = 200 + Math.sin(angle) * innerRadius;
+                const x2 = 300 + Math.cos(angle) * outerRadius * lineProgress;
+                const y2 = 200 + Math.sin(angle) * outerRadius * lineProgress;
+
+                return (
+                    <line
+                        key={i}
+                        x1={x1}
+                        y1={y1}
+                        x2={x2}
+                        y2={y2}
+                        stroke={color}
+                        strokeWidth="2"
+                        opacity={0.6 + lineProgress * 0.4}
+                    />
+                );
+            })}
+
+            {/* Floating dots around */}
+            {[0, 1, 2, 3].map(i => {
+                const angle = (i * 90 + frame * 0.5) * Math.PI / 180;
+                const radius = 100 + Math.sin(frame * 0.03 + i) * 20;
+                const dotOpacity = interpolate(frame, [20, 50], [0, 0.6], { extrapolateRight: 'clamp' });
+
+                return (
+                    <circle
+                        key={i}
+                        cx={300 + Math.cos(angle) * radius}
+                        cy={200 + Math.sin(angle) * radius}
+                        r="4"
+                        fill="white"
+                        opacity={dotOpacity}
+                    />
+                );
+            })}
+        </svg>
+    );
+};
+```
+
+## COMPONENT 4: Flow Diagram with Particles (from reference)
+Use for: Process explanations, transformations, input → output
+
+```typescript
+const FlowDiagramSVG: React.FC<{ frame: number }> = ({ frame }) => {
+    const progress = interpolate(frame, [20, 100], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    // Particle colors matching reference
+    const particleColors = ['#FF6B6B', '#FFB347', '#A8C686', '#60A5FA', '#FBBF24'];
+
+    return (
+        <svg width="800" height="350" viewBox="0 0 800 350">
+            {/* Left box (input) */}
+            <rect
+                x="50"
+                y="120"
+                width="180"
+                height="110"
+                rx="12"
+                fill="rgba(96, 165, 250, 0.1)"
+                stroke="#60A5FA"
+                strokeWidth="2"
+                opacity={interpolate(progress, [0, 0.2], [0, 1], { extrapolateRight: 'clamp' })}
+            />
+            <text x="140" y="100" textAnchor="middle" fill="rgba(255,255,255,0.5)" fontSize="14">
+                Input
+            </text>
+            <text x="140" y="180" textAnchor="middle" fill="white" fontSize="16" fontWeight="500">
+                Your Content...
+            </text>
+
+            {/* Central processing circle */}
+            <circle
+                cx="400"
+                cy="175"
+                r="40"
+                fill="rgba(96, 165, 250, 0.15)"
+                stroke="#60A5FA"
+                strokeWidth="2"
+                strokeDasharray="8 4"
+                strokeDashoffset={-frame * 0.5}
+                opacity={interpolate(progress, [0.2, 0.4], [0, 1], { extrapolateRight: 'clamp' })}
+            />
+
+            {/* Flowing connection line with particles */}
+            <path
+                d="M 230 175 Q 315 175 400 175"
+                fill="none"
+                stroke="rgba(255,255,255,0.2)"
+                strokeWidth="2"
+                strokeDasharray="8 4"
+            />
+
+            <path
+                d="M 400 175 Q 485 175 570 175"
+                fill="none"
+                stroke="rgba(255,255,255,0.2)"
+                strokeWidth="2"
+                strokeDasharray="8 4"
+            />
+
+            {/* Animated particles along path */}
+            {particleColors.map((color, i) => {
+                const particleProgress = ((frame * 0.02 + i * 0.2) % 1);
+                const x = 230 + particleProgress * 340;
+                const y = 175 + Math.sin(particleProgress * Math.PI * 2 + i) * 20;
+                const size = 6 + Math.sin(frame * 0.1 + i) * 2;
+                const opacity = interpolate(progress, [0.3, 0.5], [0, 0.8], { extrapolateRight: 'clamp' });
+
+                return (
+                    <circle
+                        key={i}
+                        cx={x}
+                        cy={y}
+                        r={size}
+                        fill={color}
+                        opacity={opacity}
+                    />
+                );
+            })}
+
+            {/* Right box (output) */}
+            <rect
+                x="570"
+                y="120"
+                width="180"
+                height="110"
+                rx="12"
+                fill="rgba(34, 197, 94, 0.1)"
+                stroke="#22C55E"
+                strokeWidth="2"
+                opacity={interpolate(progress, [0.6, 0.8], [0, 1], { extrapolateRight: 'clamp' })}
+            />
+
+            {/* Output badge */}
+            <rect
+                x="690"
+                y="105"
+                width="50"
+                height="22"
+                rx="4"
+                fill="#22C55E"
+                opacity={interpolate(progress, [0.7, 0.9], [0, 1], { extrapolateRight: 'clamp' })}
+            />
+            <text x="715" y="120" textAnchor="middle" fill="white" fontSize="10" fontWeight="600">
+                4K HDR
+            </text>
+
+            {/* Play icon in output */}
+            <path
+                d="M 645 165 L 670 180 L 645 195 Z"
+                fill="white"
+                opacity={interpolate(progress, [0.8, 1], [0, 0.6], { extrapolateRight: 'clamp' })}
+            />
+
+            {/* Progress bar in output */}
+            <rect x="590" y="210" width="140" height="6" rx="3" fill="rgba(255,255,255,0.2)" />
+            <rect
+                x="590"
+                y="210"
+                width={140 * interpolate(progress, [0.8, 1], [0, 0.7], { extrapolateRight: 'clamp' })}
+                height="6"
+                rx="3"
+                fill="#FF6B6B"
+            />
+
+            <text x="400" y="260" textAnchor="middle" fill="rgba(255,255,255,0.5)" fontSize="16">
+                Transform your ideas into reality
+            </text>
+        </svg>
+    );
+};
+```
+
+## COMPONENT 5: Network/Connection Graph
+Use for: Integration scenes, ecosystem visualization
+
+```typescript
+const NetworkGraphSVG: React.FC<{ frame: number; brandColor?: string }> = ({ frame, brandColor = '#60A5FA' }) => {
+    const progress = interpolate(frame, [20, 80], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+    });
+
+    // Nodes with icons
+    const nodes = [
+        { x: 400, y: 200, label: 'Core', icon: 'star', color: brandColor },
+        { x: 200, y: 120, label: 'CRM', icon: 'gear', color: '#FF6B6B' },
+        { x: 600, y: 120, label: 'Pay', icon: 'dollar', color: '#FFB347' },
+        { x: 150, y: 280, label: 'API', icon: 'lightning', color: '#A8C686' },
+        { x: 400, y: 340, label: 'Data', icon: 'gear', color: '#87A878' },
+        { x: 650, y: 280, label: 'Auth', icon: 'check', color: '#FBBF24' },
+    ];
+
+    return (
+        <svg width="800" height="400" viewBox="0 0 800 400">
+            {/* Connection lines from center to each node */}
+            {nodes.slice(1).map((node, i) => {
+                const lineProgress = interpolate(frame, [30 + i * 10, 60 + i * 10], [0, 1], {
+                    extrapolateLeft: 'clamp',
+                    extrapolateRight: 'clamp'
+                });
+
+                // Data flow particles
+                const particlePos = ((frame * 0.03 + i * 0.2) % 1);
+                const px = 400 + (node.x - 400) * particlePos;
+                const py = 200 + (node.y - 200) * particlePos;
+
+                return (
+                    <g key={i}>
+                        <line
+                            x1="400"
+                            y1="200"
+                            x2={400 + (node.x - 400) * lineProgress}
+                            y2={200 + (node.y - 200) * lineProgress}
+                            stroke={`${node.color}66`}
+                            strokeWidth="2"
+                            strokeDasharray="8 4"
+                            strokeDashoffset={-frame * 0.3}
+                        />
+
+                        {/* Data particle */}
+                        <circle
+                            cx={px}
+                            cy={py}
+                            r="4"
+                            fill={node.color}
+                            opacity={lineProgress * 0.8}
+                        />
+                    </g>
+                );
+            })}
+
+            {/* Nodes */}
+            {nodes.map((node, i) => {
+                const nodeProgress = interpolate(frame, [20 + i * 8, 45 + i * 8], [0, 1], {
+                    extrapolateLeft: 'clamp',
+                    extrapolateRight: 'clamp'
+                });
+                const isCenter = i === 0;
+                const radius = isCenter ? 45 : 30;
+
+                return (
+                    <g key={i} transform={`translate(${node.x}, ${node.y})`} opacity={nodeProgress}>
+                        {/* Circle */}
+                        <circle
+                            r={radius}
+                            fill={`${node.color}20`}
+                            stroke={node.color}
+                            strokeWidth={isCenter ? 3 : 2}
+                        />
+
+                        {/* Label */}
+                        <text
+                            y={radius + 20}
+                            textAnchor="middle"
+                            fill="rgba(255,255,255,0.6)"
+                            fontSize="14"
+                            fontWeight="500"
+                        >
+                            {node.label}
+                        </text>
+                    </g>
+                );
+            })}
+        </svg>
+    );
+};
+```
+
+================================================================================
+VIDEO SPECIFICATIONS
+================================================================================
+
+- Duration: 50 seconds (1500 frames @ 30fps)
+- Resolution: 1920x1080 (Full HD)
+- Scenes: Exactly 11 scenes, ~136 frames each
+- Font: DM Sans (weights: 400, 500, 600, 700, 800)
+- SVG Size: Minimum 600px wide, preferably 800px
+
+================================================================================
+SCENE-BY-SCENE SPECIFICATIONS
+================================================================================
+
+## SCENE 1: HOOK (frames 0-136)
+
+**Visual Requirements**:
+- Start blurred (20px → 0px over 30 frames)
+- Use STARBURST SVG or FLOWING LINES SVG
+- SVG should be LARGE (600-800px wide)
+- Warm color accent (coral or gold glow)
+
+**Headline**: Provocative question about their problem (72px, weight 800)
+**Subtitle**: Supporting context (32px, weight 400, 60% opacity)
+
+```typescript
+const Scene1: React.FC = () => {
+    const frame = useCurrentFrame();
+    const blur = interpolate(frame, [0, 30], [20, 0], { extrapolateRight: 'clamp' });
+
+    return (
+        <AbsoluteFill style={{ filter: `blur(${blur}px)` }}>
+            <PremiumBackground />
+            <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                height: '100%',
+            }}>
+                <h1 style={{ fontSize: 72, fontWeight: 800, color: 'white', textAlign: 'center' }}>
+                    [PROBLEM-FOCUSED HEADLINE]
+                </h1>
+                <p style={{ fontSize: 32, color: 'rgba(255,255,255,0.6)', marginTop: 20 }}>
+                    [SUPPORTING CONTEXT]
+                </p>
+                <div style={{ marginTop: 60 }}>
+                    <StarburstSVG frame={frame} color="#FF6B6B" />
+                </div>
+            </div>
+        </AbsoluteFill>
+    );
+};
+```
+
+## SCENE 2: PROBLEM AGITATION (frames 136-272)
+
+**Visual Requirements**:
+- Use FLOWING LINES SVG with warm colors (coral, gold, olive)
+- Add CIRCULAR ICONS showing complexity/chaos
+- Word-by-word headline reveal
+
+```typescript
+const Scene2: React.FC = () => {
+    const frame = useCurrentFrame();
+
+    return (
+        <AbsoluteFill>
+            <PremiumBackground />
+            <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                height: '100%',
+            }}>
+                <h1 style={{ fontSize: 64, fontWeight: 700, color: 'white' }}>
+                    [CONSEQUENCE HEADLINE]
+                </h1>
+                <div style={{ marginTop: 60, position: 'relative' }}>
+                    <FlowingLinesSVG frame={frame} />
+                    {/* Overlay circular icons */}
+                    <svg style={{ position: 'absolute', inset: 0 }} width="800" height="400" viewBox="0 0 800 400">
+                        <CircularIcon x={200} y={150} color="#FF6B6B" icon="dollar" frame={frame} delay={30} />
+                        <CircularIcon x={400} y={200} color="#FFB347" icon="gear" frame={frame} delay={45} />
+                        <CircularIcon x={600} y={150} color="#A8C686" icon="gear" frame={frame} delay={60} />
+                    </svg>
+                </div>
+            </div>
+        </AbsoluteFill>
+    );
+};
+```
+
+## SCENE 3: PRODUCT REVEAL (frames 272-408)
+
+**Visual Requirements**:
+- Hero image: 900px wide with 3D perspective animation
+- Blur-to-sharp (15px → 0px)
+- Glowing shadow behind image (brand color)
+- Use staticFile('Superprofilevfce6/hero.png')
+
+```typescript
+const Scene3: React.FC = () => {
+    const frame = useCurrentFrame();
+
+    const imageOpacity = interpolate(frame, [20, 45], [0, 1], { extrapolateRight: 'clamp' });
+    const imageBlur = interpolate(frame, [20, 45], [15, 0], { extrapolateRight: 'clamp' });
+    const imageRotateY = interpolate(frame, [20, 55], [-15, 0], { extrapolateRight: 'clamp' });
+    const imageScale = interpolate(frame, [20, 136], [0.95, 1.05], { extrapolateRight: 'clamp' });
+    const glowIntensity = interpolate(frame, [35, 65], [0, 1], { extrapolateRight: 'clamp' });
+
+    return (
+        <AbsoluteFill>
+            <PremiumBackground />
+            <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                height: '100%',
+            }}>
+                <h1 style={{ fontSize: 56, fontWeight: 700, color: 'white', marginBottom: 40 }}>
+                    Meet [BRAND_NAME]
+                </h1>
+
+                <div style={{
+                    position: 'relative',
+                    opacity: imageOpacity,
+                    filter: `blur(${imageBlur}px)`,
+                    transform: `perspective(1200px) rotateY(${imageRotateY}deg) scale(${imageScale})`,
+                }}>
+                    {/* Glow */}
+                    <div style={{
+                        position: 'absolute',
+                        inset: -40,
+                        background: `radial-gradient(ellipse, rgba(255,107,107,${0.3 * glowIntensity}) 0%, transparent 70%)`,
+                        filter: 'blur(30px)',
+                        zIndex: -1,
+                    }} />
+
+                    <Img
+                        src={staticFile('Superprofilevfce6/hero.png')}
+                        style={{
+                            width: 900,
+                            borderRadius: 12,
+                            boxShadow: `0 25px 50px rgba(0,0,0,0.5), 0 0 100px rgba(255,107,107,${0.2 * glowIntensity})`,
+                        }}
+                    />
+                </div>
+            </div>
+        </AbsoluteFill>
+    );
+};
+```
+
+## SCENES 4-7: VALUE & FEATURES (frames 408-952)
+
+**Visual Requirements for each**:
+- Use appropriate SVG from the library (NetworkGraph, FlowDiagram, CircularIcons)
+- Each SVG should be 600-800px wide
+- Consistent warm color palette
+- Clear headline (56px) + subtitle (28px)
+
+## SCENE 8: HOW IT WORKS (frames 952-1088)
+
+**Visual Requirements**:
+- Use FLOW DIAGRAM SVG showing input → process → output
+- 3 steps appearing sequentially
+- Connecting particles between steps
+
+## SCENE 9: SOCIAL PROOF (frames 1088-1224)
+
+**Visual Requirements**:
+- Animated counter for numbers
+- Star rating with sequential reveal
+- Trust indicators
+
+## SCENE 10: CTA (frames 1224-1360)
+
+**Visual Requirements**:
+- Pulsing button with glow effect
+- Clear action text
+- Website URL visible
+- Use brand primary color for button
+
+## SCENE 11: BRAND FINALE (frames 1360-1500)
+
+**Visual Requirements**:
+- Logo draws itself (stroke-dasharray animation)
+- NO hero.png - only animated logo SVG
+- Glow burst behind logo
+- Tagline fades in
+
+================================================================================
+CRITICAL RULES
+================================================================================
+
+1. **SVG SIZE**: All SVGs must be 600-800px wide. Never smaller than 500px.
+
+2. **COLOR PALETTE**: Use warm colors (coral #FF6B6B, gold #FFB347, olive #A8C686).
+   Avoid generic blue/purple unless it's the brand color.
+
+3. **STROKE STYLE**: Use thin strokes (1-2px), dashed patterns (strokeDasharray: "12 8"),
+   and animate with strokeDashoffset.
+
+4. **CIRCULAR ICONS**: Always use outlined style with thin strokes, not filled shapes.
+
+5. **FLOWING LINES**: Must be curved bezier paths, not straight lines.
+
+6. **PARTICLES**: Add floating dots/particles for visual interest.
+
+7. **GLOW EFFECTS**: Use radial gradients with blur for subtle glows.
+
+8. **HERO IMAGE**: Scene 3 only. Must be 900px wide with 3D perspective.
+
+9. **staticFile() PATHS**: Always include project folder: staticFile('Superprofilevfce6/hero.png')
+
+10. **interpolate() RANGES**: Input ranges must be ASCENDING: [0, 30] not [30, 0]
+
+11. **useCurrentFrame()**: Inside Sequence, frame already starts at 0. Never do frame - startFrame.
+
+================================================================================
+CHECKLIST
+================================================================================
+
+[ ] SVGs are 600-800px wide (not tiny 200-300px)
+[ ] Using warm color palette (coral, gold, olive)
+[ ] Circular icons have thin outlines (1-2px stroke)
+[ ] Flowing lines are curved bezier paths with strokeDasharray
+[ ] Particles/dots add visual interest
+[ ] Hero image in Scene 3 is 900px with 3D perspective
+[ ] Scene 1 starts with blur effect
+[ ] Background has subtle animated gradients
+[ ] All interpolate() ranges are ascending
+[ ] staticFile() includes project folder prefix
+[ ] Scene 11 uses only logo SVG (no hero.png)
+[ ] Total duration is 1500 frames
+
+================================================================================
+END OF TEMPLATE V4.1
+================================================================================

@@ -1,0 +1,220 @@
+{
+  "brandName": "SuperProfile - Complete Toolkit for Creators In India",
+  "totalFrames": 1500,
+  "totalDuration": 50,
+  "fps": 30,
+  "creativeDirection": "Dynamic creator-focused narrative with vibrant purple gradients, showcasing the transformation from scattered tools to unified power. Each scene features contextual animations that visualize growth, connection, and success for Indian creators.",
+  "frames": [
+    {
+      "frameStart": 0,
+      "frameEnd": 140,
+      "durationFrames": 140,
+      "durationSeconds": 4.67,
+      "sceneName": "Creator Spotlight Hook",
+      "sceneType": "hook",
+      "background": "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)",
+      "textContent": "Indian Creators Are Rising",
+      "subText": "But are you maximizing your potential?",
+      "visualConcept": "Animated map of India with glowing creator hotspots, pulsing connections between cities",
+      "motionConcept": "Map scales in with spring physics, hotspots appear sequentially with glow effects, text slides up with elastic bounce",
+      "textStyle": {
+        "fontSize": 56,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 140,
+      "frameEnd": 275,
+      "durationFrames": 135,
+      "durationSeconds": 4.5,
+      "sceneName": "Tool Chaos Problem",
+      "sceneType": "problem",
+      "background": "linear-gradient(45deg, #2d1b4e 0%, #3d2963 50%, #4a1a3d 100%)",
+      "textContent": "Juggling Too Many Tools",
+      "subText": "Instagram DMs • Link management • Course hosting • Payment processing",
+      "visualConcept": "Chaotic floating app icons spinning and colliding, creating visual overwhelm with scattered interfaces",
+      "motionConcept": "Icons fly in from all directions, rotate frantically, some fade in/out to show instability and confusion",
+      "textStyle": {
+        "fontSize": 48,
+        "fontWeight": 600,
+        "color": "#ff6b6b",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 275,
+      "frameEnd": 410,
+      "durationFrames": 135,
+      "durationSeconds": 4.5,
+      "sceneName": "SuperProfile Solution Reveal",
+      "sceneType": "solution",
+      "background": "linear-gradient(135deg, #9B5DE5 0%, #7B2CBF 50%, #5A189A 100%)",
+      "textContent": "One Platform Rules All",
+      "subText": "SuperProfile - Complete Toolkit for Creators",
+      "visualConcept": "Scattered tool icons magnetize and merge into the SuperProfile logo, creating a unified glowing orb",
+      "motionConcept": "Chaotic elements from previous scene get pulled toward center, logo materializes with particle effects and purple glow",
+      "textStyle": {
+        "fontSize": 52,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "logoUrl": "/screenshots/superprofile-logo.png"
+    },
+    {
+      "frameStart": 410,
+      "frameEnd": 545,
+      "durationFrames": 135,
+      "durationSeconds": 4.5,
+      "sceneName": "Value Proposition Core",
+      "sceneType": "feature",
+      "background": "linear-gradient(120deg, #240046 0%, #3c096c 50%, #5a189a 100%)",
+      "textContent": "Grow Reach Earn More",
+      "subText": "Save time, focus on what matters most",
+      "visualConcept": "Three animated pillars growing upward: audience icons multiplying, rupee symbols flowing, clock rewinding",
+      "motionConcept": "Pillars rise with staggered timing, icons populate dynamically, currency flows upward, clock hands spin backward",
+      "textStyle": {
+        "fontSize": 50,
+        "fontWeight": 700,
+        "color": "#F72585",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 545,
+      "frameEnd": 680,
+      "durationFrames": 135,
+      "durationSeconds": 4.5,
+      "sceneName": "AutoDM Feature Power",
+      "sceneType": "feature",
+      "background": "linear-gradient(90deg, #1a0b3d 0%, #2d1b4e 50%, #9B5DE5 100%)",
+      "textContent": "Instagram Automation That Converts",
+      "subText": "AutoDM • Quality leads • Smart conversations",
+      "visualConcept": "Instagram interface with automated message bubbles flowing out, connecting to user avatars in a network",
+      "motionConcept": "Message bubbles animate outward in waves, user connections light up sequentially, conversion indicators pulse",
+      "textStyle": {
+        "fontSize": 44,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 680,
+      "frameEnd": 815,
+      "durationFrames": 135,
+      "durationSeconds": 4.5,
+      "sceneName": "Monetization Powerhouse",
+      "sceneType": "feature",
+      "background": "linear-gradient(135deg, #240046 0%, #7209b7 50%, #f72585 100%)",
+      "textContent": "Monetize Every Digital Asset",
+      "subText": "Courses • Communities • Digital products • Coaching",
+      "visualConcept": "Digital assets (PDFs, videos, audio) transforming into revenue streams with flowing currency animations",
+      "motionConcept": "File icons morph into money symbols, revenue streams flow downward into a collection pool, metrics count up",
+      "textStyle": {
+        "fontSize": 46,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 815,
+      "frameEnd": 950,
+      "durationFrames": 135,
+      "durationSeconds": 4.5,
+      "sceneName": "Link-in-Bio Storefront",
+      "sceneType": "feature",
+      "background": "linear-gradient(45deg, #3c096c 0%, #9B5DE5 50%, #240046 100%)",
+      "textContent": "Professional Storefront Ready",
+      "subText": "One link • All products • Complete brand presence",
+      "visualConcept": "Mobile phone showing customizable link-in-bio page with products, links, and social profiles organizing into grid layout",
+      "motionConcept": "Phone slides in, webpage elements populate grid by grid, products showcase with hover effects, social icons connect",
+      "textStyle": {
+        "fontSize": 42,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 950,
+      "frameEnd": 1085,
+      "durationFrames": 135,
+      "durationSeconds": 4.5,
+      "sceneName": "Workflow Transformation",
+      "sceneType": "solution",
+      "background": "linear-gradient(120deg, #0f0326 0%, #240046 50%, #9B5DE5 100%)",
+      "textContent": "Transform Your Creator Workflow",
+      "subText": "From chaos to clarity in minutes",
+      "visualConcept": "Split screen: left shows tangled workflow lines, right shows clean streamlined process with SuperProfile at center",
+      "motionConcept": "Messy lines on left untangle and flow smoothly to organized right side, transformation happens with purple light sweep",
+      "textStyle": {
+        "fontSize": 44,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 1085,
+      "frameEnd": 1220,
+      "durationFrames": 135,
+      "durationSeconds": 4.5,
+      "sceneName": "Credibility Proof",
+      "sceneType": "proof",
+      "background": "linear-gradient(135deg, #240046 0%, #5a189a 50%, #9B5DE5 100%)",
+      "textContent": "Trusted By Top Creators",
+      "subText": "Inc42 Top 30 • Forbes 200 • Meta Verified",
+      "visualConcept": "Award badges and verification checkmarks appearing with creator avatars and growth metrics animating upward",
+      "motionConcept": "Badges materialize with stamp effects, metrics count up rapidly, verification checkmarks appear with glow animations",
+      "textStyle": {
+        "fontSize": 48,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 1220,
+      "frameEnd": 1360,
+      "durationFrames": 140,
+      "durationSeconds": 4.67,
+      "sceneName": "Action Call to Join",
+      "sceneType": "cta",
+      "background": "linear-gradient(90deg, #9B5DE5 0%, #f72585 50%, #9B5DE5 100%)",
+      "textContent": "Start Building Your Empire",
+      "subText": "Join thousands of creators scaling with SuperProfile",
+      "visualConcept": "Upward arrow with creator silhouettes climbing toward success, URL prominently displayed with pulsing call-to-action",
+      "motionConcept": "Arrow builds from bottom up, silhouettes climb in sequence, URL appears with typewriter effect, CTA button pulses",
+      "textStyle": {
+        "fontSize": 50,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "position": "center"
+      }
+    },
+    {
+      "frameStart": 1360,
+      "frameEnd": 1500,
+      "durationFrames": 140,
+      "durationSeconds": 4.67,
+      "sceneName": "Brand Finale",
+      "sceneType": "outro",
+      "background": "linear-gradient(135deg, #240046 0%, #9B5DE5 50%, #240046 100%)",
+      "textContent": "SuperProfile",
+      "subText": "superprofile.bio/in",
+      "visualConcept": "Logo center stage with elegant particle system, tagline fades in below with subtle glow effects",
+      "motionConcept": "Logo scales to prominence with elegant ease, particles flow gently around it, URL appears with soft fade, final glow intensifies",
+      "textStyle": {
+        "fontSize": 60,
+        "fontWeight": 800,
+        "color": "#ffffff",
+        "position": "center"
+      },
+      "logoUrl": "/screenshots/superprofile-logo.png"
+    }
+  ]
+}

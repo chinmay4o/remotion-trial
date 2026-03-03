@@ -79,26 +79,48 @@ const NetworkSVG: React.FC<{ frame: number }> = ({ frame }) => {
     });
 
     return (
-        <svg width="600" height="400" viewBox="0 0 600 400">
+        <svg width="720" height="480" viewBox="0 0 600 400">
             <circle
                 cx="300"
                 cy="200"
                 r="50"
-                fill={`${BRAND.primary}33`}
-                stroke={BRAND.primary}
-                strokeWidth="3"
+                fill="rgba(0, 101, 204, 0.3)"
+                stroke="#ffffff"
+                strokeWidth="4"
+                opacity={progress}
+            />
+            <circle
+                cx="300"
+                cy="200"
+                r="35"
+                fill="none"
+                stroke="rgba(0, 101, 204, 0.8)"
+                strokeWidth="2"
+                strokeDasharray="5,5"
+                strokeDashoffset={-frame * 0.2}
                 opacity={progress}
             />
             <text
                 x="300"
                 y="208"
                 textAnchor="middle"
-                fill={BRAND.primary}
+                fill="#ffffff"
                 fontSize="16"
-                fontWeight="600"
+                fontWeight="700"
                 opacity={progress}
             >
                 Learning
+            </text>
+            <text
+                x="300"
+                y="222"
+                textAnchor="middle"
+                fill="rgba(255,255,255,0.8)"
+                fontSize="12"
+                fontWeight="500"
+                opacity={progress}
+            >
+                Hub
             </text>
 
             {[0, 1, 2, 3, 4, 5].map(i => {
@@ -118,25 +140,35 @@ const NetworkSVG: React.FC<{ frame: number }> = ({ frame }) => {
                             y1="200"
                             x2={x}
                             y2={y}
-                            stroke={`${BRAND.primary}66`}
-                            strokeWidth="2"
-                            strokeDasharray="5 5"
+                            stroke="#ffffff"
+                            strokeWidth="3"
+                            strokeOpacity="0.8"
+                            strokeDasharray="8 4"
                             strokeDashoffset={-frame * 0.2}
                         />
                         <circle
                             cx={x}
                             cy={y}
                             r="25"
-                            fill={`${BRAND.primary}1A`}
-                            stroke={`${BRAND.primary}99`}
+                            fill="rgba(255, 255, 255, 0.15)"
+                            stroke="#ffffff"
+                            strokeWidth="3"
+                        />
+                        <circle
+                            cx={x}
+                            cy={y}
+                            r="15"
+                            fill="none"
+                            stroke="rgba(0, 101, 204, 0.8)"
                             strokeWidth="2"
+                            strokeDasharray="3,3"
                         />
                         <circle
                             cx={x}
                             cy={y}
                             r={8 + Math.sin(frame * 0.1 + i) * 3}
-                            fill={BRAND.primary}
-                            opacity="0.8"
+                            fill="#ffffff"
+                            opacity="0.9"
                         />
                     </g>
                 );
@@ -152,25 +184,35 @@ const DrainingSVG: React.FC<{ frame: number }> = ({ frame }) => {
     });
 
     return (
-        <svg width="500" height="350" viewBox="0 0 500 350">
+        <svg width="600" height="420" viewBox="0 0 500 350">
             {[0, 1, 2, 3, 4].map(i => {
                 const x = 100 + i * 80;
                 const y = interpolate(progress, [0, 1], [100, 300]);
                 const opacity = interpolate(progress, [0, 0.8, 1], [1, 1, 0]);
                 
                 return (
-                    <text
-                        key={i}
-                        x={x + Math.sin(frame * 0.05 + i) * 10}
-                        y={y + i * 20}
-                        textAnchor="middle"
-                        fill={`${BRAND.danger}CC`}
-                        fontSize="40"
-                        fontWeight="600"
-                        opacity={opacity}
-                    >
-                        $
-                    </text>
+                    <g key={i}>
+                        <circle
+                            cx={x + Math.sin(frame * 0.05 + i) * 10}
+                            cy={y + i * 20 - 20}
+                            r="25"
+                            fill="rgba(255, 255, 255, 0.1)"
+                            stroke="#ffffff"
+                            strokeWidth="2"
+                            opacity={opacity}
+                        />
+                        <text
+                            x={x + Math.sin(frame * 0.05 + i) * 10}
+                            y={y + i * 20 + 8}
+                            textAnchor="middle"
+                            fill="#ffffff"
+                            fontSize="40"
+                            fontWeight="700"
+                            opacity={opacity}
+                        >
+                            $
+                        </text>
+                    </g>
                 );
             })}
 
@@ -187,15 +229,25 @@ const DrainingSVG: React.FC<{ frame: number }> = ({ frame }) => {
                             width="80"
                             height="60"
                             rx="8"
-                            fill="none"
-                            stroke={`${BRAND.danger}99`}
-                            strokeWidth="2"
+                            fill="rgba(255, 255, 255, 0.1)"
+                            stroke="#ffffff"
+                            strokeWidth="3"
                             strokeDasharray="8 4"
+                        />
+                        <rect
+                            x="-30"
+                            y="-20"
+                            width="60"
+                            height="40"
+                            rx="4"
+                            fill="none"
+                            stroke="rgba(239, 68, 68, 0.8)"
+                            strokeWidth="2"
                         />
                         <path
                             d="M -20 -10 L 20 10 M 20 -10 L -20 10"
-                            stroke={`${BRAND.danger}CC`}
-                            strokeWidth="3"
+                            stroke="#ffffff"
+                            strokeWidth="4"
                             strokeLinecap="round"
                         />
                     </g>
@@ -206,9 +258,9 @@ const DrainingSVG: React.FC<{ frame: number }> = ({ frame }) => {
                 x="250"
                 y="280"
                 textAnchor="middle"
-                fill={`${BRAND.danger}CC`}
+                fill="#ffffff"
                 fontSize="20"
-                fontWeight="600"
+                fontWeight="700"
                 opacity={progress}
             >
                 Budget Drain • No Scale • No Results
@@ -224,22 +276,34 @@ const ControlSVG: React.FC<{ frame: number }> = ({ frame }) => {
     });
 
     return (
-        <svg width="600" height="400" viewBox="0 0 600 400">
+        <svg width="720" height="480" viewBox="0 0 600 400">
             <rect
                 x="150"
                 y="100"
                 width="300"
                 height="200"
                 rx="12"
-                fill={`${BRAND.primary}1A`}
-                stroke={BRAND.primary}
+                fill="rgba(255, 255, 255, 0.15)"
+                stroke="#ffffff"
+                strokeWidth="3"
+                opacity={progress}
+            />
+            <rect
+                x="160"
+                y="110"
+                width="280"
+                height="180"
+                rx="8"
+                fill="none"
+                stroke="rgba(0, 101, 204, 0.8)"
                 strokeWidth="2"
+                strokeDasharray="5,5"
                 opacity={progress}
             />
 
-            <rect x="170" y="120" width="80" height="40" rx="4" fill={`${BRAND.primary}4D`} opacity={progress * 0.8} />
-            <rect x="270" y="120" width="80" height="40" rx="4" fill={`${BRAND.primary}4D`} opacity={progress * 0.8} />
-            <rect x="370" y="120" width="60" height="40" rx="4" fill={`${BRAND.primary}4D`} opacity={progress * 0.8} />
+            <rect x="170" y="120" width="80" height="40" rx="4" fill="rgba(255, 255, 255, 0.2)" stroke="#ffffff" strokeWidth="2" opacity={progress * 0.8} />
+            <rect x="270" y="120" width="80" height="40" rx="4" fill="rgba(255, 255, 255, 0.2)" stroke="#ffffff" strokeWidth="2" opacity={progress * 0.8} />
+            <rect x="370" y="120" width="60" height="40" rx="4" fill="rgba(255, 255, 255, 0.2)" stroke="#ffffff" strokeWidth="2" opacity={progress * 0.8} />
 
             {[0, 1, 2, 3].map(i => {
                 const angle = (i * 90) * Math.PI / 180;
@@ -260,17 +324,25 @@ const ControlSVG: React.FC<{ frame: number }> = ({ frame }) => {
                             y1={startY}
                             x2={interpolate(lineProgress, [0, 1], [startX, endX])}
                             y2={interpolate(lineProgress, [0, 1], [startY, endY])}
-                            stroke={BRAND.primary}
-                            strokeWidth="3"
-                            strokeDasharray="5 5"
+                            stroke="#ffffff"
+                            strokeWidth="4"
+                            strokeDasharray="8 4"
+                            strokeOpacity="0.9"
                         />
                         <circle
                             cx={endX}
                             cy={endY}
                             r="20"
-                            fill={`${BRAND.primary}33`}
-                            stroke={BRAND.primary}
-                            strokeWidth="2"
+                            fill="rgba(255, 255, 255, 0.2)"
+                            stroke="#ffffff"
+                            strokeWidth="3"
+                            opacity={lineProgress}
+                        />
+                        <circle
+                            cx={endX}
+                            cy={endY}
+                            r="12"
+                            fill="rgba(0, 101, 204, 0.8)"
                             opacity={lineProgress}
                         />
                     </g>
@@ -281,9 +353,9 @@ const ControlSVG: React.FC<{ frame: number }> = ({ frame }) => {
                 x="300"
                 y="340"
                 textAnchor="middle"
-                fill={BRAND.primary}
+                fill="#ffffff"
                 fontSize="18"
-                fontWeight="600"
+                fontWeight="700"
                 opacity={progress}
             >
                 Your Learning Command Center
@@ -299,12 +371,20 @@ const RevenueSVG: React.FC<{ frame: number }> = ({ frame }) => {
     });
 
     return (
-        <svg width="500" height="350" viewBox="0 0 500 350">
+        <svg width="600" height="420" viewBox="0 0 500 350">
             <path
                 d="M 50 300 L 100 250 L 150 220 L 200 180 L 250 120 L 300 80 L 350 50 L 400 30 L 450 20"
                 fill="none"
-                stroke={BRAND.success}
-                strokeWidth="4"
+                stroke="#ffffff"
+                strokeWidth="5"
+                strokeDasharray="400"
+                strokeDashoffset={400 - progress * 400}
+            />
+            <path
+                d="M 50 300 L 100 250 L 150 220 L 200 180 L 250 120 L 300 80 L 350 50 L 400 30 L 450 20"
+                fill="none"
+                stroke="rgba(34, 197, 94, 0.8)"
+                strokeWidth="3"
                 strokeDasharray="400"
                 strokeDashoffset={400 - progress * 400}
             />
@@ -317,14 +397,24 @@ const RevenueSVG: React.FC<{ frame: number }> = ({ frame }) => {
                 });
 
                 return (
-                    <circle
-                        key={i}
-                        cx={x}
-                        cy={y}
-                        r="6"
-                        fill={BRAND.success}
-                        opacity={pointProgress}
-                    />
+                    <g key={i}>
+                        <circle
+                            cx={x}
+                            cy={y}
+                            r="8"
+                            fill="#ffffff"
+                            stroke="rgba(34, 197, 94, 0.8)"
+                            strokeWidth="3"
+                            opacity={pointProgress}
+                        />
+                        <circle
+                            cx={x}
+                            cy={y}
+                            r="4"
+                            fill="rgba(34, 197, 94, 0.9)"
+                            opacity={pointProgress}
+                        />
+                    </g>
                 );
             })}
 
@@ -343,17 +433,35 @@ const RevenueSVG: React.FC<{ frame: number }> = ({ frame }) => {
                             width="50"
                             height="30"
                             rx="4"
-                            fill={`${BRAND.secondary}4D`}
-                            stroke={`${BRAND.secondary}CC`}
+                            fill="rgba(255, 255, 255, 0.2)"
+                            stroke="#ffffff"
                             strokeWidth="2"
                             opacity={certOpacity}
                         />
+                        <rect
+                            x={x - 20}
+                            y={certY - 10}
+                            width="40"
+                            height="20"
+                            rx="2"
+                            fill="rgba(251, 191, 36, 0.8)"
+                            opacity={certOpacity}
+                        />
                         
+                        <circle
+                            cx={x}
+                            cy={dollarY}
+                            r="20"
+                            fill="rgba(255, 255, 255, 0.2)"
+                            stroke="#ffffff"
+                            strokeWidth="2"
+                            opacity={dollarOpacity}
+                        />
                         <text
                             x={x}
                             y={dollarY + 8}
                             textAnchor="middle"
-                            fill={BRAND.success}
+                            fill="#ffffff"
                             fontSize="32"
                             fontWeight="700"
                             opacity={dollarOpacity}
@@ -368,9 +476,9 @@ const RevenueSVG: React.FC<{ frame: number }> = ({ frame }) => {
                 x="250"
                 y="330"
                 textAnchor="middle"
-                fill={BRAND.success}
+                fill="#ffffff"
                 fontSize="18"
-                fontWeight="600"
+                fontWeight="700"
                 opacity={progress}
             >
                 Revenue-Generating Learning
@@ -393,12 +501,20 @@ const PathwaySVG: React.FC<{ frame: number }> = ({ frame }) => {
     ];
 
     return (
-        <svg width="500" height="300" viewBox="0 0 500 300">
+        <svg width="600" height="360" viewBox="0 0 500 300">
             <path
                 d="M 100 200 Q 150 120 200 150 Q 250 200 300 180 Q 350 100 400 120"
                 fill="none"
-                stroke={BRAND.primary}
-                strokeWidth="3"
+                stroke="#ffffff"
+                strokeWidth="4"
+                strokeDasharray="300"
+                strokeDashoffset={300 - progress * 300}
+            />
+            <path
+                d="M 100 200 Q 150 120 200 150 Q 250 200 300 180 Q 350 100 400 120"
+                fill="none"
+                stroke="rgba(0, 101, 204, 0.8)"
+                strokeWidth="2"
                 strokeDasharray="300"
                 strokeDashoffset={300 - progress * 300}
             />
@@ -415,17 +531,26 @@ const PathwaySVG: React.FC<{ frame: number }> = ({ frame }) => {
                             cx={point.x}
                             cy={point.y}
                             r="30"
-                            fill={`${BRAND.primary}33`}
-                            stroke={BRAND.primary}
+                            fill="rgba(255, 255, 255, 0.2)"
+                            stroke="#ffffff"
+                            strokeWidth="3"
+                        />
+                        <circle
+                            cx={point.x}
+                            cy={point.y}
+                            r="20"
+                            fill="none"
+                            stroke="rgba(0, 101, 204, 0.8)"
                             strokeWidth="2"
+                            strokeDasharray="5,5"
                         />
                         <text
                             x={point.x}
                             y={point.y + 4}
                             textAnchor="middle"
-                            fill={BRAND.primary}
+                            fill="#ffffff"
                             fontSize="12"
-                            fontWeight="600"
+                            fontWeight="700"
                         >
                             {point.type}
                         </text>
@@ -433,8 +558,9 @@ const PathwaySVG: React.FC<{ frame: number }> = ({ frame }) => {
                             x={point.x}
                             y={point.y + 50}
                             textAnchor="middle"
-                            fill="rgba(255,255,255,0.6)"
+                            fill="#ffffff"
                             fontSize="14"
+                            fontWeight="600"
                         >
                             Module {i + 1}
                         </text>
@@ -446,7 +572,16 @@ const PathwaySVG: React.FC<{ frame: number }> = ({ frame }) => {
                 cx="450"
                 cy="100"
                 r="20"
-                fill={BRAND.success}
+                fill="rgba(255, 255, 255, 0.3)"
+                stroke="#ffffff"
+                strokeWidth="3"
+                opacity={interpolate(progress, [0.8, 1], [0, 1], { extrapolateLeft: 'clamp' })}
+            />
+            <circle
+                cx="450"
+                cy="100"
+                r="12"
+                fill="rgba(34, 197, 94, 0.8)"
                 opacity={interpolate(progress, [0.8, 1], [0, 1], { extrapolateLeft: 'clamp' })}
             />
             <path
@@ -477,26 +612,48 @@ const IntegrationSVG: React.FC<{ frame: number }> = ({ frame }) => {
     ];
 
     return (
-        <svg width="500" height="350" viewBox="0 0 500 350">
+        <svg width="600" height="420" viewBox="0 0 500 350">
             <circle
                 cx="250"
                 cy="200"
                 r="40"
-                fill={`${BRAND.primary}33`}
-                stroke={BRAND.primary}
-                strokeWidth="3"
+                fill="rgba(255, 255, 255, 0.2)"
+                stroke="#ffffff"
+                strokeWidth="4"
+                opacity={progress}
+            />
+            <circle
+                cx="250"
+                cy="200"
+                r="28"
+                fill="none"
+                stroke="rgba(0, 101, 204, 0.8)"
+                strokeWidth="2"
+                strokeDasharray="5,5"
+                strokeDashoffset={-frame * 0.2}
                 opacity={progress}
             />
             <text
                 x="250"
-                y="206"
+                y="202"
                 textAnchor="middle"
-                fill={BRAND.primary}
+                fill="#ffffff"
                 fontSize="14"
                 fontWeight="700"
                 opacity={progress}
             >
                 Skilljar
+            </text>
+            <text
+                x="250"
+                y="215"
+                textAnchor="middle"
+                fill="rgba(255,255,255,0.8)"
+                fontSize="10"
+                fontWeight="500"
+                opacity={progress}
+            >
+                Platform
             </text>
 
             {platforms.map((platform, i) => {
@@ -514,8 +671,9 @@ const IntegrationSVG: React.FC<{ frame: number }> = ({ frame }) => {
                             y1="200"
                             x2={platform.x}
                             y2={platform.y}
-                            stroke={`${BRAND.primary}66`}
-                            strokeWidth="2"
+                            stroke="#ffffff"
+                            strokeWidth="3"
+                            strokeOpacity="0.8"
                             strokeDasharray="8 4"
                             strokeDashoffset={-frame * 0.3}
                         />
@@ -523,8 +681,15 @@ const IntegrationSVG: React.FC<{ frame: number }> = ({ frame }) => {
                         <circle
                             cx={250 + (platform.x - 250) * dataFlow}
                             cy={200 + (platform.y - 200) * dataFlow}
-                            r="4"
-                            fill={BRAND.primary}
+                            r="6"
+                            fill="#ffffff"
+                            opacity="0.9"
+                        />
+                        <circle
+                            cx={250 + (platform.x - 250) * dataFlow}
+                            cy={200 + (platform.y - 200) * dataFlow}
+                            r="3"
+                            fill="rgba(0, 101, 204, 0.8)"
                             opacity="0.8"
                         />
 
@@ -532,17 +697,25 @@ const IntegrationSVG: React.FC<{ frame: number }> = ({ frame }) => {
                             cx={platform.x}
                             cy={platform.y}
                             r="25"
-                            fill={`${BRAND.secondary}33`}
-                            stroke={`${BRAND.secondary}CC`}
+                            fill="rgba(255, 255, 255, 0.2)"
+                            stroke="#ffffff"
+                            strokeWidth="3"
+                        />
+                        <circle
+                            cx={platform.x}
+                            cy={platform.y}
+                            r="15"
+                            fill="rgba(251, 191, 36, 0.3)"
+                            stroke="rgba(251, 191, 36, 0.8)"
                             strokeWidth="2"
                         />
                         <text
                             x={platform.x}
                             y={platform.y + 4}
                             textAnchor="middle"
-                            fill={`${BRAND.secondary}E6`}
+                            fill="#ffffff"
                             fontSize="12"
-                            fontWeight="600"
+                            fontWeight="700"
                         >
                             {platform.name}
                         </text>
@@ -554,9 +727,9 @@ const IntegrationSVG: React.FC<{ frame: number }> = ({ frame }) => {
                 x="250"
                 y="320"
                 textAnchor="middle"
-                fill="rgba(255,255,255,0.6)"
+                fill="#ffffff"
                 fontSize="16"
-                fontWeight="500"
+                fontWeight="700"
                 opacity={progress}
             >
                 Seamless Integration Everywhere
@@ -572,23 +745,35 @@ const AnalyticsSVG: React.FC<{ frame: number }> = ({ frame }) => {
     });
 
     return (
-        <svg width="600" height="350" viewBox="0 0 600 350">
+        <svg width="720" height="420" viewBox="0 0 600 350">
             <rect
                 x="50"
                 y="50"
                 width="500"
                 height="250"
                 rx="12"
-                fill={`${BRAND.primary}0D`}
-                stroke={`${BRAND.primary}4D`}
+                fill="rgba(255, 255, 255, 0.1)"
+                stroke="#ffffff"
+                strokeWidth="3"
+                opacity={progress}
+            />
+            <rect
+                x="60"
+                y="60"
+                width="480"
+                height="230"
+                rx="8"
+                fill="none"
+                stroke="rgba(0, 101, 204, 0.6)"
                 strokeWidth="2"
+                strokeDasharray="8,4"
                 opacity={progress}
             />
 
             {[
-                { x: 80, y: 80, label: "NPS", value: "+19", color: BRAND.success },
-                { x: 220, y: 80, label: "Revenue", value: "$1M+", color: BRAND.secondary },
-                { x: 360, y: 80, label: "Time-to-Value", value: "2x", color: 'rgb(99, 102, 241)' }
+                { x: 80, y: 80, label: "NPS", value: "+19", color: 'rgba(34, 197, 94, 0.9)' },
+                { x: 220, y: 80, label: "Revenue", value: "$1M+", color: 'rgba(251, 191, 36, 0.9)' },
+                { x: 360, y: 80, label: "Time-to-Value", value: "2x", color: 'rgba(99, 102, 241, 0.9)' }
             ].map((metric, i) => {
                 const cardProgress = interpolate(frame, [40 + i * 15, 70 + i * 15], [0, 1], {
                     extrapolateLeft: 'clamp',
@@ -603,15 +788,26 @@ const AnalyticsSVG: React.FC<{ frame: number }> = ({ frame }) => {
                             width="100"
                             height="60"
                             rx="8"
-                            fill="rgba(255,255,255,0.05)"
-                            stroke="rgba(255,255,255,0.2)"
+                            fill="rgba(255,255,255,0.15)"
+                            stroke="#ffffff"
+                            strokeWidth="2"
+                        />
+                        <rect
+                            x={metric.x + 5}
+                            y={metric.y + 5}
+                            width="90"
+                            height="50"
+                            rx="6"
+                            fill="none"
+                            stroke={metric.color}
                             strokeWidth="1"
+                            strokeDasharray="4,2"
                         />
                         <text
                             x={metric.x + 50}
                             y={metric.y + 25}
                             textAnchor="middle"
-                            fill={metric.color}
+                            fill="#ffffff"
                             fontSize="20"
                             fontWeight="700"
                         >
@@ -621,8 +817,9 @@ const AnalyticsSVG: React.FC<{ frame: number }> = ({ frame }) => {
                             x={metric.x + 50}
                             y={metric.y + 45}
                             textAnchor="middle"
-                            fill="rgba(255,255,255,0.6)"
+                            fill="rgba(255,255,255,0.8)"
                             fontSize="12"
+                            fontWeight="600"
                         >
                             {metric.label}
                         </text>
@@ -643,8 +840,8 @@ const AnalyticsSVG: React.FC<{ frame: number }> = ({ frame }) => {
                         y1="110"
                         x2={220 + i * 140}
                         y2="110"
-                        stroke={`${BRAND.primary}99`}
-                        strokeWidth="2"
+                        stroke="#ffffff"
+                        strokeWidth="3"
                         strokeDasharray="40"
                         strokeDashoffset={40 - lineProgress * 40}
                     />
@@ -654,8 +851,16 @@ const AnalyticsSVG: React.FC<{ frame: number }> = ({ frame }) => {
             <path
                 d="M 100 200 L 150 190 L 200 170 L 250 160 L 300 140 L 350 130 L 400 110 L 450 100 L 500 90"
                 fill="none"
-                stroke={BRAND.success}
-                strokeWidth="3"
+                stroke="#ffffff"
+                strokeWidth="4"
+                strokeDasharray="400"
+                strokeDashoffset={400 - progress * 400}
+            />
+            <path
+                d="M 100 200 L 150 190 L 200 170 L 250 160 L 300 140 L 350 130 L 400 110 L 450 100 L 500 90"
+                fill="none"
+                stroke="rgba(34, 197, 94, 0.8)"
+                strokeWidth="2"
                 strokeDasharray="400"
                 strokeDashoffset={400 - progress * 400}
             />
@@ -664,9 +869,9 @@ const AnalyticsSVG: React.FC<{ frame: number }> = ({ frame }) => {
                 x="300"
                 y="320"
                 textAnchor="middle"
-                fill={BRAND.success}
+                fill="#ffffff"
                 fontSize="16"
-                fontWeight="600"
+                fontWeight="700"
                 opacity={progress}
             >
                 Measurable Business Impact
@@ -688,7 +893,7 @@ const ProofSVG: React.FC<{ frame: number }> = ({ frame }) => {
     ];
 
     return (
-        <svg width="600" height="300" viewBox="0 0 600 300">
+        <svg width="720" height="360" viewBox="0 0 600 300">
             {companies.map((company, i) => {
                 const companyProgress = interpolate(frame, [30 + i * 20, 60 + i * 20], [0, 1], {
                     extrapolateLeft: 'clamp',
@@ -703,9 +908,20 @@ const ProofSVG: React.FC<{ frame: number }> = ({ frame }) => {
                             cx={company.x}
                             cy="120"
                             r="40"
-                            fill={`${BRAND.primary}33`}
-                            stroke={BRAND.primary}
+                            fill="rgba(255, 255, 255, 0.2)"
+                            stroke="#ffffff"
+                            strokeWidth="3"
+                            transform={`scale(${pulse})`}
+                            style={{ transformOrigin: `${company.x}px 120px` }}
+                        />
+                        <circle
+                            cx={company.x}
+                            cy="120"
+                            r="28"
+                            fill="rgba(0, 101, 204, 0.3)"
+                            stroke="rgba(0, 101, 204, 0.8)"
                             strokeWidth="2"
+                            strokeDasharray="5,5"
                             transform={`scale(${pulse})`}
                             style={{ transformOrigin: `${company.x}px 120px` }}
                         />
@@ -713,7 +929,7 @@ const ProofSVG: React.FC<{ frame: number }> = ({ frame }) => {
                             x={company.x}
                             y="128"
                             textAnchor="middle"
-                            fill={BRAND.primary}
+                            fill="#ffffff"
                             fontSize="14"
                             fontWeight="700"
                         >
@@ -726,15 +942,25 @@ const ProofSVG: React.FC<{ frame: number }> = ({ frame }) => {
                             width="90"
                             height="40"
                             rx="8"
-                            fill={`${BRAND.success}33`}
-                            stroke={`${BRAND.success}99`}
+                            fill="rgba(255, 255, 255, 0.2)"
+                            stroke="#ffffff"
                             strokeWidth="2"
+                        />
+                        <rect
+                            x={company.x - 40}
+                            y="185"
+                            width="80"
+                            height="30"
+                            rx="6"
+                            fill="rgba(34, 197, 94, 0.3)"
+                            stroke="rgba(34, 197, 94, 0.8)"
+                            strokeWidth="1"
                         />
                         <text
                             x={company.x}
                             y="204"
                             textAnchor="middle"
-                            fill={BRAND.success}
+                            fill="#ffffff"
                             fontSize="16"
                             fontWeight="700"
                         >
@@ -746,9 +972,10 @@ const ProofSVG: React.FC<{ frame: number }> = ({ frame }) => {
                             y1="160"
                             x2={company.x}
                             y2="180"
-                            stroke="rgba(255,255,255,0.3)"
-                            strokeWidth="2"
+                            stroke="#ffffff"
+                            strokeWidth="3"
                             strokeDasharray="4 4"
+                            strokeOpacity="0.8"
                         />
                     </g>
                 );
@@ -758,9 +985,9 @@ const ProofSVG: React.FC<{ frame: number }> = ({ frame }) => {
                 x="300"
                 y="270"
                 textAnchor="middle"
-                fill="rgba(255,255,255,0.6)"
+                fill="#ffffff"
                 fontSize="18"
-                fontWeight="500"
+                fontWeight="700"
                 opacity={progress}
             >
                 Trusted by Industry Leaders
@@ -774,7 +1001,7 @@ const CTASVG: React.FC<{ frame: number }> = ({ frame }) => {
     const rocketY = interpolate(Math.sin(frame * 0.1), [-1, 1], [-10, 10]);
     
     return (
-        <svg width="400" height="300" viewBox="0 0 400 300">
+        <svg width="480" height="360" viewBox="0 0 400 300">
             {[0, 1, 2].map(i => {
                 const scale = 1 + pulse * 0.3 + i * 0.1;
                 const opacity = (1 - pulse) * 0.3 + 0.1;
@@ -786,8 +1013,8 @@ const CTASVG: React.FC<{ frame: number }> = ({ frame }) => {
                         cy="200"
                         r="80"
                         fill="none"
-                        stroke={BRAND.primary}
-                        strokeWidth="2"
+                        stroke="#ffffff"
+                        strokeWidth="3"
                         opacity={opacity}
                         transform={`scale(${scale})`}
                         style={{ transformOrigin: '200px 200px' }}
@@ -796,24 +1023,30 @@ const CTASVG: React.FC<{ frame: number }> = ({ frame }) => {
             })}
 
             <g transform={`translate(200, ${150 + rocketY})`}>
+                <circle cx="0" cy="-5" r="25" fill="rgba(255, 255, 255, 0.2)" stroke="#ffffff" strokeWidth="2" />
                 <path
                     d="M 0 -20 L -10 10 L 0 5 L 10 10 Z"
-                    fill={`${BRAND.primary}CC`}
-                    stroke={BRAND.primary}
+                    fill="#ffffff"
+                    stroke="rgba(0, 101, 204, 0.8)"
                     strokeWidth="2"
                 />
                 
                 <path
                     d="M -5 10 L 0 25 L 5 10"
-                    fill={`${BRAND.secondary}CC`}
+                    fill="rgba(251, 191, 36, 0.8)"
                     opacity={pulse}
+                />
+                <path
+                    d="M -8 12 L 0 30 L 8 12"
+                    fill="rgba(239, 68, 68, 0.6)"
+                    opacity={pulse * 0.8}
                 />
             </g>
 
             <path
                 d="M 200 50 L 180 70 M 200 50 L 220 70 M 200 50 L 200 90"
-                stroke={`${BRAND.success}CC`}
-                strokeWidth="3"
+                stroke="#ffffff"
+                strokeWidth="4"
                 strokeLinecap="round"
                 strokeDasharray="100"
                 strokeDashoffset={100 - (frame * 2) % 100}
@@ -846,9 +1079,7 @@ const BrandLogoSVG: React.FC<{ frame: number }> = ({ frame }) => {
                 fontFamily={fontFamily}
                 strokeDasharray="800"
                 strokeDashoffset={800 - drawProgress * 800}
-            >
-                Skilljar
-            </text>
+            />
 
             <text
                 x="200"
@@ -876,7 +1107,6 @@ const Scene1Hook: React.FC = () => {
 
     return (
         <AbsoluteFill style={{ filter: `blur(${blur}px)` }}>
-            <PremiumBackground />
             <div style={{
                 display: 'flex',
                 flexDirection: 'column',
@@ -923,7 +1153,6 @@ const Scene2Problem: React.FC = () => {
 
     return (
         <AbsoluteFill>
-            <PremiumBackground />
             <div style={{
                 display: 'flex',
                 flexDirection: 'column',
@@ -988,7 +1217,6 @@ const Scene3ProductReveal: React.FC = () => {
 
     return (
         <AbsoluteFill>
-            <PremiumBackground />
             <div style={{
                 display: 'flex',
                 flexDirection: 'column',
@@ -1054,7 +1282,6 @@ const Scene4Revenue: React.FC = () => {
 
     return (
         <AbsoluteFill>
-            <PremiumBackground />
             <div style={{
                 display: 'flex',
                 flexDirection: 'column',
@@ -1094,7 +1321,6 @@ const Scene5Pathways: React.FC = () => {
 
     return (
         <AbsoluteFill>
-            <PremiumBackground />
             <div style={{
                 display: 'flex',
                 flexDirection: 'column',
@@ -1134,7 +1360,6 @@ const Scene6Integration: React.FC = () => {
 
     return (
         <AbsoluteFill>
-            <PremiumBackground />
             <div style={{
                 display: 'flex',
                 flexDirection: 'column',
@@ -1174,7 +1399,6 @@ const Scene7Demo: React.FC = () => {
 
     return (
         <AbsoluteFill>
-            <PremiumBackground />
             <div style={{
                 display: 'flex',
                 flexDirection: 'column',
@@ -1217,7 +1441,6 @@ const Scene8Analytics: React.FC = () => {
 
     return (
         <AbsoluteFill>
-            <PremiumBackground />
             <div style={{
                 display: 'flex',
                 flexDirection: 'column',
@@ -1257,7 +1480,6 @@ const Scene9Proof: React.FC = () => {
 
     return (
         <AbsoluteFill>
-            <PremiumBackground />
             <div style={{
                 display: 'flex',
                 flexDirection: 'column',
@@ -1301,7 +1523,6 @@ const Scene10CTA: React.FC = () => {
 
     return (
         <AbsoluteFill>
-            <PremiumBackground />
             <div style={{
                 display: 'flex',
                 flexDirection: 'column',
@@ -1376,7 +1597,6 @@ const Scene11Finale: React.FC = () => {
 
     return (
         <AbsoluteFill>
-            <PremiumBackground />
             <div style={{
                 display: 'flex',
                 flexDirection: 'column',
@@ -1427,6 +1647,11 @@ const SkilljarVideo: React.FC = () => {
 
     return (
         <AbsoluteFill style={{ fontFamily }}>
+            {/* Continuous background running throughout entire video */}
+            <Sequence from={0} durationInFrames={DURATION}>
+                <PremiumBackground />
+            </Sequence>
+
             <Sequence from={0} durationInFrames={sceneDuration}>
                 <Scene1Hook />
             </Sequence>
